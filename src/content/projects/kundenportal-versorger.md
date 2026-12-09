@@ -1,30 +1,57 @@
 ---
-title: "Kundenportal — Strom, Wasser, Bus und Bad an einem Ort"
-description: "Ein neues Kundenportal für einen regionalen Versorger: aggregiert statt verschachtelt, gebaut für sechs und mehr Sparten, mit einem Design System, in dem jede Entscheidung zwei Begründungen hat, und einer Doku, aus der ein eigenes Produkt geworden ist."
+title: "Kundenportal — gebaut für Sparten, die es noch nicht gibt"
+description: "Strom, Wasser, Bus und Schwimmbad in einem Konto: wie ich für einen regionalen Versorger ein Kundenportal gestalte, das mit jeder neuen Sparte mitwächst. Mit Figma-Variablen in drei Aliasketten, einer Rahmenfarbe mit nur 1,25 : 1 Kontrast, bei der Eingabefelder fast mit dem Hintergrund verschmelzen, und einer Projekt-Doku, die am Ende ihre eigene Kommandozeile bekam."
 date: 2026-12-09
 tags: ["Design Systems", "UX Design", "Accessibility", "Figma", "Dokumentation", "KI"]
 featured: false
 ---
 
-Wer schon einmal das Kundenportal seines Strom- oder Wasserversorgers geöffnet hat, kennt das Muster: Man meldet sich an, weil ein Brief verlangt, dass man den Zählerstand eingibt. Man sucht das Formular, findet eine Liste von Lieferstellen, wählt die richtige, tippt eine Zahl ein und schließt den Tab wieder. Bis zum nächsten Jahr. Das Portal tut, was es muss. Es tut nichts darüber hinaus.
+## Warum man das Portal seines Versorgers nur einmal im Jahr öffnet
 
-Derzeit gestalte ich für einen regionalen Versorger ein neues Kundenportal. Der Auftrag war ausdrücklich **kein Umbau des bestehenden Portals, sondern ein neues Produkt.** Strom, Gas und Wasser sind der Anfang. Dazu kommen nach und nach weitere Sparten, die man bei einem Versorger nicht sofort erwartet: Tickets fürs Schwimmbad, Bus, Parken, Mobilität, Internet. Ein Portal, das heute für drei Sparten gebaut wird und morgen acht tragen muss.
+Ein Brief kommt. Zählerstand bitte bis Ende des Monats. Also meldet man sich im Kundenportal an, sucht das Formular, findet eine Liste von Lieferstellen, wählt die richtige und tippt eine Zahl ein. Tab zu. Bis zum nächsten Jahr.
 
-Dieser Beitrag beschreibt meine Arbeit daran, Stand Dezember 2026. Das Projekt läuft noch, und es steht unter Vertraulichkeit. Deshalb gibt es hier keine Screenshots, keinen Namen und keine echten Daten. Das ist für mich kein Verlust. [Warum diese Seite grundsätzlich keine Screenshots meiner Designs zeigt](/blog/keine-screenshots-portfolio), habe ich an anderer Stelle beschrieben, und dieses Projekt ist der beste Beleg dafür: Das Interessante daran sind nicht die Bilder, sondern die Regeln, die hinter ihnen stehen.
+Das Portal tut, was es muss. Mehr nicht. Und genau das ist das Problem.
 
-## Die Figma-Datei ist das Produkt
+Derzeit gestalte ich für einen regionalen Versorger ein neues Kundenportal. **Kein Umbau des alten, sondern ein neues Produkt.** Strom, Gas und Wasser sind der Anfang. Danach kommen Sparten, die man bei einem Versorger nicht erwartet: Tickets fürs Schwimmbad, Bus, Parken, Mobilität, Internet. Heute drei Sparten, morgen acht. Das Portal muss beides können.
 
-Die wichtigste Festlegung kam ganz am Anfang: **Das Produkt meiner Arbeit ist die Figma-Datei in Gänze.** Nicht ein Satz schöner Screens, nicht ein Klickdummy für eine Präsentation, sondern eine Datei, aus der jemand das Portal bauen kann, ohne mich zu fragen.
+Kurzer Einschub in eigener Sache. Auf dieser Seite steht ein Beitrag mit dem Titel [Warum diese Seite keine Screenshots meiner Designs zeigt](/blog/keine-screenshots-portfolio). Bei [Teller](/projects/teller) habe ich genau diese Regel gebrochen. Gründlich. Zehn Bilder. Aus Gründen. Hier halte ich mich wieder dran, und diesmal nimmt mir das Projekt die Entscheidung ab: Es läuft noch und steht unter Vertraulichkeit. Also keine Screenshots, kein Name, keine echten Daten. Das Spannende sind hier ohnehin nicht die Screens, sondern die Regeln dahinter. Und Regeln zeige ich lieber in Worten.
 
-Dieser Jemand ist konkret: ein Entwickler, der das Portal umsetzt, und die KI, mit der er arbeitet. Beide müssen jederzeit aus der Datei ablesen können, was zu tun ist und warum. Daraus folgt fast alles andere in diesem Text. Jede Entscheidung steht in der Datei. Jeder Token hat eine Beschreibung. Jeder Screen trägt eine Karte, die sagt, wozu er da ist. Eine Datei, die nur der Gestalter versteht, ist für diesen Auftrag nicht fertig.
+Drei Fragen ziehen sich durch diesen Text:
 
-Gestaltet wird auf Basis eines bestehenden Design Systems des Versorgers, das auf **shadcn/ui** aufbaut. Seine Nutzung ist Pflicht. Neue Bausteine entstehen darin, nicht daneben.
+- Wie gestaltet man ein Portal für Sparten, die es noch gar nicht gibt?
+- Wie sieht eine Figma-Datei aus, nach der jemand ohne eine einzige Rückfrage bauen kann?
+- Und wie wird aus der Doku eines Projekts ein Werkzeug für alle weiteren?
 
-## Alles an einem Ort
+Die Antworten kommen in dieser Reihenfolge. Was ich daraus mitnehme, steht am Ende.
 
-Klassische Versorgerportale bilden die Struktur des Abrechnungssystems ab: Kundenkonto, darunter Verträge, darunter Lieferstellen. Wer zwei Verträge hat, wechselt zwischen ihnen wie zwischen zwei Mandanten. Für das Unternehmen ist das logisch. Für den Menschen, der wissen will, ob noch etwas offen ist, ist es eine Hürde.
+## Geliefert wird keine Präsentation, sondern eine Bauanleitung
 
-Das neue Portal ist deshalb **vollständig aggregiert.** Es gibt keine Kundenkonto-Ebene und keinen Vertrags-Switcher. Alles, was jemand beim Versorger hat, erscheint gemeinsam und lässt sich nach Sparte filtern. Die Struktur besteht aus sechs Bereichen:
+Die wichtigste Entscheidung fiel ganz am Anfang: **Das Produkt ist die Figma-Datei. Die ganze.** Kein Satz hübscher Screens fürs nächste Meeting. Kein Klickdummy. Eine Datei, aus der jemand das Portal bauen kann, ohne mich anzurufen.
+
+Dieser Jemand ist ein Entwickler. Und die KI, mit der er arbeitet. Beide müssen jederzeit aus der Datei lesen können, was zu tun ist und warum. Daraus folgt fast alles in diesem Text: Jede Entscheidung steht in der Datei. Jeder Token hat eine Beschreibung. Jeder Screen trägt eine Karte, die sagt, wozu er da ist. Eine Datei, die nur der Designer versteht, ist nicht fertig. Sie ist ein Entwurf.
+
+### Warum das Design System auf shadcn steht
+
+Das Design System dazu habe ich selbst aufgebaut. Und die erste Entscheidung war gleich die wichtigste: **Basis ist shadcn/ui, also genau das, was auch die Entwicklung nutzt.** Das ist kein Zufall. Das ist Absicht.
+
+Der klassische Weg sieht anders aus. Design baut in Figma eine schöne Komponentenbibliothek, die Entwicklung baut im Code eine zweite. Beide heißen ähnlich, sehen ähnlich aus und weichen mit jedem Sprint ein bisschen weiter voneinander ab. Am Ende übersetzt jemand ständig zwischen zwei Welten. Meistens der Entwickler. Meistens schlecht gelaunt.
+
+Ich drehe das um. Ich gestalte nicht für den Code, ich gestalte **in der Sprache des Codes**:
+
+1. **Gleiche Bausteine.** Jede Komponente in Figma hat ihr Gegenstück in shadcn. Ein Button in der Datei ist ein Button im Code, kein Bild davon.
+2. **Gleiche Namen.** Die Tokens heißen so, wie shadcn sie im Code nennt, etwa `primary` oder `border`. Wer die Datei öffnet, muss nichts nachschlagen.
+3. **Eine Quelle.** Alle Werte leben als Figma-Variablen. Keine zweite Liste in einer Tabelle, kein Token-PDF.
+4. **Erweitern statt abweichen.** Wo shadcn nicht reicht, etwa bei den Farbmodi für jede Sparte, wächst das System. Neues entsteht im System, nie daneben.
+
+Das Ergebnis: Die Übergabe ist keine Übersetzung mehr, sondern ein Abgleich. Der Entwickler sieht in Figma dieselben Bausteine, die er im Code schon hat. Und die KI, mit der er arbeitet, auch.
+
+Klingt nach weniger Freiheit für das Design. Ist es nicht. Die Freiheit liegt woanders: in den Regeln, die ich auf dieses Fundament setze. Wie streng die sind, zeigt ein einzelner Kontrastwert von 1,25 : 1. Dazu später mehr.
+
+## Ein Konto, alle Verträge: warum es keinen Vertrags-Switcher gibt
+
+Die meisten Versorgerportale bilden ihr Abrechnungssystem ab. Kundenkonto, darunter Verträge, darunter Lieferstellen. Wer zwei Verträge hat, springt zwischen ihnen hin und her wie zwischen zwei Mandanten. Für das Unternehmen ist das logisch. Für den Menschen, der nur wissen will, ob noch etwas offen ist, ist es eine Hürde.
+
+Also habe ich das umgedreht: **Das Portal ist vollständig aggregiert.** Keine Kundenkonto-Ebene. Kein Vertrags-Switcher. Alles, was jemand beim Versorger hat, steht zusammen und lässt sich nach Sparte filtern. Sechs Bereiche, mehr braucht es nicht:
 
 1. **Dashboard**
 2. **Verbrauch & Zählerstände**
@@ -33,175 +60,181 @@ Das neue Portal ist deshalb **vollständig aggregiert.** Es gibt keine Kundenkon
 5. **Dokumente**
 6. **Mein Konto**
 
-Der letzte Bereich hieß in einer frühen Fassung „Service & Stammdaten“. Das ist korrekt und sagt trotzdem niemandem, was ihn dort erwartet. „Mein Konto“ ist weniger präzise und sofort verständlich. Dort ersetzen inzwischen die Verträge die frühere Liste der Lieferstellen, denn eine Lieferstelle gehört zu einem Vertrag und wird dort geändert, nicht in einer eigenen Liste.
+Der letzte Bereich hieß früher „Service & Stammdaten“. Korrekt. Und trotzdem weiß niemand, was ihn dort erwartet. „Mein Konto“ ist weniger präzise und sofort klar. Dort stehen jetzt auch die Verträge statt der alten Lieferstellen-Liste. Eine Lieferstelle gehört zu einem Vertrag und wird dort geändert. Nicht in einer eigenen Liste.
 
-### Navigation oben, mit einem Verfallsdatum
+### Eine Navigation mit eingebautem Verfallsdatum
 
-Eine Seitenleiste lag nahe. Fast jedes Dashboard hat eine. Ich habe mich dagegen entschieden und die Hauptnavigation als **Leiste oben** gebaut, mobil mit einem Menü-Button und einem Vollbild-Menü. Die Begründung: Menschen besuchen ein Versorgerportal selten und kurz. Sechs Bereiche passen sichtbar in eine Leiste. Der Kopf der Startseite bekommt die volle Breite. Und die Sparten sind keine Navigation, sondern Tabs und Filter innerhalb der Bereiche.
+Eine Seitenleiste lag nahe. Jedes Dashboard hat eine. Genau deshalb habe ich sie mir genauer angeschaut und mich dagegen entschieden: Die Hauptnavigation ist eine **Leiste oben**, mobil ein Menü-Button mit Vollbild-Menü. Die Gründe: Ein Versorgerportal besucht man selten und kurz. Sechs Bereiche passen sichtbar in eine Leiste. Der Kopf der Startseite bekommt die volle Breite. Und Sparten sind keine Navigation, sondern Tabs und Filter.
 
-Interessanter als die Entscheidung selbst ist, dass sie **ihre eigenen Bedingungen für eine Neubewertung** mitbringt: mehr als sieben Bereiche, echte Untermenüs oder tägliche Nutzung. Tritt eines davon ein, wird neu entschieden. Damit ein Wechsel dann billig ist, liegt die gesamte Seitenhülle als eine Komponente mit Slots für Kopf und Inhalt vor. Ein anderes Layout betrifft genau diese eine Komponente, nicht sechzig Screens.
+Das Interessante ist aber nicht die Entscheidung. Es ist, dass sie **ihr eigenes Verfallsdatum mitbringt**: mehr als sieben Bereiche, echte Untermenüs oder tägliche Nutzung. Tritt eins davon ein, wird neu entschieden. Und damit das dann nicht weh tut, liegt die komplette Seitenhülle als eine Komponente mit Slots für Kopf und Inhalt vor. Ein neues Layout betrifft genau diese eine Komponente. Nicht sechzig Screens.
 
-## Gebaut für sechs Sparten und mehr
+## Heute drei Sparten, morgen acht: ein Layout, das mitwächst
 
-Die einfachste Art, ein Portal für drei Sparten zu gestalten, ist, es für drei Sparten zu gestalten. Drei Kacheln nebeneinander, drei Farben, fertig. Das hält genau bis zur vierten Sparte. Deshalb lautet eine der Grundregeln: **Jedes Layout muss mit sechs und mehr Sparten funktionieren.** Spätere Sparten wie Bad, Mobilität, Bus, Parken und Internet werden jetzt schon mitgedacht, auch wenn noch keine davon gezeichnet ist.
+Der einfachste Weg, ein Portal für drei Sparten zu gestalten: es für drei Sparten gestalten. Drei Kacheln, drei Farben, fertig. Das hält genau bis zur vierten Sparte.
 
-Das hat konkrete Folgen:
+Deshalb gilt von Anfang an: **Jedes Layout muss mit sechs und mehr Sparten funktionieren.** Bad, Mobilität, Bus, Parken und Internet denke ich jetzt schon mit, auch wenn noch keine davon gezeichnet ist.
 
-- **Sparten sind Filter, keine Orte.** Man wechselt nicht in die Sparte Wasser, man filtert nach Wasser. Dadurch bleibt die Navigation stabil, egal wie viele Sparten dazukommen.
-- **Das Diagramm auf dem Dashboard zeigt nur eine Sparte**, mit einem Umschalter. Sechs Linien in einem Diagramm wären eine Grafik, die niemand liest.
-- **Jede Sparte bekommt einen eigenen Farbmodus** im Design System. Neue Sparten dürfen vorhandene Farben der Palette nutzen oder neue anlegen, aber immer als Modus, nie als einzelne Ausnahme.
+Das hat Folgen:
 
-Die Leitfarbe des Diagramms ist das Grün der Marke. Das ist mehr als Markentreue: Bei einem Energieversorger, für den Ökostrom ein Thema ist, wird Grün auf einer Verbrauchskurve zu einer kleinen Aussage. Die endgültigen Diagrammfarben stimme ich trotzdem noch mit dem Auftraggeber ab.
+- **Sparten sind Filter, keine Orte.** Man wechselt nicht in die Sparte Wasser. Man filtert nach Wasser. Die Navigation bleibt stabil, egal wie viele Sparten noch kommen.
+- **Das Diagramm auf dem Dashboard zeigt eine Sparte**, mit Umschalter. Sechs Linien in einem Diagramm liest niemand.
+- **Jede Sparte bekommt einen eigenen Farbmodus** im Design System. Neue Sparten dürfen vorhandene Farben nutzen oder neue anlegen. Aber immer als Modus, nie als Ausnahme.
 
-## Die Startseite fragt: Was ist offen?
+Die Leitfarbe des Diagramms ist das Grün der Marke. Das ist mehr als Markentreue. Bei einem Energieversorger, für den Ökostrom ein Thema ist, wird Grün auf einer Verbrauchskurve zu einer kleinen Aussage. Die finalen Diagrammfarben stimme ich trotzdem noch mit dem Auftraggeber ab.
 
-Für die Startseite habe ich bewusst neu angefangen. Eine frühere Richtung wurde nicht weitergeführt, ohne Verweise darauf. Aus mehreren Varianten ist die mutigere geworden, intern **„Sparten-Welt“** genannt: ein atmosphärischer Kopf, darunter Kacheln je Sparte. Der Ton bleibt trotzdem ruhig und vertrauenswürdig. Es geht um Geld und um Versorgung, nicht um Unterhaltung. Bewegung und Animation sind von Anfang an mitgeplant.
+## Die Startseite beantwortet zuerst eine Frage: Was ist offen?
 
-Die Reihenfolge auf der Startseite folgt einer klaren Priorität:
+Für die Startseite habe ich bei null angefangen. Eine frühere Richtung habe ich bewusst liegen lassen, ohne Verweise darauf. Gewonnen hat die mutigste von mehreren Varianten, intern **„Sparten-Welt“**: ein atmosphärischer Kopf, darunter Kacheln je Sparte. Der Ton bleibt trotzdem ruhig und vertrauenswürdig. Es geht um Geld und um Versorgung, nicht um Entertainment. Bewegung und Animation sind von Tag eins an mitgedacht.
+
+Die Reihenfolge auf der Startseite ist eine klare Ansage:
 
 1. **Was ist offen?** Eine fällige Rechnung, eine fehlende Ablesung, eine Rückfrage.
 2. **Wie ist der Verbrauch?**
 3. **Zählerstand melden.**
 
-Abschlag ändern, Umzug melden und Störung melden dürfen leiser werden. Sie verschwinden nicht, die Navigation bietet sie weiter an, aber sie kämpfen nicht um denselben Platz wie die drei wichtigsten Fragen.
+Abschlag ändern, Umzug melden, Störung melden: alles da, aber leiser. Die Navigation bietet es weiter an. Es kämpft nur nicht mehr um denselben Platz wie die drei wichtigsten Fragen.
 
-### Widgets sind Teaser
+### Widgets machen neugierig, statt alles zu zeigen
 
-Die Kacheln auf dem Dashboard müssen nicht alles zeigen. **Ein Widget ist ein Teaser** und führt zur Detailseite. Es soll neugierig machen, die Verweildauer erhöhen und, so ungewöhnlich das für ein Versorgerportal klingt, Spaß machen. Der Anspruch an Widgets und Diagramme ist trotzdem hoch, und jedes muss dieselbe Liste erfüllen, bevor es als fertig gilt: alle Zustände und Grenzfälle, mobile Fassung, Dunkelmodus, Bewegung. Fehlt eines davon, ist das Widget nicht fertig.
+Ein Widget auf dem Dashboard muss nicht alles zeigen. **Ein Widget ist ein Teaser.** Es führt zur Detailseite. Es soll neugierig machen, die Verweildauer erhöhen und, ja, Spaß machen. Auch in einem Versorgerportal. Der Anspruch ist trotzdem hoch. Jedes Widget muss dieselbe Liste erfüllen: alle Zustände und Grenzfälle, mobile Fassung, Dunkelmodus, Bewegung. Fehlt eins davon, ist es nicht fertig.
 
-### Aktionen, die keinen Sinn ergeben, gibt es nicht
+### Was gerade nicht geht, wird gar nicht erst angezeigt
 
-Eine kleine Regel mit großer Wirkung: **Ergibt eine Aktion im jeweiligen Zustand keinen Sinn, wird sie nicht angezeigt.** Wer gerade keinen Zähler hat, der abgelesen werden muss, sieht keinen Button „Zählerstand melden“ im Kopf. Kein ausgegrauter Button, keine Fehlermeldung nach dem Klick. Die Oberfläche zeigt nur, was gerade möglich ist.
+Kleine Regel, große Wirkung: **Ergibt eine Aktion im jeweiligen Zustand keinen Sinn, wird sie nicht angezeigt.** Wer gerade keinen Zähler ablesen muss, sieht keinen Button „Zählerstand melden“. Kein ausgegrauter Button. Keine Fehlermeldung nach dem Klick. Die Oberfläche zeigt, was gerade möglich ist. Sonst nichts.
 
-### Hilfe statt FAQ
+### Suche statt FAQ: Antworten, die der Kundenservice kennt
 
-Ein allgemeiner FAQ-Block war im Gespräch und ist es nicht mehr. Stattdessen gibt es einen **Hilfe-Bereich mit Suche und wenigen Top-Fragen.** Die Begründung ist einfach: Eine lange Liste von Fragen, die sich jemand ausgedacht hat, beantwortet selten die Frage, die man gerade hat. Eine Suche tut es öfter. Und die Top-Fragen sollen nicht aus meinem Kopf kommen, sondern aus dem Kundenservice, der sie täglich hört.
+Ein FAQ-Block stand zur Diskussion. Er ist raus. Stattdessen gibt es einen **Hilfe-Bereich mit Suche und wenigen Top-Fragen.** Eine lange Liste von Fragen, die sich jemand am Schreibtisch ausgedacht hat, beantwortet selten die Frage, die man gerade hat. Eine Suche schon eher. Und die Top-Fragen kommen nicht aus meinem Kopf, sondern aus dem Kundenservice, der sie jeden Tag hört.
 
-## Zwei Einstiege für jede Aktion
+## Zwei Wege zur selben Aufgabe
 
-Objektbezogene Aktionen wie Zählerstand, Abschlag, Umzug, Kündigung oder Störung haben im Portal **immer zwei Einstiege.**
+Aktionen, die sich auf einen Vertrag oder Zähler beziehen, haben im Portal **immer zwei Einstiege.** Das gilt für Zählerstand, Abschlag, Umzug, Kündigung und Störung.
 
-- **Generisch:** aus der Navigation oder vom Dashboard. Die Aktion beginnt mit einem Auswahlschritt: Für welchen Vertrag, welchen Zähler?
-- **Kontextuell:** aus der Detailansicht eines Vertrags. Die Auswahl ist schon getroffen und wird geerbt. Eine Kontextzeile zeigt, worum es geht, mit einem Verweis „Ändern“.
+- **Generisch:** aus der Navigation oder vom Dashboard. Die Aktion startet mit einer Auswahl: Welcher Vertrag, welcher Zähler?
+- **Kontextuell:** aus der Detailansicht eines Vertrags. Die Auswahl ist schon getroffen und wird übernommen. Eine Kontextzeile zeigt, worum es geht, mit einem Link „Ändern“.
 
-Der Gedanke dahinter: Menschen kommen aus zwei Richtungen zu derselben Aufgabe. Die eine weiß, was sie tun will, und sucht den Weg. Die andere schaut sich einen Vertrag an und merkt dabei, dass sie etwas tun muss. Beide sollen nicht durch denselben Trichter. Umgesetzt ist das Muster bisher für den Zählerstand. Als feste Regel im Design System festgeschrieben wird es als Nächstes.
+Der Gedanke: Menschen kommen aus zwei Richtungen zur selben Aufgabe. Die einen wissen, was sie tun wollen, und suchen den Weg. Die anderen schauen sich einen Vertrag an und merken dabei, dass sie etwas tun müssen. Beide in denselben Trichter zu schicken, wäre bequem für mich. Nicht für sie. Umgesetzt ist das bisher für den Zählerstand. Als feste Regel im Design System kommt es als Nächstes.
 
-## Der Normalfall ist der seltenste Fall
+## Null Verträge, hundert Verträge: Grenzfälle formen das Portal
 
-Ein Screen, der nur den Normalfall zeigt, zeigt den Fall, der am wenigsten Arbeit macht. Vor jedem Entwurf gehe ich deshalb eine Checkliste durch, und die längste Rubrik darauf heißt **Zustände**: normal, leer, sehr voll, laden, Fehler, Erfolg. Ist etwas Vorbedingung, kommen der gesperrte und der freigegebene Zustand beide in den Entwurf. Die letzte Aktion eines Formulars wird als gesperrter Button angeteasert, damit man sieht, wohin der Weg führt.
+Ein Screen, der nur den Normalfall zeigt, zeigt den Fall, der am wenigsten Arbeit macht. Das ist bequem. Es ist nur kein Design.
+
+Vor jedem Entwurf gehe ich deshalb eine Checkliste durch. Die längste Rubrik darauf heißt **Zustände**: normal, leer, sehr voll, laden, Fehler, Erfolg. Ist etwas Vorbedingung, kommen der gesperrte und der freigegebene Zustand beide in den Entwurf. Die letzte Aktion eines Formulars zeige ich als gesperrten Button. So sieht man von Anfang an, wohin der Weg führt.
 
 Zwei Grenzfälle haben das Portal stärker geprägt als jeder Normalfall.
 
-**Das Konto ohne Vertrag.** Jemand hat sich registriert, aber noch nichts abgeschlossen, oder der letzte Vertrag ist ausgelaufen. Das Dashboard darf dann nicht leer aussehen wie ein Fehler.
+**Das Konto ohne Vertrag.** Jemand hat sich registriert, aber noch nichts abgeschlossen. Oder der letzte Vertrag ist ausgelaufen. Das Dashboard darf dann nicht leer aussehen wie ein Fehler.
 
-**Die Baugesellschaft mit sehr vielen Verträgen.** Ein Wohnungsunternehmen hat nicht zwei Stromverträge, sondern Hunderte. Für diesen Fall hat die Vertragsübersicht einen **Umschalter zwischen Karten und Liste**, dazu Suche, Filter und Seitenweise. Damit sich gleichartige Verträge überhaupt unterscheiden lassen, tragen Vertragstitel einen Lagezusatz aus dem Abrechnungssystem. „Strom“ hundertmal untereinander ist keine Liste, sondern ein Rätsel.
+**Die Baugesellschaft mit Hunderten Verträgen.** Ein Wohnungsunternehmen hat nicht zwei Stromverträge. Es hat Hunderte. Dafür hat die Vertragsübersicht einen **Umschalter zwischen Karten und Liste**, dazu Suche, Filter und Seitenweise. Und damit sich gleichartige Verträge überhaupt unterscheiden lassen, tragen Vertragstitel einen Lagezusatz aus dem Abrechnungssystem. Hundertmal „Strom“ untereinander ist keine Liste. Das ist ein Rätsel.
 
-Aus dem Kundenfeedback kam ein weiterer Fall dazu: Menschen haben Verträge oder Services unter verschiedenen E-Mail-Adressen abgeschlossen und wollen sie **zusammenführen.** Das Portal sieht dafür einen Weg vor. Wie die Identität dabei geprüft wird, klärt der Versorger fachlich, nicht die Gestaltung.
+Aus dem Kundenfeedback kam noch ein Fall dazu: Menschen haben Verträge unter verschiedenen E-Mail-Adressen abgeschlossen und wollen sie **zusammenführen.** Das Portal sieht dafür einen Weg vor. Wie die Identität dabei geprüft wird, klärt der Versorger fachlich. Nicht die Gestaltung.
 
-### Geräte, die ausfallen
+### Und wenn der Akku leer ist?
 
-Eine Frage aus der Checkliste, die ich inzwischen in jedes Projekt mitnehme: **Welche Geräte setzt dieser Entwurf voraus, und was passiert, wenn sie ausfallen?** Ein Ticket fürs Schwimmbad auf dem Handy ist praktisch, bis der Akku leer ist. Eine Ablesung per Kamera ist bequem, bis die Kamera den Zähler im dunklen Keller nicht erkennt. Solche Ersatzwege schlage ich vor, lösungsorientiert und mit Begründung. Ob sie kommen, entscheidet der Auftraggeber. Behauptet wird im Entwurf nichts, was technisch nicht bestätigt ist.
+Eine Frage aus der Checkliste nehme ich inzwischen in jedes Projekt mit: **Welche Geräte setzt dieser Entwurf voraus, und was passiert, wenn sie ausfallen?** Ein Schwimmbad-Ticket auf dem Handy ist praktisch. Bis der Akku leer ist. Eine Ablesung per Kamera ist bequem. Bis die Kamera den Zähler im dunklen Keller nicht erkennt. Ersatzwege dafür schlage ich vor, mit Begründung. Ob sie kommen, entscheidet der Auftraggeber. Und im Entwurf steht nichts, was technisch nicht bestätigt ist.
 
-Eine bewusste Grenze gibt es auch: **Zählerstand melden geht nur mit Anmeldung.** Das ist ein Komfortverlust, den ich bewusst in Kauf nehme, damit jede Ablesung eindeutig einem Konto zugeordnet ist.
+Eine Grenze ziehe ich bewusst: **Zählerstand melden geht nur mit Anmeldung.** Das kostet Komfort. Dafür ist jede Ablesung eindeutig einem Konto zugeordnet.
 
-## Ein Design System mit Regeln
+## Ein Design System, in dem jeder Wert eine Quelle hat
 
-Das Design System lebt vollständig in **Figma-Variablen**. Sie sind die einzige Quelle für Tokens, es gibt keine zweite Liste in einer Tabelle oder einem Dokument. Die Aliasketten laufen über drei Sammlungen, von Rohwerten über semantische Rollen bis zu Komponenten-Tokens, wo eine Komponente sie braucht. **Jeder Token hat eine Beschreibung**, die sagt, wofür er da ist.
+Das Design System lebt komplett in **Figma-Variablen**. Sie sind die einzige Quelle für Tokens. Keine zweite Liste in einer Tabelle, kein Token-Dokument nebenher. Die Aliasketten laufen über drei Sammlungen: von Rohwerten über semantische Rollen bis zu Komponenten-Tokens, wo eine Komponente sie braucht. Und **jeder Token hat eine Beschreibung**, die sagt, wofür er da ist.
 
-Einige Regeln, die das Erscheinungsbild prägen:
+Ein paar Regeln, die man dem Portal ansieht:
 
-- **Karten sind randlos.** Tiefe entsteht über Schatten statt Rahmen. Rahmen gibt es nur dort, wo Barrierefreiheit sie verlangt.
-- **Status-Badges sind gefüllt, nicht dezent.** Ein Status, den man suchen muss, ist kein Status.
-- **Das Logo ändert sich im Dunkelmodus nicht.** Weiß bleibt Weiß. Der Dunkelmodus wird mobil von Anfang an mitgezeichnet, nicht am Ende nachgezogen.
-- **Kein Wert ist hart eingetragen.** Abstände, Radien, Effekte und Farben sind immer an Variablen gebunden. Fehlt ein Token, wird er angelegt.
+- **Karten sind randlos.** Tiefe kommt über Schatten, nicht über Rahmen. Rahmen gibt es nur da, wo Barrierefreiheit sie verlangt.
+- **Status-Badges sind gefüllt.** Nicht dezent. Ein Status, den man suchen muss, ist kein Status.
+- **Das Logo bleibt im Dunkelmodus, wie es ist.** Weiß bleibt Weiß. Den Dunkelmodus zeichne ich mobil von Anfang an mit, statt ihn am Ende nachzuziehen.
+- **Kein Wert ist hart eingetragen.** Abstände, Radien, Effekte, Farben: alles an Variablen gebunden. Fehlt ein Token, lege ich ihn an.
 
-### Kontrast wird gemessen, nicht übernommen
+### 1,25 : 1: ein Rahmen, den man kaum sieht
 
-Die Untergrenze ist **WCAG AA**: 4,5 : 1 für Text, 3 : 1 für Rahmen und Icons. Die Regel dazu ist strenger als die Norm: **Nach jeder Farbänderung werden die Kontrastwerte neu gemessen**, nie aus der Dokumentation übernommen. Eine Doku, die einen alten Wert nennt, ist schlimmer als eine ohne Wert.
+Die Untergrenze ist **WCAG AA**: 4,5 : 1 für Text, 3 : 1 für Rahmen und Icons. Meine Regel dazu ist strenger als die Norm: **Nach jeder Farbänderung wird der Kontrast neu gemessen.** Nie aus der Doku abgeschrieben. Eine Doku mit einem veralteten Wert ist schlimmer als eine ohne.
 
-Wie nötig das ist, zeigte sich an den Formularfeldern. Die allgemeine Rahmenfarbe des Systems erreicht gegen die Kartenfläche gerade einmal **1,25 : 1**. Für eine dekorative Trennlinie wäre das egal. Ein Eingabefeld, dessen Rand man nicht sieht, ist ein Feld, das man nicht findet. Formularfelder bekommen deshalb eine eigene Rahmenfarbe, die 3 : 1 erreicht.
+Wie nötig das ist, haben die Formularfelder gezeigt. Die allgemeine Rahmenfarbe des Systems kommt gegen die Kartenfläche auf gerade mal **1,25 : 1**. Für eine Trennlinie egal. Für ein Eingabefeld fatal. Ein Feld, dessen Rand man nicht sieht, findet man nicht. Formularfelder bekommen deshalb eine eigene Rahmenfarbe, die 3 : 1 schafft. Die steht als Nächstes auf der Liste.
 
-### Icons nach einer Grammatik
+### Hundert Icons, eine Grammatik
 
-Das bestehende Icon-Set des Versorgers umfasst rund hundert mehrfarbige Icons. Sie werden schrittweise an eine einheitliche Grammatik angeglichen, die der von **Lucide**: 24-px-Raster, 2 px Strichstärke, runde Enden und Ecken, keine Füllung, Farbe aus dem Text. Das klingt nach Kosmetik. Es bedeutet aber, dass jedes Icon im Hell- und Dunkelmodus, in jeder Sparte und in jedem Zustand automatisch die richtige Farbe trägt.
+Das bestehende Icon-Set des Versorgers hat rund hundert mehrfarbige Icons. Ich gleiche sie Schritt für Schritt an eine Grammatik an, die von **Lucide**: 24-px-Raster, 2 px Strich, runde Enden und Ecken, keine Füllung, Farbe aus dem Text. Klingt nach Kosmetik. Ist es nicht. Damit trägt jedes Icon im Hell- und Dunkelmodus, in jeder Sparte und in jedem Zustand automatisch die richtige Farbe.
 
-### Was noch offen ist
+### Was im Design System noch fehlt
 
-Ein Design System ist nie fertig, und es wäre unehrlich, das hier anders darzustellen. Offen sind unter anderem semantische Textstile (Seitentitel, Abschnittstitel, Kartentitel, Label, Wert, Bildunterschrift) und **responsive Typografie.** Textstile in Figma kennen keine Modi. Mein Vorschlag ist, die Schriftgrößen an Zahlen-Variablen einer Responsive-Sammlung zu binden, mit Richtwerten wie 44, 34 und 28 px für die größte Stufe. Umgesetzt und dokumentiert ist das noch nicht.
+Ein Design System ist nie fertig. Alles andere zu behaupten wäre gelogen. Offen sind unter anderem semantische Textstile (Seitentitel, Abschnittstitel, Kartentitel, Label, Wert, Bildunterschrift) und **responsive Typografie.** Textstile in Figma kennen keine Modi. Mein Vorschlag: Schriftgrößen an Zahlen-Variablen einer Responsive-Sammlung binden, mit Richtwerten wie 44, 34 und 28 px für die größte Stufe. Umgesetzt und dokumentiert ist das noch nicht.
 
-## Ordnung auf der Arbeitsfläche
+## Fünf Regeln, die eine Figma-Datei baubar machen
 
-Eine Figma-Datei, aus der jemand ohne Rückfrage bauen soll, muss aufgeräumt sein. Nicht ungefähr, sondern nach Regeln.
+Eine Figma-Datei, aus der jemand ohne Rückfrage bauen soll, muss aufgeräumt sein. Nicht so ungefähr. Nach Regeln.
 
-**Der Steckbrief.** Über jedem Screen liegt eine Karte mit Name, Zweck, Status und den Entscheidungen, die ihn geprägt haben. Man versteht damit, was ein Screen ist, wozu er da ist, wie weit er ist und warum er so aussieht, ohne ihn zu öffnen.
+**1. Der Steckbrief.** Über jedem Screen liegt eine Karte: Name, Zweck, Status und die Entscheidungen, die ihn geprägt haben. Man versteht, was ein Screen ist, wozu er da ist, wie weit er ist und warum er so aussieht. Ohne ihn zu öffnen.
 
-**Das Raster der Arbeitsfläche.** Sections haben 80 px Innenabstand, der Steckbrief sitzt 80 px über seinem Screen, zwischen Sections liegen immer 160 px. Screens überlagern sich nie. Vor dem Anlegen wird freier Platz berechnet, danach wird die ganze Section auf Überlappungen geprüft und an ihren Inhalt angepasst. Große Sections sind in Untersections gegliedert, mit Überschriften, die auch beim Herauszoomen lesbar bleiben.
+**2. Ein Raster für die Arbeitsfläche.** Sections haben 80 px Innenabstand. Der Steckbrief sitzt 80 px über seinem Screen. Zwischen Sections liegen immer 160 px. Screens überlagern sich nie. Vor dem Anlegen wird freier Platz berechnet, danach die ganze Section auf Überlappungen geprüft und an ihren Inhalt angepasst. Große Sections haben Untersections mit Überschriften, die man auch rausgezoomt noch lesen kann.
 
-**Auto Layout statt Abstandshalter.** Abstand entsteht nur durch Auto Layout nach dem Flexbox-Modell, also über Abstand zwischen Elementen, Innenabstand und Verteilung. Nie durch leere Frames.
+**3. Auto Layout statt Abstandshalter.** Abstand entsteht nur über Auto Layout nach dem Flexbox-Modell. Nie über leere Frames.
 
-**Nichts wird gelöscht.** Abgeschlossene Testseiten bekommen ein Häkchen im Namen und einen Status auf ihrer Karte, und es ist dokumentiert, welche ihrer Ideen schon umgesetzt sind. Was nach Altlast aussieht, wird im Zweifel ausgeblendet, nicht entfernt.
+**4. Nichts wird gelöscht.** Abgeschlossene Testseiten bekommen ein Häkchen im Namen und einen Status auf ihrer Karte. Dokumentiert ist auch, welche ihrer Ideen schon umgesetzt sind. Was nach Altlast aussieht, wird im Zweifel ausgeblendet. Nicht entfernt.
 
-**„Ready for dev“ als Status.** Sections und Frames, die fertig sind, tragen Figmas Markierung dafür. Was fertig ist, sieht man, ohne es zu öffnen.
+**5. „Ready for dev“ als Status.** Was fertig ist, trägt Figmas Markierung dafür. Man sieht es, ohne es zu öffnen.
 
-Dazu kommt eine Kleinigkeit, die erst beim Export auffällt: Schrägstriche in Layer- und Section-Namen werden durch Minuszeichen ersetzt, weil sie sonst als Ordnerstruktur interpretiert werden.
+Und ein Detail, das erst beim Export auffällt: Schrägstriche in Layer- und Section-Namen ersetze ich durch Minuszeichen. Sonst macht der Export Ordner daraus.
 
-## Jede Entscheidung, zwei Begründungen
+## Jeder Vorschlag braucht zwei Gründe
 
-Die Regel, die meine Arbeit in diesem Projekt am stärksten verändert hat: **Jeder Vorschlag wird doppelt begründet.** Einmal mit dem Nutzen für die Menschen, die das Portal benutzen. Einmal mit dem, was er für das Unternehmen bedeutet.
+Diese Regel hat meine Arbeit in dem Projekt am stärksten verändert: **Jeder Vorschlag wird doppelt begründet.** Einmal mit dem Nutzen für die Menschen, die das Portal benutzen. Einmal mit dem, was er für das Unternehmen bedeutet.
 
-Ein Beispiel: Der Umschalter zwischen Karten und Liste in der Vertragsübersicht hilft der Baugesellschaft, ihre Verträge zu finden. Für den Versorger heißt er weniger Anrufe beim Kundenservice von genau den Kunden, die die meisten Verträge haben. Erst beide Sätze zusammen sind eine Begründung, die in einer Abstimmung trägt.
+Ein Beispiel: Der Umschalter zwischen Karten und Liste hilft der Baugesellschaft, ihre Verträge zu finden. Für den Versorger heißt er weniger Anrufe beim Kundenservice, und zwar von genau den Kunden mit den meisten Verträgen. Erst beide Sätze zusammen sind eine Begründung, die in einer Abstimmung trägt.
 
-Dazu gehört eine zweite Regel: **Vor einer Frage an den Auftraggeber steht ein eigener Vorschlag.** „Wie wollt ihr das haben?“ ist eine Frage, die Arbeit zurückgibt. „Ich schlage das vor, aus diesen zwei Gründen, passt das?“ ist eine Frage, die Arbeit abnimmt.
+Dazu kommt Regel zwei: **Vor jeder Frage an den Auftraggeber steht ein eigener Vorschlag.** „Wie wollt ihr das haben?“ gibt Arbeit zurück. „Ich schlage das vor, aus diesen zwei Gründen. Passt das?“ nimmt Arbeit ab.
 
-Alle Entscheidungen landen in einem **Entscheidungslog**: Datum, Entscheidung, Begründung für Nutzer und Unternehmen. Ausführlich in der Figma-Datei, knapp in einer Liste. Dort steht auch, was noch offen ist und wer es entscheidet.
+Alles landet in einem **Entscheidungslog**: Datum, Entscheidung, Begründung für Nutzer und Unternehmen. Ausführlich in der Figma-Datei, knapp in einer Liste. Dort steht auch, was noch offen ist und wer es entscheidet.
 
-### Vorschlagen, nicht festlegen
+### Ich schlage vor, der Auftraggeber entscheidet
 
-Ich übergebe am Ende eine **Funktionsliste** des Portals an die Entwicklung. Daraus entstehen Tasks, Grooming, Sprints und Meilensteine. Die Liste enthält einen Vorschlag, welche Funktion in welche Version gehört, und einen Mindestumfang, der in jedem Fall dabei sein muss. Was tatsächlich in die erste Version kommt, entscheidet der Auftraggeber. Diese Trennung ist mir wichtig: Gestaltung kann Reihenfolgen begründen, aber sie kennt nicht alle Zwänge eines Unternehmens.
+Am Ende übergebe ich eine **Funktionsliste** an die Entwicklung. Daraus werden Tasks, Grooming, Sprints und Meilensteine. Die Liste enthält einen Vorschlag, welche Funktion in welche Version gehört, und einen Mindestumfang, der auf jeden Fall dabei sein muss. Was wirklich in Version 1 kommt, entscheidet der Auftraggeber. Diese Trennung ist mir wichtig. Gestaltung kann Reihenfolgen begründen. Sie kennt aber nicht jeden Zwang eines Unternehmens.
 
-## Dokumentation, die mitläuft
+## Dokumentation, die nie nachgeholt werden muss
 
-Die Regel dazu ist kurz: **Dokumentation wird sofort mitgemacht, nie nachgeholt.** Sie hat zwei Ebenen.
+Die Regel ist kurz: **Dokumentation passiert sofort. Nie hinterher.** Sie hat zwei Ebenen.
 
 1. **Beschreibungen direkt am Figma-Objekt.** Jeder Token, jede Komponente, jede Variante beschreibt sich selbst. Das ist die Quelle.
-2. **Eine generierte Referenzdatei.** Ein Skript liest die Figma-Datei aus und erzeugt daraus ein Markdown-Dokument mit allen Tokens, Komponenten und Regeln. Es ist so geschrieben, dass ein Mensch es lesen kann und eine KI es versteht.
+2. **Eine generierte Referenzdatei.** Ein Skript liest die Figma-Datei aus und macht daraus ein Markdown-Dokument mit allen Tokens, Komponenten und Regeln. Lesbar für Menschen, verständlich für eine KI.
 
-Die zweite Ebene ist der Grund, warum die erste so wichtig ist. Eine KI, die beim Umsetzen hilft, liest nicht die Arbeitsfläche, sie liest Text. Wenn die Beschreibung am Objekt fehlt, fehlt sie in der Referenz, und dann rät die KI. Auslöser für ein Update sind klar festgelegt: ein neuer oder geänderter Token, eine neue Komponente oder Eigenschaft, geänderte Farbwerte, ein erledigter Punkt aus der Liste der bekannten Schwächen.
+Die zweite Ebene ist der Grund, warum die erste so wichtig ist. Eine KI, die beim Umsetzen hilft, liest nicht die Arbeitsfläche. Sie liest Text. Fehlt die Beschreibung am Objekt, fehlt sie in der Referenz. Und dann rät die KI. Wann die Referenz neu erzeugt wird, ist festgelegt: neuer oder geänderter Token, neue Komponente oder Eigenschaft, geänderte Farbwerte, ein erledigter Punkt aus der Liste der bekannten Schwächen.
 
-Beim Auslesen gab es eine Stolperfalle, die man kennen sollte: Manche Tokens sind keine einfachen Aliase, sondern Ausdrücke, etwa eine Farbe mit eigener Deckkraft. Sie lösen sich nicht wie ein Alias auf, und ein naives Skript gibt für sie schlicht nichts aus.
+Eine Stolperfalle beim Auslesen sollte man kennen: Manche Tokens sind keine einfachen Aliase, sondern Ausdrücke, zum Beispiel eine Farbe mit eigener Deckkraft. Die lösen sich nicht wie ein Alias auf. Ein naives Skript gibt für sie einfach nichts aus.
 
-## Aus der Doku wird ein Produkt
+## Wie aus einer Projekt-Doku ein eigenes Werkzeug wurde
 
-Am Ende des Projekts soll der Versorger mehr bekommen als eine Figma-Datei: eine **Webseite, die die Fragen der Mitarbeitenden zum Produkt beantwortet.** Was kann das Portal? Warum ist die Navigation oben? Welche Farbe hat die Sparte Wasser, und warum? Diese Seite ist inzwischen weitgehend gebaut, und sie ist etwas Größeres geworden als geplant.
+Am Ende soll der Versorger mehr bekommen als eine Figma-Datei. Nämlich eine **Webseite, die die Fragen der Mitarbeitenden zum Produkt beantwortet.** Was kann das Portal? Warum ist die Navigation oben? Welche Farbe hat die Sparte Wasser, und warum? Diese Seite ist inzwischen weitgehend gebaut. Und sie ist größer geworden als geplant.
 
-Technisch ist sie eine statische Seite mit **Astro**, aufgebaut auf Starlight und vollständig umgestylt, in der Gestaltung dieser Webseite plus einer Akzentfarbe des Kunden. Sie enthält die Screens aus Figma, eine filterbare Liste der Entscheidungen und Funktionen, und das Design System mit rund 280 Tokens und 58 Komponenten samt Bildern. Das Kundenportal und ein internes Werkzeug für die Mitarbeitenden des Versorgers, das dasselbe Design System nutzt, stehen in einer gemeinsamen Doku, mit Bereichen und Mustern als getrennten Ebenen und einem Glossar, das Fachbegriffe direkt im Text erklärt.
+Technisch ist sie eine statische Seite mit **Astro**, auf Basis von Starlight und komplett umgestylt: im Look dieser Webseite plus einer Akzentfarbe des Kunden. Drin sind die Screens aus Figma, eine filterbare Liste der Entscheidungen und Funktionen und das Design System mit rund 280 Tokens und 58 Komponenten samt Bildern. Das Kundenportal und ein internes Werkzeug für die Mitarbeitenden, das dasselbe Design System nutzt, stehen in einer gemeinsamen Doku. Bereiche und Muster sind getrennte Ebenen. Fachbegriffe erklärt ein Glossar direkt im Text.
 
-Geprüft habe ich sie wie ein Produkt: **0 Verstöße** gegen WCAG 2.2 AA laut axe auf 35 Seiten, hell und dunkel. Lighthouse-Werte zwischen 97 und 100 für Performance, 100 für den Rest. Ein Test mit einem Screenreader steht noch aus.
+Geprüft habe ich sie wie ein Produkt: **0 Verstöße** gegen WCAG 2.2 AA laut axe, auf 35 Seiten, hell und dunkel. Lighthouse zwischen 97 und 100 für Performance, 100 für den Rest. Ein Test mit Screenreader steht noch aus.
 
-### Ein Werkzeug für die nächste Doku
+### Die nächste Doku in ein paar Fragen
 
-Beim Bauen wurde schnell klar, dass fast nichts an dieser Seite projektspezifisch ist. Projektspezifisch sind eine Konfigurationsdatei, die Inhalte, das Logo und die Bilder aus Figma. Alles andere ist allgemein. Also habe ich es herausgelöst: **ein eigenes Paket mit den Komponenten, Stilen und Figma-Skripten, und eine Kommandozeile**, die Fragen stellt (Kunde, Produkte, Akzentfarbe, Sprache, Abschnitte, Figma-Datei), daraus die Konfiguration schreibt und fehlende Dateien anlegt. Sie überschreibt nie Inhalte und nimmt bestehende Antworten als Vorgabe, wenn man sie erneut startet.
+Beim Bauen wurde schnell klar: Fast nichts an dieser Seite ist projektspezifisch. Eine Konfigurationsdatei, die Inhalte, das Logo und die Bilder aus Figma. Das war's. Alles andere ist allgemein. Also habe ich es rausgelöst: **ein eigenes Paket mit Komponenten, Stilen und Figma-Skripten, plus eine Kommandozeile.** Die stellt Fragen (Kunde, Produkte, Akzentfarbe, Sprache, Abschnitte, Figma-Datei), schreibt daraus die Konfiguration und legt fehlende Dateien an. Sie überschreibt nie Inhalte und merkt sich bestehende Antworten als Vorgabe.
 
-Mit einer zweiten Test-Doku habe ich geprüft, dass das wirklich trägt. Das Ziel ist ein Werkzeug, mit dem ich für jedes neue Projekt, jedes Produkt und jeden Kunden in kurzer Zeit eine Dokumentation aufsetzen kann, auch für Kunden mit mehreren Produkten. Dieses Projekt ist der erste Anwendungsfall, nicht der einzige.
+Eine zweite Test-Doku hat gezeigt, dass das trägt. Das Ziel: ein Werkzeug, mit dem ich für jedes neue Projekt, jedes Produkt und jeden Kunden in kurzer Zeit eine Dokumentation aufsetze. Auch für Kunden mit mehreren Produkten. Dieses Projekt ist der erste Anwendungsfall. Nicht der letzte.
 
-## Gebaut mit KI
+## Wie ich mit KI in Figma arbeite
 
-Wie bei [Teller](/projects/teller) arbeite ich auch hier eng mit **Claude** zusammen, allerdings mit einem anderen Schwerpunkt. Bei Teller ging es vor allem um Code. Hier geht es vor allem um Figma: Über die Figma-Schnittstelle legt Claude Variablen an, baut Komponenten, ordnet Sections, schreibt Steckbriefe und Beschreibungen. Ich gestalte, prüfe, kommentiere und entscheide. Die Doku-Webseite ist mit Claude Code entstanden.
+Wie bei [Teller](/projects/teller) arbeite ich auch hier eng mit **Claude** zusammen. Nur mit anderem Schwerpunkt. Bei Teller ging es vor allem um Code. Hier geht es vor allem um Figma. Über die Figma-Schnittstelle legt Claude Variablen an, baut Komponenten, räumt Sections auf, schreibt Steckbriefe und Beschreibungen. Ich gestalte, prüfe, kommentiere und entscheide. Die Doku-Webseite ist mit Claude Code entstanden.
 
-Was das Ganze trägt, sind wieder **Regeln statt Einzelanweisungen.** Das Raster der Arbeitsfläche, die Checkliste vor jedem Screen, die Pflicht zur doppelten Begründung, die Regel, nichts zu löschen: Das alles steht in Projekt-Notizen, die jede neue Sitzung liest. Eine Regel, die einmal aufgeschrieben ist, muss ich nicht hundertmal wiederholen.
+Was das Ganze zusammenhält, sind wieder **Regeln statt Einzelanweisungen.** Das Raster der Arbeitsfläche, die Checkliste vor jedem Screen, die doppelte Begründung, nichts löschen: Das alles steht in Projekt-Notizen, die jede neue Sitzung liest. Eine Regel, die einmal aufgeschrieben ist, muss ich nicht hundertmal wiederholen.
 
-Zwei Erfahrungen nehme ich daraus mit. Erstens: **Eine KI räumt nicht von selbst auf.** Überlappende Screens, Abstände aus leeren Frames, hart eingetragene Werte, all das passiert, wenn es nicht verboten ist. Deshalb sind die Regeln zur Arbeitsfläche so streng und so konkret: Was als Zahl dasteht, lässt sich prüfen. Zweitens: **Dokumentation für eine KI ist auch Dokumentation für Menschen.** Was die KI braucht, um den Entwickler zu unterstützen, braucht auch ein neuer Mensch im Team: kurze, eindeutige Beschreibungen direkt am Objekt.
+Zwei Dinge nehme ich daraus mit.
 
-## Was ich mitnehme
+Erstens: **Eine KI räumt nicht von selbst auf.** Überlappende Screens, Abstände aus leeren Frames, hart eingetragene Werte. All das passiert, wenn es nicht verboten ist. Deshalb sind die Regeln für die Arbeitsfläche so streng und so konkret. Was als Zahl dasteht, lässt sich prüfen. Wie diese Regeln genau aussehen und wie ich sie einer KI so beibringe, dass sie in der nächsten Sitzung noch gelten, bekommt einen eigenen Beitrag hier im Blog. Der kommt bald.
 
-- **Ein Portal wird für die Sparten gebaut, die noch nicht da sind.** Die Regel „sechs und mehr“ hat mehr Entscheidungen geprägt als jede einzelne Sparte.
+Zweitens: **Doku für eine KI ist auch Doku für Menschen.** Was die KI braucht, um den Entwickler zu unterstützen, braucht auch jeder neue Mensch im Team: kurze, eindeutige Beschreibungen direkt am Objekt.
+
+## Fünf Lektionen für jedes Portalprojekt
+
+- **Gestalte für die Sparten, die noch nicht da sind.** Die Regel „sechs und mehr“ hat mehr Entscheidungen geprägt als jede einzelne Sparte.
 - **Der Grenzfall ist der Entwurf.** Das leere Konto und die Baugesellschaft haben die Vertragsübersicht stärker bestimmt als der Haushalt mit einem Stromvertrag.
-- **Entscheidungen brauchen ein Verfallsdatum.** Die Navigation oben gilt, bis eine von drei Bedingungen eintritt. Das macht die Entscheidung nicht schwächer, sondern verhandelbar.
-- **Zwei Begründungen sind besser als eine.** Nutzen für Menschen und Nutzen für das Unternehmen. Erst zusammen überzeugen sie.
-- **Ordnung ist eine Lieferung.** Eine aufgeräumte Datei ist nicht Fleiß, sondern der Unterschied zwischen einem Entwurf und einer Vorlage, nach der jemand bauen kann.
+- **Entscheidungen brauchen ein Verfallsdatum.** Die Navigation oben gilt, bis eine von drei Bedingungen eintritt. Das macht die Entscheidung nicht schwächer. Es macht sie verhandelbar.
+- **Zwei Gründe schlagen einen.** Nutzen für Menschen und Nutzen für das Unternehmen. Erst zusammen überzeugen sie.
+- **Ordnung ist Teil der Lieferung.** Eine aufgeräumte Datei ist kein Fleiß. Sie ist der Unterschied zwischen einem Entwurf und einer Vorlage, nach der jemand bauen kann. Und, ganz ehrlich: Sie macht einfach Spaß.
 
-## Was als Nächstes kommt
+## Wie es weitergeht
 
-Die Screens der sechs Bereiche werden Abschnitt für Abschnitt an die gewählte Startseiten-Richtung und alle Entscheidungen angepasst, jeweils für Desktop und Mobil, mit möglichst vielen Zuständen. Dazu kommen das Festschreiben des Musters „zwei Einstiege“ im Design System, die responsive Typografie und ein Chatbot, der später gestaltet und in die Screens integriert wird.
-
-Die Doku-Webseite geht nach einer fachlichen Abstimmung des Glossars in die Übergabe. Das Werkzeug dahinter bekommt ein eigenes Repository und, wenn alles gut geht, einen Platz auf npm. Darüber schreibe ich, wenn es so weit ist.
+Das Portal wächst weiter, Screen für Screen, irgendwann mit einem Chatbot. Die Doku geht bald an den Kunden. Und das Werkzeug dahinter soll irgendwann auf npm landen. Darüber schreibe ich, wenn es so weit ist.
