@@ -2,6 +2,7 @@
 import { ViewTransitions } from "astro:transitions"
 import { entrySlug, getProjects, getPublishedPosts } from "@/lib/content"
 import CustomCursor from "@/components/astro/CustomCursor.astro"
+import ThemeScript from "@/components/astro/ThemeScript.astro"
 import PostHog from "@/components/posthog.astro"
 import SearchPalette from "@/components/SearchPalette"
 import LiquidToggle from "@/components/LiquidToggle"
@@ -134,18 +135,8 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
       type="text/javascript"
       is:inline
     ></script>
-    <!-- Dark-Mode: FOUC-Prevention — synchron vor dem ersten Paint ──────── -->
-    <script is:inline>
-      ;(function () {
-        const stored = localStorage.getItem("theme")
-        const prefersDark = window.matchMedia(
-          "(prefers-color-scheme: dark)"
-        ).matches
-        if (stored === "dark" || (!stored && prefersDark)) {
-          document.documentElement.classList.add("dark")
-        }
-      })()
-    </script>
+    <!-- Dark-Mode: FOUC-Prevention, synchron vor dem ersten Paint -->
+    <ThemeScript />
 
     <!-- Google tag (gtag.js) — erst nach Statistik-Einwilligung (Cookiebot
          wandelt type="text/plain" + data-cookieconsent nach Zustimmung um) -->
@@ -416,14 +407,6 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
       import { initMobileMenu } from "@/scripts/mobileMenu"
       import { initNavScramble } from "@/scripts/navScramble"
       import { initEmailLinks, initSocialLinks } from "@/scripts/contactLinks"
-
-      // Dark Mode über View Transitions hinweg erhalten:
-      // Bevor Astro das neue Dokument einsetzt, .dark auf das eingehende übertragen.
-      document.addEventListener("astro:before-swap", (e) => {
-        if (document.documentElement.classList.contains("dark")) {
-          e.newDocument.documentElement.classList.add("dark")
-        }
-      })
 
       document.addEventListener("astro:page-load", () => {
         initMagneticButtons()
