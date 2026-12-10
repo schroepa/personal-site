@@ -27,19 +27,19 @@ Der Dev-Server startet unter der URL, die Astro in der Konsole ausgibt (übliche
 | `npm run format` | Prettier (TS, TSX, Astro) |
 | `npm run typecheck` | `astro check` + TypeScript (`@astrojs/check` muss installiert sein) |
 
-## Build dauert sehr lange oder bleibt bei „Building static entrypoints“ stehen
+## Qualitätschecks
 
-Typische Ursachen und was hier aktiv gemacht wird:
-
-1. **Radix:** Das Meta-Paket `radix-ui` zieht beim Import **alle** Radix-Primitives in den Bundler. Die UI unter `src/components/ui/` nutzt deshalb nur noch gezielte **`@radix-ui/react-…`**-Pakete.
-
-2. **Tailwind über PostCSS:** Statt `@tailwindcss/vite` läuft Tailwind 4 über **`@tailwindcss/postcss`** (`postcss.config.mjs`). Der Vite-Plugin-Pfad kann bei Astro in der Phase „Building static entrypoints“ hängen bleiben oder extrem langsam sein; PostCSS wird in der CSS-Pipeline verarbeitet und ist dafür oft stabiler.
-
-Caches leeren und neu bauen:
+Jeder Pull Request und jeder Push auf `main` durchläuft die GitHub Action unter `.github/workflows/ci.yml`: Lint, Typecheck, Prettier-Check (`.ts`/`.tsx`) und Build. Lokal dieselben Checks:
 
 ```bash
-rm -rf dist .astro node_modules/.vite && npm install && npm run build
+npm run lint && npm run typecheck && npm run build
 ```
+
+## Build
+
+`npm run build` erzeugt die statische Site in `dist/` (dauert wenige Sekunden). Danach laufen automatisch zwei Skripte mit Playwright: `scripts/generate-cv-pdf.mjs` (CV als PDF) und `scripts/generate-og-images.mjs` (OG-Bilder pro Artikel und Projekt).
+
+Tailwind 4 läuft über **`@tailwindcss/postcss`** statt über den Vite-Plugin, und die UI nutzt gezielte **`@radix-ui/react-…`**-Pakete statt des Meta-Pakets `radix-ui`. Beides hält den Build schnell.
 
 ## Inhalt
 
@@ -68,3 +68,5 @@ Komponenten landen unter `src/components/ui/`.
 - `src/layouts/` — `BaseLayout`, `PostLayout`, …
 - `src/styles/` — globale CSS-Layer, Typo, Prose, Animationen
 - `src/components/` — Astro- und React-Komponenten
+- `src/lib/` — Helfer: Content-Abfragen (`content.ts`), Datumsformate (`format.ts`), Theme (`theme.ts`)
+- `src/scripts/` — Client-Scripts, initialisiert in `astro:page-load` (wegen View Transitions)

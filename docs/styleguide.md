@@ -181,6 +181,7 @@ Ecke unten links:  Theme-Toggle (Liquid Toggle)
 - Logo oben links, Suche und Hamburger (zwei Striche → X) oben rechts.
 - Vollflächiges, invertiertes Overlay (`background: var(--foreground)`) mit großen Links (`--text-3xl`, min. 72 px Höhe), gestaffeltes Einblenden (60 ms pro Link).
 - Im Overlay unten: Impressum, Datenschutz, Theme-Toggle.
+- Geöffnet bleibt der Tastaturfokus im Overlay (Tab läuft im Kreis), Escape schließt und gibt den Fokus an den Hamburger zurück. Logik: `src/scripts/mobileMenu.ts`.
 
 ### Section-Indikator (nur Startseite, ≥ 1024 px)
 
@@ -271,7 +272,6 @@ Eigener Cursor, System-Cursor ausgeblendet (`cursor: none`):
 | `SearchPalette` | `src/components/SearchPalette.tsx` | ⌘K-Suche |
 | `SectionIndicator` | `src/components/astro/SectionIndicator.astro` | Startseite |
 | `GradientGenerator` | `src/components/GradientGenerator.tsx` | Tool |
-| `GrainOverlay`, `HeroMesh`, `BaselineGrid`, `UserAvatar` | — | **Nicht eingebunden** |
 
 ---
 
@@ -374,7 +374,8 @@ src/
 │   ├── astro/               ArticleFooter, CustomCursor, Lightbox, ReadingProgress, SectionIndicator, …
 │   ├── ui/                  shadcn-Komponenten
 │   └── *.tsx                HalftoneImage, LiquidToggle, SearchPalette, GradientGenerator
-├── scripts/                 magnetic, pixelTextHover (Distort), scrollAnimations, textReveal, …
+├── lib/                     content (Abfragen, Slugs), format (Datum), theme (Dark Mode für React)
+├── scripts/                 magnetic, mobileMenu, navScramble, contactLinks, pixelTextHover (lädt Three.js nach), textReveal, …
 ├── styles/
 │   ├── global.css           Tokens, Skala, Grid-Utilities
 │   ├── typography.css       t-* Klassen

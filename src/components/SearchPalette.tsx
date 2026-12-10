@@ -1,7 +1,14 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
-import { CornerDownLeft, FileText, FolderOpen, Home, Search } from "lucide-react"
+import {
+  CornerDownLeft,
+  FileText,
+  FolderOpen,
+  Home,
+  Search,
+} from "lucide-react"
 
+import { useHydrated } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 import { Kbd } from "@/components/ui/kbd"
 import {
@@ -42,12 +49,10 @@ export default function SearchPalette({
   const [open, setOpen] = React.useState(false)
   const [query, setQuery] = React.useState("")
   const [activeIndex, setActiveIndex] = React.useState(0)
-  const [mounted, setMounted] = React.useState(false)
+  const mounted = useHydrated()
 
   const inputRef = React.useRef<HTMLInputElement>(null)
   const itemRefs = React.useRef<Array<HTMLAnchorElement | null>>([])
-
-  React.useEffect(() => setMounted(true), [])
 
   React.useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {

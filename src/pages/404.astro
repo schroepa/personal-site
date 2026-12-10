@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro'
+import BaseLayout from "@/layouts/BaseLayout.astro"
 ---
 
 <BaseLayout
@@ -7,14 +7,16 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
   description="Diese Seite existiert nicht oder wurde verschoben."
 >
   <div class="page-grid not-found">
-    <span class="t-label text-muted-foreground not-found-eyebrow">404</span>
+    <span class="t-label not-found-eyebrow text-muted-foreground">404</span>
     <h1 class="t-hero not-found-heading">Seite nicht gefunden.</h1>
-    <p class="t-lead text-muted-foreground not-found-text">
+    <p class="t-lead not-found-text text-muted-foreground">
       Die Seite existiert nicht oder wurde verschoben.
     </p>
     <div class="not-found-links">
       <a href="/" class="not-found-link" data-cursor="link">Zur Startseite →</a>
-      <a href="/projects" class="not-found-link" data-cursor="link">Projekte ansehen →</a>
+      <a href="/projects" class="not-found-link" data-cursor="link"
+        >Projekte ansehen →</a
+      >
       <a href="/blog" class="not-found-link" data-cursor="link">Blog lesen →</a>
     </div>
   </div>
@@ -52,9 +54,12 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
   .not-found-link {
     color: var(--foreground);
     text-decoration: none;
-    border-bottom: 1px solid color-mix(in oklch, var(--foreground) 25%, transparent);
+    border-bottom: 1px solid
+      color-mix(in oklch, var(--foreground) 25%, transparent);
     padding-bottom: 0.125rem;
-    transition: border-color 200ms ease, opacity 200ms ease;
+    transition:
+      border-color 200ms ease,
+      opacity 200ms ease;
   }
 
   .not-found-link:hover {

@@ -7,30 +7,32 @@
 // zeigte, dass sich der exakte Zeitpunkt von "0%"/"100%" pro Wort-Element
 // nicht verlässlich auf eine feste Bildschirmlinie abbilden lässt (die
 // Spec-Semantik ist für Enter/Exit-Reveals ganzer Elemente gedacht, nicht für
-// positionsgebundene Effekte vieler kleiner Inline-Elemente). Gleiches Muster
-// wie der bestehende Parallax-Fallback in scrollAnimations.ts.
+// positionsgebundene Effekte vieler kleiner Inline-Elemente). Deshalb hier
+// bewusst per Scroll-Listener gelöst.
 export function initScrollTextReveal(): void {
-  const containers = document.querySelectorAll<HTMLElement>('[data-reveal="scroll-words"]')
+  const containers = document.querySelectorAll<HTMLElement>(
+    '[data-reveal="scroll-words"]'
+  )
   if (containers.length === 0) return
 
   const words: HTMLElement[] = []
   containers.forEach((el) => {
-    const text = el.textContent ?? ''
+    const text = el.textContent ?? ""
     const tokens = text.split(/\s+/).filter(Boolean)
-    el.innerHTML = ''
+    el.innerHTML = ""
 
     tokens.forEach((word, i) => {
-      const span = document.createElement('span')
-      span.className = 'scroll-word'
+      const span = document.createElement("span")
+      span.className = "scroll-word"
       span.textContent = word
       el.appendChild(span)
-      if (i < tokens.length - 1) el.appendChild(document.createTextNode(' '))
+      if (i < tokens.length - 1) el.appendChild(document.createTextNode(" "))
       words.push(span)
     })
   })
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    words.forEach((w) => (w.style.color = 'var(--foreground)'))
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    words.forEach((w) => (w.style.color = "var(--foreground)"))
     return
   }
 
@@ -40,20 +42,20 @@ export function initScrollTextReveal(): void {
   // computed styles als oklch()-String zurückgeben können, nicht als rgb() —
   // ein Canvas-2D-Kontext löst dagegen zuverlässig in echte RGB-Bytes auf.
   function resolveRGB(cssValue: string): [number, number, number] {
-    const canvas = document.createElement('canvas')
+    const canvas = document.createElement("canvas")
     canvas.width = 1
     canvas.height = 1
-    const ctx = canvas.getContext('2d')!
+    const ctx = canvas.getContext("2d")!
     ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(
-      cssValue.replace('var(', '').replace(')', '')
+      cssValue.replace("var(", "").replace(")", "")
     )
     ctx.fillRect(0, 0, 1, 1)
     const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data
     return [r, g, b]
   }
 
-  const muted = resolveRGB('var(--muted-foreground)')
-  const fg = resolveRGB('var(--foreground)')
+  const muted = resolveRGB("var(--muted-foreground)")
+  const fg = resolveRGB("var(--foreground)")
   const lerp = (a: number, b: number, t: number) => Math.round(a + (b - a) * t)
 
   const LINE_RATIO = 0.55 // Position der Leselinie, relativ zur Viewport-Höhe
@@ -73,7 +75,7 @@ export function initScrollTextReveal(): void {
 
   update()
   window.addEventListener(
-    'scroll',
+    "scroll",
     () => {
       if (!ticking) {
         requestAnimationFrame(update)

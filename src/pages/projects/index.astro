@@ -1,16 +1,9 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
+import BaseLayout from "@/layouts/BaseLayout.astro"
+import { byFeaturedThenDate, entrySlug, getProjects } from "@/lib/content"
+import { formatYear } from "@/lib/format"
 
-const allProjects = await getCollection('projects');
-const sorted = allProjects.sort((a, b) => {
-  if (a.data.featured && !b.data.featured) return -1;
-  if (!a.data.featured && b.data.featured) return 1;
-  return b.data.date.getTime() - a.data.date.getTime();
-});
-
-const getYear = (date: Date) =>
-  new Intl.DateTimeFormat('de-DE', { year: 'numeric' }).format(date);
+const sorted = (await getProjects()).sort(byFeaturedThenDate)
 ---
 
 <BaseLayout
@@ -21,7 +14,7 @@ const getYear = (date: Date) =>
   <div class="page-grid page-hero">
     <header class="projects-header">
       <h1 class="t-h1 mb-4" data-reveal="lines">Projekte</h1>
-      <p class="t-lead text-muted-foreground max-w-2xl">
+      <p class="t-lead max-w-2xl text-muted-foreground">
         Ausgewählte Arbeiten aus den Bereichen Interface Design,
         Frontend-Entwicklung und Design-Systems.
       </p>
@@ -30,13 +23,14 @@ const getYear = (date: Date) =>
 
   <!-- Textverzeichnis scrollt darunter weiter -->
   <div class="page-grid pb-32">
-      <ol class="project-index" aria-label="Projektliste">
-        {sorted.map((project, i) => {
-          const slug = project.id.replace(/\.md$/, '')
+    <ol class="project-index" aria-label="Projektliste">
+      {
+        sorted.map((project, i) => {
+          const slug = entrySlug(project)
           const href = `/projects/${slug}`
           const coverSrc = project.data.coverImage ?? undefined
-          const num = String(i + 1).padStart(2, '0')
-          const year = getYear(project.data.date)
+          const num = String(i + 1).padStart(2, "0")
+          const year = formatYear(project.data.date)
 
           return (
             <li class="project-item">
@@ -46,22 +40,33 @@ const getYear = (date: Date) =>
                 data-cursor="link"
                 data-preview={coverSrc}
               >
-                <span class="project-num" aria-hidden="true">{num}</span>
+                <span class="project-num" aria-hidden="true">
+                  {num}
+                </span>
                 <span class="project-name">{project.data.title}</span>
-                <time class="project-year" datetime={project.data.date.toISOString()}>
+                <time
+                  class="project-year"
+                  datetime={project.data.date.toISOString()}
+                >
                   {year}
                 </time>
               </a>
             </li>
           )
-        })}
-      </ol>
-
+        })
+      }
+    </ol>
   </div>
 
   <!-- ── Hover-Preview: fest positioniert, rechte Seite ────────── -->
   <div id="project-preview" class="project-preview" aria-hidden="true">
-    <img id="project-preview-img" src="" alt="" loading="lazy" decoding="async" />
+    <img
+      id="project-preview-img"
+      src=""
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
   </div>
 </BaseLayout>
 
@@ -85,7 +90,8 @@ const getYear = (date: Date) =>
     list-style: none;
     padding: 0;
     margin: 0;
-    border-top: 1px solid color-mix(in oklch, var(--foreground) 12%, transparent);
+    border-top: 1px solid
+      color-mix(in oklch, var(--foreground) 12%, transparent);
   }
 
   .project-item {
@@ -101,7 +107,8 @@ const getYear = (date: Date) =>
     padding: 1.25rem 0;
     text-decoration: none;
     color: var(--foreground);
-    border-bottom: 1px solid color-mix(in oklch, var(--foreground) 12%, transparent);
+    border-bottom: 1px solid
+      color-mix(in oklch, var(--foreground) 12%, transparent);
     transition: opacity 250ms ease;
   }
 
@@ -198,44 +205,48 @@ const getYear = (date: Date) =>
 
 <script>
   function initProjectPreview() {
-    const preview = document.getElementById('project-preview') as HTMLElement | null
-    const previewImg = document.getElementById('project-preview-img') as HTMLImageElement | null
+    const preview = document.getElementById(
+      "project-preview"
+    ) as HTMLElement | null
+    const previewImg = document.getElementById(
+      "project-preview-img"
+    ) as HTMLImageElement | null
 
     if (!preview || !previewImg) return
-    if (!window.matchMedia('(hover: hover)').matches) return
-    if (!window.matchMedia('(min-width: 901px)').matches) return
+    if (!window.matchMedia("(hover: hover)").matches) return
+    if (!window.matchMedia("(min-width: 901px)").matches) return
 
-    const lines = document.querySelectorAll<HTMLAnchorElement>('[data-preview]')
+    const lines = document.querySelectorAll<HTMLAnchorElement>("[data-preview]")
     let switchTimer: ReturnType<typeof setTimeout> | null = null
 
     lines.forEach((line) => {
-      if (line.dataset.previewInit) return   // bereits initialisiert
-      line.dataset.previewInit = '1'
+      if (line.dataset.previewInit) return // bereits initialisiert
+      line.dataset.previewInit = "1"
 
-      line.addEventListener('mouseenter', () => {
+      line.addEventListener("mouseenter", () => {
         const src = line.dataset.preview
         if (!src) return
 
-        if (previewImg.getAttribute('src') !== src) {
+        if (previewImg.getAttribute("src") !== src) {
           clearTimeout(switchTimer ?? undefined)
-          preview.classList.remove('is-visible')
+          preview.classList.remove("is-visible")
           switchTimer = setTimeout(() => {
             previewImg.src = src
-            preview.classList.add('is-visible')
+            preview.classList.add("is-visible")
             switchTimer = null
           }, 80)
         } else {
-          preview.classList.add('is-visible')
+          preview.classList.add("is-visible")
         }
       })
 
-      line.addEventListener('mouseleave', () => {
+      line.addEventListener("mouseleave", () => {
         clearTimeout(switchTimer ?? undefined)
         switchTimer = null
-        preview.classList.remove('is-visible')
+        preview.classList.remove("is-visible")
       })
     })
   }
 
-  document.addEventListener('astro:page-load', initProjectPreview)
+  document.addEventListener("astro:page-load", initProjectPreview)
 </script>

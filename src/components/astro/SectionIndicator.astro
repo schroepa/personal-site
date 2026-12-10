@@ -1,6 +1,6 @@
 ---
 interface Section {
-  id: string    // entspricht der id des <section>-Elements
+  id: string // entspricht der id des <section>-Elements
   label: string // Anzeige-Label, z.B. "Intro"
 }
 
@@ -16,19 +16,23 @@ const { sections } = Astro.props
   id="section-indicator"
   aria-label="Seitennavigation"
 >
-  {sections.map((section, i) => (
-    <button
-      class="si-item"
-      data-target={section.id}
-      aria-label={`Springe zu: ${section.label}`}
-      aria-current={i === 0 ? "true" : undefined}
-      type="button"
-    >
-      <span class="si-label">{section.label}</span>
-      <span class="si-line" aria-hidden="true"></span>
-      <span class="si-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-    </button>
-  ))}
+  {
+    sections.map((section, i) => (
+      <button
+        class="si-item"
+        data-target={section.id}
+        aria-label={`Springe zu: ${section.label}`}
+        aria-current={i === 0 ? "true" : undefined}
+        type="button"
+      >
+        <span class="si-label">{section.label}</span>
+        <span class="si-line" aria-hidden="true" />
+        <span class="si-num" aria-hidden="true">
+          {String(i + 1).padStart(2, "0")}
+        </span>
+      </button>
+    ))
+  }
 </nav>
 
 <style>
@@ -86,7 +90,9 @@ const { sections } = Astro.props
     width: 16px;
     background: var(--foreground);
     opacity: 0.2;
-    transition: width 250ms ease, opacity 250ms ease;
+    transition:
+      width 250ms ease,
+      opacity 250ms ease;
   }
 
   /* ── Label ─────────────────────────────────────────────────────────────── */
@@ -104,39 +110,60 @@ const { sections } = Astro.props
   }
 
   /* ── Aktiv-Zustand ─────────────────────────────────────────────────────── */
-  .si-item[aria-current="true"] .si-num   { opacity: 1; }
-  .si-item[aria-current="true"] .si-line  { width: 28px; opacity: 0.9; }
-  .si-item[aria-current="true"] .si-label { opacity: 0.9; transform: translateX(0); }
+  .si-item[aria-current="true"] .si-num {
+    opacity: 1;
+  }
+  .si-item[aria-current="true"] .si-line {
+    width: 28px;
+    opacity: 0.9;
+  }
+  .si-item[aria-current="true"] .si-label {
+    opacity: 0.9;
+    transform: translateX(0);
+  }
 
   /* ── Hover-Zustand ─────────────────────────────────────────────────────── */
-  .si-item:hover .si-num   { opacity: 0.7; }
-  .si-item:hover .si-line  { width: 22px; opacity: 0.5; }
-  .si-item:hover .si-label { opacity: 0.5; transform: translateX(0); }
+  .si-item:hover .si-num {
+    opacity: 0.7;
+  }
+  .si-item:hover .si-line {
+    width: 22px;
+    opacity: 0.5;
+  }
+  .si-item:hover .si-label {
+    opacity: 0.5;
+    transform: translateX(0);
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    .si-num, .si-line, .si-label { transition: none; }
+    .si-num,
+    .si-line,
+    .si-label {
+      transition: none;
+    }
   }
 </style>
 
 <script>
   function initSectionIndicator() {
-    const indicator = document.getElementById('section-indicator')
+    const indicator = document.getElementById("section-indicator")
     if (!indicator) return
 
-    const scrollContainer = document.querySelector<HTMLElement>('.scroll-container')
+    const scrollContainer =
+      document.querySelector<HTMLElement>(".scroll-container")
     if (!scrollContainer) return
 
-    const buttons = indicator.querySelectorAll<HTMLButtonElement>('.si-item')
+    const buttons = indicator.querySelectorAll<HTMLButtonElement>(".si-item")
 
     function setActive(sectionId: string) {
       buttons.forEach((btn) => {
         const isActive = btn.dataset.target === sectionId
-        btn.setAttribute('aria-current', isActive ? 'true' : 'false')
+        btn.setAttribute("aria-current", isActive ? "true" : "false")
       })
     }
 
     const sections = Array.from(
-      scrollContainer.querySelectorAll<HTMLElement>('.snap-section')
+      scrollContainer.querySelectorAll<HTMLElement>(".snap-section")
     )
 
     const observer = new IntersectionObserver(
@@ -157,15 +184,15 @@ const { sections } = Astro.props
 
     buttons.forEach((btn) => {
       if (btn.dataset.indicatorInit) return
-      btn.dataset.indicatorInit = '1'
-      btn.addEventListener('click', () => {
+      btn.dataset.indicatorInit = "1"
+      btn.addEventListener("click", () => {
         const targetId = btn.dataset.target
         if (!targetId) return
         const target = document.getElementById(targetId)
-        target?.scrollIntoView({ behavior: 'smooth' })
+        target?.scrollIntoView({ behavior: "smooth" })
       })
     })
   }
 
-  document.addEventListener('astro:page-load', initSectionIndicator)
+  document.addEventListener("astro:page-load", initSectionIndicator)
 </script>

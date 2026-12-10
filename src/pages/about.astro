@@ -1,7 +1,6 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
+import BaseLayout from "@/layouts/BaseLayout.astro"
+import { Button } from "@/components/ui/button"
 ---
 
 <BaseLayout
@@ -9,12 +8,10 @@ import { Badge } from '@/components/ui/badge'
   description="Design Engineer aus Berlin. Aufgewachsen mit Spraydosen, groß geworden mit Code."
 >
   <div class="about-page">
-
     <!-- ── 1. Hero: Portrait + Opening ──────────────────────────────── -->
     <section class="about-hero">
       <div class="page-grid pt-24 pb-20">
         <div class="about-hero-grid">
-
           <!-- Portrait halbseitig -->
           <div class="about-portrait-col">
             <div class="about-portrait-wrap">
@@ -30,18 +27,15 @@ import { Badge } from '@/components/ui/badge'
 
           <!-- Opening Text -->
           <div class="about-opening-col">
-            <span class="t-label text-muted-foreground block mb-4">
+            <span class="t-label mb-4 block text-muted-foreground">
               Design Engineer — Berlin
             </span>
-            <h1 class="t-hero mb-8" data-reveal="words">
-              Patrick Schrödter
-            </h1>
+            <h1 class="t-hero mb-8" data-reveal="words">Patrick Schrödter</h1>
             <p class="t-lead text-muted-foreground">
-              Aufgewachsen mit Spraydosen,<br>
+              Aufgewachsen mit Spraydosen,<br />
               groß geworden mit Code.
             </p>
           </div>
-
         </div>
       </div>
     </section>
@@ -49,7 +43,6 @@ import { Badge } from '@/components/ui/badge'
     <!-- ── 2. Narrativ ───────────────────────────────────────────────── -->
     <section class="page-grid pb-20">
       <div class="prose-col">
-
         <!-- Graffiti-Bild als visueller Anker -->
         <div class="about-graffiti mb-16">
           <img
@@ -63,28 +56,27 @@ import { Badge } from '@/components/ui/badge'
 
         <div class="about-narrative">
           <p class="t-body mb-8">
-            Ich habe Buchstaben nicht mit dem Stift gelernt, sondern mit der Dose.
-            Graffiti hat mir beigebracht, wie Formen im Raum wirken, wie Farbe
-            Emotion trägt und warum Proportionen über Leben und Tod einer
-            Komposition entscheiden. Kein Kurs vermittelt das — man lernt es
-            an Wänden, bei Dunkelheit, unter Zeitdruck.
+            Ich habe Buchstaben nicht mit dem Stift gelernt, sondern mit der
+            Dose. Graffiti hat mir beigebracht, wie Formen im Raum wirken, wie
+            Farbe Emotion trägt und warum Proportionen über Leben und Tod einer
+            Komposition entscheiden. Kein Kurs vermittelt das — man lernt es an
+            Wänden, bei Dunkelheit, unter Zeitdruck.
           </p>
 
           <p class="t-body mb-8">
             Heute nenne ich mich Design Engineer — nicht weil es gut klingt,
-            sondern weil es beschreibt, was ich tue. Ich entwerfe nicht nur,
-            ich baue. Ich spreche die Sprache der Entwickler, denke in
-            Komponenten, Token und States. Design Systems sind mein
-            Hauptwerkzeug: lebendige Strukturen die im Code leben, nicht in
-            Statics vergilben.
+            sondern weil es beschreibt, was ich tue. Ich entwerfe nicht nur, ich
+            baue. Ich spreche die Sprache der Entwickler, denke in Komponenten,
+            Token und States. Design Systems sind mein Hauptwerkzeug: lebendige
+            Strukturen die im Code leben, nicht in Statics vergilben.
           </p>
 
           <p class="t-body">
             Privat betreibe ich ein Proxmox-Homelab, experimentiere mit
             n8n-Workflows und finde heraus, wie Claude und Gemini die Art
-            verändern, wie ich über Design-Ops denke. Das ist kein Hobby —
-            es ist Methode. Wer versteht wie Systeme gebaut sind, baut
-            bessere Interfaces für sie.
+            verändern, wie ich über Design-Ops denke. Das ist kein Hobby — es
+            ist Methode. Wer versteht wie Systeme gebaut sind, baut bessere
+            Interfaces für sie.
           </p>
         </div>
       </div>
@@ -93,22 +85,38 @@ import { Badge } from '@/components/ui/badge'
     <!-- ── 3. Werdegang ──────────────────────────────────────────────── -->
     <section class="page-grid pb-20">
       <div class="prose-col">
-        <h2 class="t-label text-muted-foreground mb-10 uppercase tracking-widest">
+        <h2
+          class="t-label mb-10 tracking-widest text-muted-foreground uppercase"
+        >
           Werdegang
         </h2>
 
         <div class="about-timeline">
-
           <div class="timeline-entry">
             <div class="timeline-meta">
               <span class="timeline-period t-mono">2025 — Heute</span>
-              <span class="timeline-company">Freelance — SWT Stadtwerke Trier &amp; Sander Gruppe</span>
-              <span class="timeline-role">Product Design Lead · UI/UX &amp; Digital Transformation</span>
+              <span class="timeline-company"
+                >Freelance — SWT Stadtwerke Trier &amp; Sander Gruppe</span
+              >
+              <span class="timeline-role"
+                >Product Design Lead · UI/UX &amp; Digital Transformation</span
+              >
             </div>
             <ul class="timeline-achievements t-small text-muted-foreground">
-              <li>Konzeption und Design eines interaktiven Solar-Beratungstools mit Live-Bedarfsermittlung und 10-Jahres-Planungssicherheit für Sales-Teams.</li>
-              <li>Digitalisierung des B2B-Vertriebs: Ablösung von PowerPoint-Präsentationen durch ein dynamisches, Figma-basiertes Slide-System mit granularen Zugriffsrechten.</li>
-              <li>Redesign der Corporate-Website auf modernem Astro-Frontend mit Grav-CMS-Anbindung.</li>
+              <li>
+                Konzeption und Design eines interaktiven Solar-Beratungstools
+                mit Live-Bedarfsermittlung und 10-Jahres-Planungssicherheit für
+                Sales-Teams.
+              </li>
+              <li>
+                Digitalisierung des B2B-Vertriebs: Ablösung von
+                PowerPoint-Präsentationen durch ein dynamisches, Figma-basiertes
+                Slide-System mit granularen Zugriffsrechten.
+              </li>
+              <li>
+                Redesign der Corporate-Website auf modernem Astro-Frontend mit
+                Grav-CMS-Anbindung.
+              </li>
             </ul>
           </div>
 
@@ -119,9 +127,18 @@ import { Badge } from '@/components/ui/badge'
               <span class="timeline-role">UX/UI Designer (Lead), Wittlich</span>
             </div>
             <ul class="timeline-achievements t-small text-muted-foreground">
-              <li>Konzeption und Design von Portazon — der ersten deutschsprachigen Super-App.</li>
-              <li>Integration diverser Drittanbieter-Services in eine konsistente, holistische User Experience.</li>
-              <li>Verantwortung für die visuelle Skalierbarkeit des gesamten digitalen Ökosystems.</li>
+              <li>
+                Konzeption und Design von Portazon — der ersten
+                deutschsprachigen Super-App.
+              </li>
+              <li>
+                Integration diverser Drittanbieter-Services in eine konsistente,
+                holistische User Experience.
+              </li>
+              <li>
+                Verantwortung für die visuelle Skalierbarkeit des gesamten
+                digitalen Ökosystems.
+              </li>
             </ul>
           </div>
 
@@ -132,9 +149,18 @@ import { Badge } from '@/components/ui/badge'
               <span class="timeline-role">UX/UI Designer, Berlin</span>
             </div>
             <ul class="timeline-achievements t-small text-muted-foreground">
-              <li>Direkt im Engineering-Team gestafft, um die Lücke zwischen Design und produktivem Code zu schließen.</li>
-              <li>Validierung komplexer technischer Anforderungen durch funktionale Mockups statt statischer Screens.</li>
-              <li>Optimierung des Handoff-Prozesses durch technische Dokumentation und Komponenten-Logik.</li>
+              <li>
+                Direkt im Engineering-Team gestafft, um die Lücke zwischen
+                Design und produktivem Code zu schließen.
+              </li>
+              <li>
+                Validierung komplexer technischer Anforderungen durch
+                funktionale Mockups statt statischer Screens.
+              </li>
+              <li>
+                Optimierung des Handoff-Prozesses durch technische Dokumentation
+                und Komponenten-Logik.
+              </li>
             </ul>
           </div>
 
@@ -142,12 +168,20 @@ import { Badge } from '@/components/ui/badge'
             <div class="timeline-meta">
               <span class="timeline-period t-mono">2012 — 2019</span>
               <span class="timeline-company">DefShop</span>
-              <span class="timeline-role">Senior UI/UX Designer (Lead), Berlin</span>
+              <span class="timeline-role"
+                >Senior UI/UX Designer (Lead), Berlin</span
+              >
             </div>
             <ul class="timeline-achievements t-small text-muted-foreground">
-              <li>Gesamtverantwortung für drei umfangreiche Redesigns der E-Commerce-Plattform.</li>
+              <li>
+                Gesamtverantwortung für drei umfangreiche Redesigns der
+                E-Commerce-Plattform.
+              </li>
               <li>Lead-Design für zwei native Apps (iOS &amp; Android).</li>
-              <li>Einführung und Pflege eines systemischen Design-Ansatzes zur Beschleunigung der Development-Zyklen.</li>
+              <li>
+                Einführung und Pflege eines systemischen Design-Ansatzes zur
+                Beschleunigung der Development-Zyklen.
+              </li>
             </ul>
           </div>
 
@@ -157,11 +191,10 @@ import { Badge } from '@/components/ui/badge'
               <span class="timeline-role">Visuelles Fundament</span>
             </div>
             <p class="timeline-desc t-small text-muted-foreground">
-              Wo alles begann. Letterformen, Komposition, Farbe —
-              gelernt an Wänden, nicht in Klassenzimmern.
+              Wo alles begann. Letterformen, Komposition, Farbe — gelernt an
+              Wänden, nicht in Klassenzimmern.
             </p>
           </div>
-
         </div>
       </div>
     </section>
@@ -169,13 +202,15 @@ import { Badge } from '@/components/ui/badge'
     <!-- ── 4. Womit ich arbeite ──────────────────────────────────────── -->
     <section class="page-grid pb-20">
       <div class="prose-col">
-        <h2 class="t-label text-muted-foreground mb-10 uppercase tracking-widest">
+        <h2
+          class="t-label mb-10 tracking-widest text-muted-foreground uppercase"
+        >
           Womit ich arbeite
         </h2>
 
         <div class="about-tools-grid">
           <div class="tools-col">
-            <h3 class="t-label text-foreground mb-4 uppercase tracking-widest">
+            <h3 class="t-label mb-4 tracking-widest text-foreground uppercase">
               Design &amp; Product
             </h3>
             <ul class="tools-list">
@@ -188,7 +223,7 @@ import { Badge } from '@/components/ui/badge'
             </ul>
           </div>
           <div class="tools-col">
-            <h3 class="t-label text-foreground mb-4 uppercase tracking-widest">
+            <h3 class="t-label mb-4 tracking-widest text-foreground uppercase">
               Engineering &amp; Automation
             </h3>
             <ul class="tools-list">
@@ -207,15 +242,9 @@ import { Badge } from '@/components/ui/badge'
     <section class="page-grid pb-32">
       <div class="prose-col">
         <div class="about-cta">
-          <h2 class="t-h2 mb-8">
-            Lass uns zusammenarbeiten.
-          </h2>
+          <h2 class="t-h2 mb-8">Lass uns zusammenarbeiten.</h2>
           <div class="about-cta-actions">
-            <Button
-              data-magnetic
-              data-cursor="button"
-              client:visible
-            >
+            <Button data-magnetic data-cursor="button" client:visible>
               <a href="mailto:kontakt@ptrckschrdtr.de" class="no-underline">
                 Projekt anfragen
               </a>
@@ -225,7 +254,7 @@ import { Badge } from '@/components/ui/badge'
                 href="/cv.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="t-small text-muted-foreground underline underline-offset-4 hover:text-foreground transition-colors duration-200"
+                class="t-small text-muted-foreground underline underline-offset-4 transition-colors duration-200 hover:text-foreground"
                 data-cursor="link"
               >
                 Lebenslauf ↓
@@ -233,7 +262,7 @@ import { Badge } from '@/components/ui/badge'
               <span class="t-small text-muted-foreground">·</span>
               <a
                 href="/projects"
-                class="t-small text-muted-foreground underline underline-offset-4 hover:text-foreground transition-colors duration-200"
+                class="t-small text-muted-foreground underline underline-offset-4 transition-colors duration-200 hover:text-foreground"
                 data-cursor="link"
               >
                 Projekte ansehen
@@ -243,7 +272,6 @@ import { Badge } from '@/components/ui/badge'
         </div>
       </div>
     </section>
-
   </div>
 </BaseLayout>
 
@@ -318,7 +346,8 @@ import { Badge } from '@/components/ui/badge'
   .timeline-entry {
     padding-bottom: 2.5rem;
     margin-bottom: 2.5rem;
-    border-bottom: 1px solid color-mix(in oklch, var(--foreground) 12%, transparent);
+    border-bottom: 1px solid
+      color-mix(in oklch, var(--foreground) 12%, transparent);
   }
 
   .timeline-entry--last {
@@ -370,7 +399,7 @@ import { Badge } from '@/components/ui/badge'
   }
 
   .timeline-achievements li::before {
-    content: '—';
+    content: "—";
     position: absolute;
     left: 0;
     color: color-mix(in oklch, var(--foreground) 30%, transparent);

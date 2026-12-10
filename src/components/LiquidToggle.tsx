@@ -1,6 +1,7 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
 
+import { useHydrated, useIsDark, setDarkTheme } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 
 // SVG-Koordinatenraum der Toggle-Spur (viewBox-Einheiten, nicht px)
@@ -83,20 +84,14 @@ function LiquidToggleTrack({
 }
 
 /**
- * Liest/schreibt dieselbe `localStorage("theme")` + `.dark`-Klasse wie die
- * FOUC-Prevention und die astro:before-swap-Persistenz in BaseLayout.astro.
+ * Theme-Status über `@/lib/theme`: dieselbe `.dark`-Klasse und
+ * `localStorage("theme")` wie das FOUC-Script in BaseLayout.astro.
  */
 function useThemeState() {
-  const [dark, setDarkState] = React.useState(false)
-
-  React.useEffect(() => {
-    setDarkState(document.documentElement.classList.contains("dark"))
-  }, [])
+  const dark = useIsDark()
 
   const setDark = React.useCallback((next: boolean) => {
-    document.documentElement.classList.toggle("dark", next)
-    localStorage.setItem("theme", next ? "dark" : "light")
-    setDarkState(next)
+    setDarkTheme(next)
     window.posthog?.capture("theme_toggled", {
       theme: next ? "dark" : "light",
     })
@@ -116,7 +111,9 @@ export default function LiquidToggle({
   portalTargetId,
 }: LiquidToggleProps) {
   const { dark, setDark } = useThemeState()
-  const [portalTarget, setPortalTarget] = React.useState<Element | null>(null)
+  const hydrated = useHydrated()
+  const portalTarget =
+    hydrated && portalTargetId ? document.getElementById(portalTargetId) : null
   const baseId = React.useId()
 
   const reducedMotionRef = React.useRef(false)
@@ -142,11 +139,7 @@ export default function LiquidToggle({
     trailXRef.current = startX
     targetXRef.current = startX
     applyPositions(startX, startX)
-
-    if (portalTargetId) {
-      setPortalTarget(document.getElementById(portalTargetId))
-    }
-  }, [portalTargetId])
+  }, [portalTarget])
 
   function applyPositions(lead: number, trail: number) {
     leadCircleRef.current?.setAttribute("cx", String(lead))
@@ -227,26 +220,24 @@ export default function LiquidToggle({
     </button>
   )
 
-  const portalButton = portalTarget
-    ? (
-        <button
-          type="button"
-          role="switch"
-          aria-checked={dark}
-          aria-label={label}
-          onClick={handleToggle}
-          data-cursor="button"
-          className="inline-flex items-center justify-center rounded-full transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
-        >
-          <LiquidToggleTrack
-            leadRef={leadCirclePortalRef}
-            trailRef={trailCirclePortalRef}
-            initialX={leadXRef.current}
-            filterId={`${baseId}-portal`}
-          />
-        </button>
-      )
-    : null
+  const portalButton = portalTarget ? (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={dark}
+      aria-label={label}
+      onClick={handleToggle}
+      data-cursor="button"
+      className="inline-flex items-center justify-center rounded-full transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
+    >
+      <LiquidToggleTrack
+        leadRef={leadCirclePortalRef}
+        trailRef={trailCirclePortalRef}
+        initialX={leadXRef.current}
+        filterId={`${baseId}-portal`}
+      />
+    </button>
+  ) : null
 
   return (
     <>

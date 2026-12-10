@@ -1,6 +1,7 @@
 ---
-import { getCollection } from 'astro:content'
-import type { GetStaticPaths } from 'astro'
+import { getCollection } from "astro:content"
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro"
+import { entrySlug } from "@/lib/content"
 
 // Rein für den Build-Prozess: rendert pro Artikel/Projekt mit Cover-Bild eine
 // statische Seite, die per Playwright zu einem OG-Bild (1200×630) geschossen
@@ -10,24 +11,32 @@ import type { GetStaticPaths } from 'astro'
 // echten Seite): Chromium stürzt im Vercel-Build-Sandbox beim WebGL2-Kontext
 // zuverlässig ab (auch mit SwiftShader-Software-Rendering-Flags), was den
 // gesamten Screenshot-Lauf für alle Bilder mitreißt. Graustufen-Filter +
-// SVG-feTurbulence-Grain (dieselbe Technik wie GrainOverlay.astro) liefern
+// SVG-feTurbulence-Grain liefern
 // eine optisch sehr ähnliche, aber reine CSS/SVG-Annäherung ohne GPU-Prozess.
-export const getStaticPaths: GetStaticPaths = async () => {
-  const posts = await getCollection('blog', ({ data }) => !data.draft && data.coverImage)
-  const projects = await getCollection('projects', ({ data }) => data.coverImage)
+export const getStaticPaths = (async () => {
+  const posts = await getCollection(
+    "blog",
+    ({ data }) => !data.draft && data.coverImage
+  )
+  const projects = await getCollection(
+    "projects",
+    ({ data }) => data.coverImage
+  )
 
   const blogPaths = posts.map((post) => ({
-    params: { kind: 'blog', slug: post.id.replace(/\.md$/, '') },
+    params: { kind: "blog", slug: entrySlug(post) },
     props: { coverImage: post.data.coverImage as string },
   }))
 
   const projectPaths = projects.map((project) => ({
-    params: { kind: 'projects', slug: project.id.replace(/\.md$/, '') },
+    params: { kind: "projects", slug: entrySlug(project) },
     props: { coverImage: project.data.coverImage as string },
   }))
 
   return [...blogPaths, ...projectPaths]
-}
+}) satisfies GetStaticPaths
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>
 
 const { coverImage } = Astro.props
 ---
@@ -39,8 +48,18 @@ const { coverImage } = Astro.props
     <meta name="robots" content="noindex, nofollow" />
     <title>og-render</title>
     <style>
-      html, body { margin: 0; padding: 0; background: #fff; }
-      #frame { position: relative; width: 1200px; height: 630px; overflow: hidden; }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #fff;
+      }
+      #frame {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
       .frame-img {
         width: 100%;
         height: 100%;
@@ -60,11 +79,32 @@ const { coverImage } = Astro.props
   <body>
     <svg style="display:none" aria-hidden="true">
       <defs>
-        <filter id="og-grain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="noiseOut" />
-          <feColorMatrix type="saturate" values="0" in="noiseOut" result="greyNoise" />
-          <feBlend in="SourceGraphic" in2="greyNoise" mode="overlay" result="blended" />
-          <feComposite in="blended" in2="SourceGraphic" operator="in" />
+        <filter
+          id="og-grain"
+          x="0%"
+          y="0%"
+          width="100%"
+          height="100%"
+          color-interpolation-filters="sRGB"
+        >
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.65"
+            numOctaves="3"
+            stitchTiles="stitch"
+            result="noiseOut"></feTurbulence>
+          <feColorMatrix
+            type="saturate"
+            values="0"
+            in="noiseOut"
+            result="greyNoise"></feColorMatrix>
+          <feBlend
+            in="SourceGraphic"
+            in2="greyNoise"
+            mode="overlay"
+            result="blended"></feBlend>
+          <feComposite in="blended" in2="SourceGraphic" operator="in"
+          ></feComposite>
         </filter>
       </defs>
     </svg>

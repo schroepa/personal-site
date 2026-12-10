@@ -1,7 +1,8 @@
 ---
 import { ViewTransitions } from "astro:transitions"
-import { getCollection } from "astro:content"
+import { entrySlug, getProjects, getPublishedPosts } from "@/lib/content"
 import CustomCursor from "@/components/astro/CustomCursor.astro"
+import ThemeScript from "@/components/astro/ThemeScript.astro"
 import PostHog from "@/components/posthog.astro"
 import SearchPalette from "@/components/SearchPalette"
 import LiquidToggle from "@/components/LiquidToggle"
@@ -81,28 +82,24 @@ const searchStaticPages = navLinks.map((link) => ({
   href: link.href,
 }))
 
-const searchBlogPosts = (await getCollection("blog", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .map((post) => ({
-    title: post.data.title,
-    description: post.data.description,
-    href: `/blog/${post.id.replace(/\.md$/, "")}`,
-  }))
+const searchBlogPosts = (await getPublishedPosts()).map((post) => ({
+  title: post.data.title,
+  description: post.data.description,
+  href: `/blog/${entrySlug(post)}`,
+}))
 
-const searchProjects = (await getCollection("projects"))
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .map((project) => ({
-    title: project.data.title,
-    description: project.data.description,
-    href: `/projects/${project.id.replace(/\.md$/, "")}`,
-  }))
+const searchProjects = (await getProjects()).map((project) => ({
+  title: project.data.title,
+  description: project.data.description,
+  href: `/projects/${entrySlug(project)}`,
+}))
 
 // ── Social Links — hier updaten ───────────────────────────────────────────
-const social = {
-  linkedin: "https://linkedin.com/in/ptrckschrdtr", // ← URL eintragen
-  instagram: "https://instagram.com/ptrckschrdtr", // ← URL eintragen
-  github: "https://github.com/schroepa",
-}
+const socialLinks = [
+  { label: "LinkedIn", href: "https://linkedin.com/in/ptrckschrdtr" },
+  { label: "Instagram", href: "https://instagram.com/ptrckschrdtr" },
+  { label: "GitHub", href: "https://github.com/schroepa" },
+]
 // ── E-Mail ───────────────────────────────────────────────────────────────
 const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
 ---
@@ -113,21 +110,23 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
     <!-- Google Consent Mode v2: Defaults ZUERST, vor allem anderen -->
     <script is:inline>
       window.dataLayer = window.dataLayer || []
-      function gtag() { dataLayer.push(arguments) }
+      function gtag() {
+        dataLayer.push(arguments)
+      }
 
-      gtag('consent', 'default', {
-        ad_storage:             'denied',
-        ad_user_data:           'denied',
-        ad_personalization:     'denied',
-        analytics_storage:      'denied',
-        functionality_storage:  'denied',
-        personalization_storage:'denied',
-        security_storage:       'granted',
-        wait_for_update:        500
+      gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+        functionality_storage: "denied",
+        personalization_storage: "denied",
+        security_storage: "granted",
+        wait_for_update: 500,
       })
 
-      gtag('set', 'ads_data_redaction', true)
-      gtag('set', 'url_passthrough', false)
+      gtag("set", "ads_data_redaction", true)
+      gtag("set", "url_passthrough", false)
     </script>
     <!-- Cookiebot ZUERST — blockiert alle anderen Scripts bis Consent -->
     <script
@@ -136,20 +135,9 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
       data-cbid="302ab2a4-6e4a-43b3-82b6-f1d58c3f19f8"
       data-blockingmode="auto"
       type="text/javascript"
-      is:inline
-    ></script>
-    <!-- Dark-Mode: FOUC-Prevention — synchron vor dem ersten Paint ──────── -->
-    <script is:inline>
-      ;(function () {
-        const stored = localStorage.getItem("theme")
-        const prefersDark = window.matchMedia(
-          "(prefers-color-scheme: dark)"
-        ).matches
-        if (stored === "dark" || (!stored && prefersDark)) {
-          document.documentElement.classList.add("dark")
-        }
-      })()
-    </script>
+      is:inline></script>
+    <!-- Dark-Mode: FOUC-Prevention, synchron vor dem ersten Paint -->
+    <ThemeScript />
 
     <!-- Google tag (gtag.js) — erst nach Statistik-Einwilligung (Cookiebot
          wandelt type="text/plain" + data-cookieconsent nach Zustimmung um) -->
@@ -184,8 +172,20 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
     <!-- End Google Tag Manager -->
 
     <meta charset="UTF-8" />
-    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/fonts/geist-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/geist-mono-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
 
@@ -195,8 +195,16 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0a0907" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="theme-color"
+      content="#ffffff"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0a0907"
+      media="(prefers-color-scheme: dark)"
+    />
 
     <!-- Primary -->
     <title>{metaTitle}</title>
@@ -289,7 +297,7 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
         ))
       }
       <SearchPalette
-        client:load
+        client:idle
         staticPages={searchStaticPages}
         projects={searchProjects}
         posts={searchBlogPosts}
@@ -299,7 +307,7 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
     <!-- ── Theme Toggle: unten links, fixiert ──────────────────────────── -->
     <LiquidToggle
       client:load
-      className="fixed bottom-8 left-10 z-[60] hidden -m-2 rounded-full p-2 sm:flex"
+      className="fixed bottom-8 left-10 z-[60] -m-2 hidden rounded-full p-2 sm:flex"
       portalTargetId="theme-toggle-mobile-slot"
     />
 
@@ -344,7 +352,8 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
       <div class="nav-overlay-footer">
         <a href="/impressum" class="nav-overlay-small">Impressum</a>
         <a href="/datenschutz" class="nav-overlay-small">Datenschutz</a>
-        <span id="theme-toggle-mobile-slot" class="inline-flex items-center"></span>
+        <span id="theme-toggle-mobile-slot" class="inline-flex items-center"
+        ></span>
       </div>
     </div>
 
@@ -366,36 +375,21 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
           </div>
 
           <nav class="footer-social" aria-label="Social Media">
-            <a
-              href={social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="footer-link footer-link--external"
-              data-cursor="link"
-              aria-label="LinkedIn Profil"
-            >
-              LinkedIn
-            </a>
-            <a
-              href={social.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="footer-link footer-link--external"
-              data-cursor="link"
-              aria-label="Instagram Profil"
-            >
-              Instagram
-            </a>
-            <a
-              href={social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="footer-link footer-link--external"
-              data-cursor="link"
-              aria-label="GitHub Profil"
-            >
-              GitHub
-            </a>
+            {
+              socialLinks.map((link) => (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="footer-link footer-link--external"
+                  data-cursor="link"
+                  data-social={link.label}
+                  aria-label={`${link.label} Profil (öffnet externen Link)`}
+                >
+                  {link.label}
+                </a>
+              ))
+            }
             <a
               href={`mailto:${email.user}@${email.domain}`}
               class="footer-link footer-email"
@@ -412,9 +406,13 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
             © {new Date().getFullYear()} Patrick Schrödter
           </span>
           <nav class="footer-legal" aria-label="Rechtliches">
-            <a href="/impressum" class="footer-link" data-cursor="link">Impressum</a>
+            <a href="/impressum" class="footer-link" data-cursor="link"
+              >Impressum</a
+            >
             <span class="footer-sep" aria-hidden="true">·</span>
-            <a href="/datenschutz" class="footer-link" data-cursor="link">Datenschutz</a>
+            <a href="/datenschutz" class="footer-link" data-cursor="link"
+              >Datenschutz</a
+            >
             <span class="footer-sep" aria-hidden="true">·</span>
             <button
               type="button"
@@ -432,194 +430,18 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
     <script>
       import { initMagneticButtons } from "@/scripts/magnetic"
       import { initTextReveal } from "@/scripts/textReveal"
-      import { initScrollAnimations } from "@/scripts/scrollAnimations"
-
-      // Dark Mode über View Transitions hinweg erhalten:
-      // Bevor Astro das neue Dokument einsetzt, .dark auf das eingehende übertragen.
-      document.addEventListener("astro:before-swap", (e) => {
-        const event = e as { newDocument: Document }
-        if (document.documentElement.classList.contains("dark")) {
-          event.newDocument.documentElement.classList.add("dark")
-        }
-      })
-
-      // Navigation-Resilienz: fehlerhafte Browser-Extensions (Passwort-Manager,
-      // Ad-Blocker etc.) können Klicks abfangen und die SPA-Navigation lahmlegen
-      // ("message channel closed" Fehler — kommt aus der Extension, nicht von uns).
-      // Da die Seite per ViewTransitions nie komplett neu lädt, bleibt ein einmal
-      // kaputter Extension-Zustand über mehrere Klicks hinweg bestehen.
-      // Fallback: Wenn sich die URL nach kurzer Zeit nicht ändert, erzwingen wir
-      // eine harte Navigation — die ist robuster gegen hängende Extension-Promises.
-      document.addEventListener("click", (e) => {
-        const link = (e.target as HTMLElement)?.closest("a[href]") as HTMLAnchorElement | null
-        if (!link || link.target === "_blank" || link.hasAttribute("download")) return
-
-        let url: URL
-        try {
-          url = new URL(link.href, window.location.href)
-        } catch {
-          return
-        }
-        if (url.origin !== window.location.origin) return
-        if (url.protocol === "mailto:" || url.protocol === "tel:") return
-
-        const targetHref = url.href
-        const startHref = window.location.href
-        if (targetHref === startHref) return
-
-        setTimeout(() => {
-          if (document.visibilityState === "hidden") return
-          if (window.location.href === startHref) {
-            window.location.assign(targetHref)
-          }
-        }, 1000)
-      })
+      import { initMobileMenu } from "@/scripts/mobileMenu"
+      import { initNavScramble } from "@/scripts/navScramble"
+      import { initEmailLinks, initSocialLinks } from "@/scripts/contactLinks"
 
       document.addEventListener("astro:page-load", () => {
         initMagneticButtons()
         initTextReveal()
-        initScrollAnimations()
-        initHamburger()
+        initMobileMenu()
+        initNavScramble()
         initEmailLinks()
         initSocialLinks()
-        initScramble()
       })
-
-      function initHamburger() {
-        const toggle = document.getElementById(
-          "nav-toggle"
-        ) as HTMLButtonElement | null
-        const overlay = document.getElementById(
-          "nav-overlay"
-        ) as HTMLElement | null
-        if (!toggle || !overlay) return
-
-        function open() {
-          toggle!.classList.add("is-open")
-          overlay!.classList.add("is-open")
-          toggle!.setAttribute("aria-expanded", "true")
-          overlay!.setAttribute("aria-hidden", "false")
-          overlay!.removeAttribute("inert")
-          document.body.style.overflow = "hidden"
-        }
-
-        function close() {
-          toggle!.classList.remove("is-open")
-          overlay!.classList.remove("is-open")
-          toggle!.setAttribute("aria-expanded", "false")
-          overlay!.setAttribute("aria-hidden", "true")
-          overlay!.setAttribute("inert", "")
-          document.body.style.overflow = ""
-        }
-
-        toggle.addEventListener("click", () => {
-          toggle.classList.contains("is-open") ? close() : open()
-        })
-
-        overlay.querySelectorAll("a").forEach((link) => {
-          link.addEventListener("click", close)
-        })
-
-        document.addEventListener("keydown", (e) => {
-          if (e.key === "Escape") close()
-        })
-      }
-
-      // Text-Scramble: Nav-Links flimmern kurz durch Zufallszeichen beim Hover
-      // Buchstaben settlen von links nach rechts → technischer Charakter
-      function initScramble() {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-          return
-        if (!window.matchMedia("(hover: hover)").matches) return
-
-        const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
-        const FPS = 30
-        const DURATION_MS = 380
-
-        const links =
-          document.querySelectorAll<HTMLAnchorElement>(".corner-nav-link")
-
-        links.forEach((link) => {
-          if (link.dataset.scrambleInit) return
-          link.dataset.scrambleInit = "1"
-
-          const original = link.textContent ?? ""
-          let timer: ReturnType<typeof setInterval> | null = null
-          let frame = 0
-          const totalFrames = Math.round((DURATION_MS / 1000) * FPS)
-
-          link.addEventListener("mouseenter", () => {
-            if (timer) clearInterval(timer)
-            frame = 0
-
-            timer = setInterval(() => {
-              frame++
-              const progress = frame / totalFrames
-
-              link.textContent = original
-                .split("")
-                .map((char, i) => {
-                  if (char === " ") return char
-                  // Buchstaben settlen von links → rechts
-                  if (i / original.length < progress) return char
-                  return CHARS[Math.floor(Math.random() * CHARS.length)]
-                })
-                .join("")
-
-              if (frame >= totalFrames) {
-                clearInterval(timer!)
-                timer = null
-                link.textContent = original
-              }
-            }, 1000 / FPS)
-          })
-
-          link.addEventListener("mouseleave", () => {
-            if (timer) {
-              clearInterval(timer)
-              timer = null
-            }
-            link.textContent = original
-          })
-        })
-      }
-
-      function initSocialLinks() {
-        document
-          .querySelectorAll<HTMLAnchorElement>(".footer-social a[href]")
-          .forEach((el) => {
-            if (el.dataset.phSocialInit) return
-            el.dataset.phSocialInit = "1"
-            el.addEventListener("click", () => {
-              const platform = (
-                el.getAttribute("aria-label") ??
-                el.textContent ??
-                ""
-              )
-                .replace(/\s*Profil\s*/i, "")
-                .trim()
-              window.posthog?.capture("social_link_clicked", {
-                platform,
-                url: el.href,
-              })
-            })
-          })
-      }
-
-      // E-Mail-Klicks für PostHog erfassen (normale mailto-Links)
-      function initEmailLinks() {
-        document
-          .querySelectorAll<HTMLAnchorElement>('a[href^="mailto:"]')
-          .forEach((el) => {
-            if (el.dataset.emailInit) return
-            el.dataset.emailInit = "1"
-            el.addEventListener("click", () => {
-              window.posthog?.capture("contact_email_clicked", {
-                email: el.href.replace(/^mailto:/, ""),
-              })
-            })
-          })
-      }
     </script>
 
     <style>
@@ -999,7 +821,6 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
           gap: 1.25rem;
         }
       }
-
     </style>
 
     <!-- Cookiebot floating renew widget — disabled; renew via footer / Kontakt.

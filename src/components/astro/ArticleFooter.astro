@@ -1,14 +1,6 @@
 ---
-import { coverThumbSrc } from '@/lib/cover-image'
-
-interface PrevNextPost {
-  slug: string
-  kind?: "blog" | "projects"
-  title: string
-  description: string
-  tags: string[]
-  coverImage?: string
-}
+import { coverThumbSrc } from "@/lib/cover-image"
+import type { PrevNextPost } from "@/lib/content"
 
 function prevNextHref(entry: PrevNextPost): string {
   const segment = entry.kind ?? "blog"
@@ -116,6 +108,7 @@ const aiLinks = [
       class="share-link"
       data-cursor="link"
       aria-label="Auf LinkedIn teilen (öffnet externen Link)"
+      data-share="linkedin"
     >
       <svg
         width="13"
@@ -414,62 +407,65 @@ const aiLinks = [
 </style>
 
 <script>
-  const btn = document.getElementById("copy-link-btn")
-  const label = document.getElementById("copy-link-label")
-  if (btn && label) {
-    btn.addEventListener("click", async () => {
-      const url = btn.dataset.url ?? window.location.href
-      try {
-        await navigator.clipboard.writeText(url)
-        window.posthog?.capture("article_shared", { method: "copy_link", url })
-        label.textContent = "Kopiert ✓"
-        btn.classList.add("copied")
-        setTimeout(() => {
-          label.textContent = "Link kopieren"
-          btn.classList.remove("copied")
-        }, 2000)
-      } catch {
-        const input = document.createElement("input")
-        input.value = url
-        document.body.appendChild(input)
-        input.select()
-        document.execCommand("copy")
-        document.body.removeChild(input)
-        window.posthog?.capture("article_shared", { method: "copy_link", url })
-        label.textContent = "Kopiert ✓"
-        btn.classList.add("copied")
-        setTimeout(() => {
-          label.textContent = "Link kopieren"
-          btn.classList.remove("copied")
-        }, 2000)
-      }
-    })
+  // Läuft bei jedem Seitenwechsel (View Transitions): ein Top-Level-Script
+  // würde nur beim ersten Laden ausgeführt, danach wären die Buttons tot.
+  async function copyToClipboard(text: string): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(text)
+    } catch {
+      // Fallback für Kontexte ohne Clipboard-API (z. B. ältere Browser, http)
+      const input = document.createElement("input")
+      input.value = text
+      document.body.appendChild(input)
+      input.select()
+      document.execCommand("copy")
+      input.remove()
+    }
   }
 
-  document
-    .querySelectorAll<HTMLAnchorElement>("a[data-ai-name]")
-    .forEach((el) => {
-      if (el.dataset.phAiInit) return
-      el.dataset.phAiInit = "1"
-      el.addEventListener("click", () => {
-        window.posthog?.capture("ai_link_clicked", {
-          ai_tool: el.dataset.aiName,
-        })
+  function initArticleFooter() {
+    const btn = document.getElementById("copy-link-btn")
+    const label = document.getElementById("copy-link-label")
+    if (btn && label && !btn.dataset.copyInit) {
+      btn.dataset.copyInit = "1"
+      btn.addEventListener("click", async () => {
+        const url = btn.dataset.url ?? window.location.href
+        await copyToClipboard(url)
+        window.posthog?.capture("article_shared", { method: "copy_link", url })
+        label.textContent = "Kopiert ✓"
+        btn.classList.add("copied")
+        setTimeout(() => {
+          label.textContent = "Link kopieren"
+          btn.classList.remove("copied")
+        }, 2000)
       })
-    })
+    }
 
-  document
-    .querySelectorAll<HTMLAnchorElement>(
-      'a[aria-label="Auf LinkedIn teilen (öffnet externen Link)"]'
-    )
-    .forEach((el) => {
-      if (el.dataset.phLinkedinInit) return
-      el.dataset.phLinkedinInit = "1"
-      el.addEventListener("click", () => {
-        window.posthog?.capture("article_shared", {
-          method: "linkedin",
-          url: window.location.href,
+    document
+      .querySelectorAll<HTMLAnchorElement>("a[data-ai-name]")
+      .forEach((el) => {
+        if (el.dataset.phAiInit) return
+        el.dataset.phAiInit = "1"
+        el.addEventListener("click", () => {
+          window.posthog?.capture("ai_link_clicked", {
+            ai_tool: el.dataset.aiName,
+          })
         })
       })
-    })
+
+    document
+      .querySelectorAll<HTMLAnchorElement>('a[data-share="linkedin"]')
+      .forEach((el) => {
+        if (el.dataset.phLinkedinInit) return
+        el.dataset.phLinkedinInit = "1"
+        el.addEventListener("click", () => {
+          window.posthog?.capture("article_shared", {
+            method: "linkedin",
+            url: window.location.href,
+          })
+        })
+      })
+  }
+
+  document.addEventListener("astro:page-load", initArticleFooter)
 </script>

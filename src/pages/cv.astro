@@ -1,11 +1,13 @@
 ---
-import PrintLayout from '@/layouts/PrintLayout.astro'
-import { cvData } from '@/data/cv'
+import PrintLayout from "@/layouts/PrintLayout.astro"
+import { cvData } from "@/data/cv"
 ---
 
-<PrintLayout title="CV — Patrick Schrödter" description="Lebenslauf von Patrick Schrödter, Senior Product Designer & Design Engineer.">
+<PrintLayout
+  title="CV — Patrick Schrödter"
+  description="Lebenslauf von Patrick Schrödter, Senior Product Designer & Design Engineer."
+>
   <div class="cv-page">
-
     <!-- ── Seite 1 ──────────────────────────────────────────────────── -->
     <div class="cv-sheet">
       <aside class="cv-sidebar">
@@ -29,26 +31,35 @@ import { cvData } from '@/data/cv'
         <div class="cv-sidebar-block">
           <span class="cv-label">Sprachen</span>
           <ul class="cv-lang-list">
-            {cvData.languages.map((lang) => (
-              <li>
-                <span>{lang.name}</span>
-                <span class="cv-dots" aria-hidden="true">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <span class:list={['cv-dot', i < lang.level && 'cv-dot--filled']}></span>
-                  ))}
-                </span>
-              </li>
-            ))}
+            {
+              cvData.languages.map((lang) => (
+                <li>
+                  <span>{lang.name}</span>
+                  <span class="cv-dots" aria-hidden="true">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <span
+                        class:list={[
+                          "cv-dot",
+                          i < lang.level && "cv-dot--filled",
+                        ]}
+                      />
+                    ))}
+                  </span>
+                </li>
+              ))
+            }
           </ul>
         </div>
 
         <div class="cv-sidebar-block">
           <span class="cv-label">Tech-Stack</span>
-          {cvData.techStack.map((group) => (
-            <p class="cv-sidebar-text">
-              <strong>{group.category}:</strong> {group.items.join(', ')}
-            </p>
-          ))}
+          {
+            cvData.techStack.map((group) => (
+              <p class="cv-sidebar-text">
+                <strong>{group.category}:</strong> {group.items.join(", ")}
+              </p>
+            ))
+          }
         </div>
       </aside>
 
@@ -65,29 +76,37 @@ import { cvData } from '@/data/cv'
         <section class="cv-section">
           <span class="cv-label">Kernkompetenzen</span>
           <div class="cv-competency-grid">
-            {cvData.coreCompetencies.map((c) => (
-              <div class="cv-competency">
-                <strong class="cv-competency-title">{c.title}</strong>
-                <p class="cv-competency-desc">{c.description}</p>
-              </div>
-            ))}
+            {
+              cvData.coreCompetencies.map((c) => (
+                <div class="cv-competency">
+                  <strong class="cv-competency-title">{c.title}</strong>
+                  <p class="cv-competency-desc">{c.description}</p>
+                </div>
+              ))
+            }
           </div>
         </section>
 
         <section class="cv-section">
           <span class="cv-label">Berufliche Stationen</span>
-          {cvData.experience.map((exp) => (
-            <div class="cv-experience">
-              <div class="cv-experience-head">
-                <span class="cv-experience-period">{exp.period}</span>
-                <span class="cv-experience-company">{exp.company}</span>
+          {
+            cvData.experience.map((exp) => (
+              <div class="cv-experience">
+                <div class="cv-experience-head">
+                  <span class="cv-experience-period">{exp.period}</span>
+                  <span class="cv-experience-company">{exp.company}</span>
+                </div>
+                <span class="cv-experience-role">
+                  {exp.role} · {exp.location}
+                </span>
+                <ul class="cv-achievements">
+                  {exp.achievements.map((a) => (
+                    <li>{a}</li>
+                  ))}
+                </ul>
               </div>
-              <span class="cv-experience-role">{exp.role} · {exp.location}</span>
-              <ul class="cv-achievements">
-                {exp.achievements.map((a) => <li>{a}</li>)}
-              </ul>
-            </div>
-          ))}
+            ))
+          }
         </section>
       </main>
     </div>
@@ -114,11 +133,13 @@ import { cvData } from '@/data/cv'
 
         <div class="cv-sidebar-block">
           <span class="cv-label">Tech-Stack</span>
-          {cvData.techStack.map((group) => (
-            <p class="cv-sidebar-text">
-              <strong>{group.category}:</strong> {group.items.join(', ')}
-            </p>
-          ))}
+          {
+            cvData.techStack.map((group) => (
+              <p class="cv-sidebar-text">
+                <strong>{group.category}:</strong> {group.items.join(", ")}
+              </p>
+            ))
+          }
         </div>
       </aside>
 
@@ -126,25 +147,31 @@ import { cvData } from '@/data/cv'
         <section class="cv-section">
           <span class="cv-label">Selected Projects</span>
           <div class="cv-project-grid">
-            {cvData.projects.map((p) => (
-              <div class="cv-project">
-                <span class="cv-project-meta">{p.number} · {p.category}</span>
-                <strong class="cv-project-title">{p.title}</strong>
-                <p class="cv-project-desc">{p.description}</p>
-              </div>
-            ))}
+            {
+              cvData.projects.map((p) => (
+                <div class="cv-project">
+                  <span class="cv-project-meta">
+                    {p.number} · {p.category}
+                  </span>
+                  <strong class="cv-project-title">{p.title}</strong>
+                  <p class="cv-project-desc">{p.description}</p>
+                </div>
+              ))
+            }
           </div>
         </section>
 
         <section class="cv-section">
           <span class="cv-label">Ausbildung &amp; Background</span>
           <div class="cv-competency-grid">
-            {cvData.education.map((e) => (
-              <div class="cv-competency">
-                <strong class="cv-competency-title">{e.title}</strong>
-                <p class="cv-competency-desc">{e.description}</p>
-              </div>
-            ))}
+            {
+              cvData.education.map((e) => (
+                <div class="cv-competency">
+                  <strong class="cv-competency-title">{e.title}</strong>
+                  <p class="cv-competency-desc">{e.description}</p>
+                </div>
+              ))
+            }
           </div>
         </section>
 
@@ -154,7 +181,6 @@ import { cvData } from '@/data/cv'
         </section>
       </main>
     </div>
-
   </div>
 </PrintLayout>
 
@@ -188,7 +214,8 @@ import { cvData } from '@/data/cv'
 
   /* ── Sidebar ──────────────────────────────────────────────────────── */
   .cv-sidebar {
-    border-right: 1px solid color-mix(in oklch, var(--foreground) 12%, transparent);
+    border-right: 1px solid
+      color-mix(in oklch, var(--foreground) 12%, transparent);
     padding-right: 24px;
     display: flex;
     flex-direction: column;
@@ -336,7 +363,8 @@ import { cvData } from '@/data/cv'
   .cv-experience {
     break-inside: avoid;
     padding-bottom: 12px;
-    border-bottom: 1px solid color-mix(in oklch, var(--foreground) 8%, transparent);
+    border-bottom: 1px solid
+      color-mix(in oklch, var(--foreground) 8%, transparent);
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -390,7 +418,7 @@ import { cvData } from '@/data/cv'
   }
 
   .cv-achievements li::before {
-    content: '—';
+    content: "—";
     position: absolute;
     left: 0;
     color: color-mix(in oklch, var(--foreground) 30%, transparent);

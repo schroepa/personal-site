@@ -1,20 +1,16 @@
-import type { APIRoute } from 'astro'
-import { getCollection } from 'astro:content'
+import type { APIRoute } from "astro"
+import {
+  byFeaturedThenDate,
+  entrySlug,
+  getProjects,
+  getPublishedPosts,
+} from "@/lib/content"
 
-const SITE = 'https://www.ptrckschrdtr.de'
+const SITE = "https://www.ptrckschrdtr.de"
 
 export const GET: APIRoute = async () => {
-  const posts = await getCollection('blog', ({ data }) => !data.draft)
-  const projects = await getCollection('projects')
-
-  const sortedPosts = posts.sort(
-    (a, b) => b.data.date.getTime() - a.data.date.getTime()
-  )
-  const sortedProjects = projects.sort((a, b) => {
-    if (a.data.featured && !b.data.featured) return -1
-    if (!a.data.featured && b.data.featured) return 1
-    return b.data.date.getTime() - a.data.date.getTime()
-  })
+  const sortedPosts = await getPublishedPosts()
+  const sortedProjects = (await getProjects()).sort(byFeaturedThenDate)
 
   const lines: string[] = [
     `# Patrick Schrödter — UI Designer & Developer`,
@@ -27,15 +23,15 @@ export const GET: APIRoute = async () => {
     `## Blog`,
     ``,
     ...sortedPosts.map((post) => {
-      const slug = post.id.replace(/\.md$/, '')
+      const slug = entrySlug(post)
       return `- [${post.data.title}](${SITE}/blog/${slug}): ${post.data.description}`
     }),
     ``,
     `## Projekte`,
     ``,
     ...sortedProjects.map((project) => {
-      const slug = project.id.replace(/\.md$/, '')
-      const featured = project.data.featured ? ' ⭐' : ''
+      const slug = entrySlug(project)
+      const featured = project.data.featured ? " ⭐" : ""
       return `- [${project.data.title}](${SITE}/projects/${slug})${featured}: ${project.data.description}`
     }),
     ``,
@@ -51,10 +47,10 @@ export const GET: APIRoute = async () => {
     ``,
   ]
 
-  return new Response(lines.join('\n'), {
+  return new Response(lines.join("\n"), {
     headers: {
-      'Content-Type': 'text/plain; charset=utf-8',
-      'Cache-Control': 'public, max-age=3600',
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "public, max-age=3600",
     },
   })
 }
