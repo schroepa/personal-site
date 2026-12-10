@@ -1,7 +1,7 @@
 # ptrckschrdtr.de — Design Styleguide
 
 **Status:** Living document — beschreibt den **Live-Stand** der Seite
-**Letzte Aktualisierung:** 2026-12-10 (Typo-Skala auf ganze Pixel gerundet, Basis `main` @ `c289cfd`)
+**Letzte Aktualisierung:** 2026-12-10 (Typo-Skala und Radien auf ganze Pixel gerundet, Basis `main` @ `c289cfd`)
 
 > **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
 > Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
@@ -152,6 +152,8 @@ Artikel dürfen `<em>` für einzelne Begriffe und Zitate nutzen (live in mehrere
 `--mesh-*` färbt nur noch die Platzhalter-Verläufe ohne Bild in der Blog-Liste und im Artikel-Footer.
 
 Die übrigen shadcn-Tokens (`--primary`, `--secondary`, `--accent`, `--chart-*`, `--sidebar-*`, `--radius`) sind vorhanden, werden aber kaum oder gar nicht verwendet.
+
+Radien (nur in shadcn-Bausteinen wie Suchpalette, Kbd, Dialog genutzt) sind ganze Pixel: `--radius-sm` 4 px · `--radius-md` 6 px · `--radius-lg` = `--radius` 8 px · `--radius-xl` 10 px · `--radius-2xl` 12 px · `--radius-3xl` 16 px · `--radius-4xl` 20 px.
 
 ### Trennlinien
 
