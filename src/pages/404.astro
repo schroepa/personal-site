@@ -18,9 +18,27 @@ import BaseLayout from "@/layouts/BaseLayout.astro"
         >Projekte ansehen →</a
       >
       <a href="/blog" class="not-found-link" data-cursor="link">Blog lesen →</a>
+      <button
+        type="button"
+        class="not-found-link not-found-search"
+        data-open-search
+        data-cursor="button"
+      >
+        Seite suchen →
+      </button>
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  // Öffnet die ⌘K-Suche aus der Navigation
+  document.addEventListener("click", (event) => {
+    const target = event.target
+    if (target instanceof Element && target.closest("[data-open-search]")) {
+      window.dispatchEvent(new Event("open-search"))
+    }
+  })
+</script>
 
 <style>
   .not-found {
@@ -49,6 +67,16 @@ import BaseLayout from "@/layouts/BaseLayout.astro"
     flex-direction: column;
     gap: 0.75rem;
     align-items: flex-start;
+  }
+
+  .not-found-search {
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    padding-inline: 0;
+    font: inherit;
+    cursor: pointer;
   }
 
   .not-found-link {

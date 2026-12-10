@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro"
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 ---
 
 <BaseLayout
@@ -68,14 +68,15 @@ import { Button } from "@/components/ui/button"
             sondern weil es beschreibt, was ich tue. Ich entwerfe nicht nur, ich
             baue. Ich spreche die Sprache der Entwickler, denke in Komponenten,
             Token und States. Design Systems sind mein Hauptwerkzeug: lebendige
-            Strukturen die im Code leben, nicht in Statics vergilben.
+            Strukturen, die im Code leben, statt in statischen Dateien zu
+            vergilben.
           </p>
 
           <p class="t-body">
             Privat betreibe ich ein Proxmox-Homelab, experimentiere mit
             n8n-Workflows und finde heraus, wie Claude und Gemini die Art
             verändern, wie ich über Design-Ops denke. Das ist kein Hobby — es
-            ist Methode. Wer versteht wie Systeme gebaut sind, baut bessere
+            ist Methode. Wer versteht, wie Systeme gebaut sind, baut bessere
             Interfaces für sie.
           </p>
         </div>
@@ -244,25 +245,30 @@ import { Button } from "@/components/ui/button"
         <div class="about-cta">
           <h2 class="t-h2 mb-8">Lass uns zusammenarbeiten.</h2>
           <div class="about-cta-actions">
-            <Button data-magnetic data-cursor="button" client:visible>
-              <a href="mailto:kontakt@ptrckschrdtr.de" class="no-underline">
-                Projekt anfragen
-              </a>
-            </Button>
+            <a
+              href="mailto:kontakt@ptrckschrdtr.de"
+              class={buttonVariants()}
+              data-magnetic
+              data-cursor="button"
+            >
+              Projekt anfragen
+            </a>
             <div class="about-cta-secondary">
               <a
                 href="/cv.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="t-small text-muted-foreground underline underline-offset-4 transition-colors duration-200 hover:text-foreground"
+                class="t-small hit-target text-muted-foreground underline underline-offset-4 transition-colors duration-200 hover:text-foreground"
                 data-cursor="link"
               >
-                Lebenslauf ↓
+                Lebenslauf (PDF)<span class="sr-only"
+                  >, öffnet in neuem Tab</span
+                >
               </a>
               <span class="t-small text-muted-foreground">·</span>
               <a
                 href="/projects"
-                class="t-small text-muted-foreground underline underline-offset-4 transition-colors duration-200 hover:text-foreground"
+                class="t-small hit-target text-muted-foreground underline underline-offset-4 transition-colors duration-200 hover:text-foreground"
                 data-cursor="link"
               >
                 Projekte ansehen

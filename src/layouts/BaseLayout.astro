@@ -25,8 +25,8 @@ interface Props {
 }
 
 const {
-  title = "Patrick Schrödter — UI Designer & Developer",
-  description = "Personal site of Patrick Schrödter, UI Designer and Frontend Developer.",
+  title = "Patrick Schrödter — Design Engineer",
+  description = "Patrick Schrödter, Design Engineer aus Berlin: Interfaces, Design Systems und Frontend aus einer Hand.",
   ogImage,
   ogType = "website",
   canonicalURL = Astro.url.href,
@@ -62,7 +62,7 @@ const personSchema = {
   "@type": "Person",
   name: "Patrick Schrödter",
   url: siteUrl,
-  jobTitle: "UI Designer & Frontend Developer",
+  jobTitle: "Design Engineer",
   sameAs: [
     "https://github.com/schroepa",
     // LinkedIn ergänzen, sobald die Profil-URL bestätigt ist
@@ -74,6 +74,8 @@ const navLinks = [
   { href: "/about", label: "Über" },
   { href: "/blog", label: "Blog" },
   { href: "/projects", label: "Projekte" },
+  // CV als PDF; data-astro-reload umgeht den View-Transition-Router
+  { href: "/cv.pdf", label: "CV", reload: true },
 ]
 
 // ── Suchindex für die ⌘K-Palette ─────────────────────────────────────────
@@ -85,12 +87,14 @@ const searchStaticPages = navLinks.map((link) => ({
 const searchBlogPosts = (await getPublishedPosts()).map((post) => ({
   title: post.data.title,
   description: post.data.description,
+  tags: post.data.tags ?? [],
   href: `/blog/${entrySlug(post)}`,
 }))
 
 const searchProjects = (await getProjects()).map((project) => ({
   title: project.data.title,
   description: project.data.description,
+  tags: project.data.tags,
   href: `/projects/${entrySlug(project)}`,
 }))
 
@@ -269,76 +273,29 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
     <a href="#main-content" class="skip-link">Zum Inhalt springen</a>
     <CustomCursor />
 
-    <!-- ── Corner: Logo oben links ──────────────────────────────────── -->
-    <div class="corner-logo">
-      <a
-        href="/"
-        class="corner-logo-link"
-        data-magnetic
-        data-cursor="link"
-        aria-label="Startseite"
-      >
-        PTRCKSCHRDTR
-      </a>
-    </div>
+    <header class="site-header">
+      <!-- ── Corner: Logo oben links ──────────────────────────────────── -->
+      <div class="corner-logo">
+        <a
+          href="/"
+          class="corner-logo-link"
+          data-magnetic
+          data-cursor="link"
+          aria-label="PTRCKSCHRDTR – zur Startseite"
+        >
+          PTRCKSCHRDTR
+        </a>
+      </div>
 
-    <!-- ── Corner: Navigation oben rechts (Desktop) ────────────────── -->
-    <nav class="corner-nav" aria-label="Hauptnavigation">
-      {
-        navLinks.map((link) => (
-          <a
-            href={link.href}
-            class="corner-nav-link"
-            data-cursor="link"
-            aria-current={Astro.url.pathname === link.href ? "page" : undefined}
-          >
-            {link.label}
-          </a>
-        ))
-      }
-      <SearchPalette
-        client:idle
-        staticPages={searchStaticPages}
-        projects={searchProjects}
-        posts={searchBlogPosts}
-      />
-      <!-- Theme-Toggle in der Corner-Nav: liegt nie über Inhalt -->
-      <LiquidToggle
-        client:load
-        className="-my-1 hidden rounded-full sm:flex"
-        portalTargetId="theme-toggle-mobile-slot"
-      />
-    </nav>
-
-    <!-- ── Hamburger (Mobile only) ───────────────────────────────────── -->
-    <button
-      id="nav-toggle"
-      class="nav-toggle"
-      aria-label="Menü öffnen"
-      aria-expanded="false"
-      aria-controls="nav-overlay"
-    >
-      <span class="bar bar-1"></span>
-      <span class="bar bar-2"></span>
-    </button>
-
-    <!-- ── Mobile Overlay ───────────────────────────────────────────── -->
-    <div
-      id="nav-overlay"
-      class="nav-overlay"
-      aria-hidden="true"
-      inert
-      role="dialog"
-      aria-label="Navigation"
-    >
-      <nav class="nav-overlay-links" aria-label="Mobile Navigation">
+      <!-- ── Corner: Navigation oben rechts (Desktop) ────────────────── -->
+      <nav class="corner-nav" aria-label="Hauptnavigation">
         {
-          navLinks.map((link, i) => (
+          navLinks.map((link) => (
             <a
               href={link.href}
-              class="nav-overlay-link"
-              style={`--i: ${i}`}
+              class="corner-nav-link"
               data-cursor="link"
+              data-astro-reload={link.reload ? "" : undefined}
               aria-current={
                 Astro.url.pathname === link.href ? "page" : undefined
               }
@@ -347,14 +304,67 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
             </a>
           ))
         }
+        <SearchPalette
+          client:idle
+          staticPages={searchStaticPages}
+          projects={searchProjects}
+          posts={searchBlogPosts}
+        />
+        <!-- Theme-Toggle in der Corner-Nav: liegt nie über Inhalt -->
+        <LiquidToggle
+          client:load
+          className="-my-1 hidden rounded-full sm:flex"
+          portalTargetId="theme-toggle-mobile-slot"
+        />
       </nav>
-      <div class="nav-overlay-footer">
-        <a href="/impressum" class="nav-overlay-small">Impressum</a>
-        <a href="/datenschutz" class="nav-overlay-small">Datenschutz</a>
-        <span id="theme-toggle-mobile-slot" class="inline-flex items-center"
-        ></span>
+
+      <!-- ── Hamburger (Mobile only) ───────────────────────────────────── -->
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-label="Menü öffnen"
+        aria-expanded="false"
+        aria-controls="nav-overlay"
+      >
+        <span class="bar bar-1"></span>
+        <span class="bar bar-2"></span>
+      </button>
+
+      <!-- ── Mobile Overlay ───────────────────────────────────────────── -->
+      <div
+        id="nav-overlay"
+        class="nav-overlay"
+        aria-hidden="true"
+        inert
+        role="dialog"
+        aria-label="Navigation"
+      >
+        <nav class="nav-overlay-links" aria-label="Mobile Navigation">
+          {
+            navLinks.map((link, i) => (
+              <a
+                href={link.href}
+                class="nav-overlay-link"
+                style={`--i: ${i}`}
+                data-cursor="link"
+                data-astro-reload={link.reload ? "" : undefined}
+                aria-current={
+                  Astro.url.pathname === link.href ? "page" : undefined
+                }
+              >
+                {link.label}
+              </a>
+            ))
+          }
+        </nav>
+        <div class="nav-overlay-footer">
+          <a href="/impressum" class="nav-overlay-small">Impressum</a>
+          <a href="/datenschutz" class="nav-overlay-small">Datenschutz</a>
+          <span id="theme-toggle-mobile-slot" class="inline-flex items-center"
+          ></span>
+        </div>
       </div>
-    </div>
+    </header>
 
     <!-- Main content -->
     <main id="main-content">
@@ -432,6 +442,7 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
       import { initMobileMenu } from "@/scripts/mobileMenu"
       import { initNavScramble } from "@/scripts/navScramble"
       import { initEmailLinks, initSocialLinks } from "@/scripts/contactLinks"
+      import { initCopyButtons } from "@/scripts/copyButtons"
 
       document.addEventListener("astro:page-load", () => {
         initMagneticButtons()
@@ -440,6 +451,7 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
         initNavScramble()
         initEmailLinks()
         initSocialLinks()
+        initCopyButtons()
       })
     </script>
 
@@ -748,6 +760,9 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
 
       /* Gemeinsame Link-Styles */
       .footer-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--hit-min);
         font-size: var(--fs-xs);
         letter-spacing: var(--tracking-wide);
         text-transform: uppercase;

@@ -138,9 +138,11 @@ const aiLinks = [
             href={prevNextHref(prev)}
             class="pn-link pn-prev"
             data-cursor="link"
-            aria-label={`Vorheriger Beitrag: ${prev.title}`}
           >
-            <span class="pn-dir">← Vorheriger</span>
+            <span class="pn-dir">
+              <span aria-hidden="true">← </span>Vorheriger
+              <span class="sr-only">:</span>
+            </span>
             <div class="pn-thumb">
               {prev.coverImage ? (
                 <img
@@ -172,9 +174,11 @@ const aiLinks = [
             href={prevNextHref(next)}
             class="pn-link pn-next"
             data-cursor="link"
-            aria-label={`Nächster Beitrag: ${next.title}`}
           >
-            <span class="pn-dir">Nächster →</span>
+            <span class="pn-dir">
+              Nächster<span class="sr-only">:</span>
+              <span aria-hidden="true"> →</span>
+            </span>
             <div class="pn-thumb">
               {next.coverImage ? (
                 <img
@@ -253,6 +257,7 @@ const aiLinks = [
   }
 
   .ai-link {
+    min-height: var(--hit-min);
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -276,6 +281,7 @@ const aiLinks = [
   }
 
   .share-link {
+    min-height: var(--hit-min);
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;

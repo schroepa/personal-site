@@ -10,7 +10,7 @@ import { cvData } from "@/data/cv"
   <div class="cv-page">
     <!-- ── Seite 1 ──────────────────────────────────────────────────── -->
     <div class="cv-sheet">
-      <aside class="cv-sidebar">
+      <div class="cv-sidebar">
         <img
           src="/images/portrait-cv.webp"
           alt=""
@@ -61,9 +61,9 @@ import { cvData } from "@/data/cv"
             ))
           }
         </div>
-      </aside>
+      </div>
 
-      <main class="cv-main">
+      <div class="cv-main">
         <span class="cv-meta">{cvData.metaLine}</span>
         <h1 class="cv-name">{cvData.name}</h1>
         <p class="cv-title">{cvData.title}</p>
@@ -108,12 +108,12 @@ import { cvData } from "@/data/cv"
             ))
           }
         </section>
-      </main>
+      </div>
     </div>
 
     <!-- ── Seite 2 ──────────────────────────────────────────────────── -->
     <div class="cv-sheet cv-sheet--page2">
-      <aside class="cv-sidebar">
+      <div class="cv-sidebar">
         <img
           src="/images/portrait-cv.webp"
           alt=""
@@ -141,9 +141,9 @@ import { cvData } from "@/data/cv"
             ))
           }
         </div>
-      </aside>
+      </div>
 
-      <main class="cv-main">
+      <div class="cv-main">
         <section class="cv-section">
           <span class="cv-label">Selected Projects</span>
           <div class="cv-project-grid">
@@ -179,7 +179,7 @@ import { cvData } from "@/data/cv"
           <span class="cv-label">Warum ich?</span>
           <p class="cv-body-text">{cvData.whyMe}</p>
         </section>
-      </main>
+      </div>
     </div>
   </div>
 </PrintLayout>

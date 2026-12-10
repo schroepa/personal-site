@@ -197,6 +197,7 @@
   --grid-pad: clamp(20px, 5vw, 96px);  /* horizontales Padding, viewport-relativ */
   --text-max: 800px;                    /* max. Zeilenlänge für Fließtext */
   --nav-clearance: 7rem;                /* Abstand unter der fixen Corner-Nav */
+  --hit-min: 1.5rem;                    /* Mindesthöhe kleiner Text-Links/Buttons (WCAG 2.5.8: 24 px) */
 
   /* ── Linien ──────────────────────────────────────────────────────── */
   --rule: color-mix(in oklch, var(--foreground) 12%, transparent);
@@ -239,4 +240,11 @@
 /* Weite Spalte: für Bilder, Tabellen, Listen */
 .wide-col {
   max-width: min(100%, 1200px);
+}
+/* Kleine Text-Links und -Buttons auf mindestens 24 px Trefferhöhe bringen
+   (WCAG 2.2, 2.5.8), ohne ihre Optik zu ändern. */
+.hit-target {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hit-min);
 }

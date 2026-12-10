@@ -1,9 +1,10 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro"
-import { byFeaturedThenDate, entrySlug, getProjects } from "@/lib/content"
+import { entrySlug, getProjects } from "@/lib/content"
 import { formatYear } from "@/lib/format"
 
-const sorted = (await getProjects()).sort(byFeaturedThenDate)
+// Neueste zuerst — gleiche Reihenfolge wie Vor/Zurück in den Case Studies
+const sorted = await getProjects()
 ---
 
 <BaseLayout
@@ -43,7 +44,15 @@ const sorted = (await getProjects()).sort(byFeaturedThenDate)
                 <span class="project-num" aria-hidden="true">
                   {num}
                 </span>
-                <span class="project-name">{project.data.title}</span>
+                <span class="project-text">
+                  <span class="project-name">{project.data.title}</span>
+                  <span class="project-desc">{project.data.description}</span>
+                  {project.data.tags.length > 0 && (
+                    <span class="project-tags">
+                      {project.data.tags.slice(0, 3).join(" · ")}
+                    </span>
+                  )}
+                </span>
                 <time
                   class="project-year"
                   datetime={project.data.date.toISOString()}
@@ -133,6 +142,33 @@ const sorted = (await getProjects()).sort(byFeaturedThenDate)
     font-weight: 500;
     letter-spacing: var(--tracking-snug);
     line-height: var(--leading-snug);
+  }
+
+  .project-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .project-desc {
+    font-size: var(--fs-sm);
+    line-height: var(--leading-normal);
+    color: var(--muted-foreground);
+    max-width: 60ch;
+    /* Teaser auf zwei Zeilen begrenzen, die Liste bleibt scannbar */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .project-tags {
+    font-size: var(--fs-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--muted-foreground);
   }
 
   /* ── Jahr ────────────────────────────────────────────────────────── */

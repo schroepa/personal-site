@@ -21,10 +21,10 @@ const { sections } = Astro.props
       <button
         class="si-item"
         data-target={section.id}
-        aria-label={`Springe zu: ${section.label}`}
         aria-current={i === 0 ? "true" : undefined}
         type="button"
       >
+        <span class="sr-only">Springe zu: </span>
         <span class="si-label">{section.label}</span>
         <span class="si-line" aria-hidden="true" />
         <span class="si-num" aria-hidden="true">

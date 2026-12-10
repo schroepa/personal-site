@@ -1,0 +1,110 @@
+---
+// Kontaktblock am Ende einer Case Study: der Moment, in dem Leser:innen
+// entscheiden, ob sie sich melden. E-Mail als echter mailto-Link (wird von
+// contactLinks.ts für PostHog erfasst) plus Kopieren-Button für alle ohne
+// Mail-Programm.
+
+interface Props {
+  heading?: string
+  text?: string
+}
+
+const {
+  heading = "Ähnliches Projekt im Kopf?",
+  text = "Schreib mir, woran du arbeitest. Ich antworte in der Regel innerhalb von zwei Werktagen.",
+} = Astro.props
+
+const email = "kontakt@ptrckschrdtr.de"
+---
+
+<section class="contact-cta" aria-labelledby="contact-cta-heading">
+  <h2 id="contact-cta-heading" class="contact-cta-heading">{heading}</h2>
+  <p class="contact-cta-text">{text}</p>
+  <div class="contact-cta-actions">
+    <a href={`mailto:${email}`} class="contact-cta-email" data-cursor="link">
+      {email}
+    </a>
+    <button
+      type="button"
+      class="contact-cta-copy"
+      data-copy={email}
+      data-cursor="button"
+    >
+      <span data-copy-label>E-Mail kopieren</span>
+    </button>
+    <a href="/cv.pdf" class="contact-cta-cv" data-cursor="link">
+      Lebenslauf (PDF)
+    </a>
+  </div>
+</section>
+
+<style>
+  .contact-cta {
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .contact-cta-heading {
+    font-size: var(--fs-xl);
+    font-weight: 600;
+    letter-spacing: var(--tracking-tight);
+    margin: 0;
+  }
+
+  .contact-cta-text {
+    font-size: var(--fs-base);
+    color: var(--muted-foreground);
+    margin: 0;
+    max-width: 42ch;
+  }
+
+  .contact-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .contact-cta-email {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: var(--fs-lg);
+    font-weight: 500;
+    color: var(--foreground);
+    text-decoration: underline;
+    text-decoration-color: var(--rule-strong);
+    text-underline-offset: 6px;
+    transition: text-decoration-color var(--dur-fast) var(--ease-out);
+  }
+
+  .contact-cta-email:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .contact-cta-copy,
+  .contact-cta-cv {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--hit-min);
+    font-family: var(--font-sans);
+    font-size: var(--fs-sm);
+    color: var(--muted-foreground);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .contact-cta-copy:hover,
+  .contact-cta-cv:hover {
+    color: var(--foreground);
+  }
+</style>

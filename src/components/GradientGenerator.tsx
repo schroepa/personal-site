@@ -165,6 +165,7 @@ function SliderRow({ label, value, min, max, unit, onChange }: SliderRowProps) {
         max={max}
         step={1}
         value={[value]}
+        thumbLabel={label}
         onValueChange={([v]: number[]) => onChange(v)}
       />
       <span className="t-label text-right text-muted-foreground tabular-nums">
@@ -366,6 +367,7 @@ function ControlsPanel({
         <select
           value={exportSize}
           onChange={(e) => onExportSizeChange(e.target.value)}
+          aria-label="Exportgröße"
           className="t-small min-w-0 flex-1 rounded-md border border-border bg-muted px-2 py-2 text-foreground focus:ring-1 focus:ring-ring focus:outline-none"
         >
           {EXPORT_SIZES.map((s) => (
@@ -599,7 +601,7 @@ export default function GradientGenerator() {
               >
                 <SheetHeader className="shrink-0 border-b border-border px-4 py-3">
                   <SheetTitle className="t-label text-foreground">
-                    Gradient Controls
+                    Verlauf anpassen
                   </SheetTitle>
                 </SheetHeader>
                 <div className="min-h-0 flex-1">
@@ -611,6 +613,7 @@ export default function GradientGenerator() {
             <select
               value={exportSize}
               onChange={(e) => setExportSize(e.target.value)}
+              aria-label="Exportgröße"
               className="t-small rounded-md border border-border bg-muted px-2 py-2 text-foreground focus:outline-none"
             >
               {EXPORT_SIZES.map((s) => (

@@ -143,6 +143,9 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
   }
 
   .tag-filter-item {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--hit-min);
     appearance: none;
     background: none;
     border: none;

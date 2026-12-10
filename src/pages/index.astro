@@ -22,7 +22,7 @@ const homeSections = [
 ---
 
 <BaseLayout
-  title="Patrick Schrödter — UI Designer & Developer"
+  title="Patrick Schrödter — Design Engineer"
   description="Design Engineer aus Berlin. Aufgewachsen mit Spraydosen, groß geworden mit Code."
 >
   <SectionIndicator sections={homeSections} />
@@ -215,21 +215,32 @@ const homeSections = [
             kontakt@ptrckschrdtr.de
           </a>
           <div class="kontakt-secondary">
+            <button
+              type="button"
+              class="t-small hit-target kontakt-copy text-muted-foreground"
+              data-copy="kontakt@ptrckschrdtr.de"
+              data-cursor="button"
+            >
+              <span data-copy-label>E-Mail kopieren</span>
+            </button>
+            <span class="t-small text-muted-foreground" aria-hidden="true"
+              >·</span
+            >
             <a
               href="/cv.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              class="t-small text-muted-foreground"
+              class="t-small hit-target text-muted-foreground"
               data-cursor="link"
             >
-              Lebenslauf ↓
+              Lebenslauf (PDF)<span class="sr-only">, öffnet in neuem Tab</span>
             </a>
             <span class="t-small text-muted-foreground" aria-hidden="true"
               >·</span
             >
             <a
               href="/projects"
-              class="t-small text-muted-foreground"
+              class="t-small hit-target text-muted-foreground"
               data-cursor="link"
             >
               Projekte ansehen
@@ -621,12 +632,19 @@ const homeSections = [
     align-items: center;
     gap: 0.75rem;
   }
-  .kontakt-secondary a {
+  .kontakt-secondary a,
+  .kontakt-copy {
     color: var(--muted-foreground);
     text-decoration: none;
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: var(--font-sans);
+    cursor: pointer;
     transition: color var(--dur-fast) var(--ease-out);
   }
-  .kontakt-secondary a:hover {
+  .kontakt-secondary a:hover,
+  .kontakt-copy:hover {
     color: var(--foreground);
   }
 
@@ -650,6 +668,9 @@ const homeSections = [
 
   /* Gleicher Stil wie die Rechtslinks im globalen Footer */
   .kontakt-footer-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--hit-min);
     font-family: inherit;
     font-size: var(--fs-xs);
     letter-spacing: var(--tracking-wide);
