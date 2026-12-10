@@ -5,7 +5,6 @@ coverImage: "/images/gallery/bg-design-system-sander.png"
 date: 2024-10-01
 tags: ["Design Systems", "Figma", "React", "TypeScript"]
 featured: true
-repo: "https://github.com"
 ---
 
 Forma ist das Design System, das ich für eine mittelgroße SaaS-Plattform mit drei Produkten und einem Team von zwölf Designern und Entwicklern aufgebaut habe.
