@@ -95,11 +95,11 @@ const searchProjects = (await getCollection("projects"))
   }))
 
 // ── Social Links — hier updaten ───────────────────────────────────────────
-const social = {
-  linkedin: "https://linkedin.com/in/ptrckschrdtr", // ← URL eintragen
-  instagram: "https://instagram.com/ptrckschrdtr", // ← URL eintragen
-  github: "https://github.com/ptrckschrdtr", // ← URL eintragen
-}
+const socialLinks = [
+  { label: "LinkedIn", href: "https://linkedin.com/in/ptrckschrdtr" },
+  { label: "Instagram", href: "https://instagram.com/ptrckschrdtr" },
+  { label: "GitHub", href: "https://github.com/ptrckschrdtr" },
+]
 // ── E-Mail (Bot-Schutz: kein mailto im HTML) ─────────────────────────────
 const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
 ---
@@ -368,36 +368,21 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
           </div>
 
           <nav class="footer-social" aria-label="Social Media">
-            <a
-              href={social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="footer-link footer-link--external"
-              data-cursor="link"
-              aria-label="LinkedIn Profil"
-            >
-              LinkedIn
-            </a>
-            <a
-              href={social.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="footer-link footer-link--external"
-              data-cursor="link"
-              aria-label="Instagram Profil"
-            >
-              Instagram
-            </a>
-            <a
-              href={social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="footer-link footer-link--external"
-              data-cursor="link"
-              aria-label="GitHub Profil"
-            >
-              GitHub
-            </a>
+            {
+              socialLinks.map((link) => (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="footer-link footer-link--external"
+                  data-cursor="link"
+                  data-social={link.label}
+                  aria-label={`${link.label} Profil (öffnet externen Link)`}
+                >
+                  {link.label}
+                </a>
+              ))
+            }
             <!-- E-Mail: Bot-Schutz via JS — kein mailto im HTML-Quelltext -->
             <button
               class="footer-link footer-email"
@@ -437,194 +422,26 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
     <script>
       import { initMagneticButtons } from "@/scripts/magnetic"
       import { initTextReveal } from "@/scripts/textReveal"
+      import { initMobileMenu } from "@/scripts/mobileMenu"
+      import { initNavScramble } from "@/scripts/navScramble"
+      import { initEmailLinks, initSocialLinks } from "@/scripts/contactLinks"
 
       // Dark Mode über View Transitions hinweg erhalten:
       // Bevor Astro das neue Dokument einsetzt, .dark auf das eingehende übertragen.
       document.addEventListener("astro:before-swap", (e) => {
-        const event = e as { newDocument: Document }
         if (document.documentElement.classList.contains("dark")) {
-          event.newDocument.documentElement.classList.add("dark")
+          e.newDocument.documentElement.classList.add("dark")
         }
-      })
-
-      // Navigation-Resilienz: fehlerhafte Browser-Extensions (Passwort-Manager,
-      // Ad-Blocker etc.) können Klicks abfangen und die SPA-Navigation lahmlegen
-      // ("message channel closed" Fehler — kommt aus der Extension, nicht von uns).
-      // Da die Seite per ViewTransitions nie komplett neu lädt, bleibt ein einmal
-      // kaputter Extension-Zustand über mehrere Klicks hinweg bestehen.
-      // Fallback: Wenn sich die URL nach kurzer Zeit nicht ändert, erzwingen wir
-      // eine harte Navigation — die ist robuster gegen hängende Extension-Promises.
-      document.addEventListener("click", (e) => {
-        const link = (e.target as HTMLElement)?.closest("a[href]") as HTMLAnchorElement | null
-        if (!link || link.target === "_blank" || link.hasAttribute("download")) return
-
-        let url: URL
-        try {
-          url = new URL(link.href, window.location.href)
-        } catch {
-          return
-        }
-        if (url.origin !== window.location.origin) return
-        if (url.protocol === "mailto:" || url.protocol === "tel:") return
-
-        const targetHref = url.href
-        const startHref = window.location.href
-        if (targetHref === startHref) return
-
-        setTimeout(() => {
-          if (document.visibilityState === "hidden") return
-          if (window.location.href === startHref) {
-            window.location.assign(targetHref)
-          }
-        }, 1000)
       })
 
       document.addEventListener("astro:page-load", () => {
         initMagneticButtons()
         initTextReveal()
-        initHamburger()
+        initMobileMenu()
+        initNavScramble()
         initEmailLinks()
         initSocialLinks()
-        initScramble()
       })
-
-      function initHamburger() {
-        const toggle = document.getElementById(
-          "nav-toggle"
-        ) as HTMLButtonElement | null
-        const overlay = document.getElementById(
-          "nav-overlay"
-        ) as HTMLElement | null
-        if (!toggle || !overlay) return
-
-        function open() {
-          toggle!.classList.add("is-open")
-          overlay!.classList.add("is-open")
-          toggle!.setAttribute("aria-expanded", "true")
-          overlay!.setAttribute("aria-hidden", "false")
-          overlay!.removeAttribute("inert")
-          document.body.style.overflow = "hidden"
-        }
-
-        function close() {
-          toggle!.classList.remove("is-open")
-          overlay!.classList.remove("is-open")
-          toggle!.setAttribute("aria-expanded", "false")
-          overlay!.setAttribute("aria-hidden", "true")
-          overlay!.setAttribute("inert", "")
-          document.body.style.overflow = ""
-        }
-
-        toggle.addEventListener("click", () => {
-          toggle.classList.contains("is-open") ? close() : open()
-        })
-
-        overlay.querySelectorAll("a").forEach((link) => {
-          link.addEventListener("click", close)
-        })
-
-        document.addEventListener("keydown", (e) => {
-          if (e.key === "Escape") close()
-        })
-      }
-
-      // Text-Scramble: Nav-Links flimmern kurz durch Zufallszeichen beim Hover
-      // Buchstaben settlen von links nach rechts → technischer Charakter
-      function initScramble() {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-          return
-        if (!window.matchMedia("(hover: hover)").matches) return
-
-        const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
-        const FPS = 30
-        const DURATION_MS = 380
-
-        const links =
-          document.querySelectorAll<HTMLAnchorElement>(".corner-nav-link")
-
-        links.forEach((link) => {
-          if (link.dataset.scrambleInit) return
-          link.dataset.scrambleInit = "1"
-
-          const original = link.textContent ?? ""
-          let timer: ReturnType<typeof setInterval> | null = null
-          let frame = 0
-          const totalFrames = Math.round((DURATION_MS / 1000) * FPS)
-
-          link.addEventListener("mouseenter", () => {
-            if (timer) clearInterval(timer)
-            frame = 0
-
-            timer = setInterval(() => {
-              frame++
-              const progress = frame / totalFrames
-
-              link.textContent = original
-                .split("")
-                .map((char, i) => {
-                  if (char === " ") return char
-                  // Buchstaben settlen von links → rechts
-                  if (i / original.length < progress) return char
-                  return CHARS[Math.floor(Math.random() * CHARS.length)]
-                })
-                .join("")
-
-              if (frame >= totalFrames) {
-                clearInterval(timer!)
-                timer = null
-                link.textContent = original
-              }
-            }, 1000 / FPS)
-          })
-
-          link.addEventListener("mouseleave", () => {
-            if (timer) {
-              clearInterval(timer)
-              timer = null
-            }
-            link.textContent = original
-          })
-        })
-      }
-
-      function initSocialLinks() {
-        document
-          .querySelectorAll<HTMLAnchorElement>(".footer-social a[href]")
-          .forEach((el) => {
-            if (el.dataset.phSocialInit) return
-            el.dataset.phSocialInit = "1"
-            el.addEventListener("click", () => {
-              const platform = (
-                el.getAttribute("aria-label") ??
-                el.textContent ??
-                ""
-              )
-                .replace(/\s*Profil\s*/i, "")
-                .trim()
-              window.posthog?.capture("social_link_clicked", {
-                platform,
-                url: el.href,
-              })
-            })
-          })
-      }
-
-      // E-Mail Bot-Schutz: mailto wird erst bei Klick per JS zusammengesetzt
-      // → kein href="mailto:" im HTML-Quelltext, kein Spam-Bot-Treffer
-      function initEmailLinks() {
-        document
-          .querySelectorAll<HTMLElement>("[data-user][data-domain]")
-          .forEach((el) => {
-            if (el.dataset.emailInit) return
-            el.dataset.emailInit = "1"
-            el.style.cursor = "pointer"
-            el.addEventListener("click", () => {
-              const addr = `${el.dataset.user}@${el.dataset.domain}`
-              window.posthog?.capture("contact_email_clicked", { email: addr })
-              window.location.href = `mailto:${addr}`
-            })
-          })
-      }
     </script>
 
     <style>
