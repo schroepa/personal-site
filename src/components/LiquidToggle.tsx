@@ -207,7 +207,7 @@ export default function LiquidToggle({
       onClick={handleToggle}
       data-cursor="button"
       className={cn(
-        "inline-flex items-center justify-center rounded-full transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground",
+        "inline-flex items-center justify-center rounded-full transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground",
         className
       )}
     >
@@ -228,7 +228,7 @@ export default function LiquidToggle({
       aria-label={label}
       onClick={handleToggle}
       data-cursor="button"
-      className="inline-flex items-center justify-center rounded-full transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
+      className="inline-flex items-center justify-center rounded-full transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-background"
     >
       <LiquidToggleTrack
         leadRef={leadCirclePortalRef}

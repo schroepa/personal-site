@@ -1,7 +1,7 @@
 # ptrckschrdtr.de — Design Styleguide
 
 **Status:** Living document — beschreibt den **Live-Stand** der Seite
-**Letzte Aktualisierung:** 2026-12-10 (Abgleich mit `main` @ `d22fcf9` + Tracking-Hinweis)
+**Letzte Aktualisierung:** 2026-12-10 (Fokus-Tokens `--focus-*`, Basis `main` @ `c289cfd`)
 
 > **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
 > Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
@@ -381,7 +381,7 @@ Keine Schatten im Seiten-UI. shadcn-Komponenten (Dialog, Sheet, Slider) bringen 
 ## 10. Barrierefreiheit (Ist-Stand)
 
 - Skip-Link „Zum Inhalt springen".
-- Sichtbare Fokus-Ringe (`outline: 2px solid var(--foreground)`).
+- Sichtbare Fokus-Ringe: `outline: var(--focus-width) solid var(--foreground)` (2 px) mit Abstand zum Inhalt. `--focus-offset` 4 px für Links und Buttons, `--focus-offset-row` 8 px für ganze Listenzeilen (Startseite, Projekte, Blog), die links und rechts keinen Innenabstand haben. Ein Grundstil auf `:where(a, button, [tabindex]):focus-visible` deckt alle Elemente ohne eigenen Fokus-Stil ab.
 - Theme-Toggle als `role="switch"` mit Label.
 - Mobiles Menü mit `aria-expanded`, `inert` im geschlossenen Zustand, Escape schließt.
 - Kleine Text-Links und -Buttons mindestens 24 px hoch (`--hit-min`): Footer, Blog-Filter, Teilen/KI-Links, Kontaktzeilen.

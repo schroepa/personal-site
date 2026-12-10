@@ -199,6 +199,11 @@
   --nav-clearance: 7rem;                /* Abstand unter der fixen Corner-Nav */
   --hit-min: 1.5rem;                    /* Mindesthöhe kleiner Text-Links/Buttons (WCAG 2.5.8: 24 px) */
 
+  /* ── Fokus ───────────────────────────────────────────────────────── */
+  --focus-width: 2px;       /* Outline-Stärke */
+  --focus-offset: 4px;      /* Abstand Outline ↔ Inhalt bei Links und Buttons */
+  --focus-offset-row: 8px;  /* ganze Listenzeilen ohne Innenabstand links/rechts */
+
   /* ── Linien ──────────────────────────────────────────────────────── */
   --rule: color-mix(in oklch, var(--foreground) 12%, transparent);
   --rule-strong: color-mix(in oklch, var(--foreground) 25%, transparent);
@@ -209,6 +214,14 @@
   --dur-slow: 450ms;   /* Reveals, Overlays */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);     /* alles, was erscheint */
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* Zustandswechsel */
+}
+
+/* ─── Fokus-Grundstil ──────────────────────────────────────────────────────
+   Greift überall, wo eine Komponente keinen eigenen Fokus-Stil setzt
+   (:where hat Spezifität 0, Komponenten-Stile gewinnen).                   */
+:where(a, button, [tabindex]):focus-visible {
+  outline: var(--focus-width) solid var(--foreground);
+  outline-offset: var(--focus-offset);
 }
 
 /* ─── Mesh Color Tokens ──────────────────────────────────────────────────── */
