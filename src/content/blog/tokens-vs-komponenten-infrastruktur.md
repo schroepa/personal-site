@@ -3,7 +3,6 @@ title: "Tokens vs. Komponenten: Wo ein Design System aufhört, Design zu sein"
 description: "Design Tokens sind Infrastruktur, keine Design-Entscheidung — und solange Teams das ignorieren, bauen sie fragile Systeme."
 date: 2026-07-09
 tags: ["Design Systems"]
-coverImage: "/images/blog/blog-011.webp"
 draft: false
 ---
 

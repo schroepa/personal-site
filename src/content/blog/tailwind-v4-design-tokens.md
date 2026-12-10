@@ -3,7 +3,6 @@ title: "Warum Tailwind v4 die Art verändert, wie ich über Design Tokens denke"
 description: "Tailwind v4 hat die JavaScript-Config abgeschafft und Design Tokens direkt in CSS verlegt — eine Architekturentscheidung, die mehr verändert als nur Syntax."
 date: 2026-07-08
 tags: ["Tech", "Tooling"]
-coverImage: "/images/blog/blog-008.webp"
 draft: false
 ---
 

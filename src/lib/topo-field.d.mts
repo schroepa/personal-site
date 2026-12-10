@@ -1,0 +1,21 @@
+export type TopoVariant = "header" | "thumb" | "og"
+
+export interface TopoVariantConfig {
+  lines: number
+  lw: [number, number]
+  still: [number, number]
+  nominalH: number
+}
+
+export const TOPO_VERSION: number
+export const TOPO_VARIANTS: Record<TopoVariant, TopoVariantConfig>
+export const TOPO_VERT: string
+export const TOPO_FRAG: string
+export function topoSeed(slug: string): number
+export function topoDensity(tags?: string[]): number
+export function topoLines(variant: TopoVariant, tags?: string[]): number
+export function renderTopoAlpha(
+  w: number,
+  h: number,
+  opts: { seed: number; lines: number; lw: number; lwMajor: number; t?: number }
+): Uint8Array

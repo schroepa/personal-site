@@ -3,7 +3,6 @@ title: "Warum diese Seite keine Screenshots meiner Designs zeigt"
 description: "Kein Dribbble-Archiv, keine Mockup-Galerie. Warum ich lieber erkläre, wie Design entsteht, als Bilder zu zeigen, die sowieso nur die halbe Wahrheit erzählen."
 date: 2026-07-09
 tags: ["Design", "Development"]
-coverImage: "/images/blog/blog-010.webp"
 draft: false
 ---
 
