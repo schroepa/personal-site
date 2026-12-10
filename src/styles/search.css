@@ -1,0 +1,215 @@
+/* ── Suche (⌘K-Palette) ─────────────────────────────────────────────────────
+   Gleiche Sprache wie Consent-Banner und Textverzeichnis: eckig, 1 px --rule,
+   kein Schatten, Labels in Großbuchstaben, Listen mit Linie oben und unter
+   jedem Eintrag. Überschreibt die shadcn-Dialog-Defaults (unlayered CSS). */
+
+.search-overlay {
+  background: color-mix(in oklch, var(--background) 72%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: search-fade var(--dur-base) var(--ease-out);
+}
+
+.search-overlay[data-state="closed"] {
+  animation: search-fade-out var(--dur-fast) var(--ease-in-out) forwards;
+}
+
+.search-panel {
+  top: 14vh;
+  left: 50%;
+  translate: -50% 0;
+  transform: none;
+  width: min(40rem, calc(100% - 2 * var(--grid-pad)));
+  max-width: none;
+  max-height: min(36rem, 76vh);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: none;
+  animation: search-in var(--dur-base) var(--ease-out);
+}
+
+.search-panel[data-state="closed"] {
+  animation: search-fade-out var(--dur-fast) var(--ease-in-out) forwards;
+}
+
+/* Eingabe */
+.search-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-size: var(--fs-md);
+  letter-spacing: var(--tracking-tight);
+  color: var(--foreground);
+}
+
+.search-input::placeholder {
+  color: var(--muted-foreground);
+}
+
+.search-hint,
+.search-group-label,
+.search-foot {
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+/* Treffer */
+.search-results {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 0.75rem 1rem;
+}
+
+.search-group-label {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 1.25rem 0.75rem 0.75rem;
+}
+
+.search-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.search-list li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.search-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem;
+  color: var(--foreground);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.search-item[data-active] {
+  background: color-mix(in oklch, var(--foreground) 4%, transparent);
+}
+
+.search-item:focus-visible {
+  outline: var(--focus-width) solid var(--foreground);
+  outline-offset: calc(var(--focus-width) * -1);
+}
+
+.search-item-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.search-item-title {
+  font-size: var(--fs-base);
+  font-weight: 500;
+}
+
+.search-item-desc {
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  color: var(--muted-foreground);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-item-arrow {
+  color: var(--foreground);
+  opacity: 0;
+  translate: -4px 0;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    translate var(--dur-fast) var(--ease-out);
+}
+
+.search-item[data-active] .search-item-arrow {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.search-empty {
+  margin: 0;
+  padding: 1.5rem 0.75rem;
+  font-size: var(--fs-sm);
+  color: var(--muted-foreground);
+}
+
+/* Tastenhinweise */
+.search-foot {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0.875rem 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.search-foot b {
+  margin-right: 0.375rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+/* Touch-Geräte haben keine Pfeiltasten */
+@media (hover: none) {
+  .search-foot,
+  .search-hint {
+    display: none;
+  }
+}
+
+@keyframes search-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes search-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes search-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-overlay,
+  .search-panel,
+  .search-overlay[data-state="closed"],
+  .search-panel[data-state="closed"] {
+    animation: none;
+  }
+
+  .search-item,
+  .search-item-arrow {
+    transition: none;
+  }
+}

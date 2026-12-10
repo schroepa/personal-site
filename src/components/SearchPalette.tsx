@@ -1,15 +1,8 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
-import {
-  CornerDownLeft,
-  FileText,
-  FolderOpen,
-  Home,
-  Search,
-} from "lucide-react"
+import { Search } from "lucide-react"
 
 import { useHydrated } from "@/lib/theme"
-import { cn } from "@/lib/utils"
 import { Kbd } from "@/components/ui/kbd"
 import {
   Dialog,
@@ -34,7 +27,6 @@ interface SearchPaletteProps {
 
 interface SearchGroup {
   label: string
-  icon: React.ComponentType<{ className?: string }>
   items: SearchItem[]
 }
 
@@ -90,9 +82,9 @@ export default function SearchPalette({
       q ? items.filter((item) => matchesQuery(item, q)) : items
 
     return [
-      { label: "Seiten", icon: Home, items: filter(staticPages) },
-      { label: "Projekte", icon: FolderOpen, items: filter(projects) },
-      { label: "Blog", icon: FileText, items: filter(posts) },
+      { label: "Seiten", items: filter(staticPages) },
+      { label: "Projekte", items: filter(projects) },
+      { label: "Blog", items: filter(posts) },
     ].filter((group) => group.items.length > 0)
   }, [query, staticPages, projects, posts])
 
@@ -163,7 +155,8 @@ export default function SearchPalette({
       <Dialog open={open} onOpenChange={handleOpenChange}>
         <DialogContent
           showCloseButton={false}
-          className="max-w-md gap-0 p-0"
+          overlayClassName="search-overlay"
+          className="search-panel"
           onOpenAutoFocus={(e) => {
             e.preventDefault()
             inputRef.current?.focus()
@@ -174,19 +167,15 @@ export default function SearchPalette({
             Seiten, Projekte und Blogartikel durchsuchen
           </DialogDescription>
 
-          <div className="flex items-center gap-2 border-b border-border px-4 py-3">
-            <Search
-              className="size-4 shrink-0 text-muted-foreground"
-              aria-hidden="true"
-            />
+          <div className="search-head">
             <input
               ref={inputRef}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={handleInputKeyDown}
-              placeholder="Seiten, Projekte, Blog durchsuchen…"
-              className="w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
-              aria-label="Suche"
+              placeholder="Suchen"
+              className="search-input"
+              aria-label="Seiten, Projekte und Blog durchsuchen"
               role="combobox"
               aria-expanded="true"
               aria-controls="search-palette-results"
@@ -196,75 +185,84 @@ export default function SearchPalette({
                   : undefined
               }
             />
+            <span className="search-hint" aria-hidden="true">
+              Esc
+            </span>
           </div>
 
           <div
             id="search-palette-results"
             role="listbox"
-            className="max-h-80 overflow-y-auto p-2"
+            className="search-results"
           >
             {flatItems.length === 0 ? (
-              <p className="px-2 py-6 text-center text-sm text-muted-foreground">
+              <p className="search-empty">
                 Keine Treffer. Versuch einen kürzeren Begriff oder ein Thema wie
                 „Design System“ oder „Typografie“.
               </p>
             ) : (
               groups.map((group) => (
-                <div key={group.label} className="mb-2 last:mb-0">
-                  <p className="px-2 py-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                    {group.label}
+                <div key={group.label} className="search-group">
+                  <p className="search-group-label">
+                    <span>{group.label}</span>
+                    <span className="tabular-nums">{group.items.length}</span>
                   </p>
-                  {group.items.map((item) => {
-                    flatIndex += 1
-                    const index = flatIndex
-                    const isActive = index === clampedActiveIndex
-                    return (
-                      <a
-                        key={item.href}
-                        ref={(el) => {
-                          itemRefs.current[index] = el
-                        }}
-                        id={`search-result-${index}`}
-                        role="option"
-                        aria-selected={isActive}
-                        href={item.href}
-                        data-cursor="link"
-                        onMouseEnter={() => setActiveIndex(index)}
-                        onClick={() => setOpen(false)}
-                        className={cn(
-                          "flex flex-col gap-0.5 rounded-md px-2 py-2 text-sm no-underline transition-colors",
-                          isActive
-                            ? "bg-muted text-foreground"
-                            : "text-foreground/90"
-                        )}
-                      >
-                        <span className="flex items-center gap-2">
-                          <group.icon className="size-3.5 shrink-0 text-muted-foreground" />
-                          {item.title}
-                        </span>
-                        {item.description && (
-                          <span className="truncate pl-6 text-xs text-muted-foreground">
-                            {item.description}
-                          </span>
-                        )}
-                      </a>
-                    )
-                  })}
+                  <ul className="search-list">
+                    {group.items.map((item) => {
+                      flatIndex += 1
+                      const index = flatIndex
+                      const isActive = index === clampedActiveIndex
+                      return (
+                        <li key={item.href}>
+                          <a
+                            ref={(el) => {
+                              itemRefs.current[index] = el
+                            }}
+                            id={`search-result-${index}`}
+                            role="option"
+                            aria-selected={isActive}
+                            href={item.href}
+                            data-cursor="link"
+                            data-active={isActive || undefined}
+                            onMouseEnter={() => setActiveIndex(index)}
+                            onClick={() => setOpen(false)}
+                            className="search-item"
+                          >
+                            <span className="search-item-text">
+                              <span className="search-item-title">
+                                {item.title}
+                              </span>
+                              {item.description && (
+                                <span className="search-item-desc">
+                                  {item.description}
+                                </span>
+                              )}
+                            </span>
+                            <span
+                              className="search-item-arrow"
+                              aria-hidden="true"
+                            >
+                              →
+                            </span>
+                          </a>
+                        </li>
+                      )
+                    })}
+                  </ul>
                 </div>
               ))
             )}
           </div>
 
-          <div className="flex items-center gap-3 border-t border-border px-4 py-2 text-xs text-muted-foreground">
-            <span className="flex items-center gap-1">
-              <Kbd>
-                <CornerDownLeft className="size-3" />
-              </Kbd>
-              Auswählen
+          <div className="search-foot" aria-hidden="true">
+            <span>
+              <b>↑↓</b> Wählen
             </span>
-            <span className="flex items-center gap-1">
-              <Kbd>Esc</Kbd>
-              Schließen
+            <span>
+              <b>↵</b> Öffnen
+            </span>
+            <span>
+              <b>Esc</b> Schließen
             </span>
           </div>
         </DialogContent>

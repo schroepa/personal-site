@@ -1,7 +1,7 @@
 # ptrckschrdtr.de — Design Styleguide
 
 **Status:** Living document — beschreibt den **Live-Stand** der Seite
-**Letzte Aktualisierung:** 2026-12-10 (Typo-Skala und Radien auf ganze Pixel gerundet, Fokus-Tokens `--focus-*`, Basis `main` @ `cac4f3b`)
+**Letzte Aktualisierung:** 2026-12-10 (Suchpalette im Stil der Seite: eckig, Linien, kein Schatten; Basis `main` @ `34d19ef`)
 
 > **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
 > Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
@@ -153,7 +153,7 @@ Artikel dürfen `<em>` für einzelne Begriffe und Zitate nutzen (live in mehrere
 
 Die übrigen shadcn-Tokens (`--primary`, `--secondary`, `--accent`, `--chart-*`, `--sidebar-*`, `--radius`) sind vorhanden, werden aber kaum oder gar nicht verwendet.
 
-Radien (nur in shadcn-Bausteinen wie Suchpalette, Kbd, Dialog genutzt) sind ganze Pixel: `--radius-sm` 4 px · `--radius-md` 6 px · `--radius-lg` = `--radius` 8 px · `--radius-xl` 10 px · `--radius-2xl` 12 px · `--radius-3xl` 16 px · `--radius-4xl` 20 px.
+Radien (nur in shadcn-Bausteinen wie Kbd und im Tool genutzt; die Suchpalette ist eckig) sind ganze Pixel: `--radius-sm` 4 px · `--radius-md` 6 px · `--radius-lg` = `--radius` 8 px · `--radius-xl` 10 px · `--radius-2xl` 12 px · `--radius-3xl` 16 px · `--radius-4xl` 20 px.
 
 ### Trennlinien
 
@@ -299,6 +299,18 @@ Inline in `src/components/posthog.astro`. Erscheint nur nach Aufruf mit `?ps-not
 - Fläche `--background`, Rahmen 1 px `--rule`, eckig, kein Schatten, keine Animation.
 - Text `--fs-sm`, Gewicht 500, `--foreground`.
 
+### Suchpalette (⌘K)
+
+`src/components/SearchPalette.tsx`, Stil in `src/styles/search.css`. Gleiche Sprache wie Consent-Banner und Textverzeichnis.
+
+- Overlay: `--background` 72 % mit `backdrop-filter: blur(12px)`, keine Abdunklung.
+- Fläche: `top: 14vh`, Breite `min(40rem, 100% − 2 × --grid-pad)`, max. `min(36rem, 76vh)` hoch, `--background`, Rahmen 1 px `--rule`, `border-radius: 0`, kein Schatten.
+- Eingabe: ohne Icon, `--fs-md`, `--tracking-tight`, Platzhalter „Suchen“ in `--muted-foreground`; rechts „Esc“ als Label. Innenabstand 1.25rem × 1.5rem, Linie `--rule` darunter.
+- Gruppen „Seiten“, „Projekte“, „Blog“: Label-Zeile in Großbuchstaben (`--fs-xs`, `--tracking-wide`, `--muted-foreground`) mit Trefferzahl rechts. Liste mit Linie oben und unter jedem Eintrag (keine Gruppen-Icons).
+- Treffer: Titel `--fs-base`/500, Beschreibung `--fs-sm` muted, einzeilig gekürzt. Aktiver Treffer (Pfeiltasten oder Hover): Hintergrund 4 % Foreground und Pfeil „→“ rechts (blendet mit `--dur-fast` ein). Fokus-Ring innen (`outline-offset: -2px`), damit der Scrollbereich ihn nicht abschneidet.
+- Fußzeile: „↑↓ Wählen · ↵ Öffnen · Esc Schließen“ als Labels, Tasten in `--foreground`/500. Auf Touch-Geräten (`hover: none`) ausgeblendet, ebenso „Esc“ in der Eingabe.
+- Leermeldung links, `--fs-sm` muted, schlägt kürzere Begriffe und Themen vor.
+
 ### Weitere Komponenten
 
 | Komponente | Datei | Live |
@@ -346,7 +358,7 @@ Inline in `src/components/posthog.astro`. Erscheint nur nach Aufruf mit `?ps-not
 | `--ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | Standard für alles, was erscheint |
 | `--ease-in-out` | `cubic-bezier(0.65, 0, 0.35, 1)` | Hin-und-her-Bewegungen (Scroll-Hinweis) |
 
-Alle Transitions in Astro-Komponenten und CSS-Dateien nutzen diese Tokens; keine freien Dauern oder `ease`. React-Komponenten (shadcn, Toggle, Suche) bringen eigene Werte mit.
+Alle Transitions in Astro-Komponenten und CSS-Dateien nutzen diese Tokens; keine freien Dauern oder `ease`. Die Suche nutzt die Tokens ebenfalls (`src/styles/search.css`); übrige React-Komponenten (shadcn im Tool, Toggle) bringen eigene Werte mit.
 - `prefers-reduced-motion: reduce` wird überall respektiert (globaler Reset in `animations.css`, Snap aus, Cursor aus, Reveals, Scramble und Distort prüfen die Einstellung).
 
 ### Live-Werte
@@ -361,6 +373,7 @@ Alle Transitions in Astro-Komponenten und CSS-Dateien nutzen diese Tokens; keine
 | Scroll-Hinweis | 2.5 s, 3 Durchläufe, dann Ruhe | `--ease-in-out`, 5 px auf und ab |
 | Nav-Scramble | 380 ms | 30 fps |
 | Consent-Banner | `--dur-base` | `--ease-out`, `translateY(12px)` + Fade; aus bei Reduced Motion |
+| Suchpalette | Öffnen `--dur-base`, Schließen `--dur-fast` | Öffnen `--ease-out`, `translateY(8px)` + Fade, Overlay Fade; Schließen `--ease-in-out` Fade; aus bei Reduced Motion |
 | Seitenwechsel | Standard | Astro `ViewTransitions`, kein eigenes `transition:name` |
 
 Ausnahmen mit festen Werten: Hero-Fade, Scroll-Hinweis, Nav-Scramble (JS) und Overlay-Staffelung.
@@ -378,7 +391,7 @@ Ausnahmen mit festen Werten: Hero-Fade, Scroll-Hinweis, Nav-Scramble (JS) und Ov
 
 Grundsatz: **eckig**. Radius `0` für Buttons, Code, Bilder und Thumbnails. Runde Formen nur für schwebende UI: `999px` (Nav-Pillen, Toggle), `50%` (Cursor), `1–2px` (Fokus-Ringe, Indikator).
 
-Keine Schatten im Seiten-UI. shadcn-Komponenten (Dialog, Sheet, Slider) bringen eigene Schatten mit; sie werden nur in der Suche und im Tool verwendet.
+Keine Schatten im Seiten-UI. shadcn-Komponenten (Sheet, Slider) bringen eigene Schatten mit; sie werden nur im Tool verwendet. Die Suche nutzt den shadcn-Dialog nur als Technik und überschreibt Radius und Schatten.
 
 ---
 
