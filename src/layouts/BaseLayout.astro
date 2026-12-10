@@ -110,21 +110,23 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
     <!-- Google Consent Mode v2: Defaults ZUERST, vor allem anderen -->
     <script is:inline>
       window.dataLayer = window.dataLayer || []
-      function gtag() { dataLayer.push(arguments) }
+      function gtag() {
+        dataLayer.push(arguments)
+      }
 
-      gtag('consent', 'default', {
-        ad_storage:             'denied',
-        ad_user_data:           'denied',
-        ad_personalization:     'denied',
-        analytics_storage:      'denied',
-        functionality_storage:  'denied',
-        personalization_storage:'denied',
-        security_storage:       'granted',
-        wait_for_update:        500
+      gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+        functionality_storage: "denied",
+        personalization_storage: "denied",
+        security_storage: "granted",
+        wait_for_update: 500,
       })
 
-      gtag('set', 'ads_data_redaction', true)
-      gtag('set', 'url_passthrough', false)
+      gtag("set", "ads_data_redaction", true)
+      gtag("set", "url_passthrough", false)
     </script>
     <!-- Cookiebot ZUERST — blockiert alle anderen Scripts bis Consent -->
     <script
@@ -133,8 +135,7 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
       data-cbid="302ab2a4-6e4a-43b3-82b6-f1d58c3f19f8"
       data-blockingmode="auto"
       type="text/javascript"
-      is:inline
-    ></script>
+      is:inline></script>
     <!-- Dark-Mode: FOUC-Prevention, synchron vor dem ersten Paint -->
     <ThemeScript />
 
@@ -171,8 +172,20 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
     <!-- End Google Tag Manager -->
 
     <meta charset="UTF-8" />
-    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/fonts/geist-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/geist-mono-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
 
@@ -182,8 +195,16 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0a0907" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="theme-color"
+      content="#ffffff"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0a0907"
+      media="(prefers-color-scheme: dark)"
+    />
 
     <!-- Primary -->
     <title>{metaTitle}</title>
@@ -286,7 +307,7 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
     <!-- ── Theme Toggle: unten links, fixiert ──────────────────────────── -->
     <LiquidToggle
       client:load
-      className="fixed bottom-8 left-10 z-[60] hidden -m-2 rounded-full p-2 sm:flex"
+      className="fixed bottom-8 left-10 z-[60] -m-2 hidden rounded-full p-2 sm:flex"
       portalTargetId="theme-toggle-mobile-slot"
     />
 
@@ -331,7 +352,8 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
       <div class="nav-overlay-footer">
         <a href="/impressum" class="nav-overlay-small">Impressum</a>
         <a href="/datenschutz" class="nav-overlay-small">Datenschutz</a>
-        <span id="theme-toggle-mobile-slot" class="inline-flex items-center"></span>
+        <span id="theme-toggle-mobile-slot" class="inline-flex items-center"
+        ></span>
       </div>
     </div>
 
@@ -384,9 +406,13 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
             © {new Date().getFullYear()} Patrick Schrödter
           </span>
           <nav class="footer-legal" aria-label="Rechtliches">
-            <a href="/impressum" class="footer-link" data-cursor="link">Impressum</a>
+            <a href="/impressum" class="footer-link" data-cursor="link"
+              >Impressum</a
+            >
             <span class="footer-sep" aria-hidden="true">·</span>
-            <a href="/datenschutz" class="footer-link" data-cursor="link">Datenschutz</a>
+            <a href="/datenschutz" class="footer-link" data-cursor="link"
+              >Datenschutz</a
+            >
             <span class="footer-sep" aria-hidden="true">·</span>
             <button
               type="button"
@@ -795,7 +821,6 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
           gap: 1.25rem;
         }
       }
-
     </style>
 
     <!-- Cookiebot floating renew widget — disabled; renew via footer / Kontakt.

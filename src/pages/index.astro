@@ -12,7 +12,6 @@ const featuredProjects = (await getProjects())
 // Blog: neueste zuerst, max 3, keine Drafts
 const latestPosts = (await getPublishedPosts()).slice(0, 3)
 
-
 const homeSections = [
   { id: "section-intro", label: "Intro" },
   { id: "section-ueber", label: "Über" },

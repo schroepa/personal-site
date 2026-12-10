@@ -32,7 +32,7 @@ jobs:
         run: npm run typecheck
 
       - name: Format
-        run: npx prettier --check "src/**/*.{ts,tsx}"
+        run: npx prettier --check "src/**/*.{ts,tsx,astro}"
 
       - name: Build
         run: npm run build

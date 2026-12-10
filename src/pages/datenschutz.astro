@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro'
+import BaseLayout from "@/layouts/BaseLayout.astro"
 ---
 
 <BaseLayout
@@ -7,155 +7,173 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
   description="Informationen zur Verarbeitung personenbezogener Daten gemäß DSGVO."
 >
   <div class="page-grid pt-24 pb-24">
-      <h1 class="t-h1 mb-4 prose-col">Datenschutzerklärung</h1>
-      <p class="t-small text-muted-foreground mb-12 prose-col">Stand: Dezember 2026</p>
+    <h1 class="t-h1 prose-col mb-4">Datenschutzerklärung</h1>
+    <p class="t-small prose-col mb-12 text-muted-foreground">
+      Stand: Dezember 2026
+    </p>
 
-      <div class="prose prose-col">
+    <div class="prose prose-col">
+      <h2>1. Verantwortlicher</h2>
+      <p>
+        Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:
+      </p>
+      <p>
+        Patrick Schrödter<br />
+        [PLACEHOLDER: Straße und Hausnummer]<br />
+        [PLACEHOLDER: PLZ] [PLACEHOLDER: Ort]<br />
+        E-Mail: <a href="mailto:kontakt@ptrckschrdtr.de"
+          >kontakt@ptrckschrdtr.de</a
+        >
+      </p>
 
-        <h2>1. Verantwortlicher</h2>
-        <p>
-          Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:
-        </p>
-        <p>
-          Patrick Schrödter<br />
-          [PLACEHOLDER: Straße und Hausnummer]<br />
-          [PLACEHOLDER: PLZ] [PLACEHOLDER: Ort]<br />
-          E-Mail: <a href="mailto:kontakt@ptrckschrdtr.de">kontakt@ptrckschrdtr.de</a>
-        </p>
+      <h2>2. Hosting</h2>
+      <p>
+        Diese Website wird bei <strong>Vercel Inc.</strong>, 440 N Barranca Ave
+        #4133, Covina, CA 91723, USA gehostet. Vercel ist der technische
+        Betreiber der Server, auf denen diese Website läuft.
+      </p>
+      <p>
+        Beim Abruf dieser Website werden durch Vercel serverseitig automatisch
+        folgende Daten in sogenannten Server-Logfiles gespeichert:
+      </p>
+      <ul>
+        <li>IP-Adresse des anfragenden Geräts (anonymisiert)</li>
+        <li>Datum und Uhrzeit des Zugriffs</li>
+        <li>Name und URL der abgerufenen Datei</li>
+        <li>Übertragene Datenmenge</li>
+        <li>Browser-Typ und -Version</li>
+        <li>Betriebssystem</li>
+        <li>Referrer-URL (zuvor besuchte Seite)</li>
+      </ul>
+      <p>
+        Die Verarbeitung dieser Daten ist technisch notwendig, um die Website
+        ausliefern zu können, und erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f
+        DSGVO (berechtigtes Interesse). Ein berechtigtes Interesse besteht am
+        stabilen und sicheren Betrieb der Website.
+      </p>
+      <p>
+        Vercel hat sich dem EU-US Data Privacy Framework angeschlossen. Weitere
+        Informationen zum Datenschutz bei Vercel finden Sie unter:
+        <a
+          href="https://vercel.com/legal/privacy-policy"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          vercel.com/legal/privacy-policy
+        </a>
+      </p>
 
-        <h2>2. Hosting</h2>
-        <p>
-          Diese Website wird bei <strong>Vercel Inc.</strong>, 440 N Barranca Ave #4133,
-          Covina, CA 91723, USA gehostet. Vercel ist der technische Betreiber
-          der Server, auf denen diese Website läuft.
-        </p>
-        <p>
-          Beim Abruf dieser Website werden durch Vercel serverseitig automatisch
-          folgende Daten in sogenannten Server-Logfiles gespeichert:
-        </p>
-        <ul>
-          <li>IP-Adresse des anfragenden Geräts (anonymisiert)</li>
-          <li>Datum und Uhrzeit des Zugriffs</li>
-          <li>Name und URL der abgerufenen Datei</li>
-          <li>Übertragene Datenmenge</li>
-          <li>Browser-Typ und -Version</li>
-          <li>Betriebssystem</li>
-          <li>Referrer-URL (zuvor besuchte Seite)</li>
-        </ul>
-        <p>
-          Die Verarbeitung dieser Daten ist technisch notwendig, um die Website
-          ausliefern zu können, und erfolgt auf Grundlage von Art. 6 Abs. 1
-          lit. f DSGVO (berechtigtes Interesse). Ein berechtigtes Interesse
-          besteht am stabilen und sicheren Betrieb der Website.
-        </p>
-        <p>
-          Vercel hat sich dem EU-US Data Privacy Framework angeschlossen.
-          Weitere Informationen zum Datenschutz bei Vercel finden Sie unter:
-          <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">
-            vercel.com/legal/privacy-policy
-          </a>
-        </p>
+      <h2>3. Einwilligungsverwaltung (Cookiebot)</h2>
+      <p>
+        Für die Verwaltung Ihrer Einwilligungen nutze ich den Dienst
+        <strong>Cookiebot</strong> der Usercentrics A/S, Havnegade 39, 1058 Kopenhagen,
+        Dänemark. Cookiebot speichert Ihre Auswahl in einem Cookie (<code
+          >CookieConsent</code
+        >, Laufzeit 12 Monate) und protokolliert die Einwilligung mit
+        anonymisierter IP-Adresse, Zeitpunkt und Browserangaben. Analyse-Dienste
+        werden erst geladen, nachdem Sie ihnen zugestimmt haben.
+      </p>
+      <p>
+        Rechtsgrundlage ist Art. 6 Abs. 1 lit. c DSGVO (Nachweispflicht für
+        Einwilligungen) in Verbindung mit § 25 Abs. 2 Nr. 2 TDDDG. Sie können
+        Ihre Auswahl jederzeit über den Link „Cookie-Einstellungen“ im Seitenfuß
+        ändern oder widerrufen.
+      </p>
 
-        <h2>3. Einwilligungsverwaltung (Cookiebot)</h2>
-        <p>
-          Für die Verwaltung Ihrer Einwilligungen nutze ich den Dienst
-          <strong>Cookiebot</strong> der Usercentrics A/S, Havnegade 39,
-          1058 Kopenhagen, Dänemark. Cookiebot speichert Ihre Auswahl in einem
-          Cookie (<code>CookieConsent</code>, Laufzeit 12 Monate) und
-          protokolliert die Einwilligung mit anonymisierter IP-Adresse,
-          Zeitpunkt und Browserangaben. Analyse-Dienste werden erst geladen,
-          nachdem Sie ihnen zugestimmt haben.
-        </p>
-        <p>
-          Rechtsgrundlage ist Art. 6 Abs. 1 lit. c DSGVO (Nachweispflicht für
-          Einwilligungen) in Verbindung mit § 25 Abs. 2 Nr. 2 TDDDG. Sie können
-          Ihre Auswahl jederzeit über den Link „Cookie-Einstellungen“ im
-          Seitenfuß ändern oder widerrufen.
-        </p>
+      <h2>4. Webanalyse</h2>
+      <p>
+        Nur wenn Sie in der Kategorie „Statistik“ einwilligen, setze ich die
+        folgenden Dienste ein, um zu verstehen, wie die Website genutzt wird (z.
+        B. welche Seiten und Projekte aufgerufen werden). Rechtsgrundlage ist
+        Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG.
+        Sie können die Einwilligung jederzeit mit Wirkung für die Zukunft über
+        „Cookie-Einstellungen“ widerrufen.
+      </p>
 
-        <h2>4. Webanalyse</h2>
-        <p>
-          Nur wenn Sie in der Kategorie „Statistik“ einwilligen, setze ich die
-          folgenden Dienste ein, um zu verstehen, wie die Website genutzt wird
-          (z. B. welche Seiten und Projekte aufgerufen werden). Rechtsgrundlage
-          ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1
-          TDDDG. Sie können die Einwilligung jederzeit mit Wirkung für die
-          Zukunft über „Cookie-Einstellungen“ widerrufen.
-        </p>
+      <h3>Google Analytics 4 und Google Tag Manager</h3>
+      <p>
+        Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street,
+        Dublin 4, Irland. Google Analytics verarbeitet Nutzungsdaten wie
+        aufgerufene Seiten, Verweildauer, Geräte- und Browserinformationen sowie
+        Ihre IP-Adresse, die in der EU vor der Speicherung gekürzt wird. Dazu
+        werden Cookies (<code>_ga</code>, <code>_ga_*</code>, Laufzeit bis zu 2
+        Jahre) gesetzt. Der Google Tag Manager lädt diese Dienste und
+        verarbeitet selbst keine Nutzungsprofile. Eine Übermittlung in die USA
+        ist möglich; Google ist unter dem EU-US Data Privacy Framework
+        zertifiziert. Weitere Informationen:
+        <a
+          href="https://policies.google.com/privacy"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          policies.google.com/privacy
+        </a>
+      </p>
 
-        <h3>Google Analytics 4 und Google Tag Manager</h3>
-        <p>
-          Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street,
-          Dublin 4, Irland. Google Analytics verarbeitet Nutzungsdaten wie
-          aufgerufene Seiten, Verweildauer, Geräte- und Browserinformationen
-          sowie Ihre IP-Adresse, die in der EU vor der Speicherung gekürzt
-          wird. Dazu werden Cookies (<code>_ga</code>, <code>_ga_*</code>,
-          Laufzeit bis zu 2 Jahre) gesetzt. Der Google Tag Manager lädt diese
-          Dienste und verarbeitet selbst keine Nutzungsprofile. Eine
-          Übermittlung in die USA ist möglich; Google ist unter dem
-          EU-US Data Privacy Framework zertifiziert. Weitere Informationen:
-          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
-            policies.google.com/privacy
-          </a>
-        </p>
+      <h3>PostHog</h3>
+      <p>
+        Anbieter ist die PostHog Inc., USA. Ich nutze die EU-Cloud von PostHog;
+        die Daten werden auf Servern in der EU (Frankfurt am Main) gespeichert.
+        PostHog erfasst Seitenaufrufe und einzelne Interaktionen (z. B. Klicks
+        auf Projekte, Artikel, den Lebenslauf oder Social-Links) zusammen mit
+        einer pseudonymen Kennung, Geräte- und Browserangaben. Die Kennung wird
+        im Local Storage bzw. in einem Cookie Ihres Browsers gespeichert.
+        Weitere Informationen:
+        <a
+          href="https://posthog.com/privacy"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          posthog.com/privacy
+        </a>
+      </p>
 
-        <h3>PostHog</h3>
-        <p>
-          Anbieter ist die PostHog Inc., USA. Ich nutze die EU-Cloud von
-          PostHog; die Daten werden auf Servern in der EU (Frankfurt am Main)
-          gespeichert. PostHog erfasst Seitenaufrufe und einzelne Interaktionen
-          (z. B. Klicks auf Projekte, Artikel, den Lebenslauf oder Social-Links)
-          zusammen mit einer pseudonymen Kennung, Geräte- und Browserangaben.
-          Die Kennung wird im Local Storage bzw. in einem Cookie Ihres Browsers
-          gespeichert. Weitere Informationen:
-          <a href="https://posthog.com/privacy" target="_blank" rel="noopener noreferrer">
-            posthog.com/privacy
-          </a>
-        </p>
+      <h2>5. Schriften</h2>
+      <p>
+        Alle Schriften werden lokal von diesem Server ausgeliefert. Es findet
+        keine Verbindung zu Google Fonts oder anderen Schriftanbietern statt.
+      </p>
 
-        <h2>5. Schriften</h2>
-        <p>
-          Alle Schriften werden lokal von diesem Server ausgeliefert. Es findet
-          keine Verbindung zu Google Fonts oder anderen Schriftanbietern statt.
-        </p>
+      <h2>6. Ihre Rechte</h2>
+      <p>
+        Sie haben gegenüber mir folgende Rechte hinsichtlich der Sie
+        betreffenden personenbezogenen Daten:
+      </p>
+      <ul>
+        <li>Recht auf Auskunft (Art. 15 DSGVO)</li>
+        <li>Recht auf Berichtigung (Art. 16 DSGVO)</li>
+        <li>Recht auf Löschung (Art. 17 DSGVO)</li>
+        <li>Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+        <li>Recht auf Datenübertragbarkeit (Art. 20 DSGVO)</li>
+        <li>Recht auf Widerspruch gegen die Verarbeitung (Art. 21 DSGVO)</li>
+      </ul>
+      <p>
+        Zur Ausübung Ihrer Rechte wenden Sie sich bitte an die oben genannte
+        E-Mail-Adresse.
+      </p>
 
-        <h2>6. Ihre Rechte</h2>
-        <p>
-          Sie haben gegenüber mir folgende Rechte hinsichtlich der Sie
-          betreffenden personenbezogenen Daten:
-        </p>
-        <ul>
-          <li>Recht auf Auskunft (Art. 15 DSGVO)</li>
-          <li>Recht auf Berichtigung (Art. 16 DSGVO)</li>
-          <li>Recht auf Löschung (Art. 17 DSGVO)</li>
-          <li>Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
-          <li>Recht auf Datenübertragbarkeit (Art. 20 DSGVO)</li>
-          <li>Recht auf Widerspruch gegen die Verarbeitung (Art. 21 DSGVO)</li>
-        </ul>
-        <p>
-          Zur Ausübung Ihrer Rechte wenden Sie sich bitte an die oben
-          genannte E-Mail-Adresse.
-        </p>
+      <h2>7. Beschwerderecht</h2>
+      <p>
+        Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde über
+        die Verarbeitung Ihrer personenbezogenen Daten durch mich zu beschweren.
+        Die zuständige Aufsichtsbehörde richtet sich nach Ihrem Wohnort. Eine
+        Liste der Aufsichtsbehörden finden Sie unter:
+        <a
+          href="https://www.bfdi.bund.de/DE/Service/Anschriften/Laender/Laender-node.html"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          bfdi.bund.de
+        </a>
+      </p>
 
-        <h2>7. Beschwerderecht</h2>
-        <p>
-          Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde
-          über die Verarbeitung Ihrer personenbezogenen Daten durch mich zu
-          beschweren. Die zuständige Aufsichtsbehörde richtet sich nach Ihrem
-          Wohnort. Eine Liste der Aufsichtsbehörden finden Sie unter:
-          <a href="https://www.bfdi.bund.de/DE/Service/Anschriften/Laender/Laender-node.html" target="_blank" rel="noopener noreferrer">
-            bfdi.bund.de
-          </a>
-        </p>
-
-        <h2>8. Aktualität und Änderung dieser Datenschutzerklärung</h2>
-        <p>
-          Diese Datenschutzerklärung ist aktuell gültig und hat den Stand
-          Dezember 2026. Durch die Weiterentwicklung dieser Website
-          oder aufgrund geänderter gesetzlicher Vorgaben kann es notwendig
-          werden, diese Datenschutzerklärung zu ändern.
-        </p>
-
-      </div>
+      <h2>8. Aktualität und Änderung dieser Datenschutzerklärung</h2>
+      <p>
+        Diese Datenschutzerklärung ist aktuell gültig und hat den Stand Dezember
+        2026. Durch die Weiterentwicklung dieser Website oder aufgrund
+        geänderter gesetzlicher Vorgaben kann es notwendig werden, diese
+        Datenschutzerklärung zu ändern.
+      </p>
+    </div>
   </div>
 </BaseLayout>

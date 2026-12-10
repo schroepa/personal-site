@@ -1,29 +1,32 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import { entrySlug, getPublishedPosts } from '@/lib/content';
-import { formatMonthYear } from '@/lib/format';
-import { readingTime } from '@/lib/reading-time';
-import { blogCoverThumb } from '@/lib/cover-image';
+import BaseLayout from "@/layouts/BaseLayout.astro"
+import { entrySlug, getPublishedPosts } from "@/lib/content"
+import { formatMonthYear } from "@/lib/format"
+import { readingTime } from "@/lib/reading-time"
+import { blogCoverThumb } from "@/lib/cover-image"
 
-const sorted = await getPublishedPosts();
+const sorted = await getPublishedPosts()
 
 // Tag-Häufigkeit für den Filter zählen, absteigend sortiert — häufigste
 // Themen zuerst, damit die Filterzeile mit dem Wichtigsten beginnt.
-const tagCounts = new Map<string, number>();
+const tagCounts = new Map<string, number>()
 for (const post of sorted) {
   for (const tag of post.data.tags ?? []) {
-    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1)
   }
 }
-const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
+const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
 ---
 
-<BaseLayout title="Blog — Patrick Schrödter" description="Gedanken zu Design, Frontend und Tooling.">
+<BaseLayout
+  title="Blog — Patrick Schrödter"
+  description="Gedanken zu Design, Frontend und Tooling."
+>
   <!-- Hero: Header linksbündig am unteren Viewport-Rand -->
   <div class="page-grid page-hero">
     <header class="blog-header">
       <h1 class="t-h1 mb-4" data-reveal="lines">Blog</h1>
-      <p class="t-lead text-muted-foreground prose-col">
+      <p class="t-lead prose-col text-muted-foreground">
         Gedanken zu Design, Frontend-Entwicklung und den Tools dazwischen.
       </p>
     </header>
@@ -31,75 +34,84 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
 
   <!-- Liste scrollt darunter weiter -->
   <div class="page-grid pb-24">
-    {tags.length > 0 && (
-      <div class="tag-filter" role="group" aria-label="Nach Thema filtern">
-        <button type="button" class="tag-filter-item is-active" data-tag-filter="" aria-pressed="true">
-          Alle <span class="tag-filter-count">{sorted.length}</span>
-        </button>
-        {tags.map(([tag, count]) => (
-          <button type="button" class="tag-filter-item" data-tag-filter={tag} aria-pressed="false">
-            {tag} <span class="tag-filter-count">{count}</span>
+    {
+      tags.length > 0 && (
+        <div class="tag-filter" role="group" aria-label="Nach Thema filtern">
+          <button
+            type="button"
+            class="tag-filter-item is-active"
+            data-tag-filter=""
+            aria-pressed="true"
+          >
+            Alle <span class="tag-filter-count">{sorted.length}</span>
           </button>
-        ))}
-      </div>
-    )}
+          {tags.map(([tag, count]) => (
+            <button
+              type="button"
+              class="tag-filter-item"
+              data-tag-filter={tag}
+              aria-pressed="false"
+            >
+              {tag} <span class="tag-filter-count">{count}</span>
+            </button>
+          ))}
+        </div>
+      )
+    }
 
     <p class="tag-filter-empty" hidden>Keine Artikel mit diesem Tag.</p>
 
     <ol class="post-list" aria-label="Alle Artikel">
-      {sorted.map((post) => {
-        const slug = entrySlug(post)
-        const mins = readingTime(post.body ?? '')
+      {
+        sorted.map((post) => {
+          const slug = entrySlug(post)
+          const mins = readingTime(post.body ?? "")
 
-        return (
-          <li class="post-item" data-tags={(post.data.tags ?? []).join('|')}>
-            <a
-              href={`/blog/${slug}`}
-              class="post-link"
-              data-cursor="link"
-            >
-              <!-- Thumbnail: immer sichtbar, kompakt -->
-              <div class="post-thumb" aria-hidden="true">
-                {post.data.coverImage ? (
-                  <img
-                    src={blogCoverThumb(post.data.coverImage)}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    class="post-thumb-img"
-                  />
-                ) : (
-                  <div class="post-thumb-fallback"></div>
-                )}
-              </div>
-
-              <!-- Textblock: Meta, Titel, Beschreibung, Tags -->
-              <div class="post-body">
-                <div class="post-meta">
-                  <time datetime={post.data.date.toISOString()}>
-                    {formatMonthYear(post.data.date)}
-                  </time>
-                  <span aria-hidden="true">·</span>
-                  <span>{mins} min</span>
+          return (
+            <li class="post-item" data-tags={(post.data.tags ?? []).join("|")}>
+              <a href={`/blog/${slug}`} class="post-link" data-cursor="link">
+                {/* Thumbnail: immer sichtbar, kompakt */}
+                <div class="post-thumb" aria-hidden="true">
+                  {post.data.coverImage ? (
+                    <img
+                      src={blogCoverThumb(post.data.coverImage)}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      class="post-thumb-img"
+                    />
+                  ) : (
+                    <div class="post-thumb-fallback" />
+                  )}
                 </div>
 
-                <h2 class="post-title">{post.data.title}</h2>
-                <p class="post-desc">{post.data.description}</p>
-
-                {post.data.tags && post.data.tags.length > 0 && (
-                  <div class="post-tags">
-                    {post.data.tags.map((tag) => (
-                      <span class="post-tag">{tag}</span>
-                    ))}
+                {/* Textblock: Meta, Titel, Beschreibung, Tags */}
+                <div class="post-body">
+                  <div class="post-meta">
+                    <time datetime={post.data.date.toISOString()}>
+                      {formatMonthYear(post.data.date)}
+                    </time>
+                    <span aria-hidden="true">·</span>
+                    <span>{mins} min</span>
                   </div>
-                )}
-              </div>
-            </a>
-          </li>
-        )
-      })}
-    </ol>
 
+                  <h2 class="post-title">{post.data.title}</h2>
+                  <p class="post-desc">{post.data.description}</p>
+
+                  {post.data.tags && post.data.tags.length > 0 && (
+                    <div class="post-tags">
+                      {post.data.tags.map((tag) => (
+                        <span class="post-tag">{tag}</span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </a>
+            </li>
+          )
+        })
+      }
+    </ol>
   </div>
 </BaseLayout>
 
@@ -127,7 +139,8 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
     column-gap: 1.5rem;
     padding-bottom: 1.5rem;
     margin-bottom: 1.5rem;
-    border-bottom: 1px solid color-mix(in oklch, var(--foreground) 12%, transparent);
+    border-bottom: 1px solid
+      color-mix(in oklch, var(--foreground) 12%, transparent);
   }
 
   .tag-filter-item {
@@ -188,7 +201,8 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
     list-style: none;
     padding: 0;
     margin: 0;
-    border-top: 1px solid color-mix(in oklch, var(--foreground) 12%, transparent);
+    border-top: 1px solid
+      color-mix(in oklch, var(--foreground) 12%, transparent);
   }
 
   .post-item {
@@ -202,7 +216,8 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
     gap: 1.5rem;
     align-items: start;
     padding: 1.25rem 0;
-    border-bottom: 1px solid color-mix(in oklch, var(--foreground) 12%, transparent);
+    border-bottom: 1px solid
+      color-mix(in oklch, var(--foreground) 12%, transparent);
     text-decoration: none;
     color: var(--foreground);
     transition: opacity 250ms ease;
@@ -243,10 +258,16 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
     width: 100%;
     height: 100%;
     background:
-      radial-gradient(ellipse 80% 80% at 20% 30%,
-        color-mix(in oklch, var(--mesh-warm) 50%, transparent) 0%, transparent 70%),
-      radial-gradient(ellipse 60% 60% at 80% 70%,
-        color-mix(in oklch, var(--mesh-cool) 40%, transparent) 0%, transparent 65%),
+      radial-gradient(
+        ellipse 80% 80% at 20% 30%,
+        color-mix(in oklch, var(--mesh-warm) 50%, transparent) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 60% 60% at 80% 70%,
+        color-mix(in oklch, var(--mesh-cool) 40%, transparent) 0%,
+        transparent 65%
+      ),
       var(--muted);
   }
 
@@ -314,63 +335,69 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
 
   @media (prefers-reduced-motion: reduce) {
     .post-link,
-    .post-thumb-img { transition: none; }
-    .post-link:hover .post-thumb-img { transform: none; }
+    .post-thumb-img {
+      transition: none;
+    }
+    .post-link:hover .post-thumb-img {
+      transform: none;
+    }
   }
 </style>
 
 <script>
   function initTagFilter() {
-    const filterGroup = document.querySelector<HTMLElement>('.tag-filter')
-    const items = document.querySelectorAll<HTMLLIElement>('.post-item')
-    const emptyMsg = document.querySelector<HTMLElement>('.tag-filter-empty')
+    const filterGroup = document.querySelector<HTMLElement>(".tag-filter")
+    const items = document.querySelectorAll<HTMLLIElement>(".post-item")
+    const emptyMsg = document.querySelector<HTMLElement>(".tag-filter-empty")
     if (!filterGroup || items.length === 0) return
     if (filterGroup.dataset.filterInit) return
-    filterGroup.dataset.filterInit = '1'
+    filterGroup.dataset.filterInit = "1"
 
-    const buttons = filterGroup.querySelectorAll<HTMLButtonElement>('[data-tag-filter]')
+    const buttons =
+      filterGroup.querySelectorAll<HTMLButtonElement>("[data-tag-filter]")
 
     function applyFilter(tag: string) {
       let visibleCount = 0
       items.forEach((item) => {
-        const itemTags = (item.dataset.tags ?? '').split('|')
-        const match = tag === '' || itemTags.includes(tag)
+        const itemTags = (item.dataset.tags ?? "").split("|")
+        const match = tag === "" || itemTags.includes(tag)
         item.hidden = !match
         if (match) visibleCount++
       })
       if (emptyMsg) emptyMsg.hidden = visibleCount > 0
 
       buttons.forEach((btn) => {
-        const isActive = (btn.dataset.tagFilter ?? '') === tag
-        btn.classList.toggle('is-active', isActive)
-        btn.setAttribute('aria-pressed', String(isActive))
+        const isActive = (btn.dataset.tagFilter ?? "") === tag
+        btn.classList.toggle("is-active", isActive)
+        btn.setAttribute("aria-pressed", String(isActive))
       })
     }
 
     buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const tag = btn.dataset.tagFilter ?? ''
+      btn.addEventListener("click", () => {
+        const tag = btn.dataset.tagFilter ?? ""
         const url = new URL(window.location.href)
         if (tag) {
-          url.searchParams.set('tag', tag)
+          url.searchParams.set("tag", tag)
         } else {
-          url.searchParams.delete('tag')
+          url.searchParams.delete("tag")
         }
-        window.history.pushState({}, '', url)
+        window.history.pushState({}, "", url)
         applyFilter(tag)
       })
     })
 
-    window.addEventListener('popstate', () => {
-      const tag = new URL(window.location.href).searchParams.get('tag') ?? ''
+    window.addEventListener("popstate", () => {
+      const tag = new URL(window.location.href).searchParams.get("tag") ?? ""
       applyFilter(tag)
     })
 
     // Deep-Link: Filter aus der URL übernehmen, falls z.B. ein gefilterter
     // Blog-Link geteilt wurde (?tag=Design%20Systems)
-    const initialTag = new URL(window.location.href).searchParams.get('tag') ?? ''
+    const initialTag =
+      new URL(window.location.href).searchParams.get("tag") ?? ""
     if (initialTag) applyFilter(initialTag)
   }
 
-  document.addEventListener('astro:page-load', initTagFilter)
+  document.addEventListener("astro:page-load", initTagFilter)
 </script>
