@@ -40,7 +40,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
-    "@eslint/js": "^9.39.4",
+    "@eslint/js": "^10.0.1",
     "@remotion/cli": "^4.0.486",
     "@remotion/renderer": "^4.0.486",
     "@sparticuz/chromium": "^149.0.0",
