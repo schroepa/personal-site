@@ -1,6 +1,7 @@
 ---
 // PostHog analytics snippet with View Transitions support
-// Cookiebot-gated: loads only after statistics consent
+// Lädt erst nach Einwilligung über den eigenen Consent-Banner (siehe
+// src/components/consent/). Widerruf schaltet die Erfassung ab.
 
 // Der Project-Token ist öffentlich (landet ohnehin im Client-Bundle).
 // Umgebungsvariablen in Vercel überschreiben diese Defaults.
@@ -81,21 +82,24 @@ const POSTHOG_HOST =
     })
   }
 
+  function optIn() {
+    if (window.__posthog_initialized) {
+      window.posthog?.opt_in_capturing()
+    } else {
+      initPostHog()
+    }
+  }
+
   // Bereits zugestimmt (z. B. Folgebesuch): sofort laden
-  if (window.Cookiebot?.consent?.statistics) {
+  if (window.siteConsent?.get() === "granted") {
     initPostHog()
   }
 
-  // Erstzustimmung im Banner
-  window.addEventListener("CookiebotOnAccept", function () {
-    if (Cookiebot.consent.statistics) {
-      initPostHog()
-    }
-  })
-
-  // Consent widerrufen: PostHog opt-out
-  window.addEventListener("CookiebotOnDecline", function () {
-    if (!Cookiebot.consent.statistics) {
+  // Entscheidung im Banner bzw. über „Cookie-Einstellungen“
+  window.addEventListener("site:consent", function (event) {
+    if (event.detail === "granted") {
+      optIn()
+    } else {
       window.posthog?.opt_out_capturing()
     }
   })

@@ -4,6 +4,8 @@ import { entrySlug, getProjects, getPublishedPosts } from "@/lib/content"
 import CustomCursor from "@/components/astro/CustomCursor.astro"
 import ThemeScript from "@/components/astro/ThemeScript.astro"
 import PostHog from "@/components/posthog.astro"
+import ConsentScript from "@/components/consent/ConsentScript.astro"
+import ConsentBanner from "@/components/consent/ConsentBanner.astro"
 import SearchPalette from "@/components/SearchPalette"
 import LiquidToggle from "@/components/LiquidToggle"
 import "@/styles/global.css"
@@ -107,71 +109,13 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
 <!doctype html>
 <html lang="de" class="overflow-x-hidden scroll-smooth">
   <head>
-    <!-- Google Consent Mode v2: Defaults ZUERST, vor allem anderen -->
-    <script is:inline>
-      window.dataLayer = window.dataLayer || []
-      function gtag() {
-        dataLayer.push(arguments)
-      }
-
-      gtag("consent", "default", {
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied",
-        analytics_storage: "denied",
-        functionality_storage: "denied",
-        personalization_storage: "denied",
-        security_storage: "granted",
-        wait_for_update: 500,
-      })
-
-      gtag("set", "ads_data_redaction", true)
-      gtag("set", "url_passthrough", false)
-    </script>
-    <!-- Cookiebot ZUERST — blockiert alle anderen Scripts bis Consent -->
-    <script
-      id="Cookiebot"
-      src="https://consent.cookiebot.com/uc.js"
-      data-cbid="302ab2a4-6e4a-43b3-82b6-f1d58c3f19f8"
-      data-blockingmode="auto"
-      type="text/javascript"
-      is:inline></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Einwilligung: synchron, vor PostHog -->
+    <ConsentScript />
     <!-- Dark-Mode: FOUC-Prevention, synchron vor dem ersten Paint -->
     <ThemeScript />
 
-    <!-- Google tag (gtag.js) — erst nach Statistik-Einwilligung (Cookiebot
-         wandelt type="text/plain" + data-cookieconsent nach Zustimmung um) -->
-    <script
-      is:inline
-      async
-      type="text/plain"
-      data-cookieconsent="statistics"
-      src="https://www.googletagmanager.com/gtag/js?id=G-3SFN6YV6W9"></script>
-    <script is:inline type="text/plain" data-cookieconsent="statistics">
-      window.dataLayer = window.dataLayer || []
-      function gtag() {
-        dataLayer.push(arguments)
-      }
-      gtag("js", new Date())
-      gtag("config", "G-3SFN6YV6W9")
-    </script>
-
-    <!-- Google Tag Manager — erst nach Statistik-Einwilligung -->
-    <script is:inline type="text/plain" data-cookieconsent="statistics">
-      ;(function (w, d, s, l, i) {
-        w[l] = w[l] || []
-        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" })
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != "dataLayer" ? "&l=" + l : ""
-        j.async = true
-        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl
-        f.parentNode.insertBefore(j, f)
-      })(window, document, "script", "dataLayer", "GTM-T4HLWZWZ")
-    </script>
-    <!-- End Google Tag Manager -->
-
-    <meta charset="UTF-8" />
     <link
       rel="preload"
       href="/fonts/geist-latin.woff2"
@@ -186,7 +130,6 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
       type="font/woff2"
       crossorigin
     />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
 
     <!-- Favicon -->
@@ -304,7 +247,7 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
       />
       <!-- Theme-Toggle in der Corner-Nav: liegt nie über Inhalt -->
       <LiquidToggle
-        client:load
+        client:idle
         className="-my-1 hidden rounded-full sm:flex"
         portalTargetId="theme-toggle-mobile-slot"
       />
@@ -416,7 +359,7 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
             <button
               type="button"
               class="footer-link"
-              onclick="Cookiebot.renew()"
+              onclick="siteConsent.open()"
               data-cursor="link"
             >
               Cookie-Einstellungen
@@ -821,17 +764,6 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
       }
     </style>
 
-    <!-- Cookiebot floating renew widget — disabled; renew via footer / Kontakt.
-         Muss is:global sein: Cookiebot injiziert #CookiebotWidget per Script
-         von außen, das Element bekommt also nie Astros scoped data-astro-cid-
-         Attribut — eine scoped <style>-Regel würde hier nie greifen. -->
-    <style is:global>
-      #CookiebotWidget,
-      #CookiebotWidget + #CookiebotWidgetUnderlay {
-        display: none !important;
-        visibility: hidden !important;
-        pointer-events: none !important;
-      }
-    </style>
+    <ConsentBanner />
   </body>
 </html>

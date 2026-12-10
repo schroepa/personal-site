@@ -17,9 +17,14 @@ import { Button } from "@/components/ui/button"
             <div class="about-portrait-wrap">
               <img
                 src="/images/portrait.webp"
+                srcset="/images/portrait-480.webp 480w, /images/portrait-640.webp 640w, /images/portrait-800.webp 800w, /images/portrait.webp 1200w"
+                sizes="(min-width: 768px) 50vw, 100vw"
+                width="1200"
+                height="1600"
                 alt="Patrick Schrödter"
                 class="about-portrait-img"
                 loading="eager"
+                fetchpriority="high"
                 decoding="async"
               />
             </div>

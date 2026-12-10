@@ -1,7 +1,7 @@
 # ptrckschrdtr.de — Design Styleguide
 
 **Status:** Living document — beschreibt den **Live-Stand** der Seite
-**Letzte Aktualisierung:** 2026-12-10 (Abgleich mit `main` @ `78d514b` + Design-Audit-Umsetzung)
+**Letzte Aktualisierung:** 2026-12-10 (Abgleich mit `main` @ `9c5a437` + Design-Audit-Umsetzung)
 
 > **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
 > Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
@@ -271,6 +271,17 @@ Eigener Cursor, System-Cursor ausgeblendet (`cursor: none`):
 
 - **Global:** Name + „Design Engineer — Berlin" links, Social-Links und E-Mail rechts; darunter © und Impressum · Datenschutz · Cookie-Einstellungen in Großbuchstaben (`--fs-xs`, `--tracking-wide`, `--muted-foreground`). Linke Kante `--grid-pad`.
 - **Startseite:** Der globale Footer liegt außerhalb des Snap-Containers. Die Rechtszeile in der Kontakt-Section (`.kontakt-footer-link`) ist identisch gestylt wie die globale (`--fs-xs`, UPPERCASE, `--tracking-wide`, `--muted-foreground`).
+- „Cookie-Einstellungen“ öffnet in beiden Varianten den Consent-Banner erneut (`siteConsent.open()`).
+
+### Consent-Banner
+
+`src/components/consent/ConsentBanner.astro`, API in `ConsentScript.astro` (`window.siteConsent`). Erscheint nur, solange keine Entscheidung gespeichert ist.
+
+- Fix unten rechts, Abstand `--grid-pad`, max. 26rem breit; mobil volle Breite zwischen den Rändern. `z-index: 70`.
+- Fläche `--background`, Rahmen 1 px `--rule`, `border-radius: 0`, Innenabstand 1.25rem, kein Schatten.
+- Titel `--fs-sm`, Gewicht 500. Text `--fs-sm`, `--muted-foreground`, Link „Details“ unterstrichen (40 % → 100 % beim Hover).
+- Zwei gleich gewichtete Buttons „Ablehnen“ und „Zulassen“ nebeneinander (Stil wie Projekt sekundär: Rahmen `--rule-strong`, eckig, Hover 60 % + Hintergrund 4 %), min. 2.75rem hoch, `--fs-sm`, Gewicht 500.
+- Erneut geöffnet bekommt „Ablehnen“ den Fokus; Escape schließt, sobald eine Entscheidung existiert.
 
 ### Weitere Komponenten
 
@@ -280,6 +291,7 @@ Eigener Cursor, System-Cursor ausgeblendet (`cursor: none`):
 | `Lightbox` | `src/components/astro/Lightbox.astro` | Artikel |
 | `ArticleFooter` | `src/components/astro/ArticleFooter.astro` | Artikel (Teilen, Prev/Next) |
 | `HalftoneImage` | `src/components/HalftoneImage.tsx` | Blog-Cover |
+| `ConsentBanner` | `src/components/consent/ConsentBanner.astro` | Global, bis zur Entscheidung |
 | `LiquidToggle` | `src/components/LiquidToggle.tsx` | Theme-Toggle |
 | `SearchPalette` | `src/components/SearchPalette.tsx` | ⌘K-Suche |
 | `SectionIndicator` | `src/components/astro/SectionIndicator.astro` | Startseite |
@@ -290,7 +302,7 @@ Eigener Cursor, System-Cursor ausgeblendet (`cursor: none`):
 ## 7. Bilder & Medien
 
 - Bilder sind die Farbquelle der Seite.
-- **Blog-Cover:** Statisches Bild als LCP, darüber Halbton-Rendering (`HalftoneImage`) mit Scroll-Effekt.
+- **Blog-Cover:** Statisches Bild als LCP, darüber Halbton-Rendering (`HalftoneImage`) mit Scroll-Effekt. Der Shader startet erst bei der ersten Interaktion (Scroll, Zeiger, Taste) oder nach 4 s und blendet dann in 700 ms ein.
 - **Cover-Höhe:** `55vh`, min. 300 px, max. 600 px (mobil `40vh`, min. 200 px), `object-fit: cover`.
 - **Ohne Cover:** ruhige Fläche in `--muted`, keine Animation.
 - **Inline-Bilder:** volle Containerbreite, natürliche Proportionen.
@@ -330,6 +342,7 @@ Alle Transitions in Astro-Komponenten und CSS-Dateien nutzen diese Tokens; keine
 | Hover-Vorschau | 300 ms | Hauskurve |
 | Scroll-Hinweis | 2.5 s, 3 Durchläufe, dann Ruhe | `--ease-in-out`, 5 px auf und ab |
 | Nav-Scramble | 380 ms | 30 fps |
+| Consent-Banner | `--dur-base` | `--ease-out`, `translateY(12px)` + Fade; aus bei Reduced Motion |
 | Seitenwechsel | Standard | Astro `ViewTransitions`, kein eigenes `transition:name` |
 
 Ausnahmen mit festen Werten: Hero-Fade, Scroll-Hinweis, Nav-Scramble (JS) und Overlay-Staffelung.

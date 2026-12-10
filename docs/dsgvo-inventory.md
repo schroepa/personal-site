@@ -29,48 +29,27 @@
 
 ---
 
-## 2. Consent — Cookiebot (Usercentrics / Cybot A/S)
+## 2. Consent — eigener Banner (kein Drittanbieter)
 
 | | |
 |---|---|
-| **Zweck** | Einwilligungsverwaltung, Script-Blocking |
-| **Cookie-ID** | `302ab2a4-6e4a-43b3-82b6-f1d58c3f19f8` |
-| **Quelle** | `src/layouts/BaseLayout.astro` — `consent.cookiebot.com/uc.js`, `data-blockingmode="auto"` |
-| **Footer** | Button „Cookie-Einstellungen“ → `Cookiebot.renew()` |
-| **Rechtsgrundlage (typisch)** | Art. 6 Abs. 1 lit. c (Consent-Pflicht) / lit. f |
+| **Zweck** | Einwilligung für PostHog einholen und speichern |
+| **Quelle** | `src/components/consent/ConsentScript.astro` (API `window.siteConsent`), `ConsentBanner.astro` |
+| **Speicherung** | localStorage `consent.analytics.v1` = `granted` / `denied` |
+| **Footer** | Button „Cookie-Einstellungen“ → `siteConsent.open()` |
+| **Rechtsgrundlage (typisch)** | § 25 Abs. 2 Nr. 2 TDDDG, Art. 6 Abs. 1 lit. c |
 
-**Deine Aufgabe:** Cookiebot-Dashboard: Scan durchführen, Kategorien (notwendig / Statistik / Marketing) den Diensten zuordnen.
-
----
-
-## 3. Google Analytics 4
-
-| | |
-|---|---|
-| **ID** | `G-3SFN6YV6W9` |
-| **Quelle** | `BaseLayout.astro` — direktes `gtag.js` |
-| **Consent** | Google Consent Mode v2 Defaults = `denied`; Update über Cookiebot prüfen |
-| **Rechtsgrundlage (typisch)** | Art. 6 Abs. 1 lit. a (Einwilligung) |
+Google Analytics, Google Tag Manager und Cookiebot sind seit Dezember 2026 entfernt.
 
 ---
 
-## 4. Google Tag Manager
-
-| | |
-|---|---|
-| **Container** | `GTM-T4HLWZWZ` |
-| **Quelle** | `BaseLayout.astro` (Script + noscript-iframe) |
-| **Hinweis** | GA4 läuft **zusätzlich** direkt — Doppelung vermeiden oder in Datenschutz erklären |
-
----
-
-## 5. PostHog (Product Analytics)
+## 3. PostHog (Product Analytics)
 
 | | |
 |---|---|
 | **Quelle** | `src/components/posthog.astro` |
 | **Env-Variablen** | `PUBLIC_POSTHOG_PROJECT_TOKEN`, `PUBLIC_POSTHOG_HOST` |
-| **Consent** | Lädt nur bei `Cookiebot.consent.statistics` |
+| **Consent** | Lädt nur bei `siteConsent.get() === "granted"`, Widerruf → `opt_out_capturing()` |
 | **Events (Auszug)** | `project_clicked`, `blog_post_clicked`, `cv_downloaded`, `theme_toggled`, `contact_email_clicked`, `article_shared`, `ai_link_clicked` |
 | **Rechtsgrundlage (typisch)** | Art. 6 Abs. 1 lit. a |
 
@@ -78,7 +57,7 @@
 
 ---
 
-## 6. Schriften (self-hosted)
+## 4. Schriften (self-hosted)
 
 | | |
 |---|---|
@@ -89,17 +68,17 @@
 
 ---
 
-## 7. Lokale Speicherung (localStorage)
+## 5. Lokale Speicherung (localStorage)
 
 | | |
 |---|---|
-| **Schlüssel** | `theme` (`dark` / `light`) |
+| **Schlüssel** | `theme` (`dark` / `light`), `consent.analytics.v1` (siehe 2.) |
 | **Quelle** | `BaseLayout.astro` — Dark-Mode-Toggle |
 | **Rechtsgrundlage (typisch)** | Art. 6 Abs. 1 lit. f — UX-Präferenz, kein Tracking |
 
 ---
 
-## 8. Externe Links (kein automatisches Tracking)
+## 6. Externe Links (kein automatisches Tracking)
 
 | Dienst | Wo |
 |--------|-----|
@@ -109,7 +88,7 @@
 
 ---
 
-## 9. LLM / KI-Crawler
+## 7. LLM / KI-Crawler
 
 | Endpunkt | Inhalt |
 |----------|--------|
@@ -120,12 +99,10 @@ Keine personenbezogenen Daten Dritter — nur öffentliche Inhalte.
 
 ---
 
-## 10. Checkliste vor Go-Live
+## 8. Checkliste vor Go-Live
 
 - [ ] Impressum: alle PLACEHOLDER ersetzt (`src/pages/impressum.astro`)
 - [ ] Datenschutz: Abschnitte 3–4 **nicht** mehr „kein Tracking / keine Cookies“ (`src/pages/datenschutz.astro`)
-- [ ] Cookiebot-Scan = Live-Site
-- [ ] GA **oder** GTM konsolidieren
 - [ ] PostHog AVV + Retention
 - [ ] Vercel DPA
 - [ ] Stand-Datum in Datenschutz
@@ -138,6 +115,5 @@ Keine personenbezogenen Daten Dritter — nur öffentliche Inhalte.
 1. **Diese Inventar-Datei** beim Schreiben der Erklärung nutzen (Fakten, keine Formulierungs-Garantie).
 2. **Entwurf pro Abschnitt** — du gibst Adresse/Stand an, ich formuliere einen Markdown-Entwurf für `datenschutz.astro`.
 3. **Diff-Review:** du schickst deinen Text, ich prüfe gegen das Repo ob etwas fehlt oder widersprüchlich ist.
-4. **Cookiebot-Kategorie-Mapping** als Tabelle aus dem Code.
 
 **Nicht:** Rechtsberatung, Haftung für Vollständigkeit gegenüber Behörden.
