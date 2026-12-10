@@ -19,8 +19,57 @@ const POSTHOG_HOST =
     apiHost: POSTHOG_HOST,
   }}
 >
+  // Opt-out pro Gerät für eigene Besuche: ?ps-notrack schaltet PostHog in
+  // diesem Browser dauerhaft ab, ?ps-track wieder an.
+  var NOTRACK_KEY = "ps_notrack"
+  function notrackNotice(text) {
+    var el = document.createElement("div")
+    el.setAttribute("role", "status")
+    el.textContent = text
+    el.style.cssText =
+      "position:fixed;left:50%;bottom:var(--grid-pad,24px);transform:translateX(-50%);z-index:80;padding:0.75rem 1.25rem;border:1px solid var(--rule,#ddd);background:var(--background,#fff);color:var(--foreground,#111);font-family:inherit;font-size:var(--fs-sm,14px);font-weight:500;line-height:1.4"
+    document.addEventListener("DOMContentLoaded", function () {
+      document.body.appendChild(el)
+    })
+    if (document.body) document.body.appendChild(el)
+    setTimeout(function () {
+      el.remove()
+    }, 4000)
+  }
+  try {
+    var params = new URLSearchParams(window.location.search)
+    var toggled = params.has("ps-notrack") || params.has("ps-track")
+    if (params.has("ps-notrack")) {
+      localStorage.setItem(NOTRACK_KEY, "1")
+      window.posthog?.opt_out_capturing()
+      notrackNotice("Tracking für diesen Browser ausgeschaltet")
+    } else if (params.has("ps-track")) {
+      localStorage.removeItem(NOTRACK_KEY)
+      notrackNotice("Tracking für diesen Browser wieder eingeschaltet")
+    }
+    if (toggled) {
+      params.delete("ps-notrack")
+      params.delete("ps-track")
+      var qs = params.toString()
+      history.replaceState(
+        history.state,
+        "",
+        window.location.pathname + (qs ? "?" + qs : "") + window.location.hash
+      )
+    }
+  } catch {
+    // localStorage gesperrt: dann gilt nur der Consent
+  }
+  function isNotrack() {
+    try {
+      return localStorage.getItem(NOTRACK_KEY) === "1"
+    } catch {
+      return false
+    }
+  }
+
   function initPostHog() {
-    if (window.__posthog_initialized || !apiKey) return
+    if (window.__posthog_initialized || !apiKey || isNotrack()) return
     window.__posthog_initialized = true
 
     !(function (t, e) {
@@ -83,6 +132,7 @@ const POSTHOG_HOST =
   }
 
   function optIn() {
+    if (isNotrack()) return
     if (window.__posthog_initialized) {
       window.posthog?.opt_in_capturing()
     } else {
