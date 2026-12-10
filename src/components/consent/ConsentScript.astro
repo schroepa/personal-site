@@ -1,0 +1,32 @@
+---
+// Einwilligungs-API (ersetzt Cookiebot). Läuft synchron im <head>, bevor
+// PostHog geprüft wird. Gespeichert wird nur die Entscheidung selbst, im
+// Local Storage (technisch notwendig, § 25 Abs. 2 Nr. 2 TDDDG).
+// Werte: "granted" | "denied" | null (noch nicht entschieden).
+---
+
+<script is:inline>
+  ;(function () {
+    var KEY = "consent.analytics.v1"
+    window.siteConsent = {
+      get: function () {
+        try {
+          return localStorage.getItem(KEY)
+        } catch (e) {
+          return null
+        }
+      },
+      set: function (value) {
+        try {
+          localStorage.setItem(KEY, value)
+        } catch (e) {
+          /* privater Modus: Entscheidung gilt nur für diese Seite */
+        }
+        window.dispatchEvent(new CustomEvent("site:consent", { detail: value }))
+      },
+      open: function () {
+        window.dispatchEvent(new Event("site:consent-open"))
+      },
+    }
+  })()
+</script>

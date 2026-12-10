@@ -63,51 +63,31 @@ import BaseLayout from "@/layouts/BaseLayout.astro"
         </a>
       </p>
 
-      <h2>3. Einwilligungsverwaltung (Cookiebot)</h2>
+      <h2>3. Einwilligungsverwaltung</h2>
       <p>
-        Für die Verwaltung Ihrer Einwilligungen nutze ich den Dienst
-        <strong>Cookiebot</strong> der Usercentrics A/S, Havnegade 39, 1058 Kopenhagen,
-        Dänemark. Cookiebot speichert Ihre Auswahl in einem Cookie (<code
-          >CookieConsent</code
-        >, Laufzeit 12 Monate) und protokolliert die Einwilligung mit
-        anonymisierter IP-Adresse, Zeitpunkt und Browserangaben. Analyse-Dienste
-        werden erst geladen, nachdem Sie ihnen zugestimmt haben.
+        Beim ersten Besuch frage ich in einem kleinen Hinweis, ob Sie der
+        Webanalyse zustimmen. Ihre Entscheidung („Zulassen“ oder „Ablehnen“)
+        wird ausschließlich im Local Storage Ihres Browsers gespeichert (<code
+          >consent.analytics.v1</code
+        >, bis Sie sie ändern oder den Browserspeicher löschen). Dafür wird kein
+        externer Dienst eingesetzt, und es werden keine Daten an mich oder
+        Dritte übertragen.
       </p>
       <p>
-        Rechtsgrundlage ist Art. 6 Abs. 1 lit. c DSGVO (Nachweispflicht für
-        Einwilligungen) in Verbindung mit § 25 Abs. 2 Nr. 2 TDDDG. Sie können
+        Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG (technisch notwendige
+        Speicherung) in Verbindung mit Art. 6 Abs. 1 lit. c DSGVO. Sie können
         Ihre Auswahl jederzeit über den Link „Cookie-Einstellungen“ im Seitenfuß
         ändern oder widerrufen.
       </p>
 
-      <h2>4. Webanalyse</h2>
+      <h2 id="webanalyse">4. Webanalyse</h2>
       <p>
-        Nur wenn Sie in der Kategorie „Statistik“ einwilligen, setze ich die
-        folgenden Dienste ein, um zu verstehen, wie die Website genutzt wird (z.
+        Nur wenn Sie im Einwilligungshinweis „Zulassen“ wählen, setze ich den
+        folgenden Dienst ein, um zu verstehen, wie die Website genutzt wird (z.
         B. welche Seiten und Projekte aufgerufen werden). Rechtsgrundlage ist
         Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG.
         Sie können die Einwilligung jederzeit mit Wirkung für die Zukunft über
         „Cookie-Einstellungen“ widerrufen.
-      </p>
-
-      <h3>Google Analytics 4 und Google Tag Manager</h3>
-      <p>
-        Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street,
-        Dublin 4, Irland. Google Analytics verarbeitet Nutzungsdaten wie
-        aufgerufene Seiten, Verweildauer, Geräte- und Browserinformationen sowie
-        Ihre IP-Adresse, die in der EU vor der Speicherung gekürzt wird. Dazu
-        werden Cookies (<code>_ga</code>, <code>_ga_*</code>, Laufzeit bis zu 2
-        Jahre) gesetzt. Der Google Tag Manager lädt diese Dienste und
-        verarbeitet selbst keine Nutzungsprofile. Eine Übermittlung in die USA
-        ist möglich; Google ist unter dem EU-US Data Privacy Framework
-        zertifiziert. Weitere Informationen:
-        <a
-          href="https://policies.google.com/privacy"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          policies.google.com/privacy
-        </a>
       </p>
 
       <h3>PostHog</h3>

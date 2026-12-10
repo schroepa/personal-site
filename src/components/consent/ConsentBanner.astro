@@ -1,0 +1,174 @@
+---
+// Schlanker Einwilligungs-Banner für PostHog. Wird serverseitig gerendert und
+// per Inline-Script sofort eingeblendet, wenn noch keine Entscheidung vorliegt
+// (kein nachträglicher Layout-Sprung, kein Fremd-Script).
+---
+
+<section
+  id="consent-banner"
+  class="consent-banner"
+  aria-labelledby="consent-title"
+  hidden
+  transition:persist
+>
+  <p id="consent-title" class="consent-title">Darf ich mitzählen?</p>
+  <p class="consent-text">
+    PostHog misst, welche Seiten gelesen werden, und speichert dafür eine
+    pseudonyme Kennung im Browser. Änderbar jederzeit über
+    „Cookie-Einstellungen“ im Seitenfuß.
+    <a href="/datenschutz#webanalyse" class="consent-link" data-cursor="link"
+      >Details</a
+    >
+  </p>
+  <div class="consent-actions">
+    <button
+      type="button"
+      class="consent-btn"
+      data-consent-choice="denied"
+      data-cursor="button"
+    >
+      Ablehnen
+    </button>
+    <button
+      type="button"
+      class="consent-btn"
+      data-consent-choice="granted"
+      data-cursor="button"
+    >
+      Zulassen
+    </button>
+  </div>
+</section>
+
+<script is:inline>
+  ;(function () {
+    var banner = document.getElementById("consent-banner")
+    if (!banner || banner.dataset.ready) return
+    banner.dataset.ready = "1"
+
+    function show(focus) {
+      banner.hidden = false
+      if (focus) {
+        var first = banner.querySelector("button")
+        if (first) first.focus()
+      }
+    }
+
+    if (!window.siteConsent.get()) show(false)
+
+    banner.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-consent-choice]")
+      if (!button) return
+      window.siteConsent.set(button.getAttribute("data-consent-choice"))
+      banner.hidden = true
+    })
+
+    banner.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && window.siteConsent.get()) {
+        banner.hidden = true
+      }
+    })
+
+    window.addEventListener("site:consent-open", function () {
+      show(true)
+    })
+  })()
+</script>
+
+<style>
+  .consent-banner {
+    position: fixed;
+    right: var(--grid-pad, 1.25rem);
+    bottom: var(--grid-pad, 1.25rem);
+    left: var(--grid-pad, 1.25rem);
+    z-index: 70;
+    display: grid;
+    gap: 0.75rem;
+    max-width: 26rem;
+    margin-left: auto;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--background);
+    color: var(--foreground);
+    animation: consent-in 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .consent-banner[hidden] {
+    display: none;
+  }
+
+  .consent-title {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: var(--leading-normal);
+  }
+
+  .consent-text {
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    color: var(--muted-foreground);
+  }
+
+  .consent-link {
+    color: var(--foreground);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklch, currentColor 40%, transparent);
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 200ms ease;
+  }
+
+  .consent-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .consent-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  /* Beide Optionen gleich gewichtet (keine vorausgewählte Zustimmung) */
+  .consent-btn {
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 1px solid color-mix(in oklch, var(--foreground) 25%, transparent);
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--foreground);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      border-color 200ms ease,
+      background-color 200ms ease;
+  }
+
+  .consent-btn:hover {
+    border-color: color-mix(in oklch, var(--foreground) 60%, transparent);
+    background: color-mix(in oklch, var(--foreground) 4%, transparent);
+  }
+
+  .consent-btn:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+  }
+
+  @keyframes consent-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .consent-banner {
+      animation: none;
+    }
+  }
+</style>
