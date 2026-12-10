@@ -22,6 +22,8 @@ export interface SearchItem {
   title: string
   href: string
   description?: string
+  /** Schlagworte, die mitdurchsucht, aber nicht angezeigt werden */
+  tags?: string[]
 }
 
 interface SearchPaletteProps {
@@ -37,7 +39,8 @@ interface SearchGroup {
 }
 
 function matchesQuery(item: SearchItem, query: string): boolean {
-  const haystack = `${item.title} ${item.description ?? ""}`.toLowerCase()
+  const haystack =
+    `${item.title} ${item.description ?? ""} ${(item.tags ?? []).join(" ")}`.toLowerCase()
   return haystack.includes(query)
 }
 
@@ -61,8 +64,16 @@ export default function SearchPalette({
         setOpen((prev) => !prev)
       }
     }
+    // Andere Seitenteile (z. B. die 404-Seite) öffnen die Suche per Event
+    function onOpenRequest() {
+      setOpen(true)
+    }
     window.addEventListener("keydown", onKeyDown)
-    return () => window.removeEventListener("keydown", onKeyDown)
+    window.addEventListener("open-search", onOpenRequest)
+    return () => {
+      window.removeEventListener("keydown", onKeyDown)
+      window.removeEventListener("open-search", onOpenRequest)
+    }
   }, [])
 
   function handleOpenChange(next: boolean) {
@@ -194,7 +205,8 @@ export default function SearchPalette({
           >
             {flatItems.length === 0 ? (
               <p className="px-2 py-6 text-center text-sm text-muted-foreground">
-                Keine Treffer.
+                Keine Treffer. Versuch einen kürzeren Begriff oder ein Thema wie
+                „Design System“ oder „Typografie“.
               </p>
             ) : (
               groups.map((group) => (

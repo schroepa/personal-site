@@ -16,11 +16,11 @@ export const GET: APIRoute = async () => {
   const separator = `\n${"─".repeat(72)}\n`
 
   const lines: string[] = [
-    `# Patrick Schrödter — UI Designer & Developer`,
+    `# Patrick Schrödter — Design Engineer`,
     `# Vollständige Inhalte (llms-full.txt)`,
     `# ${SITE}`,
     ``,
-    `> Patrick Schrödter ist UI Designer und Frontend Developer.`,
+    `> Patrick Schrödter ist Design Engineer: er gestaltet Interfaces und Design Systems und setzt sie im Frontend selbst um.`,
     `> Interface Design, Frontend-Entwicklung und Design Systems.`,
     ``,
     separator,

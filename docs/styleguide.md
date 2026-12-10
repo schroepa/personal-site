@@ -1,7 +1,7 @@
 # ptrckschrdtr.de — Design Styleguide
 
 **Status:** Living document — beschreibt den **Live-Stand** der Seite
-**Letzte Aktualisierung:** 2026-12-10 (Abgleich mit `main` @ `9c5a437` + Design-Audit-Umsetzung)
+**Letzte Aktualisierung:** 2026-12-10 (Abgleich mit `main` @ `d5d2858` + UX-Audit-Umsetzung)
 
 > **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
 > Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
@@ -38,6 +38,7 @@ Jede Entscheidung ist bewusst — nie der bequeme Mittelweg, nie Effekt um des E
 | `--grid-pad` | `clamp(20px, 5vw, 96px)` | Horizontales Seiten-Padding (`.page-grid`) |
 | `--text-max` | `800px` | Maximale Breite für Text, Textlisten und Listen-Beschreibungen (`.prose-col`) |
 | `--nav-clearance` | `7rem` | Abstand oben, damit Inhalte nicht unter der fixen Navigation liegen |
+| `--hit-min` / `.hit-target` | `1.5rem` (24 px) | Mindest-Trefferhöhe kleiner Text-Links und -Buttons (WCAG 2.5.8): `display: inline-flex; align-items: center; min-height: var(--hit-min)` |
 | `.wide-col` | `min(100%, 1200px)` | Bilder, Tabellen, breite Listen |
 | `.prose` / `.t-prose` | `65ch` | Markdown-Fließtext in Artikeln |
 
@@ -179,15 +180,17 @@ Lesbarer Text nutzt nur `--foreground` oder `--muted-foreground`, ohne zusätzli
 
 ```
 Ecke oben links:   PTRCKSCHRDTR (Logo → Startseite)
-Ecke oben rechts:  Start · Über · Blog · Projekte · Suche ⌘K · Theme-Toggle
+Ecke oben rechts:  Start · Über · Blog · Projekte · CV · Suche ⌘K · Theme-Toggle
 ```
 
 - Fix positioniert bei `top: 2rem`, `left/right: var(--grid-pad)`: Logo und Nav stehen auf derselben Kante wie der Inhalt.
 - Logo und Nav liegen auf einer halbtransparenten Pille: `background: color-mix(in oklch, var(--background) 80%, transparent)`, `backdrop-filter: blur(12px) saturate(160%)`, `border-radius: 999px`.
 - Der Theme-Toggle (Liquid Toggle) sitzt in der Nav-Pille rechts neben der Suche.
 - Nav-Links: `--fs-sm`, `--muted-foreground`, Hover `--foreground`, dazu Text-Scramble beim Hover (380 ms, 30 fps).
+- Logo, Nav, Hamburger und Overlay stehen in einem `<header class="site-header">` (Landmark). Das Logo heißt für Screenreader „PTRCKSCHRDTR – zur Startseite“ (sichtbarer Text ist Teil des Namens).
+- „CV“ öffnet `/cv.pdf` mit `data-astro-reload` (am View-Transition-Router vorbei).
 - Aktive Seite über `aria-current="page"`.
-- Suche: ⌘K-Palette (`SearchPalette.tsx`) über Seiten, Projekte und Blogartikel.
+- Suche: ⌘K-Palette (`SearchPalette.tsx`) über Seiten, Projekte und Blogartikel; durchsucht Titel, Beschreibung und Tags. Andere Seitenteile öffnen sie mit `window.dispatchEvent(new Event("open-search"))` (z. B. „Seite suchen →“ auf der 404-Seite). Leermeldung schlägt kürzere Begriffe und Themen vor.
 
 ### Mobil (≤ 640 px)
 
@@ -198,7 +201,7 @@ Ecke oben rechts:  Start · Über · Blog · Projekte · Suche ⌘K · Theme-Tog
 
 ### Section-Indikator (nur Startseite, ≥ 1024 px)
 
-Fix bei `right: var(--grid-pad)`, vertikal zentriert, rechtsbündig. Nummer (`--muted-foreground`, aktiv/Hover `--foreground`) + Linie; das Label steht absolut links daneben und verschiebt nichts.
+Fix bei `right: var(--grid-pad)`, vertikal zentriert, rechtsbündig. Zugänglicher Name „Springe zu: <Label>“ über einen `sr-only`-Präfix (kein `aria-label`). Nummer (`--muted-foreground`, aktiv/Hover `--foreground`) + Linie; das Label steht absolut links daneben und verschiebt nichts.
 
 ---
 
@@ -238,6 +241,7 @@ Keine `box-shadow`-Hover, kein Card-Lift.
 
 - Grid `2.5rem 1fr auto`, Trennlinie `--rule` oben an der Liste und unter jedem Eintrag.
 - Nummer und Jahr: `--fs-xs`, `--muted-foreground`, Titel `--fs-base`, Gewicht 500.
+- Auf `/projects` stehen unter dem Titel die Beschreibung (`--fs-sm`, `--muted-foreground`, max. 60ch, auf 2 Zeilen gekürzt) und bis zu drei Tags (Tag-Stil, mit ` · ` getrennt). Sortierung: neueste zuerst, gleiche Reihenfolge wie Vor/Zurück in den Case Studies. Die Startseite zeigt weiterhin nur Titel und Jahr.
 - **Hover-Vorschau** (Desktop ≥ 901 px, `hover: hover`): Cover-Bild erscheint fix rechts (`right: 10%`, Breite `clamp(200px, 22vw, 380px)`, 4:3), Fade 300 ms.
 - Liste und Label-Zeile sind gleich breit, überall auf `--text-max` begrenzt (Startseite und `/projects`).
 
@@ -256,7 +260,7 @@ Filterzeile mit Tags + Anzahl (`--muted-foreground`, ohne Linie darunter), darun
 | Projekt primär | Hintergrund `--foreground`, Text `--background`, `border-radius: 0`, min. 2.75rem hoch | „Live-Version" im Projektkopf |
 | Projekt sekundär | Transparent, Rahmen `--rule-strong`, `border-radius: 0` | „Repository" |
 | Textbutton | Unterstrichener Text, `data-magnetic` | Kontakt-E-Mail |
-| shadcn `Button` | Hintergrund `--foreground`, `data-magnetic` | CTA auf der About-Seite |
+| Link im Button-Stil | `<a>` mit `buttonVariants()`, Hintergrund `--foreground`, `data-magnetic` | „Projekt anfragen“ auf der About-Seite (kein Link im Button) |
 
 ### Cursor (Desktop, `pointer: fine`)
 
@@ -290,6 +294,8 @@ Eigener Cursor, System-Cursor ausgeblendet (`cursor: none`):
 | `ReadingProgress` | `src/components/astro/ReadingProgress.astro` | Artikel |
 | `Lightbox` | `src/components/astro/Lightbox.astro` | Artikel |
 | `ArticleFooter` | `src/components/astro/ArticleFooter.astro` | Artikel (Teilen, Prev/Next) |
+| `ContactCta` | `src/components/astro/ContactCta.astro` | Ende jeder Case Study: Überschrift `--fs-xl`/600, Text `--fs-base` muted (42ch), E-Mail als `mailto:`-Link (`--fs-lg`, Unterstrich `--rule-strong`, 2.75rem hoch), „E-Mail kopieren“ und „Lebenslauf (PDF)“ als Textbuttons; Linie `--rule` oben |
+| Kopieren-Buttons | `src/scripts/copyButtons.ts` | Jedes `[data-copy]` kopiert den Wert und zeigt 2 s „Kopiert“ im `[data-copy-label]` (Startseite Kontakt, `ContactCta`) |
 | `HalftoneImage` | `src/components/HalftoneImage.tsx` | Blog-Cover |
 | `ConsentBanner` | `src/components/consent/ConsentBanner.astro` | Global, bis zur Entscheidung |
 | `LiquidToggle` | `src/components/LiquidToggle.tsx` | Theme-Toggle |
@@ -370,6 +376,11 @@ Keine Schatten im Seiten-UI. shadcn-Komponenten (Dialog, Sheet, Slider) bringen 
 - Sichtbare Fokus-Ringe (`outline: 2px solid var(--foreground)`).
 - Theme-Toggle als `role="switch"` mit Label.
 - Mobiles Menü mit `aria-expanded`, `inert` im geschlossenen Zustand, Escape schließt.
+- Kleine Text-Links und -Buttons mindestens 24 px hoch (`--hit-min`): Footer, Blog-Filter, Teilen/KI-Links, Kontaktzeilen.
+- Sichtbarer Text ist immer Teil des zugänglichen Namens (WCAG 2.5.3): keine abweichenden `aria-label`s auf Logo, Section-Indikator und Vor/Zurück-Links; Pfeile sind `aria-hidden`.
+- Externe PDF-Links nennen „(PDF)“ und tragen einen `sr-only`-Hinweis „öffnet in neuem Tab“.
+- Gradient-Tool: H1 im Tool-Header, Regler und Auswahlfelder mit Namen, Accordion-Überschriften als `h2`.
+- Stand 2026-12-10: axe-core (WCAG 2.1 A/AA + Best Practices) ohne Befund auf allen Kernseiten, Hell und Dunkel, 1440 und 390 px.
 
 ---
 

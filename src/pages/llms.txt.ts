@@ -13,9 +13,9 @@ export const GET: APIRoute = async () => {
   const sortedProjects = (await getProjects()).sort(byFeaturedThenDate)
 
   const lines: string[] = [
-    `# Patrick Schrödter — UI Designer & Developer`,
+    `# Patrick Schrödter — Design Engineer`,
     ``,
-    `> Patrick Schrödter ist UI Designer und Frontend Developer.`,
+    `> Patrick Schrödter ist Design Engineer: er gestaltet Interfaces und Design Systems und setzt sie im Frontend selbst um.`,
     `> Diese Site zeigt ausgewählte Projekte und einen Blog zu den Themen`,
     `> Interface Design, Frontend-Entwicklung und Design Systems.`,
     `> Vollständige Inhalte: ${SITE}/llms-full.txt`,
