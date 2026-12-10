@@ -1,6 +1,7 @@
 ---
 import { ViewTransitions } from "astro:transitions"
 import CustomCursor from "@/components/astro/CustomCursor.astro"
+import ThemeScript from "@/components/astro/ThemeScript.astro"
 import "@/styles/global.css"
 import "@/styles/typography.css"
 import "@/styles/animations.css"
@@ -22,6 +23,7 @@ const canonicalURL = Astro.url.href
 <html lang="de" class="overflow-hidden">
   <head>
     <meta charset="UTF-8" />
+    <ThemeScript />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
@@ -29,6 +31,7 @@ const canonicalURL = Astro.url.href
     <meta property="og:title"       content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url"         content={canonicalURL} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <ViewTransitions />
   </head>

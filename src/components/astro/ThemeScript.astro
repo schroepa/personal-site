@@ -1,0 +1,28 @@
+---
+// Dark-Mode ohne Flackern: läuft synchron im <head> vor dem ersten Paint.
+// Gegenstück für React-Inseln: src/lib/theme.ts (gleicher localStorage-Key).
+---
+
+<script is:inline>
+  ;(function () {
+    var stored = null
+    try {
+      stored = localStorage.getItem("theme")
+    } catch (e) {}
+    var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches
+    if (stored === "dark" || (!stored && prefersDark)) {
+      document.documentElement.classList.add("dark")
+    }
+
+    // Über View Transitions hinweg erhalten: .dark vor dem Swap auf das
+    // eingehende Dokument übertragen (einmal pro Sitzung registriert).
+    if (!window.__themeSwapInit) {
+      window.__themeSwapInit = true
+      document.addEventListener("astro:before-swap", function (e) {
+        if (document.documentElement.classList.contains("dark")) {
+          e.newDocument.documentElement.classList.add("dark")
+        }
+      })
+    }
+  })()
+</script>
