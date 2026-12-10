@@ -781,21 +781,7 @@ const homeSections = [
   }
 
   function initHomeTracking() {
-    document
-      .querySelectorAll<HTMLAnchorElement>("#section-arbeit .home-list-item")
-      .forEach((el) => {
-        if (el.dataset.phProjectInit) return
-        el.dataset.phProjectInit = "1"
-        el.addEventListener("click", () => {
-          const title =
-            el.querySelector(".home-list-title")?.textContent?.trim() ?? ""
-          window.posthog?.capture("project_clicked", {
-            project_title: title,
-            url: el.href,
-          })
-        })
-      })
-
+    // Projekt- und CV-Klicks erfasst das seitenweite Tracking (contactLinks.ts).
     document
       .querySelectorAll<HTMLAnchorElement>("#section-gedanken .home-list-item")
       .forEach((el) => {
@@ -808,16 +794,6 @@ const homeSections = [
             post_title: title,
             url: el.href,
           })
-        })
-      })
-
-    document
-      .querySelectorAll<HTMLAnchorElement>('a[href="/cv.pdf"]')
-      .forEach((el) => {
-        if (el.dataset.phCvInit) return
-        el.dataset.phCvInit = "1"
-        el.addEventListener("click", () => {
-          window.posthog?.capture("cv_downloaded")
         })
       })
   }

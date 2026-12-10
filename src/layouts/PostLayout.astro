@@ -114,7 +114,7 @@ const articleSchema = {
 
   <ReadingProgress />
 
-  <article class="pb-24">
+  <article class="pb-24" data-read-depth data-slug={slug} data-kind={kind}>
     {
       coverImage ? (
         <div class="cover-wrap">
@@ -183,6 +183,7 @@ const articleSchema = {
                 <a
                   href={projectUrl}
                   class="project-btn project-btn--primary"
+                  data-project-link="live"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor="link"
@@ -210,6 +211,7 @@ const articleSchema = {
                 <a
                   href={projectRepo}
                   class="project-btn project-btn--secondary"
+                  data-project-link="repo"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor="link"
@@ -375,3 +377,9 @@ const articleSchema = {
     }
   }
 </style>
+
+<script>
+  import { initReadDepth } from "@/scripts/readDepth"
+
+  document.addEventListener("astro:page-load", initReadDepth)
+</script>
