@@ -39,12 +39,14 @@ const { sections } = Astro.props
   /* ── Container: fixed, rechte Kante, vertikal zentriert ───────────────── */
   .section-indicator {
     position: fixed;
-    right: 2rem;
+    right: var(--grid-pad);
     top: 50%;
     transform: translateY(-50%);
     z-index: 55;
     display: flex;
     flex-direction: column;
+    /* Nummern rechtsbündig in einer Spalte */
+    align-items: flex-end;
     gap: 1.75rem;
   }
 
@@ -56,6 +58,7 @@ const { sections } = Astro.props
 
   /* ── Item: Button mit Label + Linie + Nummer ───────────────────────────── */
   .si-item {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 0.625rem;
@@ -73,12 +76,11 @@ const { sections } = Astro.props
 
   /* ── Nummer ────────────────────────────────────────────────────────────── */
   .si-num {
-    font-size: var(--text-xs);
+    font-size: var(--fs-xs);
     letter-spacing: var(--tracking-wide);
     font-variant-numeric: tabular-nums;
-    color: var(--foreground);
-    opacity: 0.25;
-    transition: opacity 200ms ease;
+    color: var(--muted-foreground);
+    transition: color var(--dur-fast) var(--ease-out);
     min-width: 1.5rem;
     text-align: right;
   }
@@ -91,27 +93,30 @@ const { sections } = Astro.props
     background: var(--foreground);
     opacity: 0.2;
     transition:
-      width 250ms ease,
-      opacity 250ms ease;
+      width var(--dur-base) var(--ease-out),
+      opacity var(--dur-base) var(--ease-out);
   }
 
   /* ── Label ─────────────────────────────────────────────────────────────── */
+  /* Label absolut links neben der Linie: nimmt keine Breite ein */
   .si-label {
-    font-size: var(--text-xs);
+    position: absolute;
+    right: calc(100% + 0.625rem);
+    font-size: var(--fs-xs);
     letter-spacing: var(--tracking-wide);
     text-transform: uppercase;
     color: var(--foreground);
     opacity: 0;
     transform: translateX(6px);
     transition:
-      opacity 200ms ease,
-      transform 200ms ease;
+      opacity var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
     white-space: nowrap;
   }
 
   /* ── Aktiv-Zustand ─────────────────────────────────────────────────────── */
   .si-item[aria-current="true"] .si-num {
-    opacity: 1;
+    color: var(--foreground);
   }
   .si-item[aria-current="true"] .si-line {
     width: 28px;
@@ -124,7 +129,7 @@ const { sections } = Astro.props
 
   /* ── Hover-Zustand ─────────────────────────────────────────────────────── */
   .si-item:hover .si-num {
-    opacity: 0.7;
+    color: var(--foreground);
   }
   .si-item:hover .si-line {
     width: 22px;

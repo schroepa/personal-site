@@ -73,8 +73,9 @@ const sorted = (await getProjects()).sort(byFeaturedThenDate)
 <style>
   /* ── Header ──────────────────────────────────────────────────────── */
   /* ── Hero: volle Viewporthöhe, Header unten links ───────────────────── */
+  /* Index-Seiten: Hero nur 60dvh, damit die Liste im ersten Viewport anklingt */
   .page-hero {
-    min-height: 100dvh;
+    min-height: 60dvh;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -90,8 +91,9 @@ const sorted = (await getProjects()).sort(byFeaturedThenDate)
     list-style: none;
     padding: 0;
     margin: 0;
-    border-top: 1px solid
-      color-mix(in oklch, var(--foreground) 12%, transparent);
+    /* Gleiche Breite wie die Listen auf der Startseite */
+    max-width: var(--text-max);
+    border-top: 1px solid var(--rule);
   }
 
   .project-item {
@@ -107,19 +109,18 @@ const sorted = (await getProjects()).sort(byFeaturedThenDate)
     padding: 1.25rem 0;
     text-decoration: none;
     color: var(--foreground);
-    border-bottom: 1px solid
-      color-mix(in oklch, var(--foreground) 12%, transparent);
-    transition: opacity 250ms ease;
+    border-bottom: 1px solid var(--rule);
+    transition: opacity var(--dur-base) var(--ease-out);
   }
 
   /* Alle anderen Zeilen zurückdrängen wenn eine gehovered wird */
   .project-index:has(.project-line:hover) .project-line:not(:hover) {
-    opacity: 0.25;
+    opacity: 0.4;
   }
 
   /* ── Nummer ──────────────────────────────────────────────────────── */
   .project-num {
-    font-size: var(--text-xs);
+    font-size: var(--fs-xs);
     letter-spacing: var(--tracking-wide);
     color: var(--muted-foreground);
     font-variant-numeric: tabular-nums;
@@ -128,7 +129,7 @@ const sorted = (await getProjects()).sort(byFeaturedThenDate)
 
   /* ── Titel ───────────────────────────────────────────────────────── */
   .project-name {
-    font-size: var(--text-base);
+    font-size: var(--fs-base);
     font-weight: 500;
     letter-spacing: var(--tracking-snug);
     line-height: var(--leading-snug);
@@ -136,7 +137,7 @@ const sorted = (await getProjects()).sort(byFeaturedThenDate)
 
   /* ── Jahr ────────────────────────────────────────────────────────── */
   .project-year {
-    font-size: var(--text-xs);
+    font-size: var(--fs-xs);
     letter-spacing: var(--tracking-wide);
     color: var(--muted-foreground);
     text-transform: uppercase;
@@ -154,7 +155,7 @@ const sorted = (await getProjects()).sort(byFeaturedThenDate)
     z-index: 50;
     pointer-events: none;
     opacity: 0;
-    transition: opacity 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity var(--dur-base) var(--ease-out);
     overflow: hidden;
   }
 

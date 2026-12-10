@@ -110,7 +110,7 @@
   }
 
   #lightbox-counter {
-    font-size: var(--text-xs);
+    font-size: var(--fs-xs);
     letter-spacing: var(--tracking-wide);
     text-transform: uppercase;
     color: oklch(1 0 0 / 0.4);
@@ -129,8 +129,8 @@
     color: oklch(1 0 0 / 0.6);
     cursor: pointer;
     transition:
-      background 150ms ease,
-      color 150ms ease;
+      background var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
   }
 
   #lightbox-close:hover {
@@ -159,7 +159,7 @@
     height: auto;
     object-fit: contain;
     border-radius: 2px;
-    animation: lb-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: lb-in 220ms var(--ease-out) both;
   }
 
   @keyframes lb-in {
@@ -174,7 +174,7 @@
   }
 
   #lightbox-caption {
-    font-size: var(--text-xs);
+    font-size: var(--fs-xs);
     letter-spacing: var(--tracking-wide);
     text-transform: uppercase;
     color: oklch(1 0 0 / 0.35);
@@ -211,9 +211,9 @@
     color: oklch(1 0 0 / 0.6);
     cursor: pointer;
     transition:
-      background 150ms ease,
-      color 150ms ease,
-      opacity 150ms ease;
+      background var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      opacity var(--dur-fast) var(--ease-out);
   }
 
   #lightbox-prev:hover,

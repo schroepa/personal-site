@@ -20,7 +20,7 @@ export function initTextReveal(): void {
       const inner = document.createElement("span")
       inner.className = "reveal-word"
       inner.textContent = word
-      inner.style.animationDelay = `${baseDelay + i * 55}ms`
+      inner.style.animationDelay = `${baseDelay + i * 35}ms`
 
       outer.appendChild(inner)
       el.appendChild(outer)

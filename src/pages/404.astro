@@ -54,12 +54,11 @@ import BaseLayout from "@/layouts/BaseLayout.astro"
   .not-found-link {
     color: var(--foreground);
     text-decoration: none;
-    border-bottom: 1px solid
-      color-mix(in oklch, var(--foreground) 25%, transparent);
+    border-bottom: 1px solid var(--rule-strong);
     padding-bottom: 0.125rem;
     transition:
-      border-color 200ms ease,
-      opacity 200ms ease;
+      border-color var(--dur-fast) var(--ease-out),
+      opacity var(--dur-fast) var(--ease-out);
   }
 
   .not-found-link:hover {

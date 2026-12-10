@@ -117,8 +117,9 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
 
 <style>
   /* ── Hero: volle Viewporthöhe, Header unten links ───────────────────── */
+  /* Index-Seiten: Hero nur 60dvh, damit die Liste im ersten Viewport anklingt */
   .page-hero {
-    min-height: 100dvh;
+    min-height: 60dvh;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -138,9 +139,7 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
     row-gap: 0.625rem;
     column-gap: 1.5rem;
     padding-bottom: 1.5rem;
-    margin-bottom: 1.5rem;
-    border-bottom: 1px solid
-      color-mix(in oklch, var(--foreground) 12%, transparent);
+    /* Keine eigene Linie: die Liste darunter beginnt mit ihrer Linie */
   }
 
   .tag-filter-item {
@@ -151,12 +150,12 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
     margin: 0;
     cursor: pointer;
     font-family: var(--font-sans);
-    font-size: var(--text-xs);
+    font-size: var(--fs-xs);
     letter-spacing: var(--tracking-wide);
     text-transform: uppercase;
     color: var(--muted-foreground);
     text-underline-offset: 4px;
-    transition: color 200ms ease;
+    transition: color var(--dur-fast) var(--ease-out);
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -176,7 +175,7 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
   }
 
   .tag-filter-count {
-    color: color-mix(in oklch, var(--muted-foreground) 70%, transparent);
+    color: var(--muted-foreground);
     font-variant-numeric: tabular-nums;
   }
 
@@ -185,7 +184,7 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
   }
 
   .tag-filter-empty {
-    font-size: var(--text-sm);
+    font-size: var(--fs-sm);
     color: var(--muted-foreground);
     padding: 2rem 0;
     margin: 0;
@@ -201,8 +200,7 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
     list-style: none;
     padding: 0;
     margin: 0;
-    border-top: 1px solid
-      color-mix(in oklch, var(--foreground) 12%, transparent);
+    border-top: 1px solid var(--rule);
   }
 
   .post-item {
@@ -216,11 +214,10 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
     gap: 1.5rem;
     align-items: start;
     padding: 1.25rem 0;
-    border-bottom: 1px solid
-      color-mix(in oklch, var(--foreground) 12%, transparent);
+    border-bottom: 1px solid var(--rule);
     text-decoration: none;
     color: var(--foreground);
-    transition: opacity 250ms ease;
+    transition: opacity var(--dur-base) var(--ease-out);
   }
 
   .post-link:focus-visible {
@@ -230,7 +227,7 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
 
   /* Kontext-Dimming: nicht-gehoverte Einträge zurücktreten */
   .post-list:has(.post-link:hover) .post-link:not(:hover) {
-    opacity: 0.25;
+    opacity: 0.4;
   }
 
   /* ── Thumbnail ───────────────────────────────────────────────────────── */
@@ -247,7 +244,7 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 500ms cubic-bezier(0.25, 1, 0.5, 1);
+    transition: transform var(--dur-slow) var(--ease-out);
   }
 
   .post-link:hover .post-thumb-img {
@@ -283,7 +280,7 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: var(--text-xs);
+    font-size: var(--fs-xs);
     letter-spacing: var(--tracking-wide);
     text-transform: uppercase;
     color: var(--muted-foreground);
@@ -291,7 +288,7 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
   }
 
   .post-title {
-    font-size: var(--text-base);
+    font-size: var(--fs-base);
     font-weight: 500;
     line-height: var(--leading-snug);
     letter-spacing: var(--tracking-snug);
@@ -299,9 +296,10 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
   }
 
   .post-desc {
-    font-size: var(--text-sm);
+    font-size: var(--fs-sm);
     line-height: var(--leading-normal);
     color: var(--muted-foreground);
+    max-width: var(--text-max);
     margin: 0.125rem 0 0;
     /* Maximal 2 Zeilen anzeigen */
     display: -webkit-box;
@@ -319,7 +317,7 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
   }
 
   .post-tag {
-    font-size: var(--text-xs);
+    font-size: var(--fs-xs);
     letter-spacing: var(--tracking-wide);
     text-transform: uppercase;
     color: var(--muted-foreground);

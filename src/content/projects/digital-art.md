@@ -1,5 +1,5 @@
 ---
-title: "Digital Art – Lettering, Graffiti, Tags & Styles"
+title: "Digital Art — Lettering, Graffiti, Tags & Styles"
 description: "Lesbarkeit ist dann doch nicht immer Respekt"
 coverImage: "/images/gallery/digital-graffiti/IMG_0132.webp"
 date: 2026-11-05

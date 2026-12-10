@@ -128,10 +128,10 @@ export default function SearchPalette({
         type="button"
         onClick={() => setOpen(true)}
         data-cursor="button"
-        className="hidden items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
+        className="hidden items-center gap-2 text-[length:var(--fs-sm)] text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
       >
         <Search className="size-3.5" aria-hidden="true" />
-        Search
+        Suche
         <Kbd>⌘K</Kbd>
       </button>
 
@@ -142,7 +142,7 @@ export default function SearchPalette({
             onClick={() => setOpen(true)}
             data-cursor="button"
             aria-label="Suche öffnen"
-            className="fixed top-[1.375rem] right-[calc(1.25rem+44px+0.5rem)] z-[70] flex size-11 items-center justify-center rounded-full bg-background/55 text-foreground backdrop-blur-[12px] backdrop-saturate-[1.6] sm:hidden"
+            className="fixed top-[1.375rem] right-[calc(var(--grid-pad)_-_11px_+_44px_+_0.25rem)] z-[70] flex size-11 items-center justify-center rounded-full bg-background/80 text-foreground backdrop-blur-[12px] backdrop-saturate-[1.6] sm:hidden"
           >
             <Search className="size-4.5" aria-hidden="true" />
           </button>,

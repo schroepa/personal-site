@@ -163,41 +163,51 @@
 }
 
 
-/* ─── Additive: Typografie-Skala (Major Third, 1.250) ────────────────────── */
+/* ─── Design-Tokens: Typografie, Raum, Linien, Motion ───────────────────────
+   Eigener Namespace (--fs-*), damit Tailwinds --text-* unangetastet bleibt.
+   Untergrenze für lesbaren und klickbaren Text: 0.75rem (12px).            */
 
 :root {
-  --text-xs:   0.64rem;
-  --text-sm:   0.8rem;
-  --text-base: 1rem;
-  --text-md:   1.25rem;
-  --text-lg:   1.563rem;
-  --text-xl:   1.953rem;
-  --text-2xl:  2.441rem;
-  --text-3xl:  3.052rem;
+  /* Typo-Skala (Major Third, 1.250; unten auf 12px begrenzt) */
+  --fs-xs:   0.75rem;   /* 12px — Labels, Metadaten, Nummern */
+  --fs-sm:   0.8rem;    /* 12.8px */
+  --fs-base: 1rem;
+  --fs-md:   1.25rem;
+  --fs-lg:   1.563rem;
+  --fs-xl:   1.953rem;
+  --fs-2xl:  2.441rem;
+  --fs-3xl:  3.052rem;
 
   --leading-tight:  1.1;
   --leading-snug:   1.3;
   --leading-normal: 1.6;
   --leading-loose:  1.8;
 
+  /* Laufweite: Display-Größen gestaffelt, je größer desto enger */
+  --tracking-display-1: -0.04em;  /* t-hero */
+  --tracking-display-2: -0.03em;  /* t-h1 */
+  --tracking-display-3: -0.02em;  /* t-h2 */
+  --tracking-display-4: -0.01em;  /* t-h3 */
   --tracking-tight:  -0.03em;
   --tracking-snug:   -0.01em;
   --tracking-normal:  0em;
-  --tracking-wide:    0.06em;
+  --tracking-wide:    0.08em;     /* Großbuchstaben-Labels */
 
   /* ── Grid-System ─────────────────────────────────────────────────── */
   --grid-pad: clamp(20px, 5vw, 96px);  /* horizontales Padding, viewport-relativ */
   --text-max: 800px;                    /* max. Zeilenlänge für Fließtext */
-}
+  --nav-clearance: 7rem;                /* Abstand unter der fixen Corner-Nav */
 
-@theme {
-  --font-size-scale-xs:   0.64rem;
-  --font-size-scale-sm:   0.8rem;
-  --font-size-scale-md:   1.25rem;
-  --font-size-scale-lg:   1.563rem;
-  --font-size-scale-xl:   1.953rem;
-  --font-size-scale-2xl:  2.441rem;
-  --font-size-scale-3xl:  3.052rem;
+  /* ── Linien ──────────────────────────────────────────────────────── */
+  --rule: color-mix(in oklch, var(--foreground) 12%, transparent);
+  --rule-strong: color-mix(in oklch, var(--foreground) 25%, transparent);
+
+  /* ── Motion ──────────────────────────────────────────────────────── */
+  --dur-fast: 150ms;   /* Farbe, Opacity bei Hover */
+  --dur-base: 250ms;   /* Zustände, Menü, Toggle */
+  --dur-slow: 450ms;   /* Reveals, Overlays */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);     /* alles, was erscheint */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* Zustandswechsel */
 }
 
 /* ─── Mesh Color Tokens ──────────────────────────────────────────────────── */
