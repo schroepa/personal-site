@@ -167,8 +167,8 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
   }
 
   .tag-filter-item:focus-visible {
-    outline: 2px solid var(--foreground);
-    outline-offset: 4px;
+    outline: var(--focus-width) solid var(--foreground);
+    outline-offset: var(--focus-offset);
     border-radius: 2px;
   }
 
@@ -224,8 +224,8 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
   }
 
   .post-link:focus-visible {
-    outline: 2px solid var(--foreground);
-    outline-offset: 4px;
+    outline: var(--focus-width) solid var(--foreground);
+    outline-offset: var(--focus-offset-row);
   }
 
   /* Kontext-Dimming: nicht-gehoverte Einträge zurücktreten */

@@ -644,8 +644,8 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
       /* ── Fokus-Stile für Tastaturnavigation ─────────────────────────────── */
       .corner-logo-link:focus-visible,
       .corner-nav-link:focus-visible {
-        outline: 2px solid var(--foreground);
-        outline-offset: 4px;
+        outline: var(--focus-width) solid var(--foreground);
+        outline-offset: var(--focus-offset);
         border-radius: 2px;
       }
 
@@ -740,8 +740,8 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
       }
 
       .footer-link:focus-visible {
-        outline: 2px solid var(--foreground);
-        outline-offset: 4px;
+        outline: var(--focus-width) solid var(--foreground);
+        outline-offset: var(--focus-offset);
         border-radius: 2px;
       }
 
