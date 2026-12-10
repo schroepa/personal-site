@@ -1,5 +1,4 @@
-// Footer-Kontakt: Social-Link-Tracking und E-Mail-Button.
-// Der mailto-Link wird erst beim Klick zusammengesetzt.
+// Kontakt-Tracking: Klicks auf Social-Links und mailto-Links für PostHog.
 
 export function initSocialLinks(): void {
   document
@@ -18,14 +17,14 @@ export function initSocialLinks(): void {
 
 export function initEmailLinks(): void {
   document
-    .querySelectorAll<HTMLElement>("[data-user][data-domain]")
+    .querySelectorAll<HTMLAnchorElement>('a[href^="mailto:"]')
     .forEach((el) => {
       if (el.dataset.emailInit) return
       el.dataset.emailInit = "1"
       el.addEventListener("click", () => {
-        const addr = `${el.dataset.user}@${el.dataset.domain}`
-        window.posthog?.capture("contact_email_clicked", { email: addr })
-        window.location.href = `mailto:${addr}`
+        window.posthog?.capture("contact_email_clicked", {
+          email: el.href.replace(/^mailto:/, ""),
+        })
       })
     })
 }

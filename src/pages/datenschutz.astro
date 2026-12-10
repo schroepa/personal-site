@@ -8,7 +8,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 >
   <div class="page-grid pt-24 pb-24">
       <h1 class="t-h1 mb-4 prose-col">Datenschutzerklärung</h1>
-      <p class="t-small text-muted-foreground mb-12 prose-col">Stand: [PLACEHOLDER: Monat Jahr]</p>
+      <p class="t-small text-muted-foreground mb-12 prose-col">Stand: Dezember 2026</p>
 
       <div class="prose prose-col">
 
@@ -20,7 +20,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
           Patrick Schrödter<br />
           [PLACEHOLDER: Straße und Hausnummer]<br />
           [PLACEHOLDER: PLZ] [PLACEHOLDER: Ort]<br />
-          E-Mail: <a href="mailto:[PLACEHOLDER: kontakt@ptrckschrdtr.de]">[PLACEHOLDER: kontakt@ptrckschrdtr.de]</a>
+          E-Mail: <a href="mailto:kontakt@ptrckschrdtr.de">kontakt@ptrckschrdtr.de</a>
         </p>
 
         <h2>2. Hosting</h2>
@@ -56,22 +56,70 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
           </a>
         </p>
 
-        <h2>3. Cookies und Tracking</h2>
+        <h2>3. Einwilligungsverwaltung (Cookiebot)</h2>
         <p>
-          Diese Website verwendet <strong>keine Cookies</strong> und setzt
-          <strong>kein Tracking oder Analytics</strong> ein. Es werden keine
-          personenbezogenen Daten zu Werbe- oder Analysezwecken erhoben oder
-          an Dritte weitergegeben.
+          Für die Verwaltung Ihrer Einwilligungen nutze ich den Dienst
+          <strong>Cookiebot</strong> der Usercentrics A/S, Havnegade 39,
+          1058 Kopenhagen, Dänemark. Cookiebot speichert Ihre Auswahl in einem
+          Cookie (<code>CookieConsent</code>, Laufzeit 12 Monate) und
+          protokolliert die Einwilligung mit anonymisierter IP-Adresse,
+          Zeitpunkt und Browserangaben. Analyse-Dienste werden erst geladen,
+          nachdem Sie ihnen zugestimmt haben.
+        </p>
+        <p>
+          Rechtsgrundlage ist Art. 6 Abs. 1 lit. c DSGVO (Nachweispflicht für
+          Einwilligungen) in Verbindung mit § 25 Abs. 2 Nr. 2 TDDDG. Sie können
+          Ihre Auswahl jederzeit über den Link „Cookie-Einstellungen“ im
+          Seitenfuß ändern oder widerrufen.
         </p>
 
-        <h2>4. Externe Ressourcen</h2>
+        <h2>4. Webanalyse</h2>
         <p>
-          Alle Schriften werden lokal ausgeliefert und von keinem externen
-          Dienst (z. B. Google Fonts) geladen. Es werden keine externen
-          Skripte, Tracker oder Pixel eingebunden.
+          Nur wenn Sie in der Kategorie „Statistik“ einwilligen, setze ich die
+          folgenden Dienste ein, um zu verstehen, wie die Website genutzt wird
+          (z. B. welche Seiten und Projekte aufgerufen werden). Rechtsgrundlage
+          ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1
+          TDDDG. Sie können die Einwilligung jederzeit mit Wirkung für die
+          Zukunft über „Cookie-Einstellungen“ widerrufen.
         </p>
 
-        <h2>5. Ihre Rechte</h2>
+        <h3>Google Analytics 4 und Google Tag Manager</h3>
+        <p>
+          Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street,
+          Dublin 4, Irland. Google Analytics verarbeitet Nutzungsdaten wie
+          aufgerufene Seiten, Verweildauer, Geräte- und Browserinformationen
+          sowie Ihre IP-Adresse, die in der EU vor der Speicherung gekürzt
+          wird. Dazu werden Cookies (<code>_ga</code>, <code>_ga_*</code>,
+          Laufzeit bis zu 2 Jahre) gesetzt. Der Google Tag Manager lädt diese
+          Dienste und verarbeitet selbst keine Nutzungsprofile. Eine
+          Übermittlung in die USA ist möglich; Google ist unter dem
+          EU-US Data Privacy Framework zertifiziert. Weitere Informationen:
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+            policies.google.com/privacy
+          </a>
+        </p>
+
+        <h3>PostHog</h3>
+        <p>
+          Anbieter ist die PostHog Inc., USA. Ich nutze die EU-Cloud von
+          PostHog; die Daten werden auf Servern in der EU (Frankfurt am Main)
+          gespeichert. PostHog erfasst Seitenaufrufe und einzelne Interaktionen
+          (z. B. Klicks auf Projekte, Artikel, den Lebenslauf oder Social-Links)
+          zusammen mit einer pseudonymen Kennung, Geräte- und Browserangaben.
+          Die Kennung wird im Local Storage bzw. in einem Cookie Ihres Browsers
+          gespeichert. Weitere Informationen:
+          <a href="https://posthog.com/privacy" target="_blank" rel="noopener noreferrer">
+            posthog.com/privacy
+          </a>
+        </p>
+
+        <h2>5. Schriften</h2>
+        <p>
+          Alle Schriften werden lokal von diesem Server ausgeliefert. Es findet
+          keine Verbindung zu Google Fonts oder anderen Schriftanbietern statt.
+        </p>
+
+        <h2>6. Ihre Rechte</h2>
         <p>
           Sie haben gegenüber mir folgende Rechte hinsichtlich der Sie
           betreffenden personenbezogenen Daten:
@@ -89,7 +137,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
           genannte E-Mail-Adresse.
         </p>
 
-        <h2>6. Beschwerderecht</h2>
+        <h2>7. Beschwerderecht</h2>
         <p>
           Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde
           über die Verarbeitung Ihrer personenbezogenen Daten durch mich zu
@@ -100,10 +148,10 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
           </a>
         </p>
 
-        <h2>7. Aktualität und Änderung dieser Datenschutzerklärung</h2>
+        <h2>8. Aktualität und Änderung dieser Datenschutzerklärung</h2>
         <p>
           Diese Datenschutzerklärung ist aktuell gültig und hat den Stand
-          [PLACEHOLDER: Monat Jahr]. Durch die Weiterentwicklung dieser Website
+          Dezember 2026. Durch die Weiterentwicklung dieser Website
           oder aufgrund geänderter gesetzlicher Vorgaben kann es notwendig
           werden, diese Datenschutzerklärung zu ändern.
         </p>

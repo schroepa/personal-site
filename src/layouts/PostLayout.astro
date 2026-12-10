@@ -112,7 +112,7 @@ const articleSchema = {
   <script
     slot="head"
     type="application/ld+json"
-    set:html={JSON.stringify(articleSchema)}
+    set:html={JSON.stringify(articleSchema).replace(/</g, "\\u003c")}
   />
 
   <ReadingProgress />
