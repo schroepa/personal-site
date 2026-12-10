@@ -11,7 +11,7 @@ import { entrySlug } from '@/lib/content'
 // echten Seite): Chromium stürzt im Vercel-Build-Sandbox beim WebGL2-Kontext
 // zuverlässig ab (auch mit SwiftShader-Software-Rendering-Flags), was den
 // gesamten Screenshot-Lauf für alle Bilder mitreißt. Graustufen-Filter +
-// SVG-feTurbulence-Grain (dieselbe Technik wie GrainOverlay.astro) liefern
+// SVG-feTurbulence-Grain liefern
 // eine optisch sehr ähnliche, aber reine CSS/SVG-Annäherung ohne GPU-Prozess.
 export const getStaticPaths = (async () => {
   const posts = await getCollection('blog', ({ data }) => !data.draft && data.coverImage)
