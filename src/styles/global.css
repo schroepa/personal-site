@@ -168,15 +168,16 @@
    Untergrenze für lesbaren und klickbaren Text: 0.75rem (12px).            */
 
 :root {
-  /* Typo-Skala (Major Third, 1.250; unten auf 12px begrenzt) */
+  /* Typo-Skala (Major Third, 1.250, auf ganze Pixel gerundet; unten auf 12px begrenzt)
+     12 · 13 · 16 · 20 · 25 · 31 · 39 · 49 px */
   --fs-xs:   0.75rem;   /* 12px — Labels, Metadaten, Nummern */
-  --fs-sm:   0.8rem;    /* 12.8px */
-  --fs-base: 1rem;
-  --fs-md:   1.25rem;
-  --fs-lg:   1.563rem;
-  --fs-xl:   1.953rem;
-  --fs-2xl:  2.441rem;
-  --fs-3xl:  3.052rem;
+  --fs-sm:   0.8125rem; /* 13px */
+  --fs-base: 1rem;      /* 16px */
+  --fs-md:   1.25rem;   /* 20px */
+  --fs-lg:   1.5625rem; /* 25px */
+  --fs-xl:   1.9375rem; /* 31px */
+  --fs-2xl:  2.4375rem; /* 39px */
+  --fs-3xl:  3.0625rem; /* 49px */
 
   --leading-tight:  1.1;
   --leading-snug:   1.3;
