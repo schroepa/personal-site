@@ -14,9 +14,7 @@
 .prose h5,
 .prose h6 {
   font-family: var(--font-heading);
-  letter-spacing: 0;
-  font-variant-ligatures: common-ligatures discretionary-ligatures;
-  font-feature-settings: "liga" 1, "clig" 1, "dlig" 1;
+  letter-spacing: var(--tracking-tight);
   color: var(--foreground);
 }
 

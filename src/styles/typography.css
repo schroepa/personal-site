@@ -1,14 +1,11 @@
 /* ─── Semantic Typography Classes ─────────────────────────────────────────── */
 
-/* Editorial New: Ligaturen brauchen letter-spacing: 0 (sonst schalten Browser dlig ab) */
 .t-hero,
 .t-h1,
 .t-h2,
 .t-h3 {
   font-family: var(--font-heading);
-  letter-spacing: 0;
-  font-variant-ligatures: common-ligatures discretionary-ligatures;
-  font-feature-settings: "liga" 1, "clig" 1, "dlig" 1;
+  letter-spacing: var(--tracking-tight);
 }
 
 /* ── Display: clamp() — skaliert proportional mit dem Viewport ─────────────── */

@@ -158,8 +158,8 @@ let heavyFontDataUrl: string | null = null
 
 async function getHeavyFontDataUrl(): Promise<string> {
   if (heavyFontDataUrl) return heavyFontDataUrl
-  const res = await fetch("/fonts/editorial-new-heavy.woff2")
-  if (!res.ok) throw new Error("Editorial New Heavy konnte nicht geladen werden")
+  const res = await fetch("/fonts/geist-latin.woff2")
+  if (!res.ok) throw new Error("Geist konnte nicht geladen werden")
   const base64 = arrayBufferToBase64(await res.arrayBuffer())
   heavyFontDataUrl = `data:font/woff2;base64,${base64}`
   return heavyFontDataUrl
@@ -175,8 +175,7 @@ function loadImage(url: string): Promise<HTMLImageElement> {
 }
 
 /**
- * Rasterize via SVG <text> so liga/dlig match the DOM.
- * Canvas fillText ignores discretionary ligatures.
+ * Rasterize via SVG <text> so glyph metrics match the DOM.
  */
 async function drawTextTexture(
   heading: HTMLElement,
@@ -195,13 +194,14 @@ async function drawTextTexture(
 
   const style = getComputedStyle(heading)
   const fontSize = parseFloat(style.fontSize) || 16
-  const fontFamily = "PP Editorial New"
+  const fontFamily = "Geist Variable"
+  const letterSpacing = style.letterSpacing || "normal"
   const lines = collectLines(heading)
 
   let fontFaceCss = ""
   try {
     const fontUrl = await getHeavyFontDataUrl()
-    fontFaceCss = `@font-face{font-family:'${fontFamily}';font-weight:800;font-style:normal;src:url('${fontUrl}') format('woff2');}`
+    fontFaceCss = `@font-face{font-family:'${fontFamily}';font-weight:100 900;font-style:normal;src:url('${fontUrl}') format('woff2');}`
   } catch {
     // Page @font-face may still resolve in some browsers
   }
@@ -221,13 +221,11 @@ async function drawTextTexture(
   <defs><style type="text/css"><![CDATA[
     ${fontFaceCss}
     text {
-      font-family: '${fontFamily}', Georgia, serif;
+      font-family: '${fontFamily}', sans-serif;
       font-weight: 800;
       font-size: ${fontSize}px;
-      letter-spacing: 0;
+      letter-spacing: ${letterSpacing};
       fill: #fff;
-      font-variant-ligatures: common-ligatures discretionary-ligatures;
-      font-feature-settings: "liga" 1, "clig" 1, "dlig" 1;
     }
   ]]></style></defs>
   ${textNodes}
@@ -606,7 +604,7 @@ export async function initPixelTextHover(): Promise<void> {
   if (!wrappers.length) return
 
   try {
-    await document.fonts.load('800 1em "PP Editorial New"')
+    await document.fonts.load('800 1em "Geist Variable"')
     await document.fonts.ready
     await getHeavyFontDataUrl()
   } catch {
