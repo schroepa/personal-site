@@ -9,7 +9,7 @@
 
 ## Verantwortlicher (von dir ausfüllen)
 
-- Name: Patrick Schröder
+- Name: Patrick Schrödter
 - Adresse: `[PLZ Ort, Straße]`
 - E-Mail: kontakt@ptrckschrdtr.de
 

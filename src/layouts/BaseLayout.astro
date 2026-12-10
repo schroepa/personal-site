@@ -22,8 +22,8 @@ interface Props {
 }
 
 const {
-  title = "Patrick Schröder — UI Designer & Developer",
-  description = "Personal site of Patrick Schröder, UI Designer and Frontend Developer.",
+  title = "Patrick Schrödter — UI Designer & Developer",
+  description = "Personal site of Patrick Schrödter, UI Designer and Frontend Developer.",
   ogImage,
   ogType = "website",
   canonicalURL = Astro.url.href,
@@ -56,12 +56,12 @@ const metaTitle = truncateTitle(title)
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Patrick Schröder",
+  name: "Patrick Schrödter",
   url: siteUrl,
   jobTitle: "UI Designer & Frontend Developer",
   sameAs: [
-    // "[PLACEHOLDER: GitHub URL]",
-    // "[PLACEHOLDER: LinkedIn URL]",
+    "https://github.com/schroepa",
+    // LinkedIn ergänzen, sobald die Profil-URL bestätigt ist
   ],
 }
 
@@ -94,7 +94,7 @@ const searchProjects = (await getProjects()).map((project) => ({
 const socialLinks = [
   { label: "LinkedIn", href: "https://linkedin.com/in/ptrckschrdtr" },
   { label: "Instagram", href: "https://instagram.com/ptrckschrdtr" },
-  { label: "GitHub", href: "https://github.com/ptrckschrdtr" },
+  { label: "GitHub", href: "https://github.com/schroepa" },
 ]
 // ── E-Mail (Bot-Schutz: kein mailto im HTML) ─────────────────────────────
 const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
@@ -395,7 +395,7 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
         <!-- Untere Zeile: Copyright links / Rechtliches rechts -->
         <div class="footer-bottom">
           <span class="t-small text-muted-foreground">
-            © {new Date().getFullYear()} Patrick Schröder
+            © {new Date().getFullYear()} Patrick Schrödter
           </span>
           <nav class="footer-legal" aria-label="Rechtliches">
             <a href="/impressum" class="footer-link" data-cursor="link">Impressum</a>

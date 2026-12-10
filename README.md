@@ -1,6 +1,6 @@
 # ptrckschrdtr.de — persönliche Website
 
-Statische Site von Patrick Schröder: Portfolio, Blog und kleine Tools. Gebaut mit **Astro 5**, **React 19**, **TypeScript**, **Tailwind CSS 4** und **shadcn/ui**.
+Statische Site von Patrick Schrödter: Portfolio, Blog und kleine Tools. Gebaut mit **Astro 5**, **React 19**, **TypeScript**, **Tailwind CSS 4** und **shadcn/ui**.
 
 ## Voraussetzungen
 
