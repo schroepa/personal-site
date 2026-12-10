@@ -1,5 +1,5 @@
 ---
-title: "PAST _ Veresuchen wir´s mal analog"
+title: "PAST — Versuchen wir’s mal analog"
 description: "Wenn wir es zurückführen wollen müssen wir unser Muscle Memory abrufen können – wir gehen aufs Ganze!"
 coverImage: "/images/gallery/past/past-3.webp"
 date: 2024-07-15

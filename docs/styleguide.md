@@ -1,7 +1,7 @@
 # ptrckschrdtr.de — Design Styleguide
 
 **Status:** Living document — beschreibt den **Live-Stand** der Seite
-**Letzte Aktualisierung:** 2026-12-10 (Abgleich mit `main` @ `c430fb1`)
+**Letzte Aktualisierung:** 2026-12-10 (Abgleich mit `main` @ `78d514b` + Design-Audit-Umsetzung)
 
 > **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
 > Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
@@ -36,7 +36,8 @@ Jede Entscheidung ist bewusst — nie der bequeme Mittelweg, nie Effekt um des E
 | Token / Klasse | Wert | Verwendung |
 |---|---|---|
 | `--grid-pad` | `clamp(20px, 5vw, 96px)` | Horizontales Seiten-Padding (`.page-grid`) |
-| `--text-max` | `800px` | Maximale Breite für Text und Textlisten (`.prose-col`) |
+| `--text-max` | `800px` | Maximale Breite für Text, Textlisten und Listen-Beschreibungen (`.prose-col`) |
+| `--nav-clearance` | `7rem` | Abstand oben, damit Inhalte nicht unter der fixen Navigation liegen |
 | `.wide-col` | `min(100%, 1200px)` | Bilder, Tabellen, breite Listen |
 | `.prose` / `.t-prose` | `65ch` | Markdown-Fließtext in Artikeln |
 
@@ -45,15 +46,18 @@ Jede Entscheidung ist bewusst — nie der bequeme Mittelweg, nie Effekt um des E
 
 ### Startseite
 
-Fünf Vollbild-Sections (`.snap-section`, je `100dvh`) mit `scroll-snap-type: y mandatory`:
+Fünf Sections (`.snap-section`, `min-height: 100dvh`, keine feste Höhe, `overflow-x: clip`):
 Intro · Über · Arbeit · Gedanken · Kontakt. Inhalt sitzt jeweils unten (`justify-content: flex-end`).
-Mit `prefers-reduced-motion: reduce` wird Snap abgeschaltet und die Sections werden `height: auto`.
+Ist der Inhalt höher als der Viewport, wächst die Section mit; nichts wird abgeschnitten.
 
-**Bekannte Abweichung:** Bei niedrigen Viewports (z. B. 390×844, 1280×720) ist der Inhalt der Über-Section höher als `100dvh` und wird abgeschnitten (siehe Design-Audit, Befund 1).
+- `scroll-snap-type: y mandatory` gilt nur ab `min-width: 768px` **und** `min-height: 800px`. Darunter (Mobil, niedrige Laptops wie 1280×720) wird frei gescrollt.
+- Mit `prefers-reduced-motion: reduce` ist Snap immer aus.
+- Inhalt: `padding-top: calc(var(--nav-clearance) + 3rem)` (mobil 7.5rem). Eyebrows sitzen bei `top: var(--nav-clearance)` (mobil 5rem).
+- Hero- und Kontakt-Headline mobil mit `line-height: 1`.
 
 ### Unterseiten
 
-Index-Seiten (`/projects`, `/blog`) starten mit einem Hero über `100dvh`, Titel und Lead unten links (`padding-bottom: 5rem`).
+Index-Seiten (`/projects`, `/blog`) starten mit einem Hero über `min-height: 60dvh`, Titel und Lead unten links (`padding-bottom: 5rem`), damit die Liste schon im ersten Viewport anschneidet.
 
 ---
 
@@ -75,10 +79,12 @@ Kontrast entsteht über **Größe, Gewicht, Laufweite und Weißraum** — nicht 
 
 | Klasse | Größe | Gewicht | Zeilenhöhe | Laufweite |
 |---|---|---|---|---|
-| `t-hero` | `clamp(3.052rem, 7vw, 9rem)` (49–144 px) | 800 | 1.1 (Startseite: 0.92) | −0.03em |
-| `t-h1` | `clamp(2.441rem, 4.5vw, 5rem)` (39–80 px) | 800 | 1.1 | −0.03em |
-| `t-h2` | `clamp(1.953rem, 3vw, 3rem)` (31–48 px) | 800 | 1.3 | −0.03em |
-| `t-h3` | `clamp(1.563rem, 2.2vw, 2.25rem)` (25–36 px) | 700 | 1.3 | −0.03em |
+| `t-hero` | `clamp(3.052rem, 7vw, 9rem)` (49–144 px) | 800 | 1.1 (Startseite: 0.92, mobil 1) | −0.04em (`--tracking-display-1`) |
+| `t-h1` | `clamp(2.441rem, 4.5vw, 5rem)` (39–80 px) | 800 | 1.1 | −0.03em (`--tracking-display-2`) |
+| `t-h2` | `clamp(1.953rem, 3vw, 3rem)` (31–48 px) | 800 | 1.3 | −0.02em (`--tracking-display-3`) |
+| `t-h3` | `clamp(1.563rem, 2.2vw, 2.25rem)` (25–36 px) | 600 | 1.3 | −0.01em (`--tracking-display-4`) |
+
+Laufweite wird mit der Größe enger: je größer die Schrift, desto stärker negativ.
 
 ### Text-Klassen (fix)
 
@@ -86,30 +92,34 @@ Kontrast entsteht über **Größe, Gewicht, Laufweite und Weißraum** — nicht 
 |---|---|---|---|
 | `t-lead` | `clamp(1.125rem, 1.2vw, 1.25rem)` | 400 | 1.6 |
 | `t-body` | 1rem | 400 | 1.6 |
-| `t-small` | 0.8rem (12.8 px) | 400 | 1.6 |
-| `t-label` | 0.64rem (10.24 px), UPPERCASE, `letter-spacing: 0.06em` | 500 | 1.6 |
+| `t-small` | `--fs-sm` 0.8rem (12.8 px) | 400 | 1.6 |
+| `t-label` | `--fs-xs` 0.75rem (12 px), UPPERCASE, `--tracking-wide` 0.08em | 500 | 1.6 |
 | `t-mono` | 0.8rem, Geist Mono | 400 | 1.6 |
 | `t-prose` | 1rem, max. 65ch | 400 | 1.8 |
 
-### Skala (Major Third, 1.250)
+### Skala (Major Third, 1.250, Untergrenze 12 px)
 
-Definiert in `global.css` unter `:root`:
-`--text-xs` 0.64rem · `--text-sm` 0.8rem · `--text-base` 1rem · `--text-md` 1.25rem · `--text-lg` 1.563rem · `--text-xl` 1.953rem · `--text-2xl` 2.441rem · `--text-3xl` 3.052rem.
+Definiert in `global.css` unter `:root`, mit eigenem Präfix `--fs-*`:
+`--fs-xs` 0.75rem · `--fs-sm` 0.8rem · `--fs-base` 1rem · `--fs-md` 1.25rem · `--fs-lg` 1.563rem · `--fs-xl` 1.953rem · `--fs-2xl` 2.441rem · `--fs-3xl` 3.052rem.
 
-**Achtung:** Diese Namen überschreiben Tailwinds gleichnamige Variablen. Tailwind-Klassen wie `text-xs` / `text-sm` liefern auf dieser Seite 10.24 px / 12.8 px statt 12 px / 14 px.
+- **Mindestgröße 12 px** (`--fs-xs`) für Metatext, Labels, Nummern und Rechtslinks.
+- Tailwinds `--text-*` werden nicht mehr überschrieben; `text-xs` / `text-sm` liefern wieder 12 px / 14 px.
+- Weitere Typo-Tokens: `--leading-tight|snug|normal|loose` (1.1 / 1.3 / 1.6 / 1.8), `--tracking-tight|snug|normal|wide` (−0.03 / −0.01 / 0 / 0.08em), `--tracking-display-1…4` (s. o.).
 
 ### Artikel-Überschriften (`.prose`)
 
 | Element | Größe | Gewicht |
 |---|---|---|
-| h1 | `--text-2xl` | 800 |
-| h2 | `--text-xl` | 800 |
-| h3 | `--text-lg` | 700 |
-| h4–h6 | `--text-md` bis `--text-sm` | 700 |
+| h1 | `--fs-2xl` | 800 |
+| h2 | `--fs-xl` | 800 |
+| h3 | `--fs-lg` | 600 |
+| h4–h6 | `--fs-md` bis `--fs-sm` | 600 |
+
+Alle Artikel-Überschriften mit `--tracking-display-3`.
 
 ### Gewichte im Einsatz
 
-400 (Text) · 500 (UI, Listentitel, Labels) · 700 (h3–h6) · 800 (Hero, h1, h2).
+400 (Text) · 500 (UI, Listentitel, Labels) · 600 (h3–h6) · 800 (Hero, h1, h2).
 
 ### Ausrichtung
 
@@ -136,15 +146,18 @@ Artikel dürfen `<em>` für einzelne Begriffe und Zitate nutzen (live in mehrere
 | `--border` | `oklch(0.90 0.004 75)` | `oklch(1 0 0 / 10%)` |
 | `--mesh-warm` / `--mesh-cool` | `oklch(0.91 0.005 75)` / `oklch(0.88 0.004 90)` | `oklch(0.22 0.005 75)` / `oklch(0.20 0.004 90)` |
 
+`--mesh-*` färbt nur noch die Platzhalter-Verläufe ohne Bild in der Blog-Liste und im Artikel-Footer.
+
 Die übrigen shadcn-Tokens (`--primary`, `--secondary`, `--accent`, `--chart-*`, `--sidebar-*`, `--radius`) sind vorhanden, werden aber kaum oder gar nicht verwendet.
 
 ### Trennlinien
 
-```css
-border-top: 1px solid color-mix(in oklch, var(--foreground) 12%, transparent);
-```
+| Token | Wert | Einsatz |
+|---|---|---|
+| `--rule` | `color-mix(in oklch, var(--foreground) 12%, transparent)` | Alle Trennlinien (`border: 1px solid var(--rule)`) |
+| `--rule-strong` | `color-mix(in oklch, var(--foreground) 25%, transparent)` | Rahmen sekundärer Buttons, Unterstreichungen |
 
-Wird direkt in den Komponenten geschrieben (kein eigenes Token). Eine Stelle nutzt 8 % (Kontakt-Footer der Startseite).
+Listen haben **eine** Linie oben (an der Liste, nicht an der Label-Zeile) und eine Linie unter jedem Eintrag; keine doppelten Linien.
 
 ### Text-Selektion
 
@@ -156,7 +169,7 @@ Klasse `.dark` auf `<html>`. Startwert aus `localStorage.theme`, sonst `prefers-
 
 ### Graustufen per Opacity (live)
 
-Mehrere Elemente hellen `--muted-foreground` oder `--foreground` zusätzlich über `opacity` auf (Scroll-Hinweis 0.55, Stichworte 0.6, Section-Indikator 0.25, gedimmte Listeneinträge 0.25). Diese Werte liegen unter WCAG AA (siehe Design-Audit, Befund 6).
+Lesbarer Text nutzt nur `--foreground` oder `--muted-foreground`, ohne zusätzliche `opacity` (Scroll-Hinweis, Stichworte, Section-Indikator-Nummern, Zähler im Blog-Filter). Opacity bleibt nur für Hover-Zustände: nicht gehoverte Listeneinträge dimmen auf 0.4, die Linie im Section-Indikator liegt bei 0.2.
 
 ---
 
@@ -166,26 +179,26 @@ Mehrere Elemente hellen `--muted-foreground` oder `--foreground` zusätzlich üb
 
 ```
 Ecke oben links:   PTRCKSCHRDTR (Logo → Startseite)
-Ecke oben rechts:  Start · Über · Blog · Projekte · Search ⌘K
-Ecke unten links:  Theme-Toggle (Liquid Toggle)
+Ecke oben rechts:  Start · Über · Blog · Projekte · Suche ⌘K · Theme-Toggle
 ```
 
-- Fix positioniert bei `top: 2rem`, `left/right: 2.5rem`.
-- Logo und Nav liegen auf einer halbtransparenten Pille: `background: color-mix(in oklch, var(--background) 55%, transparent)`, `backdrop-filter: blur(12px) saturate(160%)`, `border-radius: 999px`.
-- Nav-Links: `--text-sm`, `--muted-foreground`, Hover `--foreground`, dazu Text-Scramble beim Hover (380 ms, 30 fps).
+- Fix positioniert bei `top: 2rem`, `left/right: var(--grid-pad)`: Logo und Nav stehen auf derselben Kante wie der Inhalt.
+- Logo und Nav liegen auf einer halbtransparenten Pille: `background: color-mix(in oklch, var(--background) 80%, transparent)`, `backdrop-filter: blur(12px) saturate(160%)`, `border-radius: 999px`.
+- Der Theme-Toggle (Liquid Toggle) sitzt in der Nav-Pille rechts neben der Suche.
+- Nav-Links: `--fs-sm`, `--muted-foreground`, Hover `--foreground`, dazu Text-Scramble beim Hover (380 ms, 30 fps).
 - Aktive Seite über `aria-current="page"`.
 - Suche: ⌘K-Palette (`SearchPalette.tsx`) über Seiten, Projekte und Blogartikel.
 
 ### Mobil (≤ 640 px)
 
-- Logo oben links, Suche und Hamburger (zwei Striche → X) oben rechts.
-- Vollflächiges, invertiertes Overlay (`background: var(--foreground)`) mit großen Links (`--text-3xl`, min. 72 px Höhe), gestaffeltes Einblenden (60 ms pro Link).
+- Logo oben links (`left: var(--grid-pad)`), Suche und Hamburger (zwei Striche → X) oben rechts, Hamburger optisch auf `--grid-pad` ausgerichtet; Such-Button mit `bg-background/80`.
+- Vollflächiges, invertiertes Overlay (`background: var(--foreground)`) mit großen Links (`--fs-3xl`, min. 72 px Höhe), gestaffeltes Einblenden (60 ms pro Link).
 - Im Overlay unten: Impressum, Datenschutz, Theme-Toggle.
 - Geöffnet bleibt der Tastaturfokus im Overlay (Tab läuft im Kreis), Escape schließt und gibt den Fokus an den Hamburger zurück. Logik: `src/scripts/mobileMenu.ts`.
 
 ### Section-Indikator (nur Startseite, ≥ 1024 px)
 
-Fix am rechten Rand, vertikal zentriert. Nummer + Linie, Label der aktiven Section sichtbar.
+Fix bei `right: var(--grid-pad)`, vertikal zentriert, rechtsbündig. Nummer (`--muted-foreground`, aktiv/Hover `--foreground`) + Linie; das Label steht absolut links daneben und verschiebt nichts.
 
 ---
 
@@ -208,7 +221,7 @@ Live eingesetzte Hover-Muster:
 - Farbwechsel `--muted-foreground` → `--foreground`
 - `opacity` auf 0.6–0.85
 - Unterstrich wird kräftiger (Links, E-Mail, „Mehr über mich")
-- Textlisten: Nicht gehoverte Einträge dimmen auf 0.25
+- Textlisten: Nicht gehoverte Einträge dimmen auf 0.4
 - Sekundärer Projekt-Button: Rahmen wird kräftiger, Hintergrund 4 % Foreground
 
 Keine `box-shadow`-Hover, kein Card-Lift.
@@ -223,26 +236,25 @@ Keine `box-shadow`-Hover, kein Card-Lift.
 01    Teller — ausgewogen essen, ohne zu zählen     2026
 ```
 
-- Grid `2.5rem 1fr auto`, Trennlinie 12 % oben/unten.
-- Nummer und Jahr: `--text-xs`, `--muted-foreground`, Titel `--text-base`, Gewicht 500.
+- Grid `2.5rem 1fr auto`, Trennlinie `--rule` oben an der Liste und unter jedem Eintrag.
+- Nummer und Jahr: `--fs-xs`, `--muted-foreground`, Titel `--fs-base`, Gewicht 500.
 - **Hover-Vorschau** (Desktop ≥ 901 px, `hover: hover`): Cover-Bild erscheint fix rechts (`right: 10%`, Breite `clamp(200px, 22vw, 380px)`, 4:3), Fade 300 ms.
-- Startseite: Liste auf `--text-max` begrenzt. `/projects`: volle Breite.
+- Liste und Label-Zeile sind gleich breit, überall auf `--text-max` begrenzt (Startseite und `/projects`).
 
 ### Blog-Liste (`/blog`)
 
-Filterzeile mit Tags + Anzahl, darunter Einträge mit Thumbnail links, Datum · Lesezeit, Titel, Beschreibung und Tags als Großbuchstaben-Text.
+Filterzeile mit Tags + Anzahl (`--muted-foreground`, ohne Linie darunter), darunter Einträge mit Thumbnail links, Datum · Lesezeit, Titel, Beschreibung (max. `--text-max`) und Tags als Großbuchstaben-Text.
 
 ### Tags
 
-- In Listen: plain text, `--text-xs`, UPPERCASE, `--muted-foreground`.
-- Im Artikel- und Projektkopf: Pille (`.post-tag-badge`): Höhe 1.25rem, `border-radius: 9999px`, `--text-sm`, Gewicht 500, Hintergrund `--secondary`.
+Überall plain text: `--fs-xs`, UPPERCASE, `--tracking-wide`, `--muted-foreground`. Keine Pillen, kein Hintergrund (auch nicht im Artikel- und Projektkopf, `.post-tag-badge`).
 
 ### Buttons
 
 | Variante | Aussehen | Einsatz |
 |---|---|---|
-| Projekt primär | Hintergrund `--foreground`, Text `--background`, `border-radius: --radius-md`, min. 2.75rem hoch | „Live-Version" im Projektkopf |
-| Projekt sekundär | Transparent, Rahmen 25 % Foreground | „Repository" |
+| Projekt primär | Hintergrund `--foreground`, Text `--background`, `border-radius: 0`, min. 2.75rem hoch | „Live-Version" im Projektkopf |
+| Projekt sekundär | Transparent, Rahmen `--rule-strong`, `border-radius: 0` | „Repository" |
 | Textbutton | Unterstrichener Text, `data-magnetic` | Kontakt-E-Mail |
 | shadcn `Button` | Hintergrund `--foreground`, `data-magnetic` | CTA auf der About-Seite |
 
@@ -257,8 +269,8 @@ Eigener Cursor, System-Cursor ausgeblendet (`cursor: none`):
 
 ### Footer
 
-- **Global:** Name + „Design Engineer — Berlin" links, Social-Links und E-Mail rechts; darunter © und Impressum · Datenschutz · Cookie-Einstellungen in Großbuchstaben (`--text-xs`).
-- **Startseite:** Der globale Footer liegt außerhalb des Snap-Containers und ist dort nicht erreichbar. Stattdessen gibt es eine eigene Rechtszeile in der Kontakt-Section (`t-small`).
+- **Global:** Name + „Design Engineer — Berlin" links, Social-Links und E-Mail rechts; darunter © und Impressum · Datenschutz · Cookie-Einstellungen in Großbuchstaben (`--fs-xs`, `--tracking-wide`, `--muted-foreground`). Linke Kante `--grid-pad`.
+- **Startseite:** Der globale Footer liegt außerhalb des Snap-Containers. Die Rechtszeile in der Kontakt-Section (`.kontakt-footer-link`) ist identisch gestylt wie die globale (`--fs-xs`, UPPERCASE, `--tracking-wide`, `--muted-foreground`).
 
 ### Weitere Komponenten
 
@@ -280,9 +292,9 @@ Eigener Cursor, System-Cursor ausgeblendet (`cursor: none`):
 - Bilder sind die Farbquelle der Seite.
 - **Blog-Cover:** Statisches Bild als LCP, darüber Halbton-Rendering (`HalftoneImage`) mit Scroll-Effekt.
 - **Cover-Höhe:** `55vh`, min. 300 px, max. 600 px (mobil `40vh`, min. 200 px), `object-fit: cover`.
-- **Ohne Cover:** Platzhalter mit drei driftenden, weichgezeichneten Orbs aus `--mesh-warm` / `--mesh-cool` (12–18 s).
+- **Ohne Cover:** ruhige Fläche in `--muted`, keine Animation.
 - **Inline-Bilder:** volle Containerbreite, natürliche Proportionen.
-- **Codeblöcke:** Hintergrund `--muted`, `border-radius: 0.5rem`; Inline-Code `0.25rem`.
+- **Codeblöcke und Inline-Code:** Hintergrund `--muted`, `border-radius: 0`.
 - **OG-Bilder:** Post-Cover als 1200×630-Halbton vorgerendert, Default 1920×1080.
 
 ---
@@ -292,24 +304,35 @@ Eigener Cursor, System-Cursor ausgeblendet (`cursor: none`):
 ### Grundprinzipien
 
 - Weiche Einblendungen (Opacity) mit vertikalem Versatz, keine Slide-ins von der Seite.
-- Hauskurve: `cubic-bezier(0.16, 1, 0.3, 1)`.
+- Hauskurve: `cubic-bezier(0.16, 1, 0.3, 1)` (`--ease-out`).
+
+### Motion-Tokens (`global.css`)
+
+| Token | Wert | Einsatz |
+|---|---|---|
+| `--dur-fast` | 150 ms | Hover Farbe/Opacity, kleine Zustandswechsel |
+| `--dur-base` | 250 ms | Overlays, Linien, Vorschauen |
+| `--dur-slow` | 450 ms | Reveals, größere Einblendungen |
+| `--ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | Standard für alles, was erscheint |
+| `--ease-in-out` | `cubic-bezier(0.65, 0, 0.35, 1)` | Hin-und-her-Bewegungen (Scroll-Hinweis) |
+
+Alle Transitions in Astro-Komponenten und CSS-Dateien nutzen diese Tokens; keine freien Dauern oder `ease`. React-Komponenten (shadcn, Toggle, Suche) bringen eigene Werte mit.
 - `prefers-reduced-motion: reduce` wird überall respektiert (globaler Reset in `animations.css`, Snap aus, Cursor aus, Reveals, Scramble und Distort prüfen die Einstellung).
 
 ### Live-Werte
 
 | Effekt | Dauer | Easing / Details |
 |---|---|---|
-| Hover Farbe / Opacity | 150–250 ms | meist `ease` |
-| Wort-Reveal (`reveal-word`) | 700 ms, 55 ms Versatz pro Wort | Hauskurve, `translateY(110%)` → 0 |
-| Hero-Fade (Startseite) | 900 ms | Hauskurve |
+| Hover Farbe / Opacity | `--dur-fast` / `--dur-base` | `--ease-out` |
+| Wort-Reveal (`reveal-word`) | `--dur-slow`, 35 ms Versatz pro Wort | `--ease-out`, `translateY(110%)` → 0 |
+| Hero-Fade (Startseite) | 600 ms | `--ease-out` |
 | Mobiles Overlay | 280 ms, Links 450 ms gestaffelt | Hauskurve, `translateY(12px)` |
 | Hover-Vorschau | 300 ms | Hauskurve |
-| Scroll-Hinweis | 2.5 s, endlos | `ease-in-out`, 5 px auf und ab |
+| Scroll-Hinweis | 2.5 s, 3 Durchläufe, dann Ruhe | `--ease-in-out`, 5 px auf und ab |
 | Nav-Scramble | 380 ms | 30 fps |
-| Cover-Orbs | 12–18 s, endlos | `ease-in-out alternate` |
 | Seitenwechsel | Standard | Astro `ViewTransitions`, kein eigenes `transition:name` |
 
-Es gibt keine Motion-Tokens; Werte stehen direkt in den Komponenten.
+Ausnahmen mit festen Werten: Hero-Fade, Scroll-Hinweis, Nav-Scramble (JS) und Overlay-Staffelung.
 
 ### Signature-Effekte
 
@@ -322,7 +345,7 @@ Es gibt keine Motion-Tokens; Werte stehen direkt in den Komponenten.
 
 ## 9. Formen
 
-Live eingesetzte Radien: `999px` / `9999px` (Nav-Pillen, Tags, Toggle), `50%` (Cursor, Orbs), `0.5rem` (Projekt-Buttons, Codeblöcke), `0.25rem` (Inline-Code), `1–2px` (Fokus-Ringe, Indikator). Inhaltsbilder und Thumbnails haben keinen Radius.
+Grundsatz: **eckig**. Radius `0` für Buttons, Code, Bilder und Thumbnails. Runde Formen nur für schwebende UI: `999px` (Nav-Pillen, Toggle), `50%` (Cursor), `1–2px` (Fokus-Ringe, Indikator).
 
 Keine Schatten im Seiten-UI. shadcn-Komponenten (Dialog, Sheet, Slider) bringen eigene Schatten mit; sie werden nur in der Suche und im Tool verwendet.
 
@@ -344,7 +367,8 @@ Keine Schatten im Seiten-UI. shadcn-Komponenten (Dialog, Sheet, Slider) bringen 
 - Leerraum bewusst einsetzen.
 - Linksbündig setzen.
 - Nur Geist verwenden; Hierarchie über Größe, Gewicht, Laufweite und Abstand.
-- Trennlinien: `1px solid color-mix(in oklch, var(--foreground) 12%, transparent)`.
+- Trennlinien: `1px solid var(--rule)`.
+- Schriftgrößen über `--fs-*`, Dauern über `--dur-*`, Kurven über `--ease-*`.
 - `data-cursor="link"` auf klickbare Elemente.
 - `prefers-reduced-motion` bei jeder neuen Animation prüfen.
 - **Diese Datei im selben Commit aktualisieren, wenn sich das Design ändert.**
@@ -357,6 +381,7 @@ Keine Schatten im Seiten-UI. shadcn-Komponenten (Dialog, Sheet, Slider) bringen 
 - ❌ Kein Card-Lift (`translateY(-Xpx)` als Hover)
 - ❌ Kein zentrierter Fließtext, kein Blocksatz
 - ❌ Keine hardcodierten Farben im UI — immer Tokens oder `color-mix()` mit `--foreground`
+- ❌ Kein Text unter 12 px, keine zusätzliche `opacity` auf lesbarem Text
 - ❌ Keine Ziele in die Regelabschnitte schreiben, die noch nicht live sind
 
 ---
@@ -377,7 +402,7 @@ src/
 ├── lib/                     content (Abfragen, Slugs), format (Datum), theme (Dark Mode für React)
 ├── scripts/                 magnetic, mobileMenu, navScramble, contactLinks, pixelTextHover (lädt Three.js nach), textReveal, …
 ├── styles/
-│   ├── global.css           Tokens, Skala, Grid-Utilities
+│   ├── global.css           Tokens (fs, leading, tracking, rule, motion), Grid-Utilities
 │   ├── typography.css       t-* Klassen
 │   ├── animations.css       Keyframes, Reveal, Reduced Motion
 │   ├── prose.css            Markdown-Styling
@@ -394,15 +419,8 @@ Hier stehen Ziele. Sobald etwas gebaut ist, wandert es in die Regelabschnitte ob
 
 | Ziel | Herkunft |
 |---|---|
-| Snap-Sections der Startseite mit `min-height` statt fester Höhe, Snap mobil/niedrig aus | Design-Audit, Befund 1–2 |
-| Mindestgröße 12 px für Metatext und Labels | Design-Audit, Befund 3 |
-| Ecken-Navigation an `--grid-pad` ausrichten (eine linke Kante) | Design-Audit, Befund 5 |
-| Graustufen als Tokens statt gestapelter Opacity | Design-Audit, Befund 6 |
-| Eigene Token-Namen statt Überschreiben von Tailwinds `--text-*` | Design-Audit, Befund 7 |
-| Motion-Tokens (3 Dauern, 2 Kurven) | Design-Audit, Befund 8 |
-| Laufweite je Display-Größe staffeln, h3 leichter | Design-Audit, Typografie |
 | Akzentwort: ein Wort pro Headline in Geist Oblique 10° (`.accent-word`) | Styleguide alt |
-| Tags überall als plain text | Styleguide alt |
 | Cursor als technisches Kreuz / Punkt ohne Ring-Expansion | Styleguide alt |
-| Eine Footer-Komponente für alle Seiten | Design-Audit, Befund 13 |
-| Ungenutzte Komponenten und shadcn-Tokens entfernen | Design-Audit, Tokens |
+| Eine gemeinsame Footer-Komponente für alle Seiten (Startseite nutzt bisher eine gleich gestylte eigene Rechtszeile) | Design-Audit, Befund 13 |
+| Ungenutzte shadcn-Tokens (`--primary`, `--chart-*`, `--sidebar-*` …) entfernen | Design-Audit, Tokens |
+| Eigene `view-transition-name`s für Seitenwechsel | Design-Audit, Motion |

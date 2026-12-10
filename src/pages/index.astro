@@ -243,29 +243,21 @@ const homeSections = [
             © {new Date().getFullYear()} Patrick Schrödter
           </span>
           <div class="kontakt-footer-legal">
-            <a
-              href="/impressum"
-              class="t-small kontakt-footer-link text-muted-foreground"
-              data-cursor="link"
-            >
+            <a href="/impressum" class="kontakt-footer-link" data-cursor="link">
               Impressum
             </a>
-            <span class="t-small text-muted-foreground" aria-hidden="true"
-              >·</span
-            >
+            <span class="kontakt-footer-sep" aria-hidden="true">·</span>
             <a
               href="/datenschutz"
-              class="t-small kontakt-footer-link text-muted-foreground"
+              class="kontakt-footer-link"
               data-cursor="link"
             >
               Datenschutz
             </a>
-            <span class="t-small text-muted-foreground" aria-hidden="true"
-              >·</span
-            >
+            <span class="kontakt-footer-sep" aria-hidden="true">·</span>
             <button
               type="button"
-              class="t-small kontakt-footer-link text-muted-foreground"
+              class="kontakt-footer-link"
               onclick="Cookiebot.renew()"
               data-cursor="link"
             >
@@ -283,7 +275,9 @@ const homeSections = [
   .scroll-container {
     height: 100dvh;
     overflow-y: scroll;
-    scroll-snap-type: y mandatory;
+    overflow-x: clip;
+    /* Snap nur, wenn jede Section sicher in den Viewport passt (siehe unten) */
+    scroll-snap-type: none;
     overscroll-behavior: none;
     scrollbar-width: none;
   }
@@ -296,13 +290,22 @@ const homeSections = [
   }
 
   /* ── Sections ────────────────────────────────────────────────────────── */
+  /* min-height statt fester Höhe: Inhalt, der länger als der Viewport ist,
+     lässt die Section wachsen, statt oben abgeschnitten zu werden. */
   .snap-section {
-    height: 100dvh;
+    min-height: 100dvh;
     scroll-snap-align: start;
     position: relative;
-    overflow: hidden;
+    overflow-x: clip;
     display: flex;
     flex-direction: column;
+  }
+
+  /* Mandatory-Snap nur auf großen Viewports, wo alle Sections in 100dvh passen */
+  @media (min-width: 768px) and (min-height: 800px) {
+    .scroll-container {
+      scroll-snap-type: y mandatory;
+    }
   }
 
   /* Room for padded distort canvas — desktop fine-pointer only (avoids mobile bleed) */
@@ -317,8 +320,9 @@ const homeSections = [
     flex: 1;
     display: flex;
     flex-direction: column;
-    height: 100%;
     position: relative;
+    /* Platz für Eyebrow-Label und die fixe Corner-Nav */
+    padding-top: calc(var(--nav-clearance) + 3rem);
   }
 
   /* ── Section 01: Intro ───────────────────────────────────────────────── */
@@ -329,7 +333,7 @@ const homeSections = [
 
   .intro-eyebrow {
     position: absolute;
-    top: 7rem;
+    top: var(--nav-clearance);
     left: var(--grid-pad);
   }
 
@@ -368,7 +372,7 @@ const homeSections = [
 
   .intro-heading {
     line-height: 0.92;
-    animation: weight-reveal 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: weight-reveal 600ms var(--ease-out) both;
     animation-delay: 80ms;
   }
 
@@ -397,16 +401,16 @@ const homeSections = [
     align-items: center;
     gap: 0.5rem;
     margin-top: 2.5rem;
-    font-size: var(--text-xs);
+    font-size: var(--fs-xs);
     letter-spacing: var(--tracking-wide);
     text-transform: uppercase;
     color: var(--muted-foreground);
-    opacity: 0.55;
   }
 
   .scroll-hint-arrow {
     display: inline-block;
-    animation: bounce-down 2.5s ease-in-out infinite;
+    /* Drei Durchläufe als Hinweis, dann Ruhe */
+    animation: bounce-down 2.5s var(--ease-in-out) 3;
   }
 
   @keyframes bounce-down {
@@ -431,7 +435,7 @@ const homeSections = [
   /* ── Section 02: Über ────────────────────────────────────────────────── */
   .ueber-eyebrow {
     position: absolute;
-    top: 7rem;
+    top: var(--nav-clearance);
     left: var(--grid-pad);
   }
 
@@ -457,7 +461,6 @@ const homeSections = [
 
   .ueber-keywords {
     line-height: var(--leading-loose);
-    opacity: 0.6;
   }
 
   .ueber-para {
@@ -473,10 +476,9 @@ const homeSections = [
   .ueber-link {
     color: var(--foreground);
     text-decoration: none;
-    border-bottom: 1px solid
-      color-mix(in oklch, var(--foreground) 25%, transparent);
+    border-bottom: 1px solid var(--rule-strong);
     padding-bottom: 0.125rem;
-    transition: border-color 200ms ease;
+    transition: border-color var(--dur-fast) var(--ease-out);
   }
 
   .ueber-link:hover {
@@ -487,16 +489,15 @@ const homeSections = [
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 2.5rem;
-    border-bottom: 1px solid
-      color-mix(in oklch, var(--foreground) 12%, transparent);
+    max-width: var(--text-max);
     padding-bottom: 1rem;
+    /* Die Liste darunter beginnt direkt mit ihrer Linie: keine Doppellinie */
   }
 
   .section-all-link {
     color: var(--muted-foreground);
     text-decoration: none;
-    transition: color 200ms ease;
+    transition: color var(--dur-fast) var(--ease-out);
   }
   .section-all-link:hover {
     color: var(--foreground);
@@ -508,6 +509,7 @@ const homeSections = [
     padding: 0;
     margin: 0;
     max-width: var(--text-max);
+    border-top: 1px solid var(--rule);
   }
 
   .home-list-item {
@@ -516,20 +518,14 @@ const homeSections = [
     align-items: baseline;
     gap: 1.5rem;
     padding: 1.125rem 0;
-    border-bottom: 1px solid
-      color-mix(in oklch, var(--foreground) 12%, transparent);
+    border-bottom: 1px solid var(--rule);
     text-decoration: none;
     color: var(--foreground);
-    transition: opacity 250ms ease;
-  }
-
-  .home-list li:first-child .home-list-item {
-    border-top: 1px solid
-      color-mix(in oklch, var(--foreground) 12%, transparent);
+    transition: opacity var(--dur-base) var(--ease-out);
   }
 
   .home-list:has(.home-list-item:hover) .home-list-item:not(:hover) {
-    opacity: 0.25;
+    opacity: 0.4;
   }
 
   .home-list-item:focus-visible {
@@ -538,20 +534,20 @@ const homeSections = [
   }
 
   .home-list-num {
-    font-size: var(--text-xs);
+    font-size: var(--fs-xs);
     letter-spacing: var(--tracking-wide);
     color: var(--muted-foreground);
     font-variant-numeric: tabular-nums;
   }
 
   .home-list-title {
-    font-size: var(--text-base);
+    font-size: var(--fs-base);
     font-weight: 500;
     letter-spacing: var(--tracking-snug);
   }
 
   .home-list-year {
-    font-size: var(--text-xs);
+    font-size: var(--fs-xs);
     letter-spacing: var(--tracking-wide);
     color: var(--muted-foreground);
     white-space: nowrap;
@@ -569,7 +565,7 @@ const homeSections = [
     pointer-events: none;
     opacity: 0;
     overflow: hidden;
-    transition: opacity 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity var(--dur-base) var(--ease-out);
   }
   .home-preview.is-visible {
     opacity: 1;
@@ -608,12 +604,11 @@ const homeSections = [
     letter-spacing: var(--tracking-snug);
     color: var(--foreground);
     text-decoration: none;
-    border-bottom: 1px solid
-      color-mix(in oklch, var(--foreground) 25%, transparent);
+    border-bottom: 1px solid var(--rule-strong);
     padding-bottom: 0.25rem;
     transition:
-      border-color 200ms ease,
-      opacity 200ms ease;
+      border-color var(--dur-fast) var(--ease-out),
+      opacity var(--dur-fast) var(--ease-out);
     margin-bottom: 2rem;
   }
   .kontakt-email:hover {
@@ -629,7 +624,7 @@ const homeSections = [
   .kontakt-secondary a {
     color: var(--muted-foreground);
     text-decoration: none;
-    transition: color 200ms ease;
+    transition: color var(--dur-fast) var(--ease-out);
   }
   .kontakt-secondary a:hover {
     color: var(--foreground);
@@ -644,7 +639,7 @@ const homeSections = [
     gap: 0.75rem;
     margin-top: 3rem;
     padding-top: 1.5rem;
-    border-top: 1px solid color-mix(in oklch, var(--foreground) 8%, transparent);
+    border-top: 1px solid var(--rule);
   }
 
   .kontakt-footer-legal {
@@ -653,15 +648,24 @@ const homeSections = [
     gap: 0.75rem;
   }
 
+  /* Gleicher Stil wie die Rechtslinks im globalen Footer */
   .kontakt-footer-link {
+    font-family: inherit;
+    font-size: var(--fs-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    line-height: var(--leading-normal);
+    color: var(--muted-foreground);
     text-decoration: none;
-    transition: color 200ms ease;
+    transition: color var(--dur-fast) var(--ease-out);
     background: none;
     border: none;
     padding: 0;
     cursor: pointer;
-    font: inherit;
-    color: inherit;
+  }
+  .kontakt-footer-sep {
+    font-size: var(--fs-xs);
+    color: var(--muted-foreground);
   }
   .kontakt-footer-link:hover {
     color: var(--foreground);
@@ -693,8 +697,17 @@ const homeSections = [
 
   /* ── Mobile ──────────────────────────────────────────────────────────── */
   @media (max-width: 640px) {
-    .intro-eyebrow {
+    .intro-eyebrow,
+    .ueber-eyebrow {
       top: 5rem;
+    }
+    .snap-content {
+      padding-top: 7.5rem;
+    }
+    /* Vier Zeilen auf schmalen Screens brauchen etwas mehr Luft */
+    .intro-heading,
+    .kontakt-heading {
+      line-height: 1;
     }
     .intro-content {
       padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px));

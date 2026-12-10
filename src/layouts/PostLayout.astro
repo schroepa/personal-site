@@ -145,11 +145,7 @@ const articleSchema = {
           )}
         </div>
       ) : (
-        <div class="cover-wrap cover-placeholder" aria-hidden="true">
-          <div class="cp-orb cp-orb-1" />
-          <div class="cp-orb cp-orb-2" />
-          <div class="cp-orb cp-orb-3" />
-        </div>
+        <div class="cover-wrap cover-placeholder" aria-hidden="true" />
       )
     }
 
@@ -283,84 +279,17 @@ const articleSchema = {
     z-index: 1;
   }
 
+  /* Tags als plain text — gleicher Stil wie in der Blog-Liste */
   .post-tag-badge {
-    display: inline-flex;
-    align-items: center;
-    height: 1.25rem;
-    padding: 0 0.75rem;
-    border-radius: 9999px;
-    font-size: var(--text-sm);
-    font-weight: 500;
-    background: var(--secondary);
-    color: var(--secondary-foreground);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--muted-foreground);
   }
 
+  /* Ohne Cover: ruhige, monochrome Fläche statt bewegter Farbflecken */
   .cover-placeholder {
-    background: var(--background);
-  }
-
-  .cp-orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(60px);
-  }
-  .cp-orb-1 {
-    width: 60%;
-    height: 120%;
-    top: -10%;
-    left: -5%;
-    background: var(--mesh-warm);
-    opacity: 0.55;
-    animation: cp-drift-1 14s ease-in-out infinite alternate;
-  }
-  .cp-orb-2 {
-    width: 50%;
-    height: 120%;
-    top: -15%;
-    right: -5%;
-    background: var(--mesh-cool);
-    opacity: 0.45;
-    animation: cp-drift-2 18s ease-in-out infinite alternate;
-    animation-delay: -6s;
-  }
-  .cp-orb-3 {
-    width: 40%;
-    height: 80%;
-    bottom: -10%;
-    left: 35%;
-    background: var(--mesh-warm);
-    opacity: 0.35;
-    animation: cp-drift-3 12s ease-in-out infinite alternate;
-    animation-delay: -3s;
-  }
-  @keyframes cp-drift-1 {
-    0% {
-      transform: translate(0%, 0%) scale(1);
-    }
-    100% {
-      transform: translate(6%, 8%) scale(1.08);
-    }
-  }
-  @keyframes cp-drift-2 {
-    0% {
-      transform: translate(0%, 0%) scale(1);
-    }
-    100% {
-      transform: translate(-5%, 6%) scale(1.06);
-    }
-  }
-  @keyframes cp-drift-3 {
-    0% {
-      transform: translate(0%, 0%) scale(1);
-    }
-    100% {
-      transform: translate(4%, -5%) scale(1.04);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .cp-orb {
-      animation: none;
-    }
+    background: var(--muted);
   }
 
   .article-header {
@@ -383,18 +312,18 @@ const articleSchema = {
     gap: 0.5rem;
     min-height: 2.75rem;
     padding: 0.625rem 1.25rem;
-    border-radius: var(--radius-md, 0.5rem);
-    font-size: var(--text-sm);
+    border-radius: 0;
+    font-size: var(--fs-sm);
     font-weight: 500;
     letter-spacing: var(--tracking-normal);
     text-decoration: none;
     text-transform: none;
     line-height: 1.2;
     transition:
-      background-color 200ms ease,
-      color 200ms ease,
-      border-color 200ms ease,
-      opacity 200ms ease;
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out),
+      opacity var(--dur-fast) var(--ease-out);
   }
 
   .project-btn-icon {
@@ -413,7 +342,7 @@ const articleSchema = {
   .project-btn--secondary {
     background: transparent;
     color: var(--foreground);
-    border: 1px solid color-mix(in oklch, var(--foreground) 25%, transparent);
+    border: 1px solid var(--rule-strong);
   }
   .project-btn--secondary:hover {
     border-color: var(--foreground);

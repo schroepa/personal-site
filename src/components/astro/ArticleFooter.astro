@@ -218,8 +218,7 @@ const aiLinks = [
   /* ── Divider: präzise 1px-Linie (Lexikon-Ästhetik) ─────────────────────── */
   .footer-rule {
     border: none;
-    border-top: 1px solid
-      color-mix(in oklch, var(--foreground) 12%, transparent);
+    border-top: 1px solid var(--rule);
     margin: 0;
   }
 
@@ -231,7 +230,7 @@ const aiLinks = [
   }
 
   .footer-label {
-    font-size: var(--text-xs);
+    font-size: var(--fs-xs);
     letter-spacing: var(--tracking-wide);
     text-transform: uppercase;
     font-weight: 500;
@@ -240,7 +239,7 @@ const aiLinks = [
   }
 
   .footer-sub {
-    font-size: var(--text-sm);
+    font-size: var(--fs-sm);
     color: var(--muted-foreground);
     margin: 0;
   }
@@ -257,12 +256,12 @@ const aiLinks = [
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: var(--text-sm);
+    font-size: var(--fs-sm);
     color: var(--muted-foreground);
     text-decoration: none;
     transition:
-      color 200ms ease,
-      opacity 200ms ease;
+      color var(--dur-fast) var(--ease-out),
+      opacity var(--dur-fast) var(--ease-out);
   }
 
   .ai-link:hover {
@@ -280,7 +279,7 @@ const aiLinks = [
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: var(--text-sm);
+    font-size: var(--fs-sm);
     color: var(--muted-foreground);
     text-decoration: none;
     background: none;
@@ -288,7 +287,7 @@ const aiLinks = [
     padding: 0;
     cursor: pointer;
     font-family: var(--font-sans);
-    transition: color 200ms ease;
+    transition: color var(--dur-fast) var(--ease-out);
   }
 
   .share-link:hover {
@@ -319,7 +318,7 @@ const aiLinks = [
     gap: 0.75rem;
     text-decoration: none;
     color: var(--foreground);
-    transition: opacity 200ms ease;
+    transition: opacity var(--dur-fast) var(--ease-out);
   }
 
   .pn-link:hover {
@@ -328,7 +327,7 @@ const aiLinks = [
 
   /* ── Richtungs-Label ─────────────────────────────────────────────────────── */
   .pn-dir {
-    font-size: var(--text-xs);
+    font-size: var(--fs-xs);
     letter-spacing: var(--tracking-wide);
     text-transform: uppercase;
     font-weight: 500;
@@ -348,7 +347,7 @@ const aiLinks = [
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 500ms cubic-bezier(0.25, 1, 0.5, 1);
+    transition: transform var(--dur-slow) var(--ease-out);
   }
 
   .pn-link:hover .pn-thumb-img {
@@ -374,7 +373,7 @@ const aiLinks = [
 
   /* ── Titel ───────────────────────────────────────────────────────────────── */
   .pn-title {
-    font-size: var(--text-base);
+    font-size: var(--fs-base);
     font-weight: 500;
     line-height: var(--leading-snug);
     letter-spacing: var(--tracking-snug);
@@ -388,7 +387,7 @@ const aiLinks = [
   }
 
   .pn-tag {
-    font-size: var(--text-xs);
+    font-size: var(--fs-xs);
     letter-spacing: var(--tracking-wide);
     text-transform: uppercase;
     color: var(--muted-foreground);

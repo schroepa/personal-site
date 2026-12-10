@@ -5,7 +5,6 @@
 .t-h2,
 .t-h3 {
   font-family: var(--font-heading);
-  letter-spacing: var(--tracking-tight);
 }
 
 /* ── Display: clamp() — skaliert proportional mit dem Viewport ─────────────── */
@@ -15,6 +14,7 @@
   font-size: clamp(3.052rem, 7vw, 9rem);
   line-height: var(--leading-tight);
   font-weight: 800; /* Heavy */
+  letter-spacing: var(--tracking-display-1);
 }
 
 .t-h1 {
@@ -22,6 +22,7 @@
   font-size: clamp(2.441rem, 4.5vw, 5rem);
   line-height: var(--leading-tight);
   font-weight: 800; /* Heavy */
+  letter-spacing: var(--tracking-display-2);
 }
 
 .t-h2 {
@@ -29,13 +30,15 @@
   font-size: clamp(1.953rem, 3vw, 3rem);
   line-height: var(--leading-snug);
   font-weight: 800; /* Heavy */
+  letter-spacing: var(--tracking-display-3);
 }
 
 .t-h3 {
   /* Mobile ~25px → Desktop 1280px ~29px → Wide 1920px 36px */
   font-size: clamp(1.563rem, 2.2vw, 2.25rem);
   line-height: var(--leading-snug);
-  font-weight: 700; /* Bold */
+  font-weight: 600; /* Semibold — klar leichter als h2 */
+  letter-spacing: var(--tracking-display-4);
 }
 
 /* ── Text: fix — Lesbarkeit hat Vorrang vor Skalierung ─────────────────────── */
@@ -54,13 +57,13 @@
 }
 
 .t-small {
-  font-size: var(--text-sm);
+  font-size: var(--fs-sm);
   line-height: var(--leading-normal);
   font-weight: 400;
 }
 
 .t-label {
-  font-size: var(--text-xs);
+  font-size: var(--fs-xs);
   line-height: var(--leading-normal);
   letter-spacing: var(--tracking-wide);
   font-weight: 500;
@@ -68,7 +71,7 @@
 }
 
 .t-mono {
-  font-size: var(--text-sm);
+  font-size: var(--fs-sm);
   font-family: var(--font-mono);
   line-height: var(--leading-normal);
 }
