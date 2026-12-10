@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content'
-import type { GetStaticPaths } from 'astro'
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro'
+import { entrySlug } from '@/lib/content'
 
 // Rein für den Build-Prozess: rendert pro Artikel/Projekt mit Cover-Bild eine
 // statische Seite, die per Playwright zu einem OG-Bild (1200×630) geschossen
@@ -12,22 +13,24 @@ import type { GetStaticPaths } from 'astro'
 // gesamten Screenshot-Lauf für alle Bilder mitreißt. Graustufen-Filter +
 // SVG-feTurbulence-Grain (dieselbe Technik wie GrainOverlay.astro) liefern
 // eine optisch sehr ähnliche, aber reine CSS/SVG-Annäherung ohne GPU-Prozess.
-export const getStaticPaths: GetStaticPaths = async () => {
+export const getStaticPaths = (async () => {
   const posts = await getCollection('blog', ({ data }) => !data.draft && data.coverImage)
   const projects = await getCollection('projects', ({ data }) => data.coverImage)
 
   const blogPaths = posts.map((post) => ({
-    params: { kind: 'blog', slug: post.id.replace(/\.md$/, '') },
+    params: { kind: 'blog', slug: entrySlug(post) },
     props: { coverImage: post.data.coverImage as string },
   }))
 
   const projectPaths = projects.map((project) => ({
-    params: { kind: 'projects', slug: project.id.replace(/\.md$/, '') },
+    params: { kind: 'projects', slug: entrySlug(project) },
     props: { coverImage: project.data.coverImage as string },
   }))
 
   return [...blogPaths, ...projectPaths]
-}
+}) satisfies GetStaticPaths
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>
 
 const { coverImage } = Astro.props
 ---

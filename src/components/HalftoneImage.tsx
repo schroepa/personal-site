@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { HalftoneCmyk } from '@paper-design/shaders-react';
+import { useIsDark } from '@/lib/theme';
 
 export interface HalftoneConfig {
   colorBack: string;
@@ -30,17 +31,17 @@ export interface HalftoneConfig {
   offsetY: number;
 }
 
-export const LIGHT_DEFAULT_CONFIG: HalftoneConfig = {
-  colorBack: '#ffffff', // white
-  colorC: '#b3b3b3',    // light gray
-  colorM: '#8c8c8c',    // mid gray
-  colorY: '#363636',    // dark gray
-  colorK: '#000000',    // black
+// Gemeinsame Basis für beide Themes — nur Hintergrund, Kontrast und Korngröße
+// unterscheiden sich zwischen Hell und Dunkel.
+const BASE_CONFIG: Omit<HalftoneConfig, 'colorBack' | 'contrast' | 'grainSize'> = {
+  colorC: '#b3b3b3', // light gray
+  colorM: '#8c8c8c', // mid gray
+  colorY: '#363636', // dark gray
+  colorK: '#000000', // black
   size: 0.12,
   gridNoise: 0.05,
   type: 'ink',
   softness: 0.9,
-  contrast: 1.15,
   floodC: 0.05,
   floodM: 0.05,
   floodY: 0.05,
@@ -49,7 +50,6 @@ export const LIGHT_DEFAULT_CONFIG: HalftoneConfig = {
   gainM: 0.25,
   gainY: 0.25,
   gainK: 0.1,
-  grainSize: 0.8,
   grainMixer: 0.1,
   grainOverlay: 0.06,
   fit: 'cover',
@@ -57,36 +57,21 @@ export const LIGHT_DEFAULT_CONFIG: HalftoneConfig = {
   rotation: 15,
   offsetX: 0.0,
   offsetY: 0.0,
-};
+}
 
-export const DARK_DEFAULT_CONFIG: HalftoneConfig = {
+const LIGHT_DEFAULT_CONFIG: HalftoneConfig = {
+  ...BASE_CONFIG,
+  colorBack: '#ffffff',
+  contrast: 1.15,
+  grainSize: 0.8,
+}
+
+const DARK_DEFAULT_CONFIG: HalftoneConfig = {
+  ...BASE_CONFIG,
   colorBack: '#1a1817', // Warm near-black background
-  colorC: '#b3b3b3',    // light gray
-  colorM: '#8c8c8c',    // mid gray
-  colorY: '#363636',    // dark gray
-  colorK: '#000000',    // black
-  size: 0.12,
-  gridNoise: 0.05,
-  type: 'ink',
-  softness: 0.9,
   contrast: 1.2,
-  floodC: 0.05,
-  floodM: 0.05,
-  floodY: 0.05,
-  floodK: 0.0,
-  gainC: 0.25,
-  gainM: 0.25,
-  gainY: 0.25,
-  gainK: 0.1,
   grainSize: 0.4,
-  grainMixer: 0.1,
-  grainOverlay: 0.06,
-  fit: 'cover',
-  scale: 1.0,
-  rotation: 15,
-  offsetX: 0.0,
-  offsetY: 0.0,
-};
+}
 
 // Gemeinsame visuelle Parameter für alle Halftone-Einsatzstellen (Cover, Blog-
 // Übersicht, Prev/Next-Karten) — nur die Farben unterscheiden sich per Theme.
@@ -121,57 +106,58 @@ export default function HalftoneImage({
   config = {},
   scrollEffect,
 }: HalftoneImageProps) {
-  const [isDark, setIsDark] = useState(false);
-  const [imageObj, setImageObj] = useState<HTMLImageElement | null>(null);
-  const [hasError, setHasError] = useState(false);
+  const isDark = useIsDark();
+  const [loaded, setLoaded] = useState<{ src: string; img: HTMLImageElement | null } | null>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const hasScrollEffect = scrollEffect !== undefined;
 
-  // Scroll-Listener nur wenn Scroll-Effekt konfiguriert ist
+  // Scroll-Listener nur wenn Scroll-Effekt konfiguriert ist; höchstens ein
+  // State-Update pro Frame statt pro Scroll-Event.
   useEffect(() => {
-    if (!scrollEffect) return;
+    if (!hasScrollEffect) return;
 
+    let frame = 0;
     const handleScroll = () => {
-      setScrollProgress(window.scrollY);
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        setScrollProgress(window.scrollY);
+      });
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [scrollEffect]);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [hasScrollEffect]);
 
-  // 1. Synchronize Dark Mode Class
-  useEffect(() => {
-    setIsDark(document.documentElement.classList.contains('dark'));
-
-    const observer = new MutationObserver(() => {
-      setIsDark(document.documentElement.classList.contains('dark'));
-    });
-
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['class'],
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  // 2. Preload Image
+  // Bild vorladen; Ergebnis wird an die src gebunden, damit ein veraltetes
+  // onload nach src-Wechsel ignoriert wird.
   useEffect(() => {
     if (!src) return;
-    setHasError(false);
-    setImageObj(null);
+    let cancelled = false;
 
     const img = new Image();
-    img.src = src;
-    
     img.onload = () => {
-      setImageObj(img);
+      if (!cancelled) setLoaded({ src, img });
     };
-
     img.onerror = () => {
       console.error(`Failed to load image: ${src}`);
-      setHasError(true);
+      if (!cancelled) setLoaded({ src, img: null });
+    };
+    img.src = src;
+
+    return () => {
+      cancelled = true;
+      img.onload = null;
+      img.onerror = null;
     };
   }, [src]);
+
+  const current = loaded?.src === src ? loaded : null;
+  const imageObj = current?.img ?? null;
+  const hasError = current !== null && current.img === null;
 
   // Combine configurations based on active theme
   const activeBaseConfig = isDark ? DARK_DEFAULT_CONFIG : LIGHT_DEFAULT_CONFIG;

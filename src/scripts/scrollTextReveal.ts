@@ -7,8 +7,8 @@
 // zeigte, dass sich der exakte Zeitpunkt von "0%"/"100%" pro Wort-Element
 // nicht verlässlich auf eine feste Bildschirmlinie abbilden lässt (die
 // Spec-Semantik ist für Enter/Exit-Reveals ganzer Elemente gedacht, nicht für
-// positionsgebundene Effekte vieler kleiner Inline-Elemente). Gleiches Muster
-// wie der bestehende Parallax-Fallback in scrollAnimations.ts.
+// positionsgebundene Effekte vieler kleiner Inline-Elemente). Deshalb hier
+// bewusst per Scroll-Listener gelöst.
 export function initScrollTextReveal(): void {
   const containers = document.querySelectorAll<HTMLElement>('[data-reveal="scroll-words"]')
   if (containers.length === 0) return

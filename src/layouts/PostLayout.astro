@@ -10,15 +10,9 @@ import {
   isBlogCover,
 } from '@/lib/cover-image'
 import HalftoneImage, { DEFAULT_HALFTONE_PARAMS } from '@/components/HalftoneImage'
+import type { ContentKind, PrevNextPost } from '@/lib/content'
+import { formatDate } from '@/lib/format'
 
-interface PrevNextPost {
-  slug: string
-  kind?: 'blog' | 'projects'
-  title: string
-  description: string
-  tags: string[]
-  coverImage?: string
-}
 
 interface Props {
   title: string
@@ -29,7 +23,7 @@ interface Props {
   body?: string
   pageUrl?: string
   slug?: string
-  kind?: 'blog' | 'projects'
+  kind?: ContentKind
   /** Live-URL des Projekts (nur Case Studies) */
   projectUrl?: string
   /** Repository-URL (nur Case Studies) */
@@ -56,7 +50,7 @@ const {
 
 const showProjectLinks = kind === 'projects' && (projectUrl || projectRepo)
 
-const siteUrl = 'https://www.ptrckschrdtr.de'
+const siteUrl = Astro.site!.origin
 
 const ogImage = coverImage && slug
   ? `/images/og/${kind}-${slug}.png`
@@ -68,11 +62,7 @@ const ogImageAbsolute = ogImage
 
 const minutes = readingTime(body)
 
-const formattedDate = new Intl.DateTimeFormat('de-DE', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-}).format(date)
+const formattedDate = formatDate(date)
 
 const coverSrcset = coverImage && isBlogCover(coverImage)
   ? blogCoverSrcset(coverImage)

@@ -437,7 +437,6 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
     <script>
       import { initMagneticButtons } from "@/scripts/magnetic"
       import { initTextReveal } from "@/scripts/textReveal"
-      import { initScrollAnimations } from "@/scripts/scrollAnimations"
 
       // Dark Mode über View Transitions hinweg erhalten:
       // Bevor Astro das neue Dokument einsetzt, .dark auf das eingehende übertragen.
@@ -483,7 +482,6 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
       document.addEventListener("astro:page-load", () => {
         initMagneticButtons()
         initTextReveal()
-        initScrollAnimations()
         initHamburger()
         initEmailLinks()
         initSocialLinks()
