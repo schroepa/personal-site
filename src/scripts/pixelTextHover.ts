@@ -80,11 +80,18 @@ const EFFECT_STRENGTH = 0.062
 const RGB_SPLIT = 0.012
 const PAD_PX = 100
 
-type LineSource = { text: string; x: number; y: number; width: number; height: number }
+type LineSource = {
+  text: string
+  x: number
+  y: number
+  width: number
+  height: number
+}
 
 function canRun(): boolean {
   if (typeof window === "undefined") return false
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    return false
   if (!window.matchMedia(HOVER_MEDIA).matches) return false
   try {
     const canvas = document.createElement("canvas")

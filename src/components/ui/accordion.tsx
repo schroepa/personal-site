@@ -39,7 +39,12 @@ function AccordionTriggerIcon({ className }: { className?: string }) {
       fill="none"
       className={cn("pointer-events-none shrink-0", className)}
     >
-      <path d="M1 6h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path
+        d="M1 6h10"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
       <path
         d="M6 1v10"
         stroke="currentColor"

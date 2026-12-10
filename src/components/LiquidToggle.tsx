@@ -220,26 +220,24 @@ export default function LiquidToggle({
     </button>
   )
 
-  const portalButton = portalTarget
-    ? (
-        <button
-          type="button"
-          role="switch"
-          aria-checked={dark}
-          aria-label={label}
-          onClick={handleToggle}
-          data-cursor="button"
-          className="inline-flex items-center justify-center rounded-full transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
-        >
-          <LiquidToggleTrack
-            leadRef={leadCirclePortalRef}
-            trailRef={trailCirclePortalRef}
-            initialX={leadXRef.current}
-            filterId={`${baseId}-portal`}
-          />
-        </button>
-      )
-    : null
+  const portalButton = portalTarget ? (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={dark}
+      aria-label={label}
+      onClick={handleToggle}
+      data-cursor="button"
+      className="inline-flex items-center justify-center rounded-full transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
+    >
+      <LiquidToggleTrack
+        leadRef={leadCirclePortalRef}
+        trailRef={trailCirclePortalRef}
+        initialX={leadXRef.current}
+        filterId={`${baseId}-portal`}
+      />
+    </button>
+  ) : null
 
   return (
     <>

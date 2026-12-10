@@ -1,6 +1,12 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
-import { CornerDownLeft, FileText, FolderOpen, Home, Search } from "lucide-react"
+import {
+  CornerDownLeft,
+  FileText,
+  FolderOpen,
+  Home,
+  Search,
+} from "lucide-react"
 
 import { useHydrated } from "@/lib/theme"
 import { cn } from "@/lib/utils"
