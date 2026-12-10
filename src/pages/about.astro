@@ -7,6 +7,16 @@ import { Button } from "@/components/ui/button"
   title="Über — Patrick Schrödter"
   description="Design Engineer aus Berlin. Aufgewachsen mit Spraydosen, groß geworden mit Code."
 >
+  <!-- LCP: Porträt früh entdecken (vor Fonts und Scripts) -->
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href="/images/portrait.webp"
+    imagesrcset="/images/portrait-480.webp 480w, /images/portrait-640.webp 640w, /images/portrait-800.webp 800w, /images/portrait.webp 1200w"
+    imagesizes="(min-width: 768px) 50vw, 100vw"
+    fetchpriority="high"
+  />
   <div class="about-page">
     <!-- ── 1. Hero: Portrait + Opening ──────────────────────────────── -->
     <section class="about-hero">
