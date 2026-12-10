@@ -100,6 +100,47 @@ interface HalftoneImageProps {
   className?: string
   config?: Partial<HalftoneConfig>
   scrollEffect?: ScrollEffectConfig
+  /**
+   * Shader erst nach der ersten Interaktion (Scroll, Zeiger, Taste) oder nach
+   * einer Wartezeit starten. Für Einsatz im ersten Viewport: Das statische Bild
+   * darunter bleibt LCP, die WebGL-Initialisierung blockiert das Laden nicht.
+   */
+  deferUntilInteraction?: boolean
+}
+
+const DEFER_FALLBACK_MS = 4000
+const INTERACTION_EVENTS = [
+  "scroll",
+  "pointermove",
+  "pointerdown",
+  "touchstart",
+  "keydown",
+] as const
+
+function useStartGate(defer: boolean) {
+  const [started, setStarted] = useState(!defer)
+
+  useEffect(() => {
+    if (started) return
+    let done = false
+    const start = () => {
+      if (done) return
+      done = true
+      cleanup()
+      setStarted(true)
+    }
+    const timer = window.setTimeout(start, DEFER_FALLBACK_MS)
+    const cleanup = () => {
+      window.clearTimeout(timer)
+      INTERACTION_EVENTS.forEach((e) => window.removeEventListener(e, start))
+    }
+    INTERACTION_EVENTS.forEach((e) =>
+      window.addEventListener(e, start, { passive: true, once: true })
+    )
+    return cleanup
+  }, [started])
+
+  return started
 }
 
 export default function HalftoneImage({
@@ -108,8 +149,10 @@ export default function HalftoneImage({
   className = "",
   config = {},
   scrollEffect,
+  deferUntilInteraction = false,
 }: HalftoneImageProps) {
   const isDark = useIsDark()
+  const started = useStartGate(deferUntilInteraction)
   const [loaded, setLoaded] = useState<{
     src: string
     img: HTMLImageElement | null
@@ -141,7 +184,7 @@ export default function HalftoneImage({
   // Bild vorladen; Ergebnis wird an die src gebunden, damit ein veraltetes
   // onload nach src-Wechsel ignoriert wird.
   useEffect(() => {
-    if (!src) return
+    if (!src || !started) return
     let cancelled = false
 
     const img = new Image()
@@ -159,7 +202,7 @@ export default function HalftoneImage({
       img.onload = null
       img.onerror = null
     }
-  }, [src])
+  }, [src, started])
 
   const current = loaded?.src === src ? loaded : null
   const imageObj = current?.img ?? null
