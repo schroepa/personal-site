@@ -11,7 +11,7 @@
 
 .t-hero {
   /* Mobile ~49px → Desktop 1280px ~90px → Wide 1920px 144px */
-  font-size: clamp(3.052rem, 7vw, 9rem);
+  font-size: clamp(3.0625rem, 7vw, 9rem);
   line-height: var(--leading-tight);
   font-weight: 800; /* Heavy */
   letter-spacing: var(--tracking-display-1);
@@ -19,7 +19,7 @@
 
 .t-h1 {
   /* Mobile ~39px → Desktop 1280px ~58px → Wide 1920px 80px */
-  font-size: clamp(2.441rem, 4.5vw, 5rem);
+  font-size: clamp(2.4375rem, 4.5vw, 5rem);
   line-height: var(--leading-tight);
   font-weight: 800; /* Heavy */
   letter-spacing: var(--tracking-display-2);
@@ -27,7 +27,7 @@
 
 .t-h2 {
   /* Mobile ~31px → Desktop 1280px ~40px → Wide 1920px 48px */
-  font-size: clamp(1.953rem, 3vw, 3rem);
+  font-size: clamp(1.9375rem, 3vw, 3rem);
   line-height: var(--leading-snug);
   font-weight: 800; /* Heavy */
   letter-spacing: var(--tracking-display-3);
@@ -35,7 +35,7 @@
 
 .t-h3 {
   /* Mobile ~25px → Desktop 1280px ~29px → Wide 1920px 36px */
-  font-size: clamp(1.563rem, 2.2vw, 2.25rem);
+  font-size: clamp(1.5625rem, 2.2vw, 2.25rem);
   line-height: var(--leading-snug);
   font-weight: 600; /* Semibold — klar leichter als h2 */
   letter-spacing: var(--tracking-display-4);

@@ -1,7 +1,7 @@
 # ptrckschrdtr.de — Design Styleguide
 
 **Status:** Living document — beschreibt den **Live-Stand** der Seite
-**Letzte Aktualisierung:** 2026-12-10 (Abgleich mit `main` @ `d22fcf9` + Tracking-Hinweis)
+**Letzte Aktualisierung:** 2026-12-10 (Typo-Skala und Radien auf ganze Pixel gerundet, Basis `main` @ `c289cfd`)
 
 > **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
 > Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
@@ -80,10 +80,10 @@ Kontrast entsteht über **Größe, Gewicht, Laufweite und Weißraum** — nicht 
 
 | Klasse | Größe | Gewicht | Zeilenhöhe | Laufweite |
 |---|---|---|---|---|
-| `t-hero` | `clamp(3.052rem, 7vw, 9rem)` (49–144 px) | 800 | 1.1 (Startseite: 0.92, mobil 1) | −0.04em (`--tracking-display-1`) |
-| `t-h1` | `clamp(2.441rem, 4.5vw, 5rem)` (39–80 px) | 800 | 1.1 | −0.03em (`--tracking-display-2`) |
-| `t-h2` | `clamp(1.953rem, 3vw, 3rem)` (31–48 px) | 800 | 1.3 | −0.02em (`--tracking-display-3`) |
-| `t-h3` | `clamp(1.563rem, 2.2vw, 2.25rem)` (25–36 px) | 600 | 1.3 | −0.01em (`--tracking-display-4`) |
+| `t-hero` | `clamp(3.0625rem, 7vw, 9rem)` (49–144 px) | 800 | 1.1 (Startseite: 0.92, mobil 1) | −0.04em (`--tracking-display-1`) |
+| `t-h1` | `clamp(2.4375rem, 4.5vw, 5rem)` (39–80 px) | 800 | 1.1 | −0.03em (`--tracking-display-2`) |
+| `t-h2` | `clamp(1.9375rem, 3vw, 3rem)` (31–48 px) | 800 | 1.3 | −0.02em (`--tracking-display-3`) |
+| `t-h3` | `clamp(1.5625rem, 2.2vw, 2.25rem)` (25–36 px) | 600 | 1.3 | −0.01em (`--tracking-display-4`) |
 
 Laufweite wird mit der Größe enger: je größer die Schrift, desto stärker negativ.
 
@@ -93,15 +93,17 @@ Laufweite wird mit der Größe enger: je größer die Schrift, desto stärker ne
 |---|---|---|---|
 | `t-lead` | `clamp(1.125rem, 1.2vw, 1.25rem)` | 400 | 1.6 |
 | `t-body` | 1rem | 400 | 1.6 |
-| `t-small` | `--fs-sm` 0.8rem (12.8 px) | 400 | 1.6 |
+| `t-small` | `--fs-sm` 0.8125rem (13 px) | 400 | 1.6 |
 | `t-label` | `--fs-xs` 0.75rem (12 px), UPPERCASE, `--tracking-wide` 0.08em | 500 | 1.6 |
-| `t-mono` | 0.8rem, Geist Mono | 400 | 1.6 |
+| `t-mono` | `--fs-sm` 0.8125rem (13 px), Geist Mono | 400 | 1.6 |
 | `t-prose` | 1rem, max. 65ch | 400 | 1.8 |
 
-### Skala (Major Third, 1.250, Untergrenze 12 px)
+### Skala (Major Third, 1.250, auf ganze Pixel gerundet, Untergrenze 12 px)
 
 Definiert in `global.css` unter `:root`, mit eigenem Präfix `--fs-*`:
-`--fs-xs` 0.75rem · `--fs-sm` 0.8rem · `--fs-base` 1rem · `--fs-md` 1.25rem · `--fs-lg` 1.563rem · `--fs-xl` 1.953rem · `--fs-2xl` 2.441rem · `--fs-3xl` 3.052rem.
+`--fs-xs` 0.75rem (12 px) · `--fs-sm` 0.8125rem (13 px) · `--fs-base` 1rem (16 px) · `--fs-md` 1.25rem (20 px) · `--fs-lg` 1.5625rem (25 px) · `--fs-xl` 1.9375rem (31 px) · `--fs-2xl` 2.4375rem (39 px) · `--fs-3xl` 3.0625rem (49 px).
+
+Alle Stufen sind auf ganze Pixel gerundet (Entscheidung 2026-12-10), damit Tokens in Code und Figma ohne Nachkommastellen lesbar sind. Die Abweichung von der exakten Skala liegt unter 0,5 px.
 
 - **Mindestgröße 12 px** (`--fs-xs`) für Metatext, Labels, Nummern und Rechtslinks.
 - Tailwinds `--text-*` werden nicht mehr überschrieben; `text-xs` / `text-sm` liefern wieder 12 px / 14 px.
@@ -150,6 +152,8 @@ Artikel dürfen `<em>` für einzelne Begriffe und Zitate nutzen (live in mehrere
 `--mesh-*` färbt nur noch die Platzhalter-Verläufe ohne Bild in der Blog-Liste und im Artikel-Footer.
 
 Die übrigen shadcn-Tokens (`--primary`, `--secondary`, `--accent`, `--chart-*`, `--sidebar-*`, `--radius`) sind vorhanden, werden aber kaum oder gar nicht verwendet.
+
+Radien (nur in shadcn-Bausteinen wie Suchpalette, Kbd, Dialog genutzt) sind ganze Pixel: `--radius-sm` 4 px · `--radius-md` 6 px · `--radius-lg` = `--radius` 8 px · `--radius-xl` 10 px · `--radius-2xl` 12 px · `--radius-3xl` 16 px · `--radius-4xl` 20 px.
 
 ### Trennlinien
 
