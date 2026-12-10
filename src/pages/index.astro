@@ -1,30 +1,17 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro"
 import SectionIndicator from "@/components/astro/SectionIndicator.astro"
-import { getCollection } from "astro:content"
+import { entrySlug, getProjects, getPublishedPosts } from "@/lib/content"
+import { formatDate, formatYear } from "@/lib/format"
 
 // Projekte: Featured zuerst, dann nach Datum, max 3
-const allProjects = await getCollection("projects")
-const featuredProjects = allProjects
+const featuredProjects = (await getProjects())
   .filter((p) => p.data.featured)
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 3)
 
 // Blog: neueste zuerst, max 3, keine Drafts
-const allPosts = await getCollection("blog", ({ data }) => !data.draft)
-const latestPosts = allPosts
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0, 3)
+const latestPosts = (await getPublishedPosts()).slice(0, 3)
 
-const getYear = (date: Date) =>
-  new Intl.DateTimeFormat("de-DE", { year: "numeric" }).format(date)
-
-const formatDate = (date: Date) =>
-  new Intl.DateTimeFormat("de-DE", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(date)
 
 const homeSections = [
   { id: "section-intro", label: "Intro" },
@@ -130,10 +117,10 @@ const homeSections = [
         <ol class="home-list" aria-label="Ausgewählte Projekte">
           {
             featuredProjects.map((project, i) => {
-              const slug = project.id.replace(/\.md$/, "")
+              const slug = entrySlug(project)
               const coverSrc = project.data.coverImage ?? undefined
               const num = String(i + 1).padStart(2, "0")
-              const year = getYear(project.data.date)
+              const year = formatYear(project.data.date)
               return (
                 <li>
                   <a
@@ -184,7 +171,7 @@ const homeSections = [
         <ol class="home-list" aria-label="Neueste Artikel">
           {
             latestPosts.map((post, i) => {
-              const slug = post.id.replace(/\.md$/, "")
+              const slug = entrySlug(post)
               const num = String(i + 1).padStart(2, "0")
               return (
                 <li>

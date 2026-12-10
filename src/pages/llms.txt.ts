@@ -1,20 +1,16 @@
 import type { APIRoute } from "astro"
-import { getCollection } from "astro:content"
+import {
+  byFeaturedThenDate,
+  entrySlug,
+  getProjects,
+  getPublishedPosts,
+} from "@/lib/content"
 
 const SITE = "https://www.ptrckschrdtr.de"
 
 export const GET: APIRoute = async () => {
-  const posts = await getCollection("blog", ({ data }) => !data.draft)
-  const projects = await getCollection("projects")
-
-  const sortedPosts = posts.sort(
-    (a, b) => b.data.date.getTime() - a.data.date.getTime()
-  )
-  const sortedProjects = projects.sort((a, b) => {
-    if (a.data.featured && !b.data.featured) return -1
-    if (!a.data.featured && b.data.featured) return 1
-    return b.data.date.getTime() - a.data.date.getTime()
-  })
+  const sortedPosts = await getPublishedPosts()
+  const sortedProjects = (await getProjects()).sort(byFeaturedThenDate)
 
   const lines: string[] = [
     `# Patrick Schröder — UI Designer & Developer`,
@@ -27,14 +23,14 @@ export const GET: APIRoute = async () => {
     `## Blog`,
     ``,
     ...sortedPosts.map((post) => {
-      const slug = post.id.replace(/\.md$/, "")
+      const slug = entrySlug(post)
       return `- [${post.data.title}](${SITE}/blog/${slug}): ${post.data.description}`
     }),
     ``,
     `## Projekte`,
     ``,
     ...sortedProjects.map((project) => {
-      const slug = project.id.replace(/\.md$/, "")
+      const slug = entrySlug(project)
       const featured = project.data.featured ? " ⭐" : ""
       return `- [${project.data.title}](${SITE}/projects/${slug})${featured}: ${project.data.description}`
     }),

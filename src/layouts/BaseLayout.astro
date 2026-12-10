@@ -1,6 +1,6 @@
 ---
 import { ViewTransitions } from "astro:transitions"
-import { getCollection } from "astro:content"
+import { entrySlug, getProjects, getPublishedPosts } from "@/lib/content"
 import CustomCursor from "@/components/astro/CustomCursor.astro"
 import PostHog from "@/components/posthog.astro"
 import SearchPalette from "@/components/SearchPalette"
@@ -78,21 +78,17 @@ const searchStaticPages = navLinks.map((link) => ({
   href: link.href,
 }))
 
-const searchBlogPosts = (await getCollection("blog", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .map((post) => ({
-    title: post.data.title,
-    description: post.data.description,
-    href: `/blog/${post.id.replace(/\.md$/, "")}`,
-  }))
+const searchBlogPosts = (await getPublishedPosts()).map((post) => ({
+  title: post.data.title,
+  description: post.data.description,
+  href: `/blog/${entrySlug(post)}`,
+}))
 
-const searchProjects = (await getCollection("projects"))
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .map((project) => ({
-    title: project.data.title,
-    description: project.data.description,
-    href: `/projects/${project.id.replace(/\.md$/, "")}`,
-  }))
+const searchProjects = (await getProjects()).map((project) => ({
+  title: project.data.title,
+  description: project.data.description,
+  href: `/projects/${entrySlug(project)}`,
+}))
 
 // ── Social Links — hier updaten ───────────────────────────────────────────
 const socialLinks = [

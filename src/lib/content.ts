@@ -30,13 +30,13 @@ export function byDateDesc(
 /** Alle veröffentlichten Blogposts (ohne Drafts), neueste zuerst. */
 export async function getPublishedPosts(): Promise<BlogPost[]> {
   const posts = await getCollection("blog", ({ data }) => !data.draft)
-  return posts.sort(byDateDesc)
+  return [...posts].sort(byDateDesc)
 }
 
 /** Alle Projekte, neueste zuerst. */
 export async function getProjects(): Promise<Project[]> {
   const projects = await getCollection("projects")
-  return projects.sort(byDateDesc)
+  return [...projects].sort(byDateDesc)
 }
 
 /** Wandelt einen Eintrag in das Prev/Next-Format um. */
@@ -53,4 +53,10 @@ export function toPrevNext(
     tags: entry.data.tags ?? [],
     coverImage: entry.data.coverImage,
   }
+}
+
+/** Sortierfunktion für Projekte: Featured zuerst, dann neueste zuerst. */
+export function byFeaturedThenDate(a: Project, b: Project): number {
+  if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1
+  return byDateDesc(a, b)
 }

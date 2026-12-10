@@ -1,27 +1,17 @@
 import type { APIRoute } from "astro"
-import { getCollection } from "astro:content"
+import {
+  byFeaturedThenDate,
+  entrySlug,
+  getProjects,
+  getPublishedPosts,
+} from "@/lib/content"
+import { formatDate } from "@/lib/format"
 
 const SITE = "https://www.ptrckschrdtr.de"
 
 export const GET: APIRoute = async () => {
-  const posts = await getCollection("blog", ({ data }) => !data.draft)
-  const projects = await getCollection("projects")
-
-  const sortedPosts = posts.sort(
-    (a, b) => b.data.date.getTime() - a.data.date.getTime()
-  )
-  const sortedProjects = projects.sort((a, b) => {
-    if (a.data.featured && !b.data.featured) return -1
-    if (!a.data.featured && b.data.featured) return 1
-    return b.data.date.getTime() - a.data.date.getTime()
-  })
-
-  const formatDate = (date: Date) =>
-    new Intl.DateTimeFormat("de-DE", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    }).format(date)
+  const sortedPosts = await getPublishedPosts()
+  const sortedProjects = (await getProjects()).sort(byFeaturedThenDate)
 
   const separator = `\n${"─".repeat(72)}\n`
 
@@ -39,7 +29,7 @@ export const GET: APIRoute = async () => {
   ]
 
   for (const post of sortedPosts) {
-    const slug = post.id.replace(/\.md$/, "")
+    const slug = entrySlug(post)
     const tags = post.data.tags?.join(", ") ?? ""
 
     lines.push(
@@ -57,7 +47,7 @@ export const GET: APIRoute = async () => {
   lines.push(separator, `# PROJEKTE`, separator)
 
   for (const project of sortedProjects) {
-    const slug = project.id.replace(/\.md$/, "")
+    const slug = entrySlug(project)
     const tags = project.data.tags.join(", ")
     const extras = [
       project.data.url ? `Website: ${project.data.url}` : "",
