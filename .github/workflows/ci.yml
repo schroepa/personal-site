@@ -38,7 +38,8 @@ jobs:
         run: npm run build
 
       # Lighthouse (mobil) gegen den Build: Accessibility, Best Practices und
-      # SEO müssen 100 bleiben, Performance mindestens 90 (CI-Runner schwanken).
+      # SEO müssen 100 bleiben, Performance mindestens 90. Median aus 3 Läufen,
+      # weil einzelne Läufe auf CI-Runnern stark schwanken.
       - name: Lighthouse
         run: npx --yes @lhci/cli@0.17.0 autorun
 
@@ -49,3 +50,4 @@ jobs:
           name: lighthouse
           path: .lighthouseci
           if-no-files-found: ignore
+          include-hidden-files: true
