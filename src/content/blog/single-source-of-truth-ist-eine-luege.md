@@ -3,7 +3,6 @@ title: "Warum \"Single Source of Truth\" meistens eine Lüge ist — und wie man
 description: "Jedes Design-System-Kickoff verspricht eine einzige Wahrheit. In der Praxis gibt es fast immer mindestens drei — und der Fehler ist, das zu leugnen, statt es zu managen."
 date: 2026-07-13
 tags: ["Design Systems"]
-coverImage: "/images/blog/blog-014.webp"
 draft: false
 ---
 

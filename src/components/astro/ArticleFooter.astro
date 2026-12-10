@@ -1,5 +1,5 @@
 ---
-import { coverThumbSrc } from "@/lib/cover-image"
+import TopoField from "@/components/astro/TopoField.astro"
 import type { PrevNextPost } from "@/lib/content"
 
 function prevNextHref(entry: PrevNextPost): string {
@@ -144,9 +144,11 @@ const aiLinks = [
               <span class="sr-only">:</span>
             </span>
             <div class="pn-thumb">
-              {prev.coverImage ? (
+              {(prev.kind ?? "blog") === "blog" ? (
+                <TopoField slug={prev.slug} tags={prev.tags} variant="thumb" />
+              ) : prev.coverImage ? (
                 <img
-                  src={coverThumbSrc(prev.coverImage)}
+                  src={prev.coverImage}
                   alt=""
                   loading="lazy"
                   decoding="async"
@@ -180,9 +182,11 @@ const aiLinks = [
               <span aria-hidden="true"> →</span>
             </span>
             <div class="pn-thumb">
-              {next.coverImage ? (
+              {(next.kind ?? "blog") === "blog" ? (
+                <TopoField slug={next.slug} tags={next.tags} variant="thumb" />
+              ) : next.coverImage ? (
                 <img
-                  src={coverThumbSrc(next.coverImage)}
+                  src={next.coverImage}
                   alt=""
                   loading="lazy"
                   decoding="async"

@@ -5,10 +5,7 @@ import ArticleFooter from "@/components/astro/ArticleFooter.astro"
 import ContactCta from "@/components/astro/ContactCta.astro"
 import Lightbox from "@/components/astro/Lightbox.astro"
 import { readingTime } from "@/lib/reading-time"
-import { blogCoverSrcset, COVER_SIZES, isBlogCover } from "@/lib/cover-image"
-import HalftoneImage, {
-  DEFAULT_HALFTONE_PARAMS,
-} from "@/components/HalftoneImage"
+import TopoField from "@/components/astro/TopoField.astro"
 import type { ContentKind, PrevNextPost } from "@/lib/content"
 import { formatDate } from "@/lib/format"
 
@@ -50,8 +47,11 @@ const showProjectLinks = kind === "projects" && (projectUrl || projectRepo)
 
 const siteUrl = Astro.site!.origin
 
+// Blog: OG-Bild aus dem Topografie-Standbild, Projekte: aus dem Cover
 const ogImage =
-  coverImage && slug ? `/images/og/${kind}-${slug}.png` : coverImage
+  slug && (kind === "blog" || coverImage)
+    ? `/images/og/${kind}-${slug}.png`
+    : coverImage
 
 const ogImageAbsolute = ogImage
   ? new URL(ogImage, siteUrl).toString()
@@ -60,18 +60,6 @@ const ogImageAbsolute = ogImage
 const minutes = readingTime(body)
 
 const formattedDate = formatDate(date)
-
-const coverSrcset =
-  coverImage && isBlogCover(coverImage)
-    ? blogCoverSrcset(coverImage)
-    : undefined
-
-const halftoneConfig = DEFAULT_HALFTONE_PARAMS
-
-const halftoneScrollEffect = {
-  sizeFactor: -0.0001,
-  gridNoiseFactor: 0.00015,
-}
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -117,14 +105,15 @@ const articleSchema = {
 
   <article class="pb-24" data-read-depth data-slug={slug} data-kind={kind}>
     {
-      coverImage ? (
+      kind === "blog" && slug ? (
         <div class="cover-wrap">
-          {/* LCP: statisches Bild sofort im HTML (SSR); Halftone nur bei Blog */}
+          <TopoField slug={slug} tags={tags} />
+        </div>
+      ) : coverImage ? (
+        <div class="cover-wrap">
           <img
-            class:list={["cover-img", kind === "blog" && "cover-fallback"]}
+            class="cover-img"
             src={coverImage}
-            srcset={coverSrcset}
-            sizes={coverSrcset ? COVER_SIZES : undefined}
             alt={title}
             width="2100"
             height="900"
@@ -132,19 +121,6 @@ const articleSchema = {
             fetchpriority="high"
             decoding="async"
           />
-          {kind === "blog" && (
-            <div class="cover-halftone" aria-hidden="true">
-              <HalftoneImage
-                client:visible
-                src={coverImage}
-                alt=""
-                className="cover-img"
-                config={halftoneConfig}
-                scrollEffect={halftoneScrollEffect}
-                deferUntilInteraction
-              />
-            </div>
-          )}
         </div>
       ) : (
         <div class="cover-wrap cover-placeholder" aria-hidden="true" />
@@ -272,17 +248,6 @@ const articleSchema = {
     object-fit: cover;
     object-position: center;
     display: block;
-  }
-
-  .cover-fallback {
-    position: relative;
-    z-index: 0;
-  }
-
-  .cover-halftone {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
   }
 
   /* Tags als plain text — gleicher Stil wie in der Blog-Liste */

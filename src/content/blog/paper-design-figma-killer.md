@@ -3,7 +3,6 @@ title: "Paper.design ist noch kein Figma-Killer — aber ich sehe schon, wie es 
 description: "Ein ehrlicher Praxis-Check von paper.design: warum das Chrome-Plugin schon heute Gold wert ist, und wo die Design-Token-Lücke noch schmerzt."
 date: 2026-07-09
 tags: ["Tech", "Tooling"]
-coverImage: "/images/blog/blog-012.webp"
 draft: false
 ---
 

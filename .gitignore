@@ -28,3 +28,6 @@ pnpm-debug.log*
 # agent state
 .superpowers/
 .lighthouseci/
+
+# generierte Topografie-Standbilder (scripts/generate-topo-images.mjs)
+public/images/topo/

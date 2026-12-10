@@ -2,22 +2,20 @@
 import { getCollection } from "astro:content"
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro"
 import { entrySlug } from "@/lib/content"
+import { TOPO_VERSION } from "@/lib/topo-field.mjs"
 
 // Rein für den Build-Prozess: rendert pro Artikel/Projekt mit Cover-Bild eine
 // statische Seite, die per Playwright zu einem OG-Bild (1200×630) geschossen
 // wird. Kein Teil der öffentlichen Navigation — noindex.
 //
-// Bewusst KEIN WebGL/Canvas-Shader hier (anders als das Halbton-Bild auf der
-// echten Seite): Chromium stürzt im Vercel-Build-Sandbox beim WebGL2-Kontext
-// zuverlässig ab (auch mit SwiftShader-Software-Rendering-Flags), was den
-// gesamten Screenshot-Lauf für alle Bilder mitreißt. Graustufen-Filter +
-// SVG-feTurbulence-Grain liefern
-// eine optisch sehr ähnliche, aber reine CSS/SVG-Annäherung ohne GPU-Prozess.
+// Bewusst KEIN WebGL hier: Chromium stürzt im Vercel-Build-Sandbox beim
+// WebGL2-Kontext zuverlässig ab (auch mit SwiftShader), was den gesamten
+// Screenshot-Lauf mitreißt.
+// - Blog: Topografie-Standbild (Variante "og"), auf der CPU vorgerechnet von
+//   scripts/generate-topo-images.mjs, hier per CSS-Maske eingefärbt.
+// - Projekte: Cover in Graustufen + SVG-feTurbulence-Grain.
 export const getStaticPaths = (async () => {
-  const posts = await getCollection(
-    "blog",
-    ({ data }) => !data.draft && data.coverImage
-  )
+  const posts = await getCollection("blog", ({ data }) => !data.draft)
   const projects = await getCollection(
     "projects",
     ({ data }) => data.coverImage
@@ -25,7 +23,9 @@ export const getStaticPaths = (async () => {
 
   const blogPaths = posts.map((post) => ({
     params: { kind: "blog", slug: entrySlug(post) },
-    props: { coverImage: post.data.coverImage as string },
+    props: {
+      topo: `/images/topo/${entrySlug(post)}-og.v${TOPO_VERSION}.webp`,
+    },
   }))
 
   const projectPaths = projects.map((project) => ({
@@ -36,9 +36,12 @@ export const getStaticPaths = (async () => {
   return [...blogPaths, ...projectPaths]
 }) satisfies GetStaticPaths
 
-type Props = InferGetStaticPropsType<typeof getStaticPaths>
+type Props = InferGetStaticPropsType<typeof getStaticPaths> & {
+  coverImage?: string
+  topo?: string
+}
 
-const { coverImage } = Astro.props
+const { coverImage, topo } = Astro.props
 ---
 
 <!doctype html>
@@ -65,6 +68,18 @@ const { coverImage } = Astro.props
         height: 100%;
         object-fit: cover;
         filter: grayscale(1) contrast(1.15);
+      }
+      .frame-topo {
+        width: 100%;
+        height: 100%;
+        background: oklch(0.96 0.003 75);
+      }
+      .frame-topo div {
+        width: 100%;
+        height: 100%;
+        background: oklch(0.15 0.005 75);
+        -webkit-mask: var(--topo) center / cover no-repeat;
+        mask: var(--topo) center / cover no-repeat;
       }
       .frame-grain {
         position: absolute;
@@ -109,8 +124,18 @@ const { coverImage } = Astro.props
       </defs>
     </svg>
     <div id="frame">
-      <img class="frame-img" src={coverImage} alt="" />
-      <div class="frame-grain"></div>
+      {
+        topo ? (
+          <div class="frame-topo">
+            <div style={`--topo: url("${topo}")`} />
+          </div>
+        ) : (
+          <>
+            <img class="frame-img" src={coverImage} alt="" />
+            <div class="frame-grain" />
+          </>
+        )
+      }
     </div>
   </body>
 </html>

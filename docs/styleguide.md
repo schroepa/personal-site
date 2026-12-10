@@ -1,7 +1,7 @@
 # ptrckschrdtr.de — Design Styleguide
 
 **Status:** Living document — beschreibt den **Live-Stand** der Seite
-**Letzte Aktualisierung:** 2026-12-10 (Suchpalette im Stil der Seite: eckig, Linien, kein Schatten; Basis `main` @ `34d19ef`)
+**Letzte Aktualisierung:** 2026-12-10 (Topografie-Header für Blogposts statt Halbton-Cover; Basis `main` @ `e5d1c04`)
 
 > **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
 > Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
@@ -136,7 +136,7 @@ Artikel dürfen `<em>` für einzelne Begriffe und Zitate nutzen (live in mehrere
 
 ## 3. Farbe
 
-**Das UI ist monochrom.** Farbe kommt aus Projekt- und Artikelbildern sowie aus dem Gradient-Generator-Tool.
+**Das UI ist monochrom.** Farbe kommt aus Projektbildern, Bildern im Artikeltext und dem Gradient-Generator-Tool. Blog-Header (Topografie) sind ebenfalls monochrom: Linien in `--foreground` auf `--muted`.
 
 ### Palette (OKLCH, warmer Farbton 75)
 
@@ -320,7 +320,7 @@ Inline in `src/components/posthog.astro`. Erscheint nur nach Aufruf mit `?ps-not
 | `ArticleFooter` | `src/components/astro/ArticleFooter.astro` | Artikel (Teilen, Prev/Next) |
 | `ContactCta` | `src/components/astro/ContactCta.astro` | Ende jeder Case Study: Überschrift `--fs-xl`/600, Text `--fs-base` muted (42ch), E-Mail als `mailto:`-Link (`--fs-lg`, Unterstrich `--rule-strong`, 2.75rem hoch), „E-Mail kopieren“ und „Lebenslauf (PDF)“ als Textbuttons; Linie `--rule` oben |
 | Kopieren-Buttons | `src/scripts/copyButtons.ts` | Jedes `[data-copy]` kopiert den Wert und zeigt 2 s „Kopiert“ im `[data-copy-label]` (Startseite Kontakt, `ContactCta`) |
-| `HalftoneImage` | `src/components/HalftoneImage.tsx` | Blog-Cover |
+| `TopoField` | `src/components/astro/TopoField.astro` + `src/scripts/topoField.ts` | Blog-Header (`variant="header"`), Vorschaubilder in Blog-Liste und Prev/Next (`variant="thumb"`) |
 | `ConsentBanner` | `src/components/consent/ConsentBanner.astro` | Global, bis zur Entscheidung |
 | `LiquidToggle` | `src/components/LiquidToggle.tsx` | Theme-Toggle |
 | `SearchPalette` | `src/components/SearchPalette.tsx` | ⌘K-Suche |
@@ -332,12 +332,17 @@ Inline in `src/components/posthog.astro`. Erscheint nur nach Aufruf mit `?ps-not
 ## 7. Bilder & Medien
 
 - Bilder sind die Farbquelle der Seite.
-- **Blog-Cover:** Statisches Bild als LCP, darüber Halbton-Rendering (`HalftoneImage`) mit Scroll-Effekt. Der Shader startet erst bei der ersten Interaktion (Scroll, Zeiger, Taste) oder nach 4 s und blendet dann in 700 ms ein.
-- **Cover-Höhe:** `55vh`, min. 300 px, max. 600 px (mobil `40vh`, min. 200 px), `object-fit: cover`.
-- **Ohne Cover:** ruhige Fläche in `--muted`, keine Animation.
+- **Blog-Header (Topografie):** Blogposts haben kein Cover-Foto mehr. Jeder Post bekommt automatisch ein eigenes Gelände aus Höhenlinien, berechnet aus dem Slug (Form) und dem ersten Tag (Dichte: Design Systems 1.3, Tech/Tooling 1.2, CSS/Astro 1.1, UX Design/UX Writing 0.8, Typografie 0.85, sonst 1). Gleicher Slug ergibt immer dasselbe Bild.
+  - Linien `--foreground` auf `--muted`, jede fünfte Linie kräftiger. Header: 18 Linien × Dichte, 0.6 / 1.1 px. Vorschaubild: 9 Linien × Dichte, 0.5 / 0.9 px.
+  - **Standbild:** Der Build rechnet pro Post Header-, Vorschau- und OG-Standbild auf der CPU (`scripts/generate-topo-images.mjs`, kein WebGL) als Alpha-Maske nach `public/images/topo/` (nicht eingecheckt). Die Seite färbt sie per CSS-Maske ein, daher eine Datei für Hell und Dunkel.
+  - **Animation:** Ein WebGL2-Shader (`src/lib/topo-field.mjs`, dieselbe Rechnung wie das Standbild) lässt die Linien langsam wandern. Er startet erst nach der ersten Interaktion (Scroll, Zeiger, Taste) oder nach 4 s, beginnt beim Standbild (t = 0) und blendet in `--dur-slow` / `--ease-out` über. Alle Flächen einer Seite teilen sich einen WebGL-Kontext; gezeichnet wird nur, was sichtbar ist, mit max. 30 fps.
+  - Bei `prefers-reduced-motion` oder ohne WebGL2 bleibt das Standbild stehen.
+  - Wer das Feld ändert, ändert Shader und CPU-Fassung in `topo-field.mjs` gemeinsam und erhöht `TOPO_VERSION`.
+- **Cover-Höhe (Header):** `55vh`, min. 300 px, max. 600 px (mobil `40vh`, min. 200 px).
+- **Projekt-Cover:** statisches Bild, `object-fit: cover`. Projekte ohne Cover: ruhige Fläche in `--muted`, keine Animation.
 - **Inline-Bilder:** volle Containerbreite, natürliche Proportionen.
 - **Codeblöcke und Inline-Code:** Hintergrund `--muted`, `border-radius: 0`.
-- **OG-Bilder:** Post-Cover als 1200×630-Halbton vorgerendert, Default 1920×1080.
+- **OG-Bilder:** Blog: Topografie-Standbild 1200×630 (14 Linien × Dichte, 1.1 / 2 px, Hell). Projekte: Cover in Graustufen mit Korn. Default 1920×1080.
 
 ---
 
@@ -374,6 +379,7 @@ Alle Transitions in Astro-Komponenten und CSS-Dateien nutzen diese Tokens; keine
 | Nav-Scramble | 380 ms | 30 fps |
 | Consent-Banner | `--dur-base` | `--ease-out`, `translateY(12px)` + Fade; aus bei Reduced Motion |
 | Suchpalette | Öffnen `--dur-base`, Schließen `--dur-fast` | Öffnen `--ease-out`, `translateY(8px)` + Fade, Overlay Fade; Schließen `--ease-in-out` Fade; aus bei Reduced Motion |
+| Topografie-Header | `--dur-slow` Überblendung, danach Dauerbewegung (sehr langsam), max. 30 fps | `--ease-out`; Start nach erster Interaktion oder 4 s; aus bei Reduced Motion |
 | Seitenwechsel | Standard | Astro `ViewTransitions`, kein eigenes `transition:name` |
 
 Ausnahmen mit festen Werten: Hero-Fade, Scroll-Hinweis, Nav-Scramble (JS) und Overlay-Staffelung.
@@ -381,7 +387,7 @@ Ausnahmen mit festen Werten: Hero-Fade, Scroll-Hinweis, Nav-Scramble (JS) und Ov
 ### Signature-Effekte
 
 - **Distort-Text (Three.js):** Hero- und Kontakt-Headline auf der Startseite, nur Desktop (`hover: hover`, `pointer: fine`).
-- **Halbton-Cover:** Blogartikel.
+- **Topografie:** Blog-Header und Vorschaubilder.
 - **Liquid Toggle:** Theme-Umschalter.
 - **Magnetische Elemente:** `data-magnetic` (Logo, E-Mail).
 
@@ -447,8 +453,8 @@ src/
 ├── components/
 │   ├── astro/               ArticleFooter, CustomCursor, Lightbox, ReadingProgress, SectionIndicator, …
 │   ├── ui/                  shadcn-Komponenten
-│   └── *.tsx                HalftoneImage, LiquidToggle, SearchPalette, GradientGenerator
-├── lib/                     content (Abfragen, Slugs), format (Datum), theme (Dark Mode für React)
+│   └── *.tsx                LiquidToggle, SearchPalette, GradientGenerator
+├── lib/                     content (Abfragen, Slugs), format (Datum), theme (Dark Mode für React), topo-field (Topografie: Shader + CPU-Fassung)
 ├── scripts/                 magnetic, mobileMenu, navScramble, contactLinks, pixelTextHover (lädt Three.js nach), textReveal, …
 ├── styles/
 │   ├── global.css           Tokens (fs, leading, tracking, rule, motion), Grid-Utilities

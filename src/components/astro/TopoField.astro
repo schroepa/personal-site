@@ -1,0 +1,82 @@
+---
+/**
+ * Topografie-Fläche für Blogposts: Header (variant="header") oder
+ * Vorschaubild (variant="thumb"). Rein dekorativ.
+ *
+ * Ohne JS, bei reduzierter Bewegung und bis zum Start des Shaders steht das
+ * vorgerenderte Standbild (scripts/generate-topo-images.mjs) als CSS-Maske,
+ * eingefärbt mit --foreground. src/scripts/topoField.ts legt die animierte
+ * Canvas darüber.
+ */
+import {
+  TOPO_VERSION,
+  topoLines,
+  topoSeed,
+  type TopoVariant,
+} from "@/lib/topo-field.mjs"
+
+interface Props {
+  slug: string
+  tags?: string[]
+  variant?: TopoVariant
+  class?: string
+}
+
+const { slug, tags = [], variant = "header", class: className } = Astro.props
+const still = `/images/topo/${slug}-${variant}.v${TOPO_VERSION}.webp`
+---
+
+<div
+  class:list={["topo", `topo--${variant}`, className]}
+  data-topo={variant}
+  data-seed={topoSeed(slug)}
+  data-lines={topoLines(variant, tags)}
+  aria-hidden="true"
+>
+  <div class="topo-still" style={`--topo-still: url("${still}")`}></div>
+</div>
+
+<script>
+  import { initTopo } from "@/scripts/topoField"
+  initTopo()
+</script>
+
+<style is:global>
+  .topo {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--muted);
+    color: var(--foreground);
+  }
+
+  .topo-still,
+  .topo-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .topo-still {
+    background: currentColor;
+    -webkit-mask: var(--topo-still) center / cover no-repeat;
+    mask: var(--topo-still) center / cover no-repeat;
+    transition: opacity var(--dur-slow) var(--ease-out);
+  }
+
+  .topo-canvas {
+    display: block;
+    opacity: 0;
+    transition: opacity var(--dur-slow) var(--ease-out);
+  }
+
+  .topo[data-topo-live] .topo-canvas {
+    opacity: 1;
+  }
+
+  .topo[data-topo-live] .topo-still {
+    opacity: 0;
+  }
+</style>

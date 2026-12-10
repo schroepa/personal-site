@@ -3,7 +3,6 @@ title: "Warum ich als Designer nie wieder ohne Browser-DevTools arbeiten will"
 description: "Figma zeigt dir eine Behauptung. DevTools zeigen dir die Wahrheit — warum Design ohne den Inspector im Blindflug passiert."
 date: 2026-07-07
 tags: ["Design", "Development"]
-coverImage: "/images/blog/blog-007.webp"
 draft: false
 ---
 
