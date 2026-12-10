@@ -1,7 +1,13 @@
 # ptrckschrdtr.de — Design Styleguide
 
-**Status:** Living document  
-**Letzte Aktualisierung:** 2026-05-10  
+**Status:** Living document — beschreibt den **Live-Stand** der Seite
+**Letzte Aktualisierung:** 2026-12-10 (Abgleich mit `main` @ `c430fb1`)
+
+> **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
+> Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
+> aktualisiert diese Datei im selben Commit bzw. Pull Request.
+> Ziele, die noch nicht gebaut sind, stehen ausschließlich im Abschnitt
+> [Roadmap](#13-roadmap-noch-nicht-live) — nie in den Regelabschnitten.
 
 ---
 
@@ -10,250 +16,179 @@
 **Eine radikale Symbiose aus drei Strömungen:**
 
 1. **Schweizer Typografie** — Präzision, Raster, Sachlichkeit. Typografie als primäres Gestaltungsmittel.
-2. **Japanisches Design (Ma / 間)** — Leerraum ist kein Hintergrund, sondern das bestimmende Element. 70–80 % des Bildschirms bleiben intentionell leer.
-3. **Extremer Minimalismus** — Jedes UI-Element muss eine klare Funktion erfüllen. Gibt es keine Funktion, wird es entfernt.
+2. **Japanisches Design (Ma / 間)** — Leerraum ist kein Hintergrund, sondern das bestimmende Element.
+3. **Extremer Minimalismus** — Jedes UI-Element muss eine klare Funktion erfüllen.
 
-> **Leitfrage:** Ist dieses Element notwendig — oder decorativ?  
-> Wenn dekorativ: entfernen.
+> **Leitfrage:** Ist dieses Element notwendig — oder dekorativ?
+
+### Design-Prinzip: „Be bold but never be regular"
+
+Sei mutig — aber nie gewöhnlich. Habe Haltung — aber nie Aufsehen.
+Mut zeigt sich nicht durch Lautstärke, sondern durch eine klare, unverwechselbare Stimme.
+Jede Entscheidung ist bewusst — nie der bequeme Mittelweg, nie Effekt um des Effekts willen.
 
 ---
 
-## Design-Prinzip: „Be bold but never be regular"
+## 1. Raum & Layout
 
-> Sei mutig — aber nie gewöhnlich. Habe Haltung — aber nie Aufsehen.
+### Raster
 
-Dieses Prinzip arbeitet auf zwei Ebenen gleichzeitig:
-
-**Typografisch:** `font-weight: bold` und `font-weight: regular` sind CSS-Werte — aber „regular" bedeutet hier auch: erwartbar, generisch, ohne Charakter. Mut zeigt sich nicht durch laut sein, sondern durch eine klare, unverwechselbare Stimme.
-
-**Als Haltung:** Jede Designentscheidung soll bewusst und konsequent sein — nie der bequeme Mittelweg, aber auch nie Effekt um des Effekts willen.
-
-### Typografische Umsetzung: Akzentschrift
-
-Ein einzelnes Schlüsselwort pro Kontext erhält **Geist Variable Oblique 10°** — kein Schriftmix, nur ein Formkontrast innerhalb derselben Sippe. Dieses Oblique ist synthetisiert: eine mathematisch präzise 10°-Neigung, kein kalligrafischer Kursivschnitt. Genau das ist Swiss-konform — Geometrie statt Handschrift.
-
-**Logik:**  
-Geist upright = sachlich, vertikal, technisch  
-Geist oblique 10° = dieselbe Sachlichkeit — mit Richtung, mit Haltung
-
-**Kein externer Font nötig.** Geist Variable ist bereits geladen.
-
-**CSS-Klasse:**
-```css
-.accent-word {
-  font-family: var(--font-sans); /* bleibt Geist Variable */
-  font-style: oblique 10deg;
-  font-weight: inherit;
-}
-```
-
-**Anwendungsregeln:**
-- Maximal **ein Wort** pro Kontext — nie zwei, nie einen Satz
-- Nur in **Display-Größen** (`t-h2` aufwärts) — nie im Fließtext
-- Immer **italic** — Cartograph CF upright nie verwenden
-- Nur für semantisch bedeutsame Wörter — nie für Füllwörter
-
-**Angewendet auf:**
-
-| Kontext | Wort | Begründung |
+| Token / Klasse | Wert | Verwendung |
 |---|---|---|
-| Hero-Headline | *Systeme* | Das Kernkonzept — der Überraschungsmoment |
-| Kontakt-Section | *reden* | Das Verb ist die Einladung |
-| Über-Section | *Engineer* | Das differenzierende Wort |
-| About-Seite | nach Redaktion | Sparsam, kontextsensitiv |
+| `--grid-pad` | `clamp(20px, 5vw, 96px)` | Horizontales Seiten-Padding (`.page-grid`) |
+| `--text-max` | `800px` | Maximale Breite für Text und Textlisten (`.prose-col`) |
+| `.wide-col` | `min(100%, 1200px)` | Bilder, Tabellen, breite Listen |
+| `.prose` / `.t-prose` | `65ch` | Markdown-Fließtext in Artikeln |
 
-**Nie anwenden auf:** Fließtext, Navigation, Labels, Tags, Footer, Buttons.
+- Inhalte sind **linksbündig** und nicht zentriert (`.prose-col` hat bewusst kein `margin: auto`).
+- Die rechte Bildschirmhälfte darf leer bleiben.
+
+### Startseite
+
+Fünf Vollbild-Sections (`.snap-section`, je `100dvh`) mit `scroll-snap-type: y mandatory`:
+Intro · Über · Arbeit · Gedanken · Kontakt. Inhalt sitzt jeweils unten (`justify-content: flex-end`).
+Mit `prefers-reduced-motion: reduce` wird Snap abgeschaltet und die Sections werden `height: auto`.
+
+**Bekannte Abweichung:** Bei niedrigen Viewports (z. B. 390×844, 1280×720) ist der Inhalt der Über-Section höher als `100dvh` und wird abgeschnitten (siehe Design-Audit, Befund 1).
+
+### Unterseiten
+
+Index-Seiten (`/projects`, `/blog`) starten mit einem Hero über `100dvh`, Titel und Lead unten links (`padding-bottom: 5rem`).
 
 ---
 
-## Implementierungsstatus
+## 2. Typografie
 
-Das Projekt befindet sich in einem kontrollierten Übergang. Nicht alle Prinzipien sind bereits vollständig umgesetzt. Diese Tabelle zeigt den aktuellen Stand:
+### Schrift
 
-| Prinzip | Status | Nächster Schritt |
+**Nur Geist.** Kein Schriftmix.
+
+| Familie | Einsatz | Bezug |
 |---|---|---|
-| Keine Cards / Borders auf Content | ✅ Umgesetzt | — |
-| Tags als plain text | ✅ Umgesetzt | — |
-| Linksbündig überall | ✅ Umgesetzt | — |
-| Monochrome UI (kein Farb-UI) | ⚠️ Teilweise | HeroMesh → neutral grau |
-| Präzise Trennlinien | ⚠️ Optimiert | 12% statt 8% Opacity |
-| Corner-Navigation | 🔜 Geplant | Nächste Iteration |
-| Project-Index Hover-Reveal | 🔜 Geplant | Nächste Iteration |
-| Hero: Typografischer Fokus, leere Mitte | 🔜 Geplant | Nächste Iteration |
-| Cursor: technisches Kreuz / Punkt | 🔜 Geplant | Nächste Iteration |
+| Geist Variable (100–900) | Alles: Headlines, Text, UI | `@fontsource-variable/geist`, self-hosted (`/fonts/geist-latin.woff2`) |
+| Geist Mono (400) | Code und technische Notation | `@fontsource/geist-mono`, self-hosted |
 
----
+Kein CDN, keine Google Fonts. `--font-heading` und `--font-sans` zeigen beide auf Geist Variable.
+Kontrast entsteht über **Größe, Gewicht, Laufweite und Weißraum** — nicht über eine zweite Schrift.
 
-## 1. Raum & Layout (Ma)
+### Display-Klassen (fluid)
 
-### Grundprinzip
+| Klasse | Größe | Gewicht | Zeilenhöhe | Laufweite |
+|---|---|---|---|---|
+| `t-hero` | `clamp(3.052rem, 7vw, 9rem)` (49–144 px) | 800 | 1.1 (Startseite: 0.92) | −0.03em |
+| `t-h1` | `clamp(2.441rem, 4.5vw, 5rem)` (39–80 px) | 800 | 1.1 | −0.03em |
+| `t-h2` | `clamp(1.953rem, 3vw, 3rem)` (31–48 px) | 800 | 1.3 | −0.03em |
+| `t-h3` | `clamp(1.563rem, 2.2vw, 2.25rem)` (25–36 px) | 700 | 1.3 | −0.03em |
 
-Der Leerraum ist das wichtigste Gestaltungselement — nicht Filler, nicht Fehler, sondern Aussage.
+### Text-Klassen (fix)
 
-- **Richtwert:** 70–80 % des Viewports intentionell leer
-- **Raster:** Unsichtbares 12-Spalten-Grid als striktes Fundament. `max-w-5xl` mit `px-6` entspricht dem Raster.
-- **Asymmetrie:** Inhalte werden nicht zentriert, sondern an exakt berechneten Rasterpunkten platziert. Die Mitte des Bildschirms darf leer sein — das ist Absicht, nicht Fehler.
+| Klasse | Größe | Gewicht | Zeilenhöhe |
+|---|---|---|---|
+| `t-lead` | `clamp(1.125rem, 1.2vw, 1.25rem)` | 400 | 1.6 |
+| `t-body` | 1rem | 400 | 1.6 |
+| `t-small` | 0.8rem (12.8 px) | 400 | 1.6 |
+| `t-label` | 0.64rem (10.24 px), UPPERCASE, `letter-spacing: 0.06em` | 500 | 1.6 |
+| `t-mono` | 0.8rem, Geist Mono | 400 | 1.6 |
+| `t-prose` | 1rem, max. 65ch | 400 | 1.8 |
 
-### Max-Width-System
+### Skala (Major Third, 1.250)
 
-| Klasse | Rem | Verwendung |
+Definiert in `global.css` unter `:root`:
+`--text-xs` 0.64rem · `--text-sm` 0.8rem · `--text-base` 1rem · `--text-md` 1.25rem · `--text-lg` 1.563rem · `--text-xl` 1.953rem · `--text-2xl` 2.441rem · `--text-3xl` 3.052rem.
+
+**Achtung:** Diese Namen überschreiben Tailwinds gleichnamige Variablen. Tailwind-Klassen wie `text-xs` / `text-sm` liefern auf dieser Seite 10.24 px / 12.8 px statt 12 px / 14 px.
+
+### Artikel-Überschriften (`.prose`)
+
+| Element | Größe | Gewicht |
 |---|---|---|
-| `max-w-5xl` | 64rem | Haupt-Container, Navigation |
-| `max-w-2xl` | 42rem | Fließtext, Narrativ-Blöcke |
-| `max-w-none` | — | Bilder die aus dem Text ausbrechen |
+| h1 | `--text-2xl` | 800 |
+| h2 | `--text-xl` | 800 |
+| h3 | `--text-lg` | 700 |
+| h4–h6 | `--text-md` bis `--text-sm` | 700 |
 
-**Seiten-Padding:** `px-6` (24px) konsistent auf allen Seiten.
+### Gewichte im Einsatz
 
-**Vertikaler Rhythmus:** `pb-20` (5rem) zwischen Hauptabschnitten, `mb-8` (2rem) zwischen Textblöcken.
+400 (Text) · 500 (UI, Listentitel, Labels) · 700 (h3–h6) · 800 (Hero, h1, h2).
 
----
+### Ausrichtung
 
-## 2. Typografie (Die Bildsprache)
-
-Da auf dekorative Elemente verzichtet wird, übernimmt die Schrift die visuelle Führung.
-
-### Schriftart
-
-**Geist Variable** (Sans) + **Geist Mono** (Code)  
-Bezug: `@fontsource-variable/geist` (npm — kein CDN, keine Google Fonts)
-
-Geist ist eine geometrische Grotesk, verwandt mit Helvetica Now / Suisse Int'l — passend zur Schweizer Typografietradition.
-
-### Größenkontrast — Das Kernprinzip
-
-Extreme Skalierung schafft visuelle Hierarchie ohne dekorative Elemente:
-
-```
-Hero-Headline:   3.052rem (49px) → gigantisch, dominant
-Body-Text:       1.000rem (16px) → feingliedrig, präzise
-Label (CAPS):    0.640rem (10px) → Metaebene, zurückhaltend
-
-Ratio Hero:Body = 3:1 — das ist die Mindest-Spreizung
-```
-
-### Klassen-System
-
-```
-t-hero      Hero-Headline (Startseite, großes Statement)
-t-h1        Artikel-Titel
-t-h2        Abschnittsüberschriften
-t-h3        Sub-Überschriften
-t-lead      Einleitungstext (leicht größer als body)
-t-body      Fließtext
-t-small     Metadaten, Caption
-t-label     Section-Label — UPPERCASE, letter-spaced, klein
-t-mono      Code und technische Notation
-t-prose     Markdown-Content-Block
-```
-
-### Gewicht
-
-- Headlines: `font-weight: 500` — präzise, nicht schwerfällig
-- Fließtext: `font-weight: 400`
-- **Kein `font-weight: 700`** — bold wirkt dekorativ, nicht sachlich
-
-### Ausrichtung — Die absolute Regel
-
-**Ausnahmslos linksbündig.** Kein Blocksatz. Kein zentrierter Text. Keine rechts-ausgerichteten Elemente in normalen Content-Kontexten.
-
-```css
-/* Richtig: */
-text-align: left;
-
-/* Verboten: */
-text-align: center;
-text-align: right;   /* Ausnahme nur: RTL-Kontexte */
-text-align: justify;
-```
+Linksbündig. Kein Blocksatz, kein zentrierter Fließtext.
 
 ### Formatierung im Fließtext
 
-- Kein `<strong>` / `<b>` im Fließtext (kein Bold)
-- Kein `<em>` / `<i>` im Fließtext (kein Kursiv)
-- Struktur entsteht durch: Absatzabstände, Einzüge, Laufweite (letter-spacing)
+Artikel dürfen `<em>` für einzelne Begriffe und Zitate nutzen (live in mehreren Beiträgen). `<strong>` wird im Fließtext nicht eingesetzt.
 
 ---
 
-## 3. Farbe (Radikale Reduktion)
+## 3. Farbe
 
-### Grundprinzip
+**Das UI ist monochrom.** Farbe kommt aus Projekt- und Artikelbildern sowie aus dem Gradient-Generator-Tool.
 
-**Das UI ist monochrom. Farbe kommt ausschließlich aus den Projekt- und Artikelbildern.**
+### Palette (OKLCH, warmer Farbton 75)
 
-Die Benutzeroberfläche bleibt neutral, damit die Inhalte (Bilder) die visuelle Bühne bekommen.
+| Token | Hell | Dunkel |
+|---|---|---|
+| `--background` | `oklch(1 0 0)` | `oklch(0.14 0.004 75)` |
+| `--foreground` | `oklch(0.15 0.005 75)` | `oklch(0.97 0.003 75)` |
+| `--muted` | `oklch(0.96 0.003 75)` | `oklch(0.24 0.005 75)` |
+| `--muted-foreground` | `oklch(0.50 0.007 75)` (~6:1 auf Weiß) | `oklch(0.65 0.006 75)` |
+| `--border` | `oklch(0.90 0.004 75)` | `oklch(1 0 0 / 10%)` |
+| `--mesh-warm` / `--mesh-cool` | `oklch(0.91 0.005 75)` / `oklch(0.88 0.004 90)` | `oklch(0.22 0.005 75)` / `oklch(0.20 0.004 90)` |
 
-### System-Tokens
+Die übrigen shadcn-Tokens (`--primary`, `--secondary`, `--accent`, `--chart-*`, `--sidebar-*`, `--radius`) sind vorhanden, werden aber kaum oder gar nicht verwendet.
 
-| Token | Beschreibung |
-|---|---|
-| `var(--background)` | Klares Weiß / subtiles Off-White (Papier-Anmutung) |
-| `var(--foreground)` | Tiefes Schwarz / extrem dunkles Grau (~#111) |
-| `var(--muted-foreground)` | Sekundärer Text — mittleres Grau |
-| `var(--muted)` | Sehr subtile Flächen, Platzhalter-Hintergründe |
-| `var(--card)` | Identisch mit `--background` — Cards sind unsichtbar |
-| `var(--border)` | Strukturlinien — sparsam |
-
-### Trennlinien — Präzise Lexikon-Ästhetik
+### Trennlinien
 
 ```css
-/* Standard-Trennlinie — "Shoji-Wand": präzise, klar, nicht dekorativ */
 border-top: 1px solid color-mix(in oklch, var(--foreground) 12%, transparent);
 ```
 
-12% Opacity: erkennbar präzise (Lexikon-Ästhetik), nicht schwer. Einheitlich überall.
+Wird direkt in den Komponenten geschrieben (kein eigenes Token). Eine Stelle nutzt 8 % (Kontakt-Footer der Startseite).
 
-### HeroMesh — Übergangsregel
+### Text-Selektion
 
-Der HeroMesh verwendet aktuell `--mesh-warm` und `--mesh-cool` (farbige Töne). Das widerspricht dem monochromen Prinzip.
+Invertiert: `background: var(--foreground); color: var(--background)`.
 
-**Übergangsplan:**
-- Jetzt: neutralisiert auf subtile Grautöne (`--mesh-warm → --mesh-subtle`, nahezu achromatisch)
-- Langfristig: HeroMesh wird durch rein typografische Hero-Sektion ersetzt
+### Dark Mode
 
-```css
-/* Ziel: */
---mesh-subtle: oklch(0.92 0.005 100);  /* fast neutral, leicht warm */
-```
+Klasse `.dark` auf `<html>`. Startwert aus `localStorage.theme`, sonst `prefers-color-scheme`. FOUC-Schutz per Inline-Skript, Übernahme über View Transitions. `theme-color`: `#ffffff` / `#0a0907`.
 
-### Was erlaubt ist
+### Graustufen per Opacity (live)
 
-```css
-/* Farbe ist IMMER und NUR in diesen Kontexten erlaubt: */
-- Projekt-Cover-Bilder und Artikel-Fotos
-- Cover-Placeholder (abgeleitet aus --mesh-* Tokens)
-- Text-Selektion (foreground on background — invertiert)
-```
-
-### Was verboten ist
-
-```css
-/* Keine hardcodierten Farben im UI: */
-color: #0066cc;           /* verboten */
-background: #f5f5f0;      /* verboten — immer var(--background) */
-border-color: #ddd;       /* verboten — immer color-mix() mit var(--foreground) */
-```
+Mehrere Elemente hellen `--muted-foreground` oder `--foreground` zusätzlich über `opacity` auf (Scroll-Hinweis 0.55, Stichworte 0.6, Section-Indikator 0.25, gedimmte Listeneinträge 0.25). Diese Werte liegen unter WCAG AA (siehe Design-Audit, Befund 6).
 
 ---
 
-## 4. UI-Elemente & Interaktion
+## 4. Navigation
 
-### Navigation — Aktuell vs. Ziel
-
-**Aktuell (Übergangszustand):**  
-Fester Header-Balken oben. Für Desktop: Logo links, Nav-Links rechts.
-
-**Ziel (nächste Iteration):**  
-Dezentrale Corner-Navigation. Nav-Punkte als reine Text-Links an den Viewport-Rändern. Kein klassischer Header-Balken, kein Hamburger-Menü.
+### Desktop (≥ 641 px): Corner-Navigation
 
 ```
-Ecke oben links:    PTRCKSCHRDTR (Logo / Home)
-Ecke oben rechts:   Start  Über  Blog  Projekte  (plain text, vertikal oder horizontal)
-Ecke unten rechts:  Impressum  Datenschutz
+Ecke oben links:   PTRCKSCHRDTR (Logo → Startseite)
+Ecke oben rechts:  Start · Über · Blog · Projekte · Search ⌘K
+Ecke unten links:  Theme-Toggle (Liquid Toggle)
 ```
 
-**Mobile:** Beibehaltung einer einfachen, zugänglichen Lösung — kein Hamburger-Menü nach Möglichkeit.
+- Fix positioniert bei `top: 2rem`, `left/right: 2.5rem`.
+- Logo und Nav liegen auf einer halbtransparenten Pille: `background: color-mix(in oklch, var(--background) 55%, transparent)`, `backdrop-filter: blur(12px) saturate(160%)`, `border-radius: 999px`.
+- Nav-Links: `--text-sm`, `--muted-foreground`, Hover `--foreground`, dazu Text-Scramble beim Hover (380 ms, 30 fps).
+- Aktive Seite über `aria-current="page"`.
+- Suche: ⌘K-Palette (`SearchPalette.tsx`) über Seiten, Projekte und Blogartikel.
 
-### Links
+### Mobil (≤ 640 px)
+
+- Logo oben links, Suche und Hamburger (zwei Striche → X) oben rechts.
+- Vollflächiges, invertiertes Overlay (`background: var(--foreground)`) mit großen Links (`--text-3xl`, min. 72 px Höhe), gestaffeltes Einblenden (60 ms pro Link).
+- Im Overlay unten: Impressum, Datenschutz, Theme-Toggle.
+
+### Section-Indikator (nur Startseite, ≥ 1024 px)
+
+Fix am rechten Rand, vertikal zentriert. Nummer + Linie, Label der aktiven Section sichtbar.
+
+---
+
+## 5. Links & Hover
 
 ```css
 /* Fließtext-Link */
@@ -261,297 +196,212 @@ color: var(--foreground);
 text-decoration: underline;
 text-decoration-color: color-mix(in oklch, var(--foreground) 25%, transparent);
 text-underline-offset: 3px;
-transition: text-decoration-color 200ms ease;
+/* Hover: Linie volle Deckkraft */
 
-/* Hover: Linie wird sichtbarer */
-text-decoration-color: var(--foreground);
+/* Tertiäre Links (Nav, „Alle Projekte →") */
+color: var(--muted-foreground);   /* Hover: var(--foreground) */
 ```
 
-```css
-/* Navigation / tertiary links — kein underline */
-color: var(--muted-foreground);
-transition: color 200ms ease;
+Live eingesetzte Hover-Muster:
 
-/* Hover */
-color: var(--foreground);
-```
+- Farbwechsel `--muted-foreground` → `--foreground`
+- `opacity` auf 0.6–0.85
+- Unterstrich wird kräftiger (Links, E-Mail, „Mehr über mich")
+- Textlisten: Nicht gehoverte Einträge dimmen auf 0.25
+- Sekundärer Projekt-Button: Rahmen wird kräftiger, Hintergrund 4 % Foreground
 
-### Hover-States — Was erlaubt ist
-
-```css
-/* Erlaubt: */
-opacity: 0.6;                        /* sanftes Zurücktreten */
-color: var(--foreground);            /* Aktivierung durch Farbwechsel */
-transform: scale(1.02–1.04);        /* nur auf Bilder */
-text-decoration-color: transparent → visible;  /* auf Links */
-
-/* Verboten: */
-transform: translateY(-2px);        /* Card-Lift = dekorativ */
-box-shadow: ...;                    /* generell verboten */
-border-color: transparent → visible; /* Borders nicht als Hover-Signal */
-background: var(--muted);           /* Hintergrund-Reveal auf Hover = Card-Verhalten */
-```
-
-### Primärer CTA-Button
-
-Der einzige echte Button mit sichtbarem Hintergrund. Verwendet nur auf About-Seite und expliziten CTA-Bereichen.
-
-```html
-<Button data-magnetic data-cursor="button">Projekt anfragen</Button>
-```
-
-- Hintergrund: `var(--foreground)`, Text: `var(--background)`
-- `data-magnetic` für physikalischen Magneteffekt beim Hover
-- **Nicht verwenden** für Navigation, Share-Links, AI-Links
-
-### Cursor
-
-**Aktuell:** Custom circle cursor mit lerp-Bewegung.
-
-**Ziel:** Technisches Kreuz (+) oder minimaler schwarzer Punkt. Kleine Größe, präzise — keine großen Hover-Expansionen.
-
-```css
-/* Ziel-Ästhetik: */
-cursor: crosshair;
-
-/* Oder custom: */
-width: 6px; height: 6px;
-border: 1px solid var(--foreground);
-border-radius: 0;  /* Kein Kreis — technisches Kreuz */
-```
+Keine `box-shadow`-Hover, kein Card-Lift.
 
 ---
 
-## 5. Bilder & Medien
+## 6. UI-Komponenten
 
-### Grundregel
-
-Bilder sind die **einzige Farbquelle** der Website. Sie werden entsprechend als visuelle Ankerpunkte behandelt — prominent platziert, nie in Thumbnails eingezwängt (außer in der Artikel-Navigation).
-
-### Inline-Bilder in Artikeln
-
-```css
-/* Bricht aus max-w-2xl auf volle max-w-5xl aus */
-.article-prose > p:has(> img:only-child) { max-width: none; }
-.article-prose img {
-  width: 100%;
-  height: auto;    /* Natürliche Proportionen — kein object-fit:cover */
-  display: block;
-}
-```
-
-### Cover-Bilder (Artikel/Projekte)
-
-```css
-height: 55vh;          /* Explizite Höhe — kein aspect-ratio */
-min-height: 300px;
-max-height: 600px;
-object-fit: cover;
-object-position: center;
-```
-
-### Projekt-Index — Ziel (nächste Iteration)
+### Textverzeichnis (Projekte, Gedanken)
 
 ```
-Ruhezustand:  Textliste (Nummer · Titel · Jahr) — kein Bild sichtbar
-Hover:        Bild erscheint an fest definierter Raster-Position im Hintergrund
-              fade-in 300ms, position: fixed oder absolute im Grid
+01    Teller — ausgewogen essen, ohne zu zählen     2026
 ```
 
-Bilder im Ruhezustand sind unsichtbar. Das Bild taucht erst beim Mauskontakt auf — das Verborgene als Interaktionsprinzip.
+- Grid `2.5rem 1fr auto`, Trennlinie 12 % oben/unten.
+- Nummer und Jahr: `--text-xs`, `--muted-foreground`, Titel `--text-base`, Gewicht 500.
+- **Hover-Vorschau** (Desktop ≥ 901 px, `hover: hover`): Cover-Bild erscheint fix rechts (`right: 10%`, Breite `clamp(200px, 22vw, 380px)`, 4:3), Fade 300 ms.
+- Startseite: Liste auf `--text-max` begrenzt. `/projects`: volle Breite.
 
-### Prev/Next-Thumbnails (Artikel-Footer)
+### Blog-Liste (`/blog`)
 
-```css
-aspect-ratio: 16 / 9;
-object-fit: cover;
-/* Kein border-radius, kein border, kein rounded */
-```
+Filterzeile mit Tags + Anzahl, darunter Einträge mit Thumbnail links, Datum · Lesezeit, Titel, Beschreibung und Tags als Großbuchstaben-Text.
 
-### Portrait (About-Seite)
+### Tags
 
-```css
-aspect-ratio: 3 / 4;
-object-fit: cover;
-object-position: center top;
-```
+- In Listen: plain text, `--text-xs`, UPPERCASE, `--muted-foreground`.
+- Im Artikel- und Projektkopf: Pille (`.post-tag-badge`): Höhe 1.25rem, `border-radius: 9999px`, `--text-sm`, Gewicht 500, Hintergrund `--secondary`.
+
+### Buttons
+
+| Variante | Aussehen | Einsatz |
+|---|---|---|
+| Projekt primär | Hintergrund `--foreground`, Text `--background`, `border-radius: --radius-md`, min. 2.75rem hoch | „Live-Version" im Projektkopf |
+| Projekt sekundär | Transparent, Rahmen 25 % Foreground | „Repository" |
+| Textbutton | Unterstrichener Text, `data-magnetic` | Kontakt-E-Mail |
+| shadcn `Button` | Hintergrund `--foreground`, `data-magnetic` | CTA auf der About-Seite |
+
+### Cursor (Desktop, `pointer: fine`)
+
+Eigener Cursor, System-Cursor ausgeblendet (`cursor: none`):
+
+- Punkt 6 px, folgt direkt.
+- Ring 28 px, 1.5 px Rahmen, 50 % Deckkraft, folgt per Lerp (0.12).
+- `data-cursor="link"`: Ring 48 px, Punkt aus. `data-cursor="button"`: Ring 44 px gefüllt (15 %). `data-cursor="text"`: schmaler Balken.
+- Aus bei `pointer: coarse` und `prefers-reduced-motion`.
+
+### Footer
+
+- **Global:** Name + „Design Engineer — Berlin" links, Social-Links und E-Mail rechts; darunter © und Impressum · Datenschutz · Cookie-Einstellungen in Großbuchstaben (`--text-xs`).
+- **Startseite:** Der globale Footer liegt außerhalb des Snap-Containers und ist dort nicht erreichbar. Stattdessen gibt es eine eigene Rechtszeile in der Kontakt-Section (`t-small`).
+
+### Weitere Komponenten
+
+| Komponente | Datei | Live |
+|---|---|---|
+| `ReadingProgress` | `src/components/astro/ReadingProgress.astro` | Artikel |
+| `Lightbox` | `src/components/astro/Lightbox.astro` | Artikel |
+| `ArticleFooter` | `src/components/astro/ArticleFooter.astro` | Artikel (Teilen, Prev/Next) |
+| `HalftoneImage` | `src/components/HalftoneImage.tsx` | Blog-Cover |
+| `LiquidToggle` | `src/components/LiquidToggle.tsx` | Theme-Toggle |
+| `SearchPalette` | `src/components/SearchPalette.tsx` | ⌘K-Suche |
+| `SectionIndicator` | `src/components/astro/SectionIndicator.astro` | Startseite |
+| `GradientGenerator` | `src/components/GradientGenerator.tsx` | Tool |
+| `GrainOverlay`, `HeroMesh`, `BaselineGrid`, `UserAvatar` | — | **Nicht eingebunden** |
 
 ---
 
-## 6. Tags & Labels
+## 7. Bilder & Medien
 
-### Richtig — Plain Text
-
-```html
-<span class="tag">DESIGN</span>
-```
-
-```css
-.tag {
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  color: var(--muted-foreground);
-  /* Kein background, kein border, kein border-radius, kein padding */
-}
-```
-
-### Ausnahme: shadcn Badge im Artikel-Header
-
-`<Badge variant="secondary">` ist nur in der Header-Zeile (Datum + Lesezeit) erlaubt — dort semantisch korrekt als Metadaten-Marker.
+- Bilder sind die Farbquelle der Seite.
+- **Blog-Cover:** Statisches Bild als LCP, darüber Halbton-Rendering (`HalftoneImage`) mit Scroll-Effekt.
+- **Cover-Höhe:** `55vh`, min. 300 px, max. 600 px (mobil `40vh`, min. 200 px), `object-fit: cover`.
+- **Ohne Cover:** Platzhalter mit drei driftenden, weichgezeichneten Orbs aus `--mesh-warm` / `--mesh-cool` (12–18 s).
+- **Inline-Bilder:** volle Containerbreite, natürliche Proportionen.
+- **Codeblöcke:** Hintergrund `--muted`, `border-radius: 0.5rem`; Inline-Code `0.25rem`.
+- **OG-Bilder:** Post-Cover als 1200×630-Halbton vorgerendert, Default 1920×1080.
 
 ---
 
-## 7. Seitenarchitektur — Aktuell vs. Ziel
-
-### Startseite
-
-**Aktuell:** HeroMesh + zentrierter Text + Projekte-Teaser  
-**Ziel:**
-- Wenige, stark typografische Worte (Disziplin / Fokus / Präzision)
-- Name in kleiner Laufweite in einer Ecke
-- Mitte des Bildschirms: leer — intentionell
-- Kein Vorstellungsbild, kein Foto
-
-### Projektübersicht
-
-**Aktuell:** Grid mit sichtbaren Cover-Bildern  
-**Ziel:** Textbasiertes Verzeichnis
-```
-01    Forma Design System      2025
-02    Gradient Generator       2024
-03    Meridian Dashboard       2024
-```
-Bild erscheint erst beim Hover über dem Projektnamen.
-
-### Artikel-Footer
-
-**Aktuell:** ✅ Swiss-konform nach letztem Refactor  
-Prev/Next typografisch, keine Cards, no Borders.
-
-### About-Seite
-
-**Aktuell:** Portrait + Narrativ + Timeline + Tools + CTA  
-**Ziel (langfristig):**
-- Lebenslauf und Fähigkeiten als strenge technische Tabellen
-- Kontakt: eine einfache, klickbare E-Mail-Adresse am Seitenende
-- Kein visuell aufbereiteter "About"-Block
-
----
-
-## 8. Animationen
+## 8. Motion & Animation
 
 ### Grundprinzipien
 
-- **Keine fliegenden Elemente.** Keine Slide-ins von links, rechts oder unten.
-- **Nur:** Weiche Einblendungen (opacity 0→1) + minimale Y-Bewegung beim Reveal (max 12px)
-- **Easing:** `cubic-bezier(0.16, 1, 0.3, 1)` — sanftes Ausklingen
-- **Dauer:** 200–400ms — nicht länger
-- `prefers-reduced-motion: reduce` überall respektieren
+- Weiche Einblendungen (Opacity) mit vertikalem Versatz, keine Slide-ins von der Seite.
+- Hauskurve: `cubic-bezier(0.16, 1, 0.3, 1)`.
+- `prefers-reduced-motion: reduce` wird überall respektiert (globaler Reset in `animations.css`, Snap aus, Cursor aus, Reveals, Scramble und Distort prüfen die Einstellung).
 
-### Was erlaubt ist
+### Live-Werte
 
-```css
-/* Text Reveal: Wörter/Zeilen einblenden */
-opacity: 0 → 1;
-transform: translateY(8px) → translateY(0);  /* max 8-12px */
-
-/* Scroll Reveal: Abschnitte */
-opacity: 0 → 1;
-transform: translateY(16px) → translateY(0);
-
-/* Image Hover: subtiles Zoom */
-transform: scale(1.03);
-```
-
-### Was verboten ist
-
-```css
-/* Kein Card-Lift */
-transform: translateY(-4px);   /* dekorativ, nicht Swiss */
-
-/* Keine Spring-Animationen mit zu viel Bewegung */
-/* Keine Rotation, Flip, Scale > 1.05 auf UI-Elementen */
-/* Keine bounce Easings auf Content */
-```
-
----
-
-## 9. Komponenteninventar
-
-| Komponente | Datei | Status |
+| Effekt | Dauer | Easing / Details |
 |---|---|---|
-| `CustomCursor` | `src/components/astro/CustomCursor.astro` | ⚠️ Wird überarbeitet → technisches Kreuz |
-| `HeroMesh` | `src/components/astro/HeroMesh.astro` | ⚠️ Neutralisiert → wird langfristig ersetzt |
-| `GrainOverlay` | `src/components/astro/GrainOverlay.astro` | ✅ Bleibt |
-| `ReadingProgress` | `src/components/astro/ReadingProgress.astro` | ✅ Funktional, bleibt |
-| `Lightbox` | `src/components/astro/Lightbox.astro` | ✅ Bleibt |
-| `ArticleFooter` | `src/components/astro/ArticleFooter.astro` | ✅ Swiss-konform |
-| `GradientGenerator` | `src/components/GradientGenerator.tsx` | ✅ Bleibt als Tool |
+| Hover Farbe / Opacity | 150–250 ms | meist `ease` |
+| Wort-Reveal (`reveal-word`) | 700 ms, 55 ms Versatz pro Wort | Hauskurve, `translateY(110%)` → 0 |
+| Hero-Fade (Startseite) | 900 ms | Hauskurve |
+| Mobiles Overlay | 280 ms, Links 450 ms gestaffelt | Hauskurve, `translateY(12px)` |
+| Hover-Vorschau | 300 ms | Hauskurve |
+| Scroll-Hinweis | 2.5 s, endlos | `ease-in-out`, 5 px auf und ab |
+| Nav-Scramble | 380 ms | 30 fps |
+| Cover-Orbs | 12–18 s, endlos | `ease-in-out alternate` |
+| Seitenwechsel | Standard | Astro `ViewTransitions`, kein eigenes `transition:name` |
+
+Es gibt keine Motion-Tokens; Werte stehen direkt in den Komponenten.
+
+### Signature-Effekte
+
+- **Distort-Text (Three.js):** Hero- und Kontakt-Headline auf der Startseite, nur Desktop (`hover: hover`, `pointer: fine`).
+- **Halbton-Cover:** Blogartikel.
+- **Liquid Toggle:** Theme-Umschalter.
+- **Magnetische Elemente:** `data-magnetic` (Logo, E-Mail).
 
 ---
 
-## 10. Do's und Don'ts
+## 9. Formen
+
+Live eingesetzte Radien: `999px` / `9999px` (Nav-Pillen, Tags, Toggle), `50%` (Cursor, Orbs), `0.5rem` (Projekt-Buttons, Codeblöcke), `0.25rem` (Inline-Code), `1–2px` (Fokus-Ringe, Indikator). Inhaltsbilder und Thumbnails haben keinen Radius.
+
+Keine Schatten im Seiten-UI. shadcn-Komponenten (Dialog, Sheet, Slider) bringen eigene Schatten mit; sie werden nur in der Suche und im Tool verwendet.
+
+---
+
+## 10. Barrierefreiheit (Ist-Stand)
+
+- Skip-Link „Zum Inhalt springen".
+- Sichtbare Fokus-Ringe (`outline: 2px solid var(--foreground)`).
+- Theme-Toggle als `role="switch"` mit Label.
+- Mobiles Menü mit `aria-expanded`, `inert` im geschlossenen Zustand, Escape schließt.
+
+---
+
+## 11. Do's und Don'ts
 
 ### Do
 
-- **Leerraum bewusst einsetzen.** Eine leere Mitte ist Aussage, kein Fehler.
-- **Bilder als einzige Farbquelle** behandeln — UI bleibt monochrom.
-- **Linksbündig.** Immer. Ausnahmslos.
-- **Trennlinien** nur: `1px solid color-mix(in oklch, var(--foreground) 12%, transparent)`
-- **Hover:** opacity oder Farbwechsel — nie Card-Lift, nie Border-Reveal
-- `data-cursor="link"` auf alle klickbaren Elemente
-- Bilder volle Breite ihres Containers ausbluten lassen
-- Abstand als Hierarchiemittel: mehr Luft = wichtiger
+- Leerraum bewusst einsetzen.
+- Linksbündig setzen.
+- Nur Geist verwenden; Hierarchie über Größe, Gewicht, Laufweite und Abstand.
+- Trennlinien: `1px solid color-mix(in oklch, var(--foreground) 12%, transparent)`.
+- `data-cursor="link"` auf klickbare Elemente.
+- `prefers-reduced-motion` bei jeder neuen Animation prüfen.
+- **Diese Datei im selben Commit aktualisieren, wenn sich das Design ändert.**
 
 ### Don't
 
-- ❌ **Keine Cards** (Hintergrund + Border = Card)
-- ❌ **Keine Schatten** (`box-shadow`)
-- ❌ **Keine Borders auf interaktiven Elementen** (Links, Tags, Buttons)
-- ❌ **Kein zentrierter Text** — `text-align: center` ist verboten
-- ❌ **Kein `font-weight: 700`** — Maximum ist 500
-- ❌ **Keine Farb-Tokens** im UI außer `--foreground`, `--background`, `--muted*`, `--border`
-- ❌ **Keine Google Fonts / CDN-Fonts** — nur Geist via npm
-- ❌ **Kein `transform: translateY(-Xpx)`** als Hover-Effekt
-- ❌ **Kein Bold/Italic im Fließtext** — Struktur entsteht durch Abstand
-- ❌ **Keine rechts-ausgerichteten Inhalte** in normalen Content-Kontexten
+- ❌ Keine zweite Schriftfamilie (kein Font-Mix)
+- ❌ Keine Google Fonts / CDN-Fonts
+- ❌ Keine `box-shadow` im Seiten-UI
+- ❌ Kein Card-Lift (`translateY(-Xpx)` als Hover)
+- ❌ Kein zentrierter Fließtext, kein Blocksatz
+- ❌ Keine hardcodierten Farben im UI — immer Tokens oder `color-mix()` mit `--foreground`
+- ❌ Keine Ziele in die Regelabschnitte schreiben, die noch nicht live sind
 
 ---
 
-## 11. Dateistruktur
+## 12. Dateistruktur
 
 ```
 src/
 ├── layouts/
-│   ├── BaseLayout.astro       Globales Layout, Nav, Footer
-│   └── PostLayout.astro       Artikel/Projekt-Layout mit Cover
+│   ├── BaseLayout.astro     Globales Layout, Corner-Nav, Mobile-Overlay, Footer, Cursor
+│   ├── PostLayout.astro     Artikel/Projekt mit Cover, Tags, Projekt-Buttons
+│   ├── ToolLayout.astro     Tools (Gradient Generator)
+│   └── PrintLayout.astro    CV / PDF
 ├── components/
-│   ├── astro/
-│   │   ├── ArticleFooter.astro
-│   │   ├── CustomCursor.astro
-│   │   ├── HeroMesh.astro
-│   │   ├── Lightbox.astro
-│   │   └── ReadingProgress.astro
-│   └── GradientGenerator.tsx
+│   ├── astro/               ArticleFooter, CustomCursor, Lightbox, ReadingProgress, SectionIndicator, …
+│   ├── ui/                  shadcn-Komponenten
+│   └── *.tsx                HalftoneImage, LiquidToggle, SearchPalette, GradientGenerator
+├── scripts/                 magnetic, pixelTextHover (Distort), scrollAnimations, textReveal, …
 ├── styles/
-│   ├── global.css             Tokens, Reset, Card-Override
-│   ├── typography.css         t-* Klassen
-│   ├── animations.css         Keyframes, Reveal-Animationen
-│   └── prose.css              Markdown + article-prose Layout
-├── pages/
-│   ├── index.astro
-│   ├── about.astro
-│   ├── blog/
-│   └── projects/
+│   ├── global.css           Tokens, Skala, Grid-Utilities
+│   ├── typography.css       t-* Klassen
+│   ├── animations.css       Keyframes, Reveal, Reduced Motion
+│   ├── prose.css            Markdown-Styling
+│   └── fonts.css            @font-face Geist / Geist Mono
 docs/
-├── styleguide.md              Dieses Dokument
-└── superpowers/
-    ├── plans/                 Implementierungspläne
-    └── specs/                 Design-Specs
-public/
-├── images/
-│   ├── portrait.jpg
-│   └── gallery/
-└── fonts/
+└── styleguide.md            Dieses Dokument
 ```
+
+---
+
+## 13. Roadmap (noch nicht live)
+
+Hier stehen Ziele. Sobald etwas gebaut ist, wandert es in die Regelabschnitte oben.
+
+| Ziel | Herkunft |
+|---|---|
+| Snap-Sections der Startseite mit `min-height` statt fester Höhe, Snap mobil/niedrig aus | Design-Audit, Befund 1–2 |
+| Mindestgröße 12 px für Metatext und Labels | Design-Audit, Befund 3 |
+| Ecken-Navigation an `--grid-pad` ausrichten (eine linke Kante) | Design-Audit, Befund 5 |
+| Graustufen als Tokens statt gestapelter Opacity | Design-Audit, Befund 6 |
+| Eigene Token-Namen statt Überschreiben von Tailwinds `--text-*` | Design-Audit, Befund 7 |
+| Motion-Tokens (3 Dauern, 2 Kurven) | Design-Audit, Befund 8 |
+| Laufweite je Display-Größe staffeln, h3 leichter | Design-Audit, Typografie |
+| Akzentwort: ein Wort pro Headline in Geist Oblique 10° (`.accent-word`) | Styleguide alt |
+| Tags überall als plain text | Styleguide alt |
+| Cursor als technisches Kreuz / Punkt ohne Ring-Expansion | Styleguide alt |
+| Eine Footer-Komponente für alle Seiten | Design-Audit, Befund 13 |
+| Ungenutzte Komponenten und shadcn-Tokens entfernen | Design-Audit, Tokens |
