@@ -1,7 +1,7 @@
 # ptrckschrdtr.de — Design Styleguide
 
 **Status:** Living document — beschreibt den **Live-Stand** der Seite
-**Letzte Aktualisierung:** 2026-12-10 (Abgleich mit `main` @ `d5d2858` + UX-Audit-Umsetzung)
+**Letzte Aktualisierung:** 2026-12-10 (Abgleich mit `main` @ `d22fcf9` + Tracking-Hinweis)
 
 > **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
 > Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
@@ -286,6 +286,14 @@ Eigener Cursor, System-Cursor ausgeblendet (`cursor: none`):
 - Titel `--fs-sm`, Gewicht 500. Text `--fs-sm`, `--muted-foreground`, Link „Details“ unterstrichen (40 % → 100 % beim Hover).
 - Zwei gleich gewichtete Buttons „Ablehnen“ und „Zulassen“ nebeneinander (Stil wie Projekt sekundär: Rahmen `--rule-strong`, eckig, Hover 60 % + Hintergrund 4 %), min. 2.75rem hoch, `--fs-sm`, Gewicht 500.
 - Erneut geöffnet bekommt „Ablehnen“ den Fokus; Escape schließt, sobald eine Entscheidung existiert.
+
+### Tracking-Hinweis (Opt-out pro Gerät)
+
+Inline in `src/components/posthog.astro`. Erscheint nur nach Aufruf mit `?ps-notrack` bzw. `?ps-track` für 4 s, `role="status"`.
+
+- Fix unten mittig, Abstand `--grid-pad`, `z-index: 80`, Innenabstand 0.75rem 1.25rem.
+- Fläche `--background`, Rahmen 1 px `--rule`, eckig, kein Schatten, keine Animation.
+- Text `--fs-sm`, Gewicht 500, `--foreground`.
 
 ### Weitere Komponenten
 
