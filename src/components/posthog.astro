@@ -1,17 +1,25 @@
 ---
 // PostHog analytics snippet with View Transitions support
 // Cookiebot-gated: loads only after statistics consent
+
+// Der Project-Token ist öffentlich (landet ohnehin im Client-Bundle).
+// Umgebungsvariablen in Vercel überschreiben diese Defaults.
+const POSTHOG_TOKEN =
+  import.meta.env.PUBLIC_POSTHOG_PROJECT_TOKEN ||
+  "phc_B737ptCTQc7Gp9PMTJ4UtThGejYPJhvSdDMYa466PivN"
+const POSTHOG_HOST =
+  import.meta.env.PUBLIC_POSTHOG_HOST || "https://eu.i.posthog.com"
 ---
 
 <script
   is:inline
   define:vars={{
-    apiKey: import.meta.env.PUBLIC_POSTHOG_PROJECT_TOKEN,
-    apiHost: import.meta.env.PUBLIC_POSTHOG_HOST,
+    apiKey: POSTHOG_TOKEN,
+    apiHost: POSTHOG_HOST,
   }}
 >
   function initPostHog() {
-    if (window.__posthog_initialized) return
+    if (window.__posthog_initialized || !apiKey) return
     window.__posthog_initialized = true
 
     !(function (t, e) {
@@ -30,7 +38,9 @@
           ;(((p = t.createElement("script")).type = "text/javascript"),
             (p.crossOrigin = "anonymous"),
             (p.async = !0),
-            (p.src = s.api_host + "/static/array.js"),
+            (p.src =
+              s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") +
+              "/static/array.js"),
             (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(
               p,
               r
@@ -64,7 +74,7 @@
         (e.__SV = 1))
     })(document, window.posthog || [])
 
-    posthog.init(apiKey || "", {
+    posthog.init(apiKey, {
       api_host: apiHost,
       defaults: "2026-01-30",
       capture_pageview: "history_change",
