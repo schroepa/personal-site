@@ -50,7 +50,7 @@ Geist oblique 10° = dieselbe Sachlichkeit — mit Richtung, mit Haltung
 **Anwendungsregeln:**
 - Maximal **ein Wort** pro Kontext — nie zwei, nie einen Satz
 - Nur in **Display-Größen** (`t-h2` aufwärts) — nie im Fließtext
-- Immer **italic** — Cartograph CF upright nie verwenden
+- Immer **Oblique 10°** — einzige Schrift der Site ist Geist (Variable + Mono), keine weiteren Schriftfamilien
 - Nur für semantisch bedeutsame Wörter — nie für Füllwörter
 
 **Angewendet auf:**

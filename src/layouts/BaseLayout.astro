@@ -103,7 +103,7 @@ const social = {
   instagram: "https://instagram.com/ptrckschrdtr", // ← URL eintragen
   github: "https://github.com/ptrckschrdtr", // ← URL eintragen
 }
-// ── E-Mail (Bot-Schutz: kein mailto im HTML) ─────────────────────────────
+// ── E-Mail ───────────────────────────────────────────────────────────────
 const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
 ---
 
@@ -396,16 +396,13 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
             >
               GitHub
             </a>
-            <!-- E-Mail: Bot-Schutz via JS — kein mailto im HTML-Quelltext -->
-            <button
+            <a
+              href={`mailto:${email.user}@${email.domain}`}
               class="footer-link footer-email"
-              data-user={email.user}
-              data-domain={email.domain}
-              aria-label={`E-Mail: ${email.user}@${email.domain}`}
-              type="button"
+              data-cursor="link"
             >
               {email.user}@{email.domain}
-            </button>
+            </a>
           </nav>
         </div>
 
@@ -609,19 +606,17 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
           })
       }
 
-      // E-Mail Bot-Schutz: mailto wird erst bei Klick per JS zusammengesetzt
-      // → kein href="mailto:" im HTML-Quelltext, kein Spam-Bot-Treffer
+      // E-Mail-Klicks für PostHog erfassen (normale mailto-Links)
       function initEmailLinks() {
         document
-          .querySelectorAll<HTMLElement>("[data-user][data-domain]")
+          .querySelectorAll<HTMLAnchorElement>('a[href^="mailto:"]')
           .forEach((el) => {
             if (el.dataset.emailInit) return
             el.dataset.emailInit = "1"
-            el.style.cursor = "pointer"
             el.addEventListener("click", () => {
-              const addr = `${el.dataset.user}@${el.dataset.domain}`
-              window.posthog?.capture("contact_email_clicked", { email: addr })
-              window.location.href = `mailto:${addr}`
+              window.posthog?.capture("contact_email_clicked", {
+                email: el.href.replace(/^mailto:/, ""),
+              })
             })
           })
       }
