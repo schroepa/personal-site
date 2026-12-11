@@ -1,7 +1,7 @@
 # ptrckschrdtr.de — Design Styleguide
 
 **Status:** Living document — beschreibt den **Live-Stand** der Seite
-**Letzte Aktualisierung:** 2026-12-10 (Topografie-Header für Blogposts statt Halbton-Cover; Basis `main` @ `e5d1c04`)
+**Letzte Aktualisierung:** 2026-12-11 (Topografie-Header ohne Fläche, läuft nach unten aus; Basis `main` @ `399bc67`)
 
 > **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
 > Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
@@ -136,7 +136,7 @@ Artikel dürfen `<em>` für einzelne Begriffe und Zitate nutzen (live in mehrere
 
 ## 3. Farbe
 
-**Das UI ist monochrom.** Farbe kommt aus Projektbildern, Bildern im Artikeltext und dem Gradient-Generator-Tool. Blog-Header (Topografie) sind ebenfalls monochrom: Linien in `--foreground` auf `--muted`.
+**Das UI ist monochrom.** Farbe kommt aus Projektbildern, Bildern im Artikeltext und dem Gradient-Generator-Tool. Blog-Header (Topografie) sind ebenfalls monochrom: Linien in `--foreground`, im Header direkt auf dem Seitenhintergrund, in Vorschaubildern auf `--muted`.
 
 ### Palette (OKLCH, warmer Farbton 75)
 
@@ -333,7 +333,7 @@ Inline in `src/components/posthog.astro`. Erscheint nur nach Aufruf mit `?ps-not
 
 - Bilder sind die Farbquelle der Seite.
 - **Blog-Header (Topografie):** Blogposts haben kein Cover-Foto mehr. Jeder Post bekommt automatisch ein eigenes Gelände aus Höhenlinien, berechnet aus dem Slug (Form) und dem ersten Tag (Dichte: Design Systems 1.3, Tech/Tooling 1.2, CSS/Astro 1.1, UX Design/UX Writing 0.8, Typografie 0.85, sonst 1). Gleicher Slug ergibt immer dasselbe Bild.
-  - Linien `--foreground` auf `--muted`, jede fünfte Linie kräftiger. Header: 18 Linien × Dichte, 0.6 / 1.1 px. Vorschaubild: 9 Linien × Dichte, 0.5 / 0.9 px.
+  - Linien `--foreground`, jede fünfte Linie kräftiger. Header: keine eigene Fläche, Linien liegen auf dem Seitenhintergrund und laufen nach unten aus (Maske `linear-gradient(to bottom, #000 40%, transparent)`). Vorschaubilder: auf `--muted`. Header: 18 Linien × Dichte, 0.6 / 1.1 px. Vorschaubild: 9 Linien × Dichte, 0.5 / 0.9 px.
   - **Standbild:** Der Build rechnet pro Post Header-, Vorschau- und OG-Standbild auf der CPU (`scripts/generate-topo-images.mjs`, kein WebGL) als Alpha-Maske nach `public/images/topo/` (nicht eingecheckt). Die Seite färbt sie per CSS-Maske ein, daher eine Datei für Hell und Dunkel.
   - **Animation:** Ein WebGL2-Shader (`src/lib/topo-field.mjs`, dieselbe Rechnung wie das Standbild) lässt die Linien langsam wandern. Er startet erst nach der ersten Interaktion (Scroll, Zeiger, Taste) oder nach 4 s, beginnt beim Standbild (t = 0) und blendet in `--dur-slow` / `--ease-out` über. Alle Flächen einer Seite teilen sich einen WebGL-Kontext; gezeichnet wird nur, was sichtbar ist, mit max. 30 fps.
   - Bei `prefers-reduced-motion` oder ohne WebGL2 bleibt das Standbild stehen.
