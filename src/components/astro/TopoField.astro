@@ -51,6 +51,14 @@ const still = `/images/topo/${slug}-${variant}.v${TOPO_VERSION}.webp`
     color: var(--foreground);
   }
 
+  /* Header: kein Flächenhintergrund, die Linien laufen nach unten in den
+     Seitenhintergrund aus */
+  .topo--header {
+    background: transparent;
+    -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+    mask-image: linear-gradient(to bottom, #000 40%, transparent);
+  }
+
   .topo-still,
   .topo-canvas {
     position: absolute;
