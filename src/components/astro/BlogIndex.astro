@@ -1,4 +1,5 @@
 ---
+import RowTitle from "@/components/astro/RowTitle.astro"
 // Blog-Übersicht (Hero, Themen-Filter, Liste), geteilt von /blog und /en/blog.
 import type { BlogPost, BlogPostEn, Lang } from "@/lib/content"
 import { entrySlug } from "@/lib/content"
@@ -109,7 +110,7 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
           <li class="post-item" data-tags={(post.data.tags ?? []).join("|")}>
             <a
               href={`${prefix}/blog/${slug}`}
-              class="post-link"
+              class="post-link row-hover"
               data-cursor="link"
             >
               {/* Thumbnail: immer sichtbar, kompakt */}
@@ -127,7 +128,9 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
                   <span>{mins} min</span>
                 </div>
 
-                <h2 class="post-title">{post.data.title}</h2>
+                <h2 class="post-title">
+                  <RowTitle>{post.data.title}</RowTitle>
+                </h2>
                 <p class="post-desc">{post.data.description}</p>
 
                 {post.data.tags && post.data.tags.length > 0 && (

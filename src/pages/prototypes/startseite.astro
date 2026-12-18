@@ -1,0 +1,1000 @@
+---
+// Prototyp der neuen Startseite (Figma: „Startseite · Neu“, Variante C „Werkstatt“).
+// Nicht verlinkt, noindex, nicht in der Sitemap (astro.config.mjs). Die
+// bestehende Startseite bleibt unverändert, bis Patrick diese Fassung abnimmt.
+import BaseLayout from "@/layouts/BaseLayout.astro"
+import RowTitle from "@/components/astro/RowTitle.astro"
+import { entrySlug, getProjects, getPublishedPosts } from "@/lib/content"
+import { formatDate, formatYear } from "@/lib/format"
+
+const projects = await getProjects()
+const posts = await getPublishedPosts()
+
+const findProject = (slug: string) =>
+  projects.find((p) => entrySlug(p) === slug)
+
+const featuredProject = projects.find((p) => p.data.featured) ?? projects[0]
+const latestPost = posts[0]
+const designing = findProject("kundenportal-versorger")
+const building = findProject("teller")
+const toolProject = findProject("gradient-generator")
+
+type Kind = "projekt" | "artikel" | "tool"
+interface Row {
+  kind: Kind
+  title: string
+  href: string
+  topic: string
+  date: Date
+}
+
+const rows: Row[] = [
+  ...projects.map((p) => ({
+    kind: "projekt" as const,
+    title: p.data.title,
+    href: `/projects/${entrySlug(p)}`,
+    topic: p.data.tags[0] ?? "",
+    date: p.data.date,
+  })),
+  ...posts.map((p) => ({
+    kind: "artikel" as const,
+    title: p.data.title,
+    href: `/blog/${entrySlug(p)}`,
+    topic: p.data.tags?.[0] ?? "",
+    date: p.data.date,
+  })),
+  {
+    kind: "tool" as const,
+    title: "Grainy Gradient Generator",
+    href: "/tools/gradient-generator",
+    topic: "Werkzeug",
+    date: toolProject?.data.date ?? new Date("2026-05-07"),
+  },
+].sort((a, b) => b.date.getTime() - a.date.getTime())
+
+const counts = {
+  alle: rows.length,
+  projekt: rows.filter((r) => r.kind === "projekt").length,
+  artikel: rows.filter((r) => r.kind === "artikel").length,
+  tool: rows.filter((r) => r.kind === "tool").length,
+}
+const kindLabel: Record<Kind, string> = {
+  projekt: "Projekt",
+  artikel: "Artikel",
+  tool: "Tool",
+}
+const INITIAL_ROWS = 12
+
+const monthYear = (d: Date) =>
+  new Intl.DateTimeFormat("de-DE", { month: "long", year: "numeric" }).format(d)
+
+const footerCols = [
+  {
+    label: "Kontakt",
+    links: [
+      {
+        text: "kontakt@ptrckschrdtr.de",
+        href: "mailto:kontakt@ptrckschrdtr.de",
+      },
+      { text: "Lebenslauf (PDF)", href: "/cv.pdf" },
+    ],
+  },
+  {
+    label: "Seiten",
+    links: [
+      { text: "Projekte", href: "/projects" },
+      { text: "Blog", href: "/blog" },
+      { text: "Über", href: "/about" },
+      { text: "CV", href: "/cv" },
+    ],
+  },
+  {
+    label: "Folgen",
+    links: [
+      {
+        text: "LinkedIn",
+        href: "https://linkedin.com/in/ptrckschrdtr",
+        ext: true,
+      },
+      {
+        text: "Instagram",
+        href: "https://instagram.com/ptrckschrdtr",
+        ext: true,
+      },
+      { text: "GitHub", href: "https://github.com/schroepa", ext: true },
+      { text: "RSS", href: "/rss.xml" },
+    ],
+  },
+  {
+    label: "Rechtliches",
+    links: [
+      { text: "Impressum", href: "/impressum" },
+      { text: "Datenschutz", href: "/datenschutz" },
+    ],
+  },
+]
+---
+
+<BaseLayout
+  title="Prototyp: Neue Startseite"
+  description="Interner Prototyp der neuen Startseite, nicht Teil der Navigation."
+  noindex
+  hideFooter
+>
+  <div class="sp-page">
+    <div class="page-grid sp-wrap">
+      <!-- ── Kacheln ─────────────────────────────────────────────────────── -->
+      <div class="sp-tiles">
+        <section class="sp-tile sp-haltung" aria-labelledby="sp-h1">
+          <span class="t-label text-muted-foreground"
+            >Design Engineer — Berlin</span
+          >
+          <h1 id="sp-h1" class="sp-h1">
+            Ich entwerfe Systeme.<br />Ich baue sie auch.
+          </h1>
+        </section>
+
+        <section class="sp-tile sp-jetzt" aria-label="Jetzt">
+          <span class="t-label text-muted-foreground"
+            >Jetzt · {monthYear(new Date())}</span
+          >
+          <div class="sp-media sp-media--tag" aria-hidden="true">
+            <span class="t-label">3D · Handstyle · Nomad Sculpt</span>
+          </div>
+          <dl class="sp-now">
+            {
+              designing && (
+                <div class="sp-now-row">
+                  <dt class="t-label text-muted-foreground">Entwerfen</dt>
+                  <dd>
+                    <a
+                      href={`/projects/${entrySlug(designing)}`}
+                      class="sp-link"
+                    >
+                      {designing.data.title}
+                    </a>
+                  </dd>
+                </div>
+              )
+            }
+            {
+              building && (
+                <div class="sp-now-row">
+                  <dt class="t-label text-muted-foreground">Bauen</dt>
+                  <dd>
+                    <a
+                      href={`/projects/${entrySlug(building)}`}
+                      class="sp-link"
+                    >
+                      {building.data.title}
+                    </a>
+                  </dd>
+                </div>
+              )
+            }
+          </dl>
+        </section>
+
+        {
+          featuredProject && (
+            <a
+              href={`/projects/${entrySlug(featuredProject)}`}
+              class="sp-tile sp-projekt sp-card"
+              data-cursor="link"
+            >
+              <span class="t-label text-muted-foreground">
+                Projekt · {monthYear(featuredProject.data.date)}
+              </span>
+              <div class="sp-media">
+                {featuredProject.data.coverImage && (
+                  <img
+                    src={featuredProject.data.coverImage}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+              </div>
+              <span class="sp-card-title">{featuredProject.data.title}</span>
+              <span class="sp-card-text">
+                {featuredProject.data.description}
+              </span>
+            </a>
+          )
+        }
+
+        {
+          latestPost && (
+            <a
+              href={`/blog/${entrySlug(latestPost)}`}
+              class="sp-tile sp-artikel sp-card"
+              data-cursor="link"
+            >
+              <span class="t-label text-muted-foreground">
+                Artikel · {formatDate(latestPost.data.date)}
+              </span>
+              <span class="sp-card-title sp-card-title--lg">
+                {latestPost.data.title}
+              </span>
+              <span class="sp-card-text sp-push">
+                {latestPost.data.description}
+              </span>
+              <span class="t-label sp-cta">Lesen →</span>
+            </a>
+          )
+        }
+
+        <a
+          href="/tools/gradient-generator"
+          class="sp-tile sp-tool sp-card"
+          data-cursor="link"
+        >
+          <span class="t-label text-muted-foreground">Tool · Interaktiv</span>
+          <div class="sp-media sp-media--gradient" aria-hidden="true"></div>
+          <span class="sp-card-title">Grainy Gradient Generator</span>
+          <span class="sp-card-text">
+            Körnige Mesh-Gradienten im Browser bauen und exportieren.
+          </span>
+          <span class="t-label sp-cta">Ausprobieren →</span>
+        </a>
+
+        <a href="/projects" class="sp-tile sp-count sp-card" data-cursor="link">
+          <span class="t-label text-muted-foreground">Projekte</span>
+          <span class="sp-count-num">{counts.projekt}</span>
+          <span class="t-label sp-cta">Alle ansehen →</span>
+        </a>
+        <a href="/blog" class="sp-tile sp-count sp-card" data-cursor="link">
+          <span class="t-label text-muted-foreground">Artikel</span>
+          <span class="sp-count-num">{counts.artikel}</span>
+          <span class="t-label sp-cta">Alle lesen →</span>
+        </a>
+
+        <section class="sp-tile sp-kontakt" aria-label="Kontakt">
+          <span class="t-label sp-inv-muted">Kontakt · Lass uns reden</span>
+          <a
+            href="mailto:kontakt@ptrckschrdtr.de"
+            class="sp-mail"
+            data-cursor="link">kontakt@ptrckschrdtr.de</a
+          >
+          <span class="t-label sp-kontakt-links">
+            <button
+              type="button"
+              class="sp-inv-link"
+              data-copy="kontakt@ptrckschrdtr.de"
+              data-sp-copy>E-Mail kopieren</button
+            >
+            <span aria-hidden="true">·</span>
+            <a href="/cv.pdf" class="sp-inv-link">Lebenslauf (PDF)</a>
+          </span>
+        </section>
+      </div>
+
+      <!-- ── Über mich (Inhalt wie auf der aktuellen Startseite) ─────────── -->
+      <section class="sp-about" aria-labelledby="sp-about-h">
+        <span class="t-label sp-about-label text-muted-foreground"
+          >Über mich</span
+        >
+        <div class="sp-about-left">
+          <h2 id="sp-about-h" class="sp-about-statement">
+            Design Engineer.<br />Berlin.<br />15+ Jahre.
+          </h2>
+          <p class="t-small text-muted-foreground">
+            Systeme. Prozesse.<br />Menschen. Pixel.
+          </p>
+        </div>
+        <div class="sp-about-right">
+          <p>
+            Seit über 15 Jahren gestalte ich digitale Produkte an der
+            Schnittstelle von Design und Code. Mein Weg führte mich von
+            High-Growth E-Commerce (DefShop) und Corporate Innovation (Oetker
+            Digital) bis hin zum Aufbau komplexer B2B-Plattformen und
+            Super-Apps.
+          </p>
+          <p>
+            Ich bezeichne mich selbst gerne als Design Engineer — weil ich die
+            Sprache der Entwickler spreche. Ob ich skalierbare Design-Systeme
+            auf Basis von shadcn/ui und Tailwind CSS entwerfe oder repetitive
+            Design-Ops durch n8n und KI-Workflows automatisiere — mein Ziel ist
+            immer ein nahtloser Übergang vom Pixel zum produktiven Code.
+          </p>
+          <p>
+            Ich glaube fest an die Kraft der physischen Zusammenarbeit. Deshalb
+            findet man mich meistens direkt im Berliner Office, wo ich am
+            liebsten in cross-funktionalen Teams komplexe Workflows in intuitive
+            Erlebnisse verwandele.
+          </p>
+          <a
+            href="/about"
+            class="t-label sp-cta sp-about-link"
+            data-cursor="link">Mehr über mich →</a
+          >
+        </div>
+      </section>
+
+      <!-- ── Alle Inhalte ────────────────────────────────────────────────── -->
+      <section class="sp-list" aria-labelledby="sp-list-h" data-sp-list>
+        <div class="sp-list-head">
+          <h2 id="sp-list-h" class="t-label">
+            Alle Inhalte (<span data-sp-total>{counts.alle}</span>)
+          </h2>
+          <div class="sp-filters" role="group" aria-label="Inhalte filtern">
+            <button
+              type="button"
+              class="t-label sp-filter"
+              data-filter="alle"
+              aria-pressed="true">Alle ({counts.alle})</button
+            >
+            <button
+              type="button"
+              class="t-label sp-filter"
+              data-filter="projekt"
+              aria-pressed="false">Projekte ({counts.projekt})</button
+            >
+            <button
+              type="button"
+              class="t-label sp-filter"
+              data-filter="artikel"
+              aria-pressed="false">Artikel ({counts.artikel})</button
+            >
+            <button
+              type="button"
+              class="t-label sp-filter"
+              data-filter="tool"
+              aria-pressed="false">Tools ({counts.tool})</button
+            >
+          </div>
+        </div>
+
+        <div
+          class="sp-row sp-row--head t-label text-muted-foreground"
+          aria-hidden="true"
+        >
+          <span>Titel</span><span>Typ</span><span>Thema</span><span
+            class="sp-year">Jahr</span
+          >
+        </div>
+        <ul class="sp-rows">
+          {
+            rows.map((r, i) => (
+              <li data-kind={r.kind} hidden={i >= INITIAL_ROWS}>
+                <a
+                  href={r.href}
+                  class="sp-row sp-item row-hover"
+                  data-cursor="link"
+                >
+                  <span class="sp-title">
+                    <RowTitle>{r.title}</RowTitle>
+                  </span>
+                  <span class="t-label sp-kind text-muted-foreground">
+                    {kindLabel[r.kind]}
+                  </span>
+                  <span class="sp-topic">{r.topic}</span>
+                  <span class="sp-year">{formatYear(r.date)}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <button
+          type="button"
+          class="t-label sp-more"
+          data-sp-more
+          hidden={rows.length <= INITIAL_ROWS}
+        >
+          + <span data-sp-rest>{rows.length - INITIAL_ROWS}</span> weitere anzeigen
+        </button>
+      </section>
+    </div>
+  </div>
+
+  <!-- ── Footer: liegt sticky unter der Seite und wird freigelegt ───────── -->
+  <footer class="sp-footer" aria-label="Seiten-Footer" data-sp-footer>
+    <div class="page-grid">
+      <div class="sp-cols">
+        {
+          footerCols.map((col) => (
+            <nav class="sp-col" aria-label={col.label}>
+              <span class="t-label sp-inv-muted">{col.label}</span>
+              <ul>
+                {col.links.map((l) => (
+                  <li>
+                    <a
+                      href={l.href}
+                      class="sp-inv-link"
+                      {...("ext" in l && l.ext
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
+                    >
+                      {l.text}
+                    </a>
+                  </li>
+                ))}
+                {col.label === "Rechtliches" && (
+                  <li>
+                    <button
+                      type="button"
+                      class="sp-inv-link"
+                      onclick="siteConsent.open()"
+                    >
+                      Cookie-Einstellungen
+                    </button>
+                  </li>
+                )}
+              </ul>
+            </nav>
+          ))
+        }
+      </div>
+      <div class="sp-meta t-label sp-inv-muted">
+        <span>© {new Date().getFullYear()} Patrick Schrödter</span>
+        <span>Design Engineer — Berlin</span>
+      </div>
+    </div>
+    <div class="sp-wordmark" data-wordmark>
+      <span class="sr-only">PTRCKSCHRDTR</span>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+  </footer>
+</BaseLayout>
+
+<script>
+  import { initFooterWordmark } from "@/scripts/footerWordmark"
+
+  function initList() {
+    const list = document.querySelector<HTMLElement>("[data-sp-list]")
+    if (!list) return
+    const items = [...list.querySelectorAll<HTMLLIElement>("li[data-kind]")]
+    const more = list.querySelector<HTMLButtonElement>("[data-sp-more]")
+    const rest = list.querySelector<HTMLElement>("[data-sp-rest]")
+    const filters = [
+      ...list.querySelectorAll<HTMLButtonElement>("[data-filter]"),
+    ]
+    const LIMIT = 12
+    let filter = "alle"
+    let expanded = false
+
+    const render = () => {
+      const matching = items.filter(
+        (li) => filter === "alle" || li.dataset.kind === filter
+      )
+      items.forEach((li) => (li.hidden = true))
+      matching.forEach((li, i) => (li.hidden = !expanded && i >= LIMIT))
+      const hiddenCount = expanded ? 0 : Math.max(0, matching.length - LIMIT)
+      if (more) more.hidden = hiddenCount === 0
+      if (rest) rest.textContent = String(hiddenCount)
+    }
+
+    filters.forEach((btn) =>
+      btn.addEventListener("click", () => {
+        filter = btn.dataset.filter ?? "alle"
+        filters.forEach((b) =>
+          b.setAttribute("aria-pressed", String(b === btn))
+        )
+        render()
+      })
+    )
+    more?.addEventListener("click", () => {
+      expanded = true
+      render()
+    })
+  }
+
+  function initCopy() {
+    document
+      .querySelectorAll<HTMLButtonElement>("[data-sp-copy]")
+      .forEach((btn) => {
+        const label = btn.textContent
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(btn.dataset.copy ?? "")
+            btn.textContent = "Kopiert"
+            setTimeout(() => (btn.textContent = label), 1600)
+          } catch {
+            location.href = `mailto:${btn.dataset.copy}`
+          }
+        })
+      })
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    initList()
+    initCopy()
+    initFooterWordmark()
+  })
+</script>
+
+<style>
+  /* ── Seite liegt über dem Footer und gibt ihn beim Scrollen frei ───────── */
+  .sp-page {
+    position: relative;
+    z-index: 1;
+    background: var(--background);
+    padding-top: var(--nav-clearance);
+    padding-bottom: 10rem;
+  }
+
+  /* ── Kacheln: 12 Spalten, 1 px Linien über gap + Hintergrund ─────────── */
+  .sp-tiles {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--rule-strong);
+    border: 1px solid var(--rule-strong);
+  }
+
+  .sp-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+    padding: 1.5rem;
+    background: var(--background);
+    color: var(--foreground);
+    text-decoration: none;
+  }
+
+  .sp-haltung {
+    grid-column: span 8;
+    justify-content: space-between;
+    min-height: 26rem;
+  }
+  .sp-jetzt {
+    grid-column: span 4;
+  }
+  .sp-projekt {
+    grid-column: span 6;
+  }
+  .sp-artikel,
+  .sp-tool,
+  .sp-count {
+    grid-column: span 3;
+  }
+  .sp-kontakt {
+    grid-column: span 6;
+  }
+
+  .sp-h1 {
+    font-size: clamp(2.4375rem, 4.5vw, 4.0625rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: var(--tracking-display-2);
+  }
+
+  /* Medienflächen */
+  .sp-media {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    background: var(--muted);
+    color: var(--muted-foreground);
+    overflow: hidden;
+  }
+  .sp-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+  .sp-media--tag {
+    aspect-ratio: auto;
+    flex: 1;
+    min-height: 10rem;
+  }
+  .sp-media--gradient {
+    aspect-ratio: 1 / 1;
+    background:
+      radial-gradient(
+        60% 60% at 25% 30%,
+        oklch(0.85 0.12 300),
+        transparent 70%
+      ),
+      radial-gradient(55% 55% at 75% 70%, var(--primary), transparent 70%),
+      radial-gradient(70% 70% at 70% 20%, oklch(0.75 0.15 30), transparent 70%),
+      var(--muted);
+  }
+
+  .sp-now {
+    display: flex;
+    flex-direction: column;
+  }
+  .sp-now-row {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--rule);
+    font-size: var(--fs-sm);
+    line-height: var(--leading-snug);
+  }
+  .sp-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .sp-link:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--primary-ink);
+    text-underline-offset: 3px;
+  }
+
+  /* Karten */
+  .sp-card {
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .sp-card:hover {
+    background: color-mix(in oklch, var(--foreground) 3%, var(--background));
+  }
+  .sp-card:hover .sp-media img {
+    transform: scale(1.02);
+  }
+  .sp-card:focus-visible {
+    outline-offset: calc(-1 * var(--focus-offset));
+  }
+  .sp-card-title {
+    font-size: var(--fs-md);
+    font-weight: 500;
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-snug);
+  }
+  .sp-card-title--lg {
+    font-size: clamp(var(--fs-md), 1.6vw, var(--fs-lg));
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  .sp-card-text {
+    margin-top: -1rem;
+    font-size: var(--fs-sm);
+    line-height: var(--leading-normal);
+    color: var(--muted-foreground);
+  }
+  .sp-push {
+    margin-top: auto;
+  }
+  .sp-cta {
+    margin-top: auto;
+  }
+  .sp-push + .sp-cta {
+    margin-top: 0;
+  }
+
+  .sp-count {
+    justify-content: space-between;
+    min-height: 14rem;
+  }
+  .sp-count-num {
+    font-size: var(--fs-3xl);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: var(--tracking-display-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Kontakt: dunkle Fläche */
+  .sp-kontakt {
+    justify-content: space-between;
+    background: var(--sp-inv-bg);
+    color: var(--sp-inv-fg);
+  }
+  .sp-mail {
+    margin-top: auto;
+    color: inherit;
+    text-decoration: none;
+    font-size: clamp(1.5625rem, 3vw, 2.4375rem);
+    font-weight: 500;
+    letter-spacing: var(--tracking-display-3);
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+  .sp-mail:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--primary);
+    text-underline-offset: 6px;
+  }
+  .sp-kontakt-links {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: -0.75rem;
+  }
+
+  /* Dunkle Flächen (Kontakt, Footer): auf beiden Themes dunkel */
+  .sp-page,
+  .sp-footer {
+    --sp-inv-bg: oklch(0.15 0.005 75);
+    --sp-inv-fg: oklch(0.97 0.003 75);
+    --sp-inv-muted: oklch(0.7 0.006 75);
+    --sp-inv-rule: oklch(1 0 0 / 14%);
+  }
+  :global(.dark) .sp-page,
+  :global(.dark) .sp-footer {
+    --sp-inv-bg: oklch(0.1 0.004 75);
+  }
+  .sp-inv-muted {
+    color: var(--sp-inv-muted);
+  }
+  .sp-inv-link {
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    text-decoration: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    min-height: var(--hit-min);
+    display: inline-flex;
+    align-items: center;
+  }
+  .sp-inv-link:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-underline-offset: 4px;
+  }
+  .sp-inv-link:focus-visible,
+  .sp-mail:focus-visible {
+    outline-color: var(--primary);
+  }
+
+  /* ── Über mich ───────────────────────────────────────────────────────── */
+  .sp-about {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 6rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .sp-about-label {
+    grid-column: 1 / -1;
+  }
+  .sp-about-left {
+    grid-column: span 5;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .sp-about-statement {
+    font-size: clamp(1.9375rem, 3vw, 3rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: var(--tracking-display-3);
+  }
+  .sp-about-right {
+    grid-column: 7 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 40rem;
+    font-size: var(--fs-base);
+    line-height: var(--leading-normal);
+  }
+  .sp-about-link {
+    margin-top: 0.5rem;
+    color: var(--foreground);
+    text-decoration: none;
+    align-self: flex-start;
+  }
+  .sp-about-link:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--primary-ink);
+    text-underline-offset: 6px;
+  }
+
+  /* ── Liste aller Inhalte ─────────────────────────────────────────────── */
+  .sp-list {
+    margin-top: 6rem;
+  }
+  .sp-list-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .sp-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .sp-filter {
+    background: none;
+    border: 0;
+    padding: 0;
+    min-height: var(--hit-min);
+    color: var(--muted-foreground);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .sp-filter:hover,
+  .sp-filter[aria-pressed="true"] {
+    color: var(--foreground);
+  }
+  .sp-filter[aria-pressed="true"] {
+    text-decoration: underline;
+    text-decoration-color: var(--primary-ink);
+    text-underline-offset: 6px;
+  }
+
+  .sp-rows {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .sp-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 8rem 10rem 4rem;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sp-row--head {
+    padding-top: 0;
+    border-bottom-color: var(--rule-strong);
+  }
+  .sp-year {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .sp-item {
+    color: var(--foreground);
+    text-decoration: none;
+    font-size: var(--fs-base);
+  }
+  .sp-item:focus-visible {
+    outline-offset: var(--focus-offset-row);
+  }
+  .sp-topic,
+  .sp-item .sp-year {
+    font-size: var(--fs-sm);
+    color: var(--muted-foreground);
+  }
+
+  /* Hover der Inhaltszeile: src/styles/row-hover.css (RowTitle) */
+  .sp-title {
+    min-width: 0;
+  }
+
+  .sp-more {
+    margin-top: 1.5rem;
+    background: none;
+    border: 0;
+    padding: 0;
+    min-height: var(--hit-min);
+    color: var(--muted-foreground);
+  }
+  .sp-more:hover {
+    color: var(--foreground);
+  }
+
+  /* ── Footer ──────────────────────────────────────────────────────────── */
+  .sp-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 0;
+    padding-top: 10rem;
+    background: var(--sp-inv-bg);
+    color: var(--sp-inv-fg);
+    overflow: hidden;
+  }
+  .sp-cols {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--sp-inv-rule);
+    border-bottom: 1px solid var(--sp-inv-rule);
+  }
+  .sp-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 3rem 2rem 6rem;
+    border-left: 1px solid var(--sp-inv-rule);
+  }
+  .sp-col:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .sp-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: var(--fs-base);
+  }
+  .sp-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 2rem 0 6rem;
+  }
+
+  /* Wortmarke: absichtlich angeschnitten (links/rechts je ~5 %, unten 22 %) */
+  .sp-wordmark {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1440 / 300;
+  }
+  .sp-wordmark canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ── Responsiv ───────────────────────────────────────────────────────── */
+  @media (max-width: 1024px) {
+    .sp-about-left,
+    .sp-about-right {
+      grid-column: 1 / -1;
+    }
+    .sp-haltung,
+    .sp-jetzt,
+    .sp-projekt,
+    .sp-kontakt {
+      grid-column: span 12;
+    }
+    .sp-artikel,
+    .sp-tool,
+    .sp-count {
+      grid-column: span 6;
+    }
+    .sp-haltung {
+      min-height: 20rem;
+    }
+    .sp-media--tag {
+      min-height: 14rem;
+    }
+    .sp-row {
+      grid-template-columns: minmax(0, 1fr) 6rem 4rem;
+    }
+    .sp-row > :nth-child(3) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .sp-artikel,
+    .sp-tool {
+      grid-column: span 12;
+    }
+    .sp-tile {
+      padding: 1.25rem;
+    }
+    .sp-row {
+      grid-template-columns: minmax(0, 1fr) 3.5rem;
+      gap: 1rem;
+    }
+    .sp-row > :nth-child(2) {
+      display: none;
+    }
+    .sp-cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sp-col {
+      padding: 2rem 1rem 3rem;
+    }
+    .sp-col:nth-child(odd) {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .sp-col:nth-child(n + 3) {
+      border-top: 1px solid var(--sp-inv-rule);
+    }
+    .sp-meta {
+      flex-direction: column;
+      padding-bottom: 3rem;
+    }
+    .sp-footer {
+      padding-top: 6rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sp-media img {
+      transition: none;
+    }
+  }
+</style>
