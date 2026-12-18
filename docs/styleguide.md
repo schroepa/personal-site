@@ -1,7 +1,7 @@
 # ptrckschrdtr.de — Design Styleguide
 
 **Status:** Living document — beschreibt den **Live-Stand** der Seite
-**Letzte Aktualisierung:** 2026-12-18 (Projekt- und Artikellisten ohne Nummerierung; davor Prototyp Startseite: Rahmenlinien im Topo-Feld; davor Listenzeilen: Neon-Dot und Unterstrich beim Hover; Roadmap: Prototyp der neuen Startseite unter `/prototypes/startseite`; davor Topografie: Gipfel-Highlight in Neon-Gelb; davor Primärfarbe Neon-Gelb `--primary` für Auswahl, Primär-Buttons und (auf Dunkel) Fokus und aktive Zustände; davor Blog: fünf Themen-Säulen als Tags, englische Fassungen unter `/en/blog` mit Sprachwechsel-Link; davor Footer: RSS-Link in der Rechtszeile; Basis `main` @ `c9ced4f`)
+**Letzte Aktualisierung:** 2026-12-18 (Startseite „Werkstatt“ live, alte Startseite unter `/archiv/startseite-2026`; davor Projekt- und Artikellisten ohne Nummerierung; davor Prototyp Startseite: Rahmenlinien im Topo-Feld; davor Listenzeilen: Neon-Dot und Unterstrich beim Hover; Roadmap: Prototyp der neuen Startseite unter `/prototypes/startseite`; davor Topografie: Gipfel-Highlight in Neon-Gelb; davor Primärfarbe Neon-Gelb `--primary` für Auswahl, Primär-Buttons und (auf Dunkel) Fokus und aktive Zustände; davor Blog: fünf Themen-Säulen als Tags, englische Fassungen unter `/en/blog` mit Sprachwechsel-Link; davor Footer: RSS-Link in der Rechtszeile; Basis `main` @ `c9ced4f`)
 
 > **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
 > Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
@@ -45,7 +45,19 @@ Jede Entscheidung ist bewusst — nie der bequeme Mittelweg, nie Effekt um des E
 - Inhalte sind **linksbündig** und nicht zentriert (`.prose-col` hat bewusst kein `margin: auto`).
 - Die rechte Bildschirmhälfte darf leer bleiben.
 
-### Startseite
+### Startseite „Werkstatt“ (`src/pages/index.astro`)
+
+Figma „Startseite · Neu“ (Variante C). Reihenfolge: Kachelraster · Über mich · Alle Inhalte · Footer.
+
+- **Kachelraster:** 12 Spalten, 1 px Linien in `--rule-strong` (Gap + Hintergrund), Kacheln `padding: 1.5rem`. Reihe 1: Haltung (8, Label + Headline `clamp(2.4375rem, 4.5vw, 4.0625rem)`/800/`--tracking-display-2`) und Jetzt (4, Platzhalter für den 3D-Tag, Zeilen „Entwerfen“/„Bauen“). Reihe 2: Projekt (6, Cover), Artikel (3), Tool (3). Reihe 3: Zähler Projekte und Artikel (je 3, `--fs-3xl`/800) und Kontakt (6, dunkle Fläche, E-Mail groß, „E-Mail kopieren · Lebenslauf (PDF)“). Bis 1024 px stapeln die großen Kacheln, bis 640 px auch Artikel und Tool.
+- **Rahmenlinien im Topo-Feld** (`src/scripts/gridWarp.ts`): Die 1-px-Linien des Rasters zeichnet WebGL2 als Geometrie und verschiebt sie mit dem Topografie-Rauschen (`TOPO_GLSL_NOISE` aus `topo-field.mjs`); nur Linien bewegen sich, nie Text oder Flächen. Maus mit Hover: Linse um den Cursor (Radius 180 px, max. 10 px Auslenkung, Position und Stärke gefedert). Touch: einmal pro Sitzung ein Intro (volle Auslenkung, in ~1,4 s glatt), danach eine Welle beim Tippen (1,6 s). Ausgelenkte Stellen gehen von `--rule-strong` nach `--primary-ink`. Der Kontext existiert nur, solange das Raster sichtbar ist. Reduced Motion oder kein WebGL2: CSS-Linien.
+- **Über mich:** 12 Spalten, Statement links (5 Spalten, `clamp(1.9375rem, 3vw, 3rem)`/800), Bio rechts (ab Spalte 7, max. 40rem), Link „Mehr über mich →“. Linie `--rule-strong` oben, 6rem Abstand.
+- **Alle Inhalte:** Projekte, Artikel und Tool nach Datum, Filter Alle · Projekte · Artikel · Tools (`aria-pressed`, aktiv mit Unterstrich `--primary-ink`), 12 Zeilen, dann „+ n weitere anzeigen“. Spalten Titel · Typ · Thema · Jahr (bis 1024 px ohne Thema, bis 640 px ohne Typ), keine Nummerierung, Zeilen-Hover aus „Links & Hover“.
+- **Footer:** siehe Footer.
+
+### Archiv: alte Startseite (`/archiv/startseite-2026`)
+
+Die Startseite bis 18.12.2026 liegt unverändert unter `/archiv/startseite-2026` (noindex, nicht verlinkt, nicht in der Sitemap). `/prototypes/startseite` leitet auf `/` um. Regeln dieser Fassung:
 
 Fünf Sections (`.snap-section`, `min-height: 100dvh`, keine feste Höhe, `overflow-x: clip`):
 Intro · Projekte · Artikel · Über · Kontakt. Inhalt sitzt jeweils unten (`justify-content: flex-end`).
@@ -235,7 +247,7 @@ Ecke oben rechts:  Projekte · Blog · Über · CV · Suche ⌘K · Theme-Toggle
 - Im Overlay unten: Impressum, Datenschutz, Theme-Toggle.
 - Geöffnet bleibt der Tastaturfokus im Overlay (Tab läuft im Kreis), Escape schließt und gibt den Fokus an den Hamburger zurück. Logik: `src/scripts/mobileMenu.ts`.
 
-### Section-Indikator (nur Startseite, ≥ 1024 px)
+### Section-Indikator (nur Archiv-Startseite, ≥ 1024 px)
 
 Fix bei `right: var(--grid-pad)`, vertikal zentriert, rechtsbündig. Zugänglicher Name „Springe zu: <Label>“ über einen `sr-only`-Präfix (kein `aria-label`). Nummer (`--muted-foreground`, aktiv/Hover `--foreground`) + Linie (aktiv: 28 px, `--primary-ink`, `--glow-sm`); das Label steht absolut links daneben und verschiebt nichts.
 
@@ -284,7 +296,7 @@ Eine Ernährungs-App für genau eine Nutzerin: …
 - Jahr: `--fs-xs`, `--muted-foreground`, Titel `--fs-base`, Gewicht 500.
 - Auf `/projects` stehen unter dem Titel die Beschreibung (`--fs-sm`, `--muted-foreground`, max. 60ch, auf 2 Zeilen gekürzt) und bis zu drei Tags (Tag-Stil, mit ` · ` getrennt). Sortierung: neueste zuerst, gleiche Reihenfolge wie Vor/Zurück in den Case Studies. Die Startseite zeigt unter dem Titel die Beschreibung als einzeiligen Teaser (`.home-list-desc`, `--fs-sm`, `--muted-foreground`, mit Auslassungspunkten gekürzt).
 - **Hover-Vorschau** (Desktop ≥ 901 px, `hover: hover`): Cover-Bild erscheint fix rechts (`right: 10%`, Breite `clamp(200px, 22vw, 380px)`, 4:3), Fade 300 ms.
-- Liste und Label-Zeile sind gleich breit, überall auf `--text-max` begrenzt (Startseite und `/projects`).
+- Liste und Label-Zeile sind gleich breit, überall auf `--text-max` begrenzt (`/projects` und Archiv-Startseite).
 
 ### Blog-Liste (`/blog`, `/en/blog`)
 
@@ -323,7 +335,8 @@ Eigener Cursor, System-Cursor ausgeblendet (`cursor: none`):
 ### Footer
 
 - **Global:** Name + „Design Engineer — Berlin" links, Social-Links und E-Mail rechts; darunter © und Impressum · Datenschutz · Cookie-Einstellungen · RSS in Großbuchstaben (`--fs-xs`, `--tracking-wide`, `--muted-foreground`). Linke Kante `--grid-pad`.
-- **Startseite:** Der globale Footer liegt außerhalb des Snap-Containers. Die Rechtszeile in der Kontakt-Section (`.kontakt-footer-link`) ist identisch gestylt wie die globale (`--fs-xs`, UPPERCASE, `--tracking-wide`, `--muted-foreground`).
+- **Startseite:** eigener Footer statt des globalen (`BaseLayout` mit `hideFooter`). Fast schwarz (`oklch(0.15 0.005 75)`, auf Dunkel `oklch(0.1 0.004 75)`), liegt `position: sticky; bottom: 0` unter der Seite und wird beim Scrollen freigelegt. 10rem Luft oben, vier Spalten Kontakt · Seiten · Folgen · Rechtliches mit 1-px-Linien, Meta-Zeile (© / Design Engineer — Berlin). Darunter die Wortmarke PTRCKSCHRDTR, randlos und absichtlich angeschnitten (links/rechts je ~5 %, unten 22 %), Topo-Reveal per WebGL2 (`src/scripts/footerWordmark.ts`): Buchstaben als Höhenfeld unter Höhenlinien, Pegel sinkt mit dem freigelegten Anteil, Küste kurz Neon-Gelb; am Anfang stark verzerrt, am Ende sauber. Läuft nur, solange der Footer sichtbar ist; ohne WebGL2 oder bei Reduced Motion statisch.
+- **Archiv-Startseite:** Der globale Footer liegt außerhalb des Snap-Containers. Die Rechtszeile in der Kontakt-Section (`.kontakt-footer-link`) ist identisch gestylt wie die globale (`--fs-xs`, UPPERCASE, `--tracking-wide`, `--muted-foreground`).
 - „Cookie-Einstellungen“ öffnet in beiden Varianten den Consent-Banner erneut (`siteConsent.open()`).
 
 ### Consent-Banner
@@ -364,12 +377,12 @@ Inline in `src/components/posthog.astro`. Erscheint nur nach Aufruf mit `?ps-not
 | `Lightbox` | `src/components/astro/Lightbox.astro` | Artikel |
 | `ArticleFooter` | `src/components/astro/ArticleFooter.astro` | Artikel (Teilen, Prev/Next) |
 | `ContactCta` | `src/components/astro/ContactCta.astro` | Ende jeder Case Study: Überschrift `--fs-xl`/600, Text `--fs-base` muted (42ch), E-Mail als `mailto:`-Link (`--fs-lg`, Unterstrich `--rule-strong`, 2.75rem hoch), „E-Mail kopieren“ und „Lebenslauf (PDF)“ als Textbuttons; Linie `--rule` oben |
-| Kopieren-Buttons | `src/scripts/copyButtons.ts` | Jedes `[data-copy]` kopiert den Wert und zeigt 2 s „Kopiert“ im `[data-copy-label]` (Startseite Kontakt, `ContactCta`) |
+| Kopieren-Buttons | `src/scripts/copyButtons.ts` | Jedes `[data-copy]` kopiert den Wert und zeigt 2 s „Kopiert“ im `[data-copy-label]` (Archiv-Startseite Kontakt, `ContactCta`) |
 | `TopoField` | `src/components/astro/TopoField.astro` + `src/scripts/topoField.ts` | Blog-Header (`variant="header"`), Vorschaubilder in Blog-Liste und Prev/Next (`variant="thumb"`) |
 | `ConsentBanner` | `src/components/consent/ConsentBanner.astro` | Global, bis zur Entscheidung |
 | `LiquidToggle` | `src/components/LiquidToggle.tsx` | Theme-Toggle |
 | `SearchPalette` | `src/components/SearchPalette.tsx` | ⌘K-Suche |
-| `SectionIndicator` | `src/components/astro/SectionIndicator.astro` | Startseite |
+| `SectionIndicator` | `src/components/astro/SectionIndicator.astro` | Archiv-Startseite |
 | `GradientGenerator` | `src/components/GradientGenerator.tsx` | Tool |
 
 ---
@@ -418,7 +431,7 @@ Alle Transitions in Astro-Komponenten und CSS-Dateien nutzen diese Tokens; keine
 |---|---|---|
 | Hover Farbe / Opacity | `--dur-fast` / `--dur-base` | `--ease-out` |
 | Wort-Reveal (`reveal-word`) | `--dur-slow`, 35 ms Versatz pro Wort | `--ease-out`, `translateY(110%)` → 0 |
-| Hero-Fade (Startseite) | 600 ms | `--ease-out` |
+| Hero-Fade (Archiv-Startseite) | 600 ms | `--ease-out` |
 | Mobiles Overlay | 280 ms, Links 450 ms gestaffelt | Hauskurve, `translateY(12px)` |
 | Hover-Vorschau | 300 ms | Hauskurve |
 | Scroll-Hinweis | 2.5 s, 3 Durchläufe, dann Ruhe | `--ease-in-out`, 5 px auf und ab |
@@ -432,7 +445,7 @@ Ausnahmen mit festen Werten: Hero-Fade, Scroll-Hinweis, Nav-Scramble (JS) und Ov
 
 ### Signature-Effekte
 
-- **Distort-Text (Three.js):** Hero- und Kontakt-Headline auf der Startseite, nur Desktop (`hover: hover`, `pointer: fine`).
+- **Distort-Text (Three.js):** Hero- und Kontakt-Headline auf der Archiv-Startseite, nur Desktop (`hover: hover`, `pointer: fine`).
 - **Topografie:** Blog-Header und Vorschaubilder.
 - **Liquid Toggle:** Theme-Umschalter.
 - **Magnetische Elemente:** `data-magnetic` (Logo, E-Mail).
@@ -524,8 +537,7 @@ Hier stehen Ziele. Sobald etwas gebaut ist, wandert es in die Regelabschnitte ob
 |---|---|
 | Akzentwort: ein Wort pro Headline in Geist Oblique 10° (`.accent-word`) | Styleguide alt |
 | Cursor als technisches Kreuz / Punkt ohne Ring-Expansion | Styleguide alt |
-| Eine gemeinsame Footer-Komponente für alle Seiten (Startseite nutzt bisher eine gleich gestylte eigene Rechtszeile) | Design-Audit, Befund 13 |
+| Eine gemeinsame Footer-Komponente für alle Seiten (Startseite hat den neuen Werkstatt-Footer, die übrigen Seiten den alten globalen) | Design-Audit, Befund 13 |
 | Ungenutzte shadcn-Tokens (`--chart-*`, `--sidebar-*` …) entfernen | Design-Audit, Tokens |
 | Eigene `view-transition-name`s für Seitenwechsel | Design-Audit, Motion |
 | Englische Navigation und Footer auf `/en/`-Seiten | Content-Strategie (Dez. 2026) |
-| Neue Startseite „Werkstatt“ (Figma „Startseite · Neu“): Kachelraster (12 Spalten, 1 px `--rule-strong`), Liste „Alle Inhalte“ mit Filtern, Inhaltszeile mit dem Zeilen-Hover aus „Links & Hover“, schwarzer Sticky-Footer, der unter dem Inhalt freigelegt wird, Wortmarke PTRCKSCHRDTR randlos angeschnitten mit Topo-Reveal (WebGL2, am Anfang stark verzerrt, am Ende sauber; ohne WebGL oder bei reduzierter Bewegung statisch), Über-mich-Block zwischen Kacheln und Liste (Text wie auf der aktuellen Startseite). Rahmenlinien im Topo-Feld (`src/scripts/gridWarp.ts`): Die 1-px-Linien des Kachelrasters zeichnet WebGL2 als Geometrie und verschiebt sie mit dem Topografie-Rauschen (`TOPO_GLSL_NOISE` aus `topo-field.mjs`); nur Linien bewegen sich, nie Text oder Flächen. Maus mit Hover: Linse um den Cursor (Radius 180 px, max. 10 px Auslenkung, Position und Stärke gefedert). Touch: einmal pro Sitzung ein Intro (volle Auslenkung, in ~1,4 s glatt, exponentiell ohne Überschwingen), danach eine Welle beim Tippen (1,6 s). Ausgelenkte Stellen gehen von `--rule-strong` nach `--primary-ink`. Der Kontext existiert nur, solange das Raster sichtbar ist; die Footer-Wortmarke startet erst, wenn der Footer naht, so läuft nie mehr als ein Kontext. Reduced Motion oder kein WebGL2: CSS-Linien. Als Prototyp unter `/prototypes/startseite` (noindex, nicht verlinkt; `BaseLayout` hat dafür `hideFooter`) | Patrick, Figma (Dez. 2026) |
