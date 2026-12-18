@@ -4,8 +4,9 @@
  *
  * - Rechnet auf der CPU (src/lib/topo-field.mjs), kein WebGL: Chromium stürzt
  *   im Vercel-Build bei WebGL ab.
- * - Die Masken sind schwarz + Alpha; die Seite färbt sie per CSS-Maske mit
- *   --foreground ein, daher reicht eine Datei für Hell und Dunkel.
+ * - Die Masken sind schwarz + Alpha; die Seite färbt sie per CSS-Maske ein
+ *   (Linien --foreground, Gipfel-Linie --primary-ink, Gipfel-Fläche --primary),
+ *   daher reicht ein Satz Dateien für Hell und Dunkel.
  * - Vorhandene Dateien derselben TOPO_VERSION werden übersprungen.
  */
 import { readdir, readFile, mkdir, access } from "node:fs/promises"
@@ -16,6 +17,7 @@ import {
   TOPO_VARIANTS,
   TOPO_VERSION,
   renderTopoAlpha,
+  topoHiLevel,
   topoLines,
   topoSeed,
 } from "../src/lib/topo-field.mjs"
@@ -62,8 +64,16 @@ const exists = (p) =>
     () => false
   )
 
-export function topoFileName(slug, variant) {
-  return `${slug}-${variant}.v${TOPO_VERSION}.webp`
+export function topoFileName(slug, variant, layer = "") {
+  return `${slug}-${variant}${layer ? `-${layer}` : ""}.v${TOPO_VERSION}.webp`
+}
+
+async function writeMask(alpha, w, h, out) {
+  const rgba = Buffer.alloc(w * h * 4)
+  for (let i = 0; i < w * h; i++) rgba[i * 4 + 3] = alpha[i]
+  await sharp(rgba, { raw: { width: w, height: h, channels: 4 } })
+    .webp({ quality: 82, alphaQuality: 80, effort: 5 })
+    .toFile(out)
 }
 
 async function main() {
@@ -82,17 +92,30 @@ async function main() {
       if (await exists(out)) continue
       const [w, h] = cfg.still
       const scale = h / cfg.nominalH
-      const alpha = renderTopoAlpha(w, h, {
-        seed: topoSeed(slug),
-        lines: topoLines(variant, tags),
+      const seed = topoSeed(slug)
+      const lines = topoLines(variant, tags)
+      const masks = renderTopoAlpha(w, h, {
+        seed,
+        lines,
         lw: cfg.lw[0] * scale,
         lwMajor: cfg.lw[1] * scale,
+        hiLevel: topoHiLevel(variant, seed, lines),
       })
-      const rgba = Buffer.alloc(w * h * 4)
-      for (let i = 0; i < w * h; i++) rgba[i * 4 + 3] = alpha[i]
-      await sharp(rgba, { raw: { width: w, height: h, channels: 4 } })
-        .webp({ quality: 82, alphaQuality: 80, effort: 5 })
-        .toFile(out)
+      // Gipfel-Ebenen zuerst, die Linien-Datei zuletzt: sie ist das Signal
+      // „fertig“ für den Überspringen-Check oben
+      await writeMask(
+        masks.hiLine,
+        w,
+        h,
+        join(outDir, topoFileName(slug, variant, "hi"))
+      )
+      await writeMask(
+        masks.hiFill,
+        w,
+        h,
+        join(outDir, topoFileName(slug, variant, "fill"))
+      )
+      await writeMask(masks.lines, w, h, out)
       made++
     }
   }

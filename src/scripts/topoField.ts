@@ -31,12 +31,23 @@ interface Surface {
   ctx: CanvasRenderingContext2D
   seed: number
   lines: number
+  hi: number
   variant: TopoVariant
   live: boolean
 }
 
 type Uniforms = Record<
-  "uRes" | "uT" | "uSeed" | "uLines" | "uLw" | "uLwMajor" | "uColor",
+  | "uRes"
+  | "uT"
+  | "uSeed"
+  | "uLines"
+  | "uLw"
+  | "uLwMajor"
+  | "uColor"
+  | "uHi"
+  | "uInk"
+  | "uHiLevel"
+  | "uFillA",
   WebGLUniformLocation | null
 >
 
@@ -144,6 +155,10 @@ function compile(gl: WebGL2RenderingContext): Uniforms | null {
     "uLw",
     "uLwMajor",
     "uColor",
+    "uHi",
+    "uInk",
+    "uHiLevel",
+    "uFillA",
   ] as const
   return Object.fromEntries(
     names.map((n) => [n, gl.getUniformLocation(prog, n)])
@@ -197,6 +212,7 @@ function start(): void {
       ctx,
       seed: Number(el.dataset.seed) || 0,
       lines: Number(el.dataset.lines) || TOPO_VARIANTS[variant].lines,
+      hi: el.dataset.hi ? Number(el.dataset.hi) : Infinity,
       variant,
       live: false,
     }
@@ -205,9 +221,20 @@ function start(): void {
   })
 
   if (surfaces.length === 0) return
-  let color = cssColorToRgb(getComputedStyle(surfaces[0].el).color)
+  // Farben aus dem Theme: Linien (color), Gipfel-Fläche (--primary),
+  // Gipfel-Linie (--primary-ink) und Deckkraft der Fläche (--topo-fill)
+  const readTheme = () => {
+    const cs = getComputedStyle(surfaces[0].el)
+    return {
+      color: cssColorToRgb(cs.color),
+      hi: cssColorToRgb(cs.getPropertyValue("--primary").trim()),
+      ink: cssColorToRgb(cs.getPropertyValue("--primary-ink").trim()),
+      fill: Number(cs.getPropertyValue("--topo-fill")) || 0,
+    }
+  }
+  let theme = readTheme()
   const themeObserver = new MutationObserver(() => {
-    color = cssColorToRgb(getComputedStyle(surfaces[0].el).color)
+    theme = readTheme()
   })
   themeObserver.observe(document.documentElement, {
     attributes: true,
@@ -247,7 +274,12 @@ function start(): void {
       gl.uniform1f(U.uLines, s.lines)
       gl.uniform1f(U.uLw, lw * dpr)
       gl.uniform1f(U.uLwMajor, lwMajor * dpr)
-      gl.uniform3f(U.uColor, color[0], color[1], color[2])
+      gl.uniform3f(U.uColor, ...theme.color)
+      gl.uniform3f(U.uHi, ...theme.hi)
+      gl.uniform3f(U.uInk, ...theme.ink)
+      // Infinity kann WebGL nicht: ohne Gipfel einfach eine unerreichbare Linie
+      gl.uniform1f(U.uHiLevel, Number.isFinite(s.hi) ? s.hi : 1e6)
+      gl.uniform1f(U.uFillA, theme.fill)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
       s.ctx.clearRect(0, 0, w, h)
       // WebGL zählt von unten: der gerenderte Bereich liegt am unteren Rand

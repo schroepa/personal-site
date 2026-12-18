@@ -74,12 +74,23 @@ const { coverImage, topo } = Astro.props
         height: 100%;
         background: oklch(0.96 0.003 75);
       }
+      .frame-topo {
+        position: relative;
+      }
       .frame-topo div {
+        position: absolute;
+        inset: 0;
         width: 100%;
         height: 100%;
         background: oklch(0.15 0.005 75);
         -webkit-mask: var(--topo) center / cover no-repeat;
         mask: var(--topo) center / cover no-repeat;
+      }
+      /* Gipfel wie im hellen Theme: gelbe Fläche (0.6) unter den Linien,
+         Gipfel-Linie in --foreground */
+      .frame-topo .frame-topo-fill {
+        background: oklch(0.954 0.187 117);
+        opacity: 0.6;
       }
       .frame-grain {
         position: absolute;
@@ -127,7 +138,12 @@ const { coverImage, topo } = Astro.props
       {
         topo ? (
           <div class="frame-topo">
+            <div
+              class="frame-topo-fill"
+              style={`--topo: url("${topo.replace(".v", "-fill.v")}")`}
+            />
             <div style={`--topo: url("${topo}")`} />
+            <div style={`--topo: url("${topo.replace(".v", "-hi.v")}")`} />
           </div>
         ) : (
           <>

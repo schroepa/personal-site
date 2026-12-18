@@ -4,12 +4,14 @@
  * Vorschaubild (variant="thumb"). Rein dekorativ.
  *
  * Ohne JS, bei reduzierter Bewegung und bis zum Start des Shaders steht das
- * vorgerenderte Standbild (scripts/generate-topo-images.mjs) als CSS-Maske,
- * eingefärbt mit --foreground. src/scripts/topoField.ts legt die animierte
+ * vorgerenderte Standbild (scripts/generate-topo-images.mjs) als CSS-Masken:
+ * Linien in --foreground, eine Gipfel-Linie in --primary-ink und die Fläche
+ * darüber in --primary (Neon-Gelb, vorsichtig dosiert über --topo-fill). src/scripts/topoField.ts legt die animierte
  * Canvas darüber.
  */
 import {
   TOPO_VERSION,
+  topoHiLevel,
   topoLines,
   topoSeed,
   type TopoVariant,
@@ -23,17 +25,33 @@ interface Props {
 }
 
 const { slug, tags = [], variant = "header", class: className } = Astro.props
-const still = `/images/topo/${slug}-${variant}.v${TOPO_VERSION}.webp`
+const base = `/images/topo/${slug}-${variant}`
+const still = `${base}.v${TOPO_VERSION}.webp`
+const stillHi = `${base}-hi.v${TOPO_VERSION}.webp`
+const stillFill = `${base}-fill.v${TOPO_VERSION}.webp`
+const seed = topoSeed(slug)
+const lines = topoLines(variant, tags)
 ---
 
 <div
   class:list={["topo", `topo--${variant}`, className]}
   data-topo={variant}
-  data-seed={topoSeed(slug)}
-  data-lines={topoLines(variant, tags)}
+  data-seed={seed}
+  data-lines={lines}
+  data-hi={topoHiLevel(variant, seed, lines)}
   aria-hidden="true"
 >
+  <div
+    class="topo-still topo-still--fill"
+    style={`--topo-still: url("${stillFill}")`}
+  >
+  </div>
   <div class="topo-still" style={`--topo-still: url("${still}")`}></div>
+  <div
+    class="topo-still topo-still--hi"
+    style={`--topo-still: url("${stillHi}")`}
+  >
+  </div>
 </div>
 
 <script>
@@ -49,6 +67,13 @@ const still = `/images/topo/${slug}-${variant}.v${TOPO_VERSION}.webp`
     overflow: hidden;
     background: var(--muted);
     color: var(--foreground);
+    /* Deckkraft der gelben Gipfel-Fläche: auf Hell wie ein Textmarker,
+       auf Dunkel nur ein Hauch, dort trägt die leuchtende Linie */
+    --topo-fill: 0.6;
+  }
+
+  .dark .topo {
+    --topo-fill: 0.14;
   }
 
   /* Header: kein Flächenhintergrund, die Linien laufen nach unten in den
@@ -72,6 +97,15 @@ const still = `/images/topo/${slug}-${variant}.v${TOPO_VERSION}.webp`
     -webkit-mask: var(--topo-still) center / cover no-repeat;
     mask: var(--topo-still) center / cover no-repeat;
     transition: opacity var(--dur-slow) var(--ease-out);
+  }
+
+  .topo-still--fill {
+    background: var(--primary);
+    opacity: var(--topo-fill);
+  }
+
+  .topo-still--hi {
+    background: var(--primary-ink);
   }
 
   .topo-canvas {
