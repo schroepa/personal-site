@@ -8,7 +8,7 @@
 // Plain JS (.mjs), damit Node-Skripte es ohne Build-Schritt importieren können.
 
 /** Erhöhen, sobald sich das Bild ändert: Standbilder werden neu erzeugt. */
-export const TOPO_VERSION = 2
+export const TOPO_VERSION = 3
 
 /**
  * Varianten. lines = Höhenlinien über den Wertebereich, lw = Linienstärke in
@@ -49,6 +49,35 @@ export function topoLines(variant, tags) {
   return TOPO_VARIANTS[variant].lines * topoDensity(tags)
 }
 
+/**
+ * Highlight: eine einzige „Gipfel“-Höhenlinie pro Fläche in der Primärfarbe,
+ * die Fläche darüber leicht gelb gefüllt. Die Linie liegt so, dass nur die
+ * obersten ~4 % des Feldes (bei t = 0) darüber liegen. Gerechnet auf einem
+ * groben Gitter mit dem Seitenverhältnis der Variante, damit Build (Standbild)
+ * und Browser (Shader) dieselbe Linie markieren.
+ */
+const HI_QUANTILE = 0.96
+
+/** Ganzzahlige Höhenlinie (in Linien-Einheiten), die als Gipfel markiert wird. */
+export function topoHiLevel(variant, seed, lines) {
+  const [sw, sh] = TOPO_VARIANTS[variant].still
+  const h = 40
+  const w = Math.max(1, Math.round((sw / sh) * h))
+  const vals = new Float32Array(w * h)
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      vals[y * w + x] = field(
+        (x + 0.5 - 0.5 * w) / h,
+        (y + 0.5 - 0.5 * h) / h,
+        seed,
+        0
+      )
+    }
+  }
+  vals.sort()
+  return Math.round(vals[Math.floor(HI_QUANTILE * (vals.length - 1))] * lines)
+}
+
 export const TOPO_VERT = `#version 300 es
 in vec2 p;
 void main(){gl_Position=vec4(p,0.,1.);}`
@@ -56,8 +85,8 @@ void main(){gl_Position=vec4(p,0.,1.);}`
 export const TOPO_FRAG = `#version 300 es
 precision highp float;
 uniform vec2 uRes;
-uniform float uT,uSeed,uLines,uLw,uLwMajor;
-uniform vec3 uColor;
+uniform float uT,uSeed,uLines,uLw,uLwMajor,uHiLevel,uFillA;
+uniform vec3 uColor,uHi,uInk;
 out vec4 o;
 float hash(vec2 p){
   uvec2 q=uvec2(ivec2(p))*uvec2(1597334673u,3812015801u);
@@ -79,11 +108,20 @@ void main(){
   vec2 w=vec2(fbm(uv*.9+s+uT*.05),fbm(uv*.9+s.yx-uT*.04));
   float e=fbm(uv*1.1+w*.9+s)+.15*sin(uv.x*1.3+uSeed*6.);
   float v=e*uLines;
-  float d=abs(fract(v-.5)-.5)/max(fwidth(v),1e-4);
-  bool major=mod(floor(v+.5),5.)<.5;
+  float fw=max(fwidth(v),1e-4);
+  float d=abs(fract(v-.5)-.5)/fw;
+  float k=floor(v+.5);
+  bool hi=k==uHiLevel;
+  bool major=mod(k,5.)<.5;
   float lw=major?uLwMajor:uLw;
-  float a=(1.-smoothstep(lw-.5,lw+.5,d))*(major?1.:.55);
-  o=vec4(uColor*a,a);
+  float a=hi?0.:(1.-smoothstep(lw-.5,lw+.5,d))*(major?1.:.55);
+  float h=hi?1.-smoothstep(uLwMajor-.5,uLwMajor+.5,d):0.;
+  float f=clamp((v-uHiLevel)/fw+.5,0.,1.)*uFillA;
+  // Gipfel-Füllung unten, Linien darüber, Gipfel-Linie oben (premultiplied)
+  vec3 c=uHi*f;float al=f;
+  c=uColor*a+c*(1.-a);al=a+al*(1.-a);
+  c=uInk*h+c*(1.-h);al=h+al*(1.-h);
+  o=vec4(c,al);
 }`
 
 // ── CPU-Fassung (identische Rechnung) ──────────────────────────────────────
@@ -140,10 +178,15 @@ function smoothstep(e0, e1, x) {
 }
 
 /**
- * Rendert das Feld als Alpha-Maske (0…255, Zeile für Zeile von oben).
- * lw/lwMajor in Bildpixeln.
+ * Rendert das Feld als drei Alpha-Masken (0…255, Zeile für Zeile von oben):
+ * lines (alle Höhenlinien außer der Gipfel-Linie), hiLine (Gipfel-Linie) und
+ * hiFill (Fläche über der Gipfel-Linie). lw/lwMajor in Bildpixeln.
  */
-export function renderTopoAlpha(w, h, { seed, lines, lw, lwMajor, t = 0 }) {
+export function renderTopoAlpha(
+  w,
+  h,
+  { seed, lines, lw, lwMajor, hiLevel = Infinity, t = 0 }
+) {
   // Feldwerte auf einem (w+1)×(h+1)-Gitter, damit fwidth aus Nachbarn kommt.
   const gw = w + 1
   const vals = new Float32Array(gw * (h + 1))
@@ -157,6 +200,8 @@ export function renderTopoAlpha(w, h, { seed, lines, lw, lwMajor, t = 0 }) {
     }
   }
   const out = new Uint8Array(w * h)
+  const hiLine = new Uint8Array(w * h)
+  const hiFill = new Uint8Array(w * h)
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const v = vals[y * gw + x]
@@ -166,11 +211,21 @@ export function renderTopoAlpha(w, h, { seed, lines, lw, lwMajor, t = 0 }) {
       const f = v - 0.5 - Math.floor(v - 0.5)
       const d = Math.abs(f - 0.5) / Math.max(fw, 1e-4)
       const k = Math.floor(v + 0.5)
+      const hi = k === hiLevel
       const major = ((k % 5) + 5) % 5 < 0.5
       const l = major ? lwMajor : lw
-      const a = (1 - smoothstep(l - 0.5, l + 0.5, d)) * (major ? 1 : 0.55)
+      const a = hi
+        ? 0
+        : (1 - smoothstep(l - 0.5, l + 0.5, d)) * (major ? 1 : 0.55)
+      const hl = hi ? 1 - smoothstep(lwMajor - 0.5, lwMajor + 0.5, d) : 0
+      const fill = Math.min(
+        1,
+        Math.max(0, (v - hiLevel) / Math.max(fw, 1e-4) + 0.5)
+      )
       out[y * w + x] = Math.round(a * 255)
+      hiLine[y * w + x] = Math.round(hl * 255)
+      hiFill[y * w + x] = Math.round(fill * 255)
     }
   }
-  return out
+  return { lines: out, hiLine, hiFill }
 }

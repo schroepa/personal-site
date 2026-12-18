@@ -1,7 +1,7 @@
 # ptrckschrdtr.de — Design Styleguide
 
 **Status:** Living document — beschreibt den **Live-Stand** der Seite
-**Letzte Aktualisierung:** 2026-12-18 (Primärfarbe Neon-Gelb `--primary` für Auswahl, Primär-Buttons und (auf Dunkel) Fokus und aktive Zustände; davor Blog: fünf Themen-Säulen als Tags, englische Fassungen unter `/en/blog` mit Sprachwechsel-Link; davor Footer: RSS-Link in der Rechtszeile; Basis `main` @ `214b232`)
+**Letzte Aktualisierung:** 2026-12-18 (Topografie: Gipfel-Highlight in Neon-Gelb; davor Primärfarbe Neon-Gelb `--primary` für Auswahl, Primär-Buttons und (auf Dunkel) Fokus und aktive Zustände; davor Blog: fünf Themen-Säulen als Tags, englische Fassungen unter `/en/blog` mit Sprachwechsel-Link; davor Footer: RSS-Link in der Rechtszeile; Basis `main` @ `214b232`)
 
 > **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
 > Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
@@ -139,7 +139,7 @@ Artikel dürfen `<em>` für einzelne Begriffe und Zitate nutzen (live in mehrere
 
 ## 3. Farbe
 
-**Das UI ist monochrom, mit einer einzigen Signalfarbe.** Flächen, Text und Linien bleiben in der warmen Graustufen-Palette. Die Primärfarbe (Neon-Gelb, `--primary`) markiert nur: Fokus, Auswahl, „hier bist du“ und die eine Hauptaktion. Sonst kommt Farbe aus Projektbildern, Bildern im Artikeltext und dem Gradient-Generator-Tool. Blog-Header (Topografie) sind ebenfalls monochrom: Linien in `--foreground`, im Header direkt auf dem Seitenhintergrund, in Vorschaubildern auf `--muted`.
+**Das UI ist monochrom, mit einer einzigen Signalfarbe.** Flächen, Text und Linien bleiben in der warmen Graustufen-Palette. Die Primärfarbe (Neon-Gelb, `--primary`) markiert nur: Fokus, Auswahl, „hier bist du“ und die eine Hauptaktion. Sonst kommt Farbe aus Projektbildern, Bildern im Artikeltext und dem Gradient-Generator-Tool. Blog-Header (Topografie): Linien in `--foreground`, im Header direkt auf dem Seitenhintergrund, in Vorschaubildern auf `--muted`; einzige Farbe ist ein Gipfel-Highlight in Neon-Gelb (siehe Abschnitt 7).
 
 ### Palette (OKLCH, warmer Farbton 75)
 
@@ -176,8 +176,9 @@ Einsatz (live):
 - Aktiver Nav-Punkt: Unterstrich 2 px in `--primary-ink`; im mobilen Overlay der Link selbst in `--primary` (helles Theme, dunkles Overlay), im dunklen Theme gedimmt wie die übrigen Hover-Zustände
 - Fließtext-Links im Artikel: Unterstrich wird beim Hover `--primary-ink`
 - Lesefortschritt, aktive Linie im Section-Indikator, Cursor-Punkt, Slider im Gradient-Tool: `--primary-ink`, mit `--glow-sm`
+- Topografie: eine Gipfel-Höhenlinie in `--primary-ink`, die Fläche darüber in `--primary` mit `--topo-fill` (Hell 0.6, Dunkel 0.14)
 
-Nicht für: Text auf hellem Grund, Überschriften, Trennlinien, Flächen außer Buttons und Selektion, Consent-Buttons (beide Optionen bleiben gleichwertig), Blog-Header.
+Nicht für: Text auf hellem Grund, Überschriften, Trennlinien, Flächen außer Buttons, Selektion und Topografie-Gipfel, Consent-Buttons (beide Optionen bleiben gleichwertig).
 
 `--mesh-*` färbt nur noch die Platzhalter-Verläufe ohne Bild in der Blog-Liste und im Artikel-Footer.
 
@@ -377,15 +378,16 @@ Inline in `src/components/posthog.astro`. Erscheint nur nach Aufruf mit `?ps-not
 - Bilder sind die Farbquelle der Seite.
 - **Blog-Header (Topografie):** Blogposts haben kein Cover-Foto mehr. Jeder Post bekommt automatisch ein eigenes Gelände aus Höhenlinien, berechnet aus dem Slug (Form) und dem ersten Tag (Dichte: Design Systems 1.3, Design Engineering 1.2, Motion & Shader 1.1, Werkstatt 1, UX & Sprache 0.8). Gleicher Slug ergibt immer dasselbe Bild.
   - Linien `--foreground`, jede fünfte Linie kräftiger. Header: keine eigene Fläche, Linien liegen auf dem Seitenhintergrund und laufen nach unten aus (Maske `linear-gradient(to bottom, #000 40%, transparent)`). Vorschaubilder: auf `--muted`. Header: 18 Linien × Dichte, 0.6 / 1.1 px. Vorschaubild: 9 Linien × Dichte, 0.5 / 0.9 px.
-  - **Standbild:** Der Build rechnet pro Post Header-, Vorschau- und OG-Standbild auf der CPU (`scripts/generate-topo-images.mjs`, kein WebGL) als Alpha-Maske nach `public/images/topo/` (nicht eingecheckt). Die Seite färbt sie per CSS-Maske ein, daher eine Datei für Hell und Dunkel.
+  - **Standbild:** Der Build rechnet pro Post Header-, Vorschau- und OG-Standbild auf der CPU (`scripts/generate-topo-images.mjs`, kein WebGL) als Alpha-Masken (Linien, Gipfel-Linie, Gipfel-Fläche) nach `public/images/topo/` (nicht eingecheckt). Die Seite färbt sie per CSS-Maske ein, daher ein Satz Dateien für Hell und Dunkel.
   - **Animation:** Ein WebGL2-Shader (`src/lib/topo-field.mjs`, dieselbe Rechnung wie das Standbild) lässt die Linien langsam wandern. Er startet erst nach der ersten Interaktion (Scroll, Zeiger, Taste) oder nach 4 s, beginnt beim Standbild (t = 0) und blendet in `--dur-slow` / `--ease-out` über. Alle Flächen einer Seite teilen sich einen WebGL-Kontext; gezeichnet wird nur, was sichtbar ist, mit max. 30 fps.
   - Bei `prefers-reduced-motion` oder ohne WebGL2 bleibt das Standbild stehen.
+  - **Gipfel-Highlight:** Pro Fläche ist genau eine Höhenlinie markiert, die oberste, über der nur ~4 % des Feldes liegen (96. Perzentil bei t = 0, `topoHiLevel()`, je Variante eigenes Seitenverhältnis). Die Linie zeichnet in `--primary-ink` (Hell Schwarz, Dunkel Neon-Gelb), die Fläche darüber in `--primary` mit `--topo-fill` (Hell 0.6 wie ein Textmarker, Dunkel 0.14). Standbild = drei Masken pro Variante (`…-fill`, Linien, `…-hi`), der Shader setzt dieselben drei Ebenen zusammen. Bewegt sich das Feld, wandert der Gipfel mit und kann kleiner werden oder verschwinden.
   - Wer das Feld ändert, ändert Shader und CPU-Fassung in `topo-field.mjs` gemeinsam und erhöht `TOPO_VERSION`.
 - **Cover-Höhe (Header):** `55vh`, min. 300 px, max. 600 px (mobil `40vh`, min. 200 px).
 - **Projekt-Cover:** statisches Bild, `object-fit: cover`. Projekte ohne Cover: ruhige Fläche in `--muted`, keine Animation.
 - **Inline-Bilder:** volle Containerbreite, natürliche Proportionen.
 - **Codeblöcke und Inline-Code:** Hintergrund `--muted`, `border-radius: 0`.
-- **OG-Bilder:** Blog: Topografie-Standbild 1200×630 (14 Linien × Dichte, 1.1 / 2 px, Hell). Projekte: Cover in Graustufen mit Korn. Default 1920×1080.
+- **OG-Bilder:** Blog: Topografie-Standbild 1200×630 (14 Linien × Dichte, 1.1 / 2 px, Hell, mit gelbem Gipfel 0.6). Projekte: Cover in Graustufen mit Korn. Default 1920×1080.
 
 ---
 

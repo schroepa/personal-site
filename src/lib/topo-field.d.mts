@@ -14,8 +14,20 @@ export const TOPO_FRAG: string
 export function topoSeed(slug: string): number
 export function topoDensity(tags?: string[]): number
 export function topoLines(variant: TopoVariant, tags?: string[]): number
+export function topoHiLevel(
+  variant: TopoVariant,
+  seed: number,
+  lines: number
+): number
 export function renderTopoAlpha(
   w: number,
   h: number,
-  opts: { seed: number; lines: number; lw: number; lwMajor: number; t?: number }
-): Uint8Array
+  opts: {
+    seed: number
+    lines: number
+    lw: number
+    lwMajor: number
+    hiLevel?: number
+    t?: number
+  }
+): { lines: Uint8Array; hiLine: Uint8Array; hiFill: Uint8Array }
