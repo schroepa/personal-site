@@ -1,7 +1,7 @@
 # ptrckschrdtr.de — Design Styleguide
 
 **Status:** Living document — beschreibt den **Live-Stand** der Seite
-**Letzte Aktualisierung:** 2026-12-11 (Topografie-Header ohne Fläche, läuft nach unten aus; Basis `main` @ `399bc67`)
+**Letzte Aktualisierung:** 2026-12-18 (Auffindbarkeit: Projekte und Artikel zuerst, Einstieg im Hero, Nav neu sortiert; Basis `main` @ `6cf2f38`)
 
 > **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
 > Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
@@ -48,17 +48,20 @@ Jede Entscheidung ist bewusst — nie der bequeme Mittelweg, nie Effekt um des E
 ### Startseite
 
 Fünf Sections (`.snap-section`, `min-height: 100dvh`, keine feste Höhe, `overflow-x: clip`):
-Intro · Über · Arbeit · Gedanken · Kontakt. Inhalt sitzt jeweils unten (`justify-content: flex-end`).
+Intro · Projekte · Artikel · Über · Kontakt. Inhalt sitzt jeweils unten (`justify-content: flex-end`).
+Projekte und Artikel stehen direkt nach dem Intro, damit Besucher die Inhalte finden, ohne erst die Bio zu lesen.
 Ist der Inhalt höher als der Viewport, wächst die Section mit; nichts wird abgeschnitten.
 
 - `scroll-snap-type: y mandatory` gilt nur ab `min-width: 768px` **und** `min-height: 800px`. Darunter (Mobil, niedrige Laptops wie 1280×720) wird frei gescrollt.
 - Mit `prefers-reduced-motion: reduce` ist Snap immer aus.
 - Inhalt: `padding-top: calc(var(--nav-clearance) + 3rem)` (mobil 7.5rem). Eyebrows sitzen bei `top: var(--nav-clearance)` (mobil 5rem).
 - Hero- und Kontakt-Headline mobil mit `line-height: 1`.
+- **Einstieg im Hero** (`.intro-entry`, `<nav aria-label="Einstieg">`): unter der Headline zwei Links „Projekte <Anzahl> →“ und „Artikel <Anzahl> →“ zu `/projects` und `/blog`, daneben der Scroll-Hinweis. Links `--fs-base`/500, `--tracking-snug`, `--foreground`, Unterstrich als 1 px `border-bottom` in `--rule-strong` (Hover `--foreground`), Pfeil rückt beim Hover 3 px nach rechts (`--dur-fast`). Anzahl `--fs-xs`, `--tracking-wide`, `--muted-foreground`, tabellarische Ziffern. Abstand 2.5rem über der Zeile, 2rem zwischen den Links; Mindesthöhe `--hit-min`.
+- Label-Zeilen: „Ausgewählte Projekte“ / „Alle <n> Projekte →“ und „Neueste Artikel“ / „Alle <n> Artikel →“.
 
 ### Unterseiten
 
-Index-Seiten (`/projects`, `/blog`) starten mit einem Hero über `min-height: 60dvh`, Titel und Lead unten links (`padding-bottom: 5rem`), damit die Liste schon im ersten Viewport anschneidet.
+Index-Seiten (`/projects`, `/blog`) starten mit einem Hero über `min-height: 40dvh`, Titel und Lead unten links (`padding-bottom: 3rem`), damit die ersten Einträge schon im ersten Viewport stehen (auch mobil).
 
 ---
 
@@ -184,16 +187,17 @@ Lesbarer Text nutzt nur `--foreground` oder `--muted-foreground`, ohne zusätzli
 
 ```
 Ecke oben links:   PTRCKSCHRDTR (Logo → Startseite)
-Ecke oben rechts:  Start · Über · Blog · Projekte · CV · Suche ⌘K · Theme-Toggle
+Ecke oben rechts:  Projekte · Blog · Über · CV · Suche ⌘K · Theme-Toggle
 ```
 
 - Fix positioniert bei `top: 2rem`, `left/right: var(--grid-pad)`: Logo und Nav stehen auf derselben Kante wie der Inhalt.
 - Logo und Nav liegen auf einer halbtransparenten Pille: `background: color-mix(in oklch, var(--background) 80%, transparent)`, `backdrop-filter: blur(12px) saturate(160%)`, `border-radius: 999px`.
 - Der Theme-Toggle (Liquid Toggle) sitzt in der Nav-Pille rechts neben der Suche.
-- Nav-Links: `--fs-sm`, `--muted-foreground`, Hover `--foreground`, dazu Text-Scramble beim Hover (380 ms, 30 fps).
+- Inhalte zuerst: Projekte und Blog stehen vorn. „Start“ steht nicht in der Leiste (das Logo führt zur Startseite), bleibt aber als Treffer in der Suche.
+- Nav-Links: `--fs-sm`, `--foreground`, Hover `opacity: 0.6`, dazu Text-Scramble beim Hover (380 ms, 30 fps).
 - Logo, Nav, Hamburger und Overlay stehen in einem `<header class="site-header">` (Landmark). Das Logo heißt für Screenreader „PTRCKSCHRDTR – zur Startseite“ (sichtbarer Text ist Teil des Namens).
 - „CV“ öffnet `/cv.pdf` mit `data-astro-reload` (am View-Transition-Router vorbei).
-- Aktive Seite über `aria-current="page"`.
+- Aktiver Bereich über `aria-current="page"`, auch auf Unterseiten (`/blog/<slug>` markiert „Blog“). Sichtbar als 1 px Unterstrich mit `text-underline-offset: 6px`; im mobilen Overlay gedimmt.
 - Suche: ⌘K-Palette (`SearchPalette.tsx`) über Seiten, Projekte und Blogartikel; durchsucht Titel, Beschreibung und Tags. Andere Seitenteile öffnen sie mit `window.dispatchEvent(new Event("open-search"))` (z. B. „Seite suchen →“ auf der 404-Seite). Leermeldung schlägt kürzere Begriffe und Themen vor.
 
 ### Mobil (≤ 640 px)
@@ -219,7 +223,10 @@ text-decoration-color: color-mix(in oklch, var(--foreground) 25%, transparent);
 text-underline-offset: 3px;
 /* Hover: Linie volle Deckkraft */
 
-/* Tertiäre Links (Nav, „Alle Projekte →") */
+/* Hauptnavigation */
+color: var(--foreground);         /* Hover: opacity 0.6 */
+
+/* Tertiäre Links („Alle 12 Projekte →") */
 color: var(--muted-foreground);   /* Hover: var(--foreground) */
 ```
 
@@ -237,21 +244,22 @@ Keine `box-shadow`-Hover, kein Card-Lift.
 
 ## 6. UI-Komponenten
 
-### Textverzeichnis (Projekte, Gedanken)
+### Textverzeichnis (Projekte, Artikel)
 
 ```
 01    Teller — ausgewogen essen, ohne zu zählen     2026
+      Eine Ernährungs-App für genau eine Nutzerin: …
 ```
 
 - Grid `2.5rem 1fr auto`, Trennlinie `--rule` oben an der Liste und unter jedem Eintrag.
 - Nummer und Jahr: `--fs-xs`, `--muted-foreground`, Titel `--fs-base`, Gewicht 500.
-- Auf `/projects` stehen unter dem Titel die Beschreibung (`--fs-sm`, `--muted-foreground`, max. 60ch, auf 2 Zeilen gekürzt) und bis zu drei Tags (Tag-Stil, mit ` · ` getrennt). Sortierung: neueste zuerst, gleiche Reihenfolge wie Vor/Zurück in den Case Studies. Die Startseite zeigt weiterhin nur Titel und Jahr.
+- Auf `/projects` stehen unter dem Titel die Beschreibung (`--fs-sm`, `--muted-foreground`, max. 60ch, auf 2 Zeilen gekürzt) und bis zu drei Tags (Tag-Stil, mit ` · ` getrennt). Sortierung: neueste zuerst, gleiche Reihenfolge wie Vor/Zurück in den Case Studies. Die Startseite zeigt unter dem Titel die Beschreibung als einzeiligen Teaser (`.home-list-desc`, `--fs-sm`, `--muted-foreground`, mit Auslassungspunkten gekürzt).
 - **Hover-Vorschau** (Desktop ≥ 901 px, `hover: hover`): Cover-Bild erscheint fix rechts (`right: 10%`, Breite `clamp(200px, 22vw, 380px)`, 4:3), Fade 300 ms.
 - Liste und Label-Zeile sind gleich breit, überall auf `--text-max` begrenzt (Startseite und `/projects`).
 
 ### Blog-Liste (`/blog`)
 
-Filterzeile mit Tags + Anzahl (`--muted-foreground`, ohne Linie darunter), darunter Einträge mit Thumbnail links, Datum · Lesezeit, Titel, Beschreibung (max. `--text-max`) und Tags als Großbuchstaben-Text.
+Filterzeile mit Tags + Anzahl (`--muted-foreground`, ohne Linie darunter, 0.375rem Abstand zwischen Tag und Anzahl; der Aktiv-Unterstrich liegt nur unter dem Tag-Namen). Mobil (≤ 640 px) eine horizontal wischbare Zeile ohne Scrollbar, randlos bis an den Viewport, darunter Einträge mit Thumbnail links, Datum · Lesezeit, Titel, Beschreibung (max. `--text-max`) und Tags als Großbuchstaben-Text.
 
 ### Tags
 
