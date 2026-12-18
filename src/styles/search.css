@@ -113,7 +113,7 @@
 }
 
 .search-item:focus-visible {
-  outline: var(--focus-width) solid var(--foreground);
+  outline: var(--focus-width) solid var(--focus-color);
   outline-offset: calc(var(--focus-width) * -1);
 }
 

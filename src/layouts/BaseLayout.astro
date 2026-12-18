@@ -578,6 +578,8 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
       /* Aktueller Bereich: Unterstrich, damit Besucher wissen, wo sie sind */
       .corner-nav-link[aria-current="page"] {
         text-decoration-line: underline;
+        text-decoration-color: var(--primary-ink);
+        text-decoration-thickness: 2px;
       }
 
       /* ── Mobile: Logo anpassen, Desktop-Nav ausblenden ─────────────────── */
@@ -703,8 +705,17 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
           color-mix(in oklch, var(--background) 12%, transparent);
       }
 
-      .nav-overlay-link:hover,
+      .nav-overlay-link:hover {
+        color: color-mix(in oklch, var(--background) 55%, transparent);
+      }
+
+      /* Aktueller Bereich: auf dem dunklen Overlay (helles Theme) in Neon-Gelb,
+         auf dem hellen Overlay (dunkles Theme) gedimmt, weil Gelb dort verschwindet */
       .nav-overlay-link[aria-current="page"] {
+        color: var(--primary);
+      }
+
+      :global(.dark) .nav-overlay-link[aria-current="page"] {
         color: color-mix(in oklch, var(--background) 55%, transparent);
       }
 
@@ -763,7 +774,7 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
       /* ── Fokus-Stile für Tastaturnavigation ─────────────────────────────── */
       .corner-logo-link:focus-visible,
       .corner-nav-link:focus-visible {
-        outline: var(--focus-width) solid var(--foreground);
+        outline: var(--focus-width) solid var(--focus-color);
         outline-offset: var(--focus-offset);
         border-radius: 2px;
       }
@@ -859,7 +870,7 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
       }
 
       .footer-link:focus-visible {
-        outline: var(--focus-width) solid var(--foreground);
+        outline: var(--focus-width) solid var(--focus-color);
         outline-offset: var(--focus-offset);
         border-radius: 2px;
       }
