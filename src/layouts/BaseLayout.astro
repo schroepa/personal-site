@@ -128,20 +128,28 @@ const structuredData = {
   ],
 }
 
+// Inhalte zuerst: Projekte und Blog sind das, was Besucher suchen.
+// "Start" steht nicht in der Leiste, das Logo führt zur Startseite.
 const navLinks = [
-  { href: "/", label: "Start" },
-  { href: "/about", label: "Über" },
-  { href: "/blog", label: "Blog" },
   { href: "/projects", label: "Projekte" },
+  { href: "/blog", label: "Blog" },
+  { href: "/about", label: "Über" },
   // CV als PDF; data-astro-reload umgeht den View-Transition-Router
   { href: "/cv.pdf", label: "CV", reload: true },
 ]
 
+// Aktiver Bereich: auch auf Unterseiten (/blog/<slug>) markiert
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/"
+const isCurrent = (href: string) =>
+  currentPath === href || currentPath.startsWith(`${href}/`)
+
 // ── Suchindex für die ⌘K-Palette ─────────────────────────────────────────
-const searchStaticPages = navLinks.map((link) => ({
-  title: link.label,
-  href: link.href,
-}))
+const searchStaticPages = [{ href: "/", label: "Start" }, ...navLinks].map(
+  (link) => ({
+    title: link.label,
+    href: link.href,
+  })
+)
 
 const searchBlogPosts = (await getPublishedPosts()).map((post) => ({
   title: post.data.title,
@@ -310,9 +318,7 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
               class="corner-nav-link"
               data-cursor="link"
               data-astro-reload={link.reload ? "" : undefined}
-              aria-current={
-                Astro.url.pathname === link.href ? "page" : undefined
-              }
+              aria-current={isCurrent(link.href) ? "page" : undefined}
             >
               {link.label}
             </a>
@@ -362,9 +368,7 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
                 style={`--i: ${i}`}
                 data-cursor="link"
                 data-astro-reload={link.reload ? "" : undefined}
-                aria-current={
-                  Astro.url.pathname === link.href ? "page" : undefined
-                }
+                aria-current={isCurrent(link.href) ? "page" : undefined}
               >
                 {link.label}
               </a>
@@ -530,13 +534,20 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
 
       .corner-nav-link {
         font-size: var(--fs-sm);
-        color: var(--muted-foreground);
+        color: var(--foreground);
         text-decoration: none;
-        transition: color var(--dur-fast) var(--ease-out);
+        text-underline-offset: 6px;
+        text-decoration-thickness: 1px;
+        transition: opacity var(--dur-fast) var(--ease-out);
       }
 
       .corner-nav-link:hover {
-        color: var(--foreground);
+        opacity: 0.6;
+      }
+
+      /* Aktueller Bereich: Unterstrich, damit Besucher wissen, wo sie sind */
+      .corner-nav-link[aria-current="page"] {
+        text-decoration-line: underline;
       }
 
       /* ── Mobile: Logo anpassen, Desktop-Nav ausblenden ─────────────────── */

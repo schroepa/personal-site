@@ -111,13 +111,14 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
 
 <style>
   /* ── Hero: volle Viewporthöhe, Header unten links ───────────────────── */
-  /* Index-Seiten: Hero nur 60dvh, damit die Liste im ersten Viewport anklingt */
+  /* Index-Seiten: Hero nur 40dvh, damit die ersten Einträge im ersten
+     Viewport stehen (auch mobil) */
   .page-hero {
-    min-height: 60dvh;
+    min-height: 40dvh;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    padding-bottom: 5rem;
+    padding-bottom: 3rem;
   }
 
   /* ── Header ──────────────────────────────────────────────────────────── */
@@ -139,6 +140,8 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
   .tag-filter-item {
     display: inline-flex;
     align-items: center;
+    gap: 0.375rem;
+    flex-shrink: 0;
     min-height: var(--hit-min);
     appearance: none;
     background: none;
@@ -172,12 +175,31 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
   }
 
   .tag-filter-count {
+    /* inline-block: der Aktiv-Unterstrich bleibt am Tag-Namen */
+    display: inline-block;
     color: var(--muted-foreground);
     font-variant-numeric: tabular-nums;
   }
 
   .tag-filter-item.is-active .tag-filter-count {
     color: var(--muted-foreground);
+  }
+
+  /* Mobil: eine wischbare Zeile statt vier umbrechender Zeilen,
+     damit die Artikel nicht unter die Falz rutschen */
+  @media (max-width: 640px) {
+    .tag-filter {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-inline: calc(var(--grid-pad) * -1);
+      padding-inline: var(--grid-pad);
+      scroll-padding-inline: var(--grid-pad);
+      padding-top: 0.25rem;
+    }
+    .tag-filter::-webkit-scrollbar {
+      display: none;
+    }
   }
 
   .tag-filter-empty {

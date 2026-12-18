@@ -82,13 +82,14 @@ const sorted = await getProjects()
 <style>
   /* ── Header ──────────────────────────────────────────────────────── */
   /* ── Hero: volle Viewporthöhe, Header unten links ───────────────────── */
-  /* Index-Seiten: Hero nur 60dvh, damit die Liste im ersten Viewport anklingt */
+  /* Index-Seiten: Hero nur 40dvh, damit die ersten Einträge im ersten
+     Viewport stehen (auch mobil) */
   .page-hero {
-    min-height: 60dvh;
+    min-height: 40dvh;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    padding-bottom: 5rem;
+    padding-bottom: 3rem;
   }
 
   .projects-header {

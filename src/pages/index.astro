@@ -5,18 +5,18 @@ import { entrySlug, getProjects, getPublishedPosts } from "@/lib/content"
 import { formatDate, formatYear } from "@/lib/format"
 
 // Projekte: Featured zuerst, dann nach Datum, max 3
-const featuredProjects = (await getProjects())
-  .filter((p) => p.data.featured)
-  .slice(0, 3)
+const allProjects = await getProjects()
+const featuredProjects = allProjects.filter((p) => p.data.featured).slice(0, 3)
 
 // Blog: neueste zuerst, max 3, keine Drafts
-const latestPosts = (await getPublishedPosts()).slice(0, 3)
+const allPosts = await getPublishedPosts()
+const latestPosts = allPosts.slice(0, 3)
 
 const homeSections = [
   { id: "section-intro", label: "Intro" },
+  { id: "section-arbeit", label: "Projekte" },
+  { id: "section-gedanken", label: "Artikel" },
   { id: "section-ueber", label: "Über" },
-  { id: "section-arbeit", label: "Arbeit" },
-  { id: "section-gedanken", label: "Gedanken" },
   { id: "section-kontakt", label: "Kontakt" },
 ]
 ---
@@ -44,14 +44,137 @@ const homeSections = [
           </div>
         </div>
 
-        <div class="scroll-hint" aria-hidden="true">
-          <span class="scroll-hint-text">Scroll</span>
-          <span class="scroll-hint-arrow">↓</span>
+        <!-- Direkter Einstieg: Projekte und Artikel schon im ersten Viewport -->
+        <nav class="intro-entry" aria-label="Einstieg">
+          <a href="/projects" class="intro-entry-link" data-cursor="link">
+            Projekte
+            <span class="intro-entry-count">{allProjects.length}</span>
+            <span class="intro-entry-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="/blog" class="intro-entry-link" data-cursor="link">
+            Artikel
+            <span class="intro-entry-count">{allPosts.length}</span>
+            <span class="intro-entry-arrow" aria-hidden="true">→</span>
+          </a>
+          <span class="scroll-hint" aria-hidden="true">
+            <span class="scroll-hint-text">Scroll</span>
+            <span class="scroll-hint-arrow">↓</span>
+          </span>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ── Section 02: ARBEIT ─────────────────────────────────────────── -->
+    <section id="section-arbeit" class="snap-section">
+      <div class="page-grid snap-content arbeit-content">
+        <div class="section-label-row">
+          <span class="t-label text-muted-foreground">Ausgewählte Projekte</span
+          >
+          <a
+            href="/projects"
+            class="section-all-link t-label"
+            data-cursor="link"
+          >
+            Alle {allProjects.length} Projekte →
+          </a>
+        </div>
+
+        <ol class="home-list" aria-label="Ausgewählte Projekte">
+          {
+            featuredProjects.map((project, i) => {
+              const slug = entrySlug(project)
+              const coverSrc = project.data.coverImage ?? undefined
+              const num = String(i + 1).padStart(2, "0")
+              const year = formatYear(project.data.date)
+              return (
+                <li>
+                  <a
+                    href={`/projects/${slug}`}
+                    class="home-list-item"
+                    data-cursor="link"
+                    data-preview={coverSrc}
+                  >
+                    <span class="home-list-num" aria-hidden="true">
+                      {num}
+                    </span>
+                    <span class="home-list-text">
+                      <span class="home-list-title">{project.data.title}</span>
+                      <span class="home-list-desc">
+                        {project.data.description}
+                      </span>
+                    </span>
+                    <time
+                      class="home-list-year"
+                      datetime={project.data.date.toISOString()}
+                    >
+                      {year}
+                    </time>
+                  </a>
+                </li>
+              )
+            })
+          }
+        </ol>
+
+        <div id="home-project-preview" class="home-preview" aria-hidden="true">
+          <img
+            id="home-preview-img"
+            src=""
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </div>
     </section>
 
-    <!-- ── Section 02: ÜBER ──────────────────────────────────────────── -->
+    <!-- ── Section 03: GEDANKEN ───────────────────────────────────────── -->
+    <section id="section-gedanken" class="snap-section">
+      <div class="page-grid snap-content gedanken-content">
+        <div class="section-label-row">
+          <span class="t-label text-muted-foreground">Neueste Artikel</span>
+          <a href="/blog" class="section-all-link t-label" data-cursor="link">
+            Alle {allPosts.length} Artikel →
+          </a>
+        </div>
+
+        <ol class="home-list" aria-label="Neueste Artikel">
+          {
+            latestPosts.map((post, i) => {
+              const slug = entrySlug(post)
+              const num = String(i + 1).padStart(2, "0")
+              return (
+                <li>
+                  <a
+                    href={`/blog/${slug}`}
+                    class="home-list-item"
+                    data-cursor="link"
+                  >
+                    <span class="home-list-num" aria-hidden="true">
+                      {num}
+                    </span>
+                    <span class="home-list-text">
+                      <span class="home-list-title">{post.data.title}</span>
+                      <span class="home-list-desc">
+                        {post.data.description}
+                      </span>
+                    </span>
+                    <time
+                      class="home-list-year"
+                      datetime={post.data.date.toISOString()}
+                    >
+                      {formatDate(post.data.date)}
+                    </time>
+                  </a>
+                </li>
+              )
+            })
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- ── Section 04: ÜBER ──────────────────────────────────────────── -->
     <section id="section-ueber" class="snap-section">
       <div class="page-grid snap-content ueber-content">
         <span class="t-label ueber-eyebrow text-muted-foreground"
@@ -96,105 +219,6 @@ const homeSections = [
             </a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ── Section 03: ARBEIT ─────────────────────────────────────────── -->
-    <section id="section-arbeit" class="snap-section">
-      <div class="page-grid snap-content arbeit-content">
-        <div class="section-label-row">
-          <span class="t-label text-muted-foreground">Ausgewählte Arbeit</span>
-          <a
-            href="/projects"
-            class="section-all-link t-label"
-            data-cursor="link"
-          >
-            Alle Projekte →
-          </a>
-        </div>
-
-        <ol class="home-list" aria-label="Ausgewählte Projekte">
-          {
-            featuredProjects.map((project, i) => {
-              const slug = entrySlug(project)
-              const coverSrc = project.data.coverImage ?? undefined
-              const num = String(i + 1).padStart(2, "0")
-              const year = formatYear(project.data.date)
-              return (
-                <li>
-                  <a
-                    href={`/projects/${slug}`}
-                    class="home-list-item"
-                    data-cursor="link"
-                    data-preview={coverSrc}
-                  >
-                    <span class="home-list-num" aria-hidden="true">
-                      {num}
-                    </span>
-                    <span class="home-list-title">{project.data.title}</span>
-                    <time
-                      class="home-list-year"
-                      datetime={project.data.date.toISOString()}
-                    >
-                      {year}
-                    </time>
-                  </a>
-                </li>
-              )
-            })
-          }
-        </ol>
-
-        <div id="home-project-preview" class="home-preview" aria-hidden="true">
-          <img
-            id="home-preview-img"
-            src=""
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      </div>
-    </section>
-
-    <!-- ── Section 03: GEDANKEN ───────────────────────────────────────── -->
-    <section id="section-gedanken" class="snap-section">
-      <div class="page-grid snap-content gedanken-content">
-        <div class="section-label-row">
-          <span class="t-label text-muted-foreground">Gedanken</span>
-          <a href="/blog" class="section-all-link t-label" data-cursor="link">
-            Alle Artikel →
-          </a>
-        </div>
-
-        <ol class="home-list" aria-label="Neueste Artikel">
-          {
-            latestPosts.map((post, i) => {
-              const slug = entrySlug(post)
-              const num = String(i + 1).padStart(2, "0")
-              return (
-                <li>
-                  <a
-                    href={`/blog/${slug}`}
-                    class="home-list-item"
-                    data-cursor="link"
-                  >
-                    <span class="home-list-num" aria-hidden="true">
-                      {num}
-                    </span>
-                    <span class="home-list-title">{post.data.title}</span>
-                    <time
-                      class="home-list-year"
-                      datetime={post.data.date.toISOString()}
-                    >
-                      {formatDate(post.data.date)}
-                    </time>
-                  </a>
-                </li>
-              )
-            })
-          }
-        </ol>
       </div>
     </section>
 
@@ -406,12 +430,60 @@ const homeSections = [
     }
   }
 
+  /* ── Einstieg: Projekte / Artikel direkt im Hero ─────────────────────── */
+  .intro-entry {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 2rem;
+    row-gap: 0.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .intro-entry-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: var(--hit-min);
+    font-size: var(--fs-base);
+    font-weight: 500;
+    letter-spacing: var(--tracking-snug);
+    color: var(--foreground);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule-strong);
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .intro-entry-link:hover {
+    border-color: var(--foreground);
+  }
+
+  .intro-entry-link:focus-visible {
+    outline: var(--focus-width) solid var(--foreground);
+    outline-offset: var(--focus-offset);
+  }
+
+  .intro-entry-count {
+    font-size: var(--fs-xs);
+    font-weight: 400;
+    letter-spacing: var(--tracking-wide);
+    font-variant-numeric: tabular-nums;
+    color: var(--muted-foreground);
+  }
+
+  .intro-entry-arrow {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .intro-entry-link:hover .intro-entry-arrow {
+    transform: translateX(3px);
+  }
+
   /* ── Scroll-Hint ─────────────────────────────────────────────────────── */
   .scroll-hint {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    margin-top: 2.5rem;
     font-size: var(--fs-xs);
     letter-spacing: var(--tracking-wide);
     text-transform: uppercase;
@@ -555,6 +627,23 @@ const homeSections = [
     font-size: var(--fs-base);
     font-weight: 500;
     letter-spacing: var(--tracking-snug);
+  }
+
+  .home-list-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  /* Teaser: eine Zeile, damit Besucher wissen, worum es geht */
+  .home-list-desc {
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    color: var(--muted-foreground);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .home-list-year {
@@ -711,7 +800,8 @@ const homeSections = [
       animation: none;
     }
     .home-list-item,
-    .home-preview {
+    .home-preview,
+    .intro-entry-arrow {
       transition: none;
     }
   }
