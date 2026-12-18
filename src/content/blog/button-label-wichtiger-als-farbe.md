@@ -1,12 +1,13 @@
 ---
 title: "Warum ein Button-Label wichtiger ist als seine Farbe"
-description: "Wir A/B-testen Blau gegen Grün, während der Text auf dem Button seit Monaten \"Weiter\" heißt. Eine Verteidigung der Microcopy gegen die Farbfixierung im UI Design."
+description: "Wir testen Blau gegen Grün, während der Button seit Monaten „Weiter“ heißt. Warum das Label der größere Hebel ist und wie gute Button-Texte gebaut sind."
 date: 2026-07-13
 tags: ["UX & Sprache"]
 draft: true
+social: "Teams streiten über Hex-Codes, während der wichtigste Button im Checkout seit Jahren „Weiter“ heißt. Farbe sagt, wo man klicken kann. Nur das Label sagt, was dann passiert."
 ---
 
-Ich habe in über einem Jahrzehnt E-Commerce-Design bei DefShop mehr Zeit mit Button-Farben verbracht als mit Button-Texten. Nicht weil Farbe wichtiger war. Sondern weil Farbe leichter zu testen, leichter zu rechtfertigen und leichter im Sprint-Review zu präsentieren war. "Wir haben den CTA von Blau auf Orange geändert, Conversion +2,3%" ist ein Slide, den jeder versteht. "Wir haben 'Weiter' durch 'Bestellung abschicken' ersetzt" klingt nach Kleinkram. Ist es nicht. Es ist meistens der größere Hebel — nur schwerer zu messen und schwerer zu verkaufen.
+Ich habe in sieben Jahren E-Commerce-Design bei DefShop mehr Zeit mit Button-Farben verbracht als mit Button-Texten. Nicht weil Farbe wichtiger war. Sondern weil Farbe leichter zu testen, leichter zu rechtfertigen und leichter im Sprint-Review zu präsentieren war. "Wir haben den CTA von Blau auf Orange geändert, Conversion +2,3%" ist ein Slide, den jeder versteht. "Wir haben 'Weiter' durch 'Bestellung abschicken' ersetzt" klingt nach Kleinkram. Ist es nicht. Es ist meistens der größere Hebel — nur schwerer zu messen und schwerer zu verkaufen.
 
 Das ist meine steile These: Wenn ein Team mehr Meetings über Hex-Codes als über Button-Text führt, hat es die Priorität verwechselt. Farbe sagt "hier ist eine Handlung möglich". Das Label sagt, was diese Handlung tatsächlich bedeutet. Und genau die zweite Information ist die, die Nutzer wirklich brauchen, um eine Entscheidung zu treffen — nicht ob sie klicken sollen, sondern ob sie das Richtige klicken.
 
@@ -16,7 +17,7 @@ Farbe ist ein technisches Problem mit einer technischen Lösung. Man kennt WCAG 
 
 Text ist unbequemer. Ein Label zu ändern bedeutet, sich zu fragen: Was passiert eigentlich, wenn jemand hier klickt? Ist das reversibel? Kostet es Geld? Löscht es etwas unwiederbringlich? Diese Fragen führen direkt zu Produktentscheidungen, nicht zu Stylesheet-Änderungen. Sie zwingen Design, UX Writing und manchmal auch Legal an einen Tisch. Kein Wunder, dass viele Teams lieber bei der Farbe bleiben — dort ist die Diskussion kürzer und der Konsens schneller erreicht.
 
-Das Ergebnis sehe ich in fast jedem Audit, den ich mache: durchdachte, barrierefreie, konsistente Button-Farbsysteme — und darauf ein Label wie "OK", "Absenden" oder "Weiter", das in jedem zweiten Formular im Web identisch auftaucht. Die Farbe ist production-ready. Der Text ist Platzhalter, der nie ersetzt wurde.
+Das Ergebnis sehe ich immer wieder: <!-- PATRICK: belegen oder abschwächen („in fast jedem Audit“ ist nicht im Repo belegt) --> durchdachte, barrierefreie, konsistente Button-Farbsysteme — und darauf ein Label wie "OK", "Absenden" oder "Weiter", das in jedem zweiten Formular im Web identisch auftaucht. Die Farbe ist production-ready. Der Text ist Platzhalter, der nie ersetzt wurde.
 
 ## Was ein Label leisten muss, das Farbe nicht kann
 
@@ -24,7 +25,7 @@ Farbe kommuniziert Hierarchie: Das hier ist die primäre Handlung, das andere is
 
 Ich arbeite bei Microcopy für Buttons mit einem einfachen Muster: **Verb + Objekt + optional Konsequenz**. "Weiter" ist ein Verb ohne Objekt — es sagt nichts darüber, wozu man weitergeht. "Bestellung abschicken" ist Verb plus Objekt — es sagt, was passiert. "Bestellung kostenpflichtig abschicken" fügt die Konsequenz hinzu, wenn sie relevant ist (etwa beim letzten Schritt eines Checkouts, wo Nutzer wissen sollten, dass jetzt Geld bewegt wird). Je näher ein Button an einer irreversiblen oder kostenpflichtigen Handlung steht, desto expliziter muss das Label werden. Je harmloser die Handlung, desto kürzer darf es bleiben.
 
-Das ist kein Nice-to-have für Barrierefreiheit-Enthusiasten. Es ist direkt messbar in Supportkosten. Bei DefShop haben wir über mehrere Redesign-Zyklen hinweg gesehen, wie unklare Button-Labels im Checkout zu doppelten Bestellungen, verwirrten Rückfragen im Kundenservice und abgebrochenen Warenkörben führten — nicht weil der Button die falsche Farbe hatte, sondern weil Nutzer nicht sicher waren, was "Weiter" in diesem speziellen Schritt eigentlich auslöst.
+Das ist kein Nice-to-have für Barrierefreiheit-Enthusiasten. Es ist direkt messbar in Supportkosten. <!-- PATRICK: Stimmt das so für DefShop? Sonst umformulieren. --> Bei DefShop haben wir über mehrere Redesign-Zyklen hinweg gesehen, wie unklare Button-Labels im Checkout zu doppelten Bestellungen, verwirrten Rückfragen im Kundenservice und abgebrochenen Warenkörben führten — nicht weil der Button die falsche Farbe hatte, sondern weil Nutzer nicht sicher waren, was "Weiter" in diesem speziellen Schritt eigentlich auslöst.
 
 ## Der Unterschied zwischen Signal und Bedeutung
 
@@ -44,13 +45,13 @@ Ein paar Beispiele, die ich in Design-System- und Produktarbeit immer wieder als
 
 **Destruktive Aktionen.** Nie ein einzelnes, mehrdeutiges Verb wie "Entfernen" für etwas, das nicht rückgängig zu machen ist. Der Unterschied zwischen einem Element aus einer Liste entfernen (reversibel, ein Klick auf Rückgängig reicht) und einen Account löschen (irreversibel, Datenverlust) muss im Label spürbar sein, nicht nur in einem nachgelagerten Modal, das ohnehin viele Nutzer wegklicken, bevor sie es lesen.
 
-**Kostenpflichtige Aktionen.** Alles, was Geld bewegt, sollte das im Label tragen — "Jetzt kostenpflichtig buchen" statt "Buchen bestätigen". Das reduziert nicht die Conversion, wie oft befürchtet wird. In meiner Erfahrung reduziert es vor allem Rückbuchungen, Beschwerden und Vertrauensverlust, weil niemand das Gefühl hat, überrumpelt worden zu sein.
+**Kostenpflichtige Aktionen.** Alles, was Geld bewegt, sollte das im Label tragen — "Jetzt kostenpflichtig buchen" statt "Buchen bestätigen". Das reduziert nicht die Conversion, wie oft befürchtet wird. <!-- PATRICK: eigene Erfahrung bestätigen --> In meiner Erfahrung reduziert es vor allem Rückbuchungen, Beschwerden und Vertrauensverlust, weil niemand das Gefühl hat, überrumpelt worden zu sein.
 
 ## Warum A/B-Tests die Farbe bevorzugen — und was das verzerrt
 
 Ein struktureller Grund, warum Farbe in Produktteams so viel Aufmerksamkeit bekommt: Farb-Tests sind statistisch sauberer. Man ändert eine einzige visuelle Variable, hält alles andere konstant, misst Klickrate. Ein klassisches, kontrolliertes Experiment, wie man es aus dem Lehrbuch kennt.
 
-Text-Tests sind unsauberer, weil Sprache mehrdimensional ist. Ändert man "Weiter" zu "Bestellung abschicken", ändert man gleichzeitig Länge, Spezifität, Tonalität und wahrgenommene Dringlichkeit. Ein einzelner A/B-Test kann nicht sauber isolieren, welche dieser Dimensionen den Effekt verursacht hat. Das macht Copy-Testing methodisch unbequemer — und viele Teams weichen deshalb unbewusst auf das aus, was sich einfacher testen lässt, nicht auf das, was den größeren Hebel hat. Ich habe das in mehreren Projekten beobachtet: Roadmaps mit "Redesign des Farbsystems" als eigenem Workstream, während die eigentlichen Formulierungen im Checkout seit Jahren unangetastet blieben, weil niemand ein sauberes Experiment dafür aufsetzen konnte oder wollte.
+Text-Tests sind unsauberer, weil Sprache mehrdimensional ist. Ändert man "Weiter" zu "Bestellung abschicken", ändert man gleichzeitig Länge, Spezifität, Tonalität und wahrgenommene Dringlichkeit. Ein einzelner A/B-Test kann nicht sauber isolieren, welche dieser Dimensionen den Effekt verursacht hat. Das macht Copy-Testing methodisch unbequemer — und viele Teams weichen deshalb unbewusst auf das aus, was sich einfacher testen lässt, nicht auf das, was den größeren Hebel hat. <!-- PATRICK: konkretes Projekt nennen oder Satz streichen --> Ich habe das in mehreren Projekten beobachtet: Roadmaps mit "Redesign des Farbsystems" als eigenem Workstream, während die eigentlichen Formulierungen im Checkout seit Jahren unangetastet blieben, weil niemand ein sauberes Experiment dafür aufsetzen konnte oder wollte.
 
 Die pragmatische Lösung ist nicht, auf Tests zu verzichten, sondern Copy-Änderungen genauso ernst zu nehmen wie visuelle Änderungen — mit klaren Vorher-Nachher-Metriken (Abschlussrate, Supportanfragen zu diesem Schritt, Fehlerrate bei Formularen), auch wenn man nicht jede einzelne Wortwahl isoliert A/B-testen kann. Qualitatives Nutzertesting mit lautem Denken ("Was glaubst du, passiert, wenn du hier klickst?") liefert für Labels oft aussagekräftigere Signale als ein Farb-Split-Test — nur eben keine Prozentzahl für den nächsten Sprint-Review.
 
@@ -78,7 +79,7 @@ Bei Oetker Digital, wo ich direkt im Engineering-Team saß statt über einen kla
 
 ## Der geschäftliche Hebel dahinter
 
-Für Produktverantwortliche ist der Unterschied zwischen Farboptimierung und Label-Optimierung vor allem eine Frage der Wirkungshöhe. Eine Farbänderung bewegt im besten Fall die Aufmerksamkeitslenkung um ein paar Prozentpunkte. Ein präzises Label reduziert direkt die Reibung, die zu abgebrochenen Formularen, doppelten Transaktionen und vermeidbaren Supportanfragen führt — und jede vermeidbare Supportanfrage ist eine, die ein Team nicht bearbeiten, dokumentieren und eskalieren muss. In Checkout- oder Onboarding-Flows, wo ich das in der Praxis beobachtet habe, korreliert unklare Microcopy direkt mit Abbruchraten an genau der Stelle, an der das Label mehrdeutig war — nicht an der Stelle, an der die Farbe zu wenig Kontrast hatte.
+Für Produktverantwortliche ist der Unterschied zwischen Farboptimierung und Label-Optimierung vor allem eine Frage der Wirkungshöhe. Eine Farbänderung bewegt im besten Fall die Aufmerksamkeitslenkung um ein paar Prozentpunkte. Ein präzises Label reduziert direkt die Reibung, die zu abgebrochenen Formularen, doppelten Transaktionen und vermeidbaren Supportanfragen führt — und jede vermeidbare Supportanfrage ist eine, die ein Team nicht bearbeiten, dokumentieren und eskalieren muss. <!-- PATRICK: belegen oder abschwächen --> In Checkout- oder Onboarding-Flows, wo ich das in der Praxis beobachtet habe, korreliert unklare Microcopy direkt mit Abbruchraten an genau der Stelle, an der das Label mehrdeutig war — nicht an der Stelle, an der die Farbe zu wenig Kontrast hatte.
 
 Das lässt sich in konkrete Sprintplanung übersetzen: Statt eines Farbsystem-Workstreams, der über mehrere Sprints Design-Reviews und Accessibility-Abnahmen bindet, reicht für viele Formular- und Checkout-Probleme ein gezielter Copy-Audit mit UX-Writing-Fokus — deutlich günstiger in Aufwand, messbar über Support-Ticket-Volumen statt über einen unsicheren Farb-Split-Test. Wer Budget für UI-Politur reserviert, aber keines für Microcopy-Review, optimiert am falschen Hebel und zahlt die Differenz später in Supportstunden.
 
