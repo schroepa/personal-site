@@ -1,7 +1,7 @@
 # ptrckschrdtr.de — Design Styleguide
 
 **Status:** Living document — beschreibt den **Live-Stand** der Seite
-**Letzte Aktualisierung:** 2026-12-18 (Listenzeilen: Neon-Dot und Unterstrich beim Hover; Roadmap: Prototyp der neuen Startseite unter `/prototypes/startseite`; davor Topografie: Gipfel-Highlight in Neon-Gelb; davor Primärfarbe Neon-Gelb `--primary` für Auswahl, Primär-Buttons und (auf Dunkel) Fokus und aktive Zustände; davor Blog: fünf Themen-Säulen als Tags, englische Fassungen unter `/en/blog` mit Sprachwechsel-Link; davor Footer: RSS-Link in der Rechtszeile; Basis `main` @ `214b232`)
+**Letzte Aktualisierung:** 2026-12-18 (Projekt- und Artikellisten ohne Nummerierung; davor Listenzeilen: Neon-Dot und Unterstrich beim Hover; Roadmap: Prototyp der neuen Startseite unter `/prototypes/startseite`; davor Topografie: Gipfel-Highlight in Neon-Gelb; davor Primärfarbe Neon-Gelb `--primary` für Auswahl, Primär-Buttons und (auf Dunkel) Fokus und aktive Zustände; davor Blog: fünf Themen-Säulen als Tags, englische Fassungen unter `/en/blog` mit Sprachwechsel-Link; davor Footer: RSS-Link in der Rechtszeile; Basis `main` @ `214b232`)
 
 > **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
 > Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
@@ -276,12 +276,12 @@ Keine `box-shadow`-Hover zur Hebung, kein Card-Lift. Einzige Ausnahme ist das Le
 ### Textverzeichnis (Projekte, Artikel)
 
 ```
-01    Teller — ausgewogen essen, ohne zu zählen     2026
-      Eine Ernährungs-App für genau eine Nutzerin: …
+Teller — ausgewogen essen, ohne zu zählen     2026
+Eine Ernährungs-App für genau eine Nutzerin: …
 ```
 
-- Grid `2.5rem 1fr auto`, Trennlinie `--rule` oben an der Liste und unter jedem Eintrag.
-- Nummer und Jahr: `--fs-xs`, `--muted-foreground`, Titel `--fs-base`, Gewicht 500.
+- Grid `1fr auto` ohne Nummerierung (Nummern wirken KI-entworfen, Patrick Dez. 2026), Trennlinie `--rule` oben an der Liste und unter jedem Eintrag.
+- Jahr: `--fs-xs`, `--muted-foreground`, Titel `--fs-base`, Gewicht 500.
 - Auf `/projects` stehen unter dem Titel die Beschreibung (`--fs-sm`, `--muted-foreground`, max. 60ch, auf 2 Zeilen gekürzt) und bis zu drei Tags (Tag-Stil, mit ` · ` getrennt). Sortierung: neueste zuerst, gleiche Reihenfolge wie Vor/Zurück in den Case Studies. Die Startseite zeigt unter dem Titel die Beschreibung als einzeiligen Teaser (`.home-list-desc`, `--fs-sm`, `--muted-foreground`, mit Auslassungspunkten gekürzt).
 - **Hover-Vorschau** (Desktop ≥ 901 px, `hover: hover`): Cover-Bild erscheint fix rechts (`right: 10%`, Breite `clamp(200px, 22vw, 380px)`, 4:3), Fade 300 ms.
 - Liste und Label-Zeile sind gleich breit, überall auf `--text-max` begrenzt (Startseite und `/projects`).

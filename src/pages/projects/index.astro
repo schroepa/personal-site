@@ -27,11 +27,10 @@ const sorted = await getProjects()
   <div class="page-grid pb-32">
     <ol class="project-index" aria-label="Projektliste">
       {
-        sorted.map((project, i) => {
+        sorted.map((project) => {
           const slug = entrySlug(project)
           const href = `/projects/${slug}`
           const coverSrc = project.data.coverImage ?? undefined
-          const num = String(i + 1).padStart(2, "0")
           const year = formatYear(project.data.date)
 
           return (
@@ -42,9 +41,6 @@ const sorted = await getProjects()
                 data-cursor="link"
                 data-preview={coverSrc}
               >
-                <span class="project-num" aria-hidden="true">
-                  {num}
-                </span>
                 <span class="project-text">
                   <span class="project-name">
                     <RowTitle>{project.data.title}</RowTitle>
@@ -116,7 +112,7 @@ const sorted = await getProjects()
   /* ── Zeile: Nummer | Titel | Jahr ────────────────────────────────── */
   .project-line {
     display: grid;
-    grid-template-columns: 2.5rem 1fr auto;
+    grid-template-columns: 1fr auto;
     align-items: baseline;
     gap: 1.5rem;
     padding: 1.25rem 0;
@@ -129,15 +125,6 @@ const sorted = await getProjects()
   /* Alle anderen Zeilen zurückdrängen wenn eine gehovered wird */
   .project-index:has(.project-line:hover) .project-line:not(:hover) {
     opacity: 0.4;
-  }
-
-  /* ── Nummer ──────────────────────────────────────────────────────── */
-  .project-num {
-    font-size: var(--fs-xs);
-    letter-spacing: var(--tracking-wide);
-    color: var(--muted-foreground);
-    font-variant-numeric: tabular-nums;
-    padding-top: 0.1em;
   }
 
   /* ── Titel ───────────────────────────────────────────────────────── */
