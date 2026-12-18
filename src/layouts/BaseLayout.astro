@@ -26,6 +26,8 @@ interface Props {
   articleTags?: string[]
   /** Seite von Suchmaschinen ausschließen (interne Seiten, Prototypen) */
   noindex?: boolean
+  /** Seiten-Footer weglassen, wenn die Seite einen eigenen mitbringt (Prototypen) */
+  hideFooter?: boolean
   /** Sprache der Seite (html lang, og:locale). Standard: Deutsch */
   lang?: "de" | "en"
   /**
@@ -46,6 +48,7 @@ const {
   articleAuthor,
   articleTags = [],
   noindex = false,
+  hideFooter = false,
   lang = "de",
   alternates = [],
 } = Astro.props
@@ -420,76 +423,84 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
     </main>
 
     <!-- ── Footer ───────────────────────────────────────────────────────── -->
-    <footer class="site-footer page-grid" aria-label="Seiten-Footer">
-      <div class="footer-inner">
-        <!-- Obere Zeile: Identität links / Social + E-Mail rechts -->
-        <div class="footer-top">
-          <div class="footer-identity">
-            <span class="footer-name t-label">PTRCKSCHRDTR</span>
-            <span class="footer-tagline t-small text-muted-foreground">
-              Design Engineer — Berlin
-            </span>
-          </div>
+    {
+      !hideFooter && (
+        <footer class="site-footer page-grid" aria-label="Seiten-Footer">
+          <div class="footer-inner">
+            <div class="footer-top">
+              <div class="footer-identity">
+                <span class="footer-name t-label">PTRCKSCHRDTR</span>
+                <span class="footer-tagline t-small text-muted-foreground">
+                  Design Engineer — Berlin
+                </span>
+              </div>
 
-          <nav class="footer-social" aria-label="Social Media">
-            {
-              socialLinks.map((link) => (
+              <nav class="footer-social" aria-label="Social Media">
+                {socialLinks.map((link) => (
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="footer-link footer-link--external"
+                    data-cursor="link"
+                    data-social={link.label}
+                    aria-label={`${link.label} Profil (öffnet externen Link)`}
+                  >
+                    {link.label}
+                  </a>
+                ))}
                 <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="footer-link footer-link--external"
+                  href={`mailto:${email.user}@${email.domain}`}
+                  class="footer-link footer-email"
                   data-cursor="link"
-                  data-social={link.label}
-                  aria-label={`${link.label} Profil (öffnet externen Link)`}
                 >
-                  {link.label}
+                  {email.user}@{email.domain}
                 </a>
-              ))
-            }
-            <a
-              href={`mailto:${email.user}@${email.domain}`}
-              class="footer-link footer-email"
-              data-cursor="link"
-            >
-              {email.user}@{email.domain}
-            </a>
-          </nav>
-        </div>
+              </nav>
+            </div>
 
-        <!-- Untere Zeile: Copyright links / Rechtliches rechts -->
-        <div class="footer-bottom">
-          <span class="t-small text-muted-foreground">
-            © {new Date().getFullYear()} Patrick Schrödter
-          </span>
-          <nav class="footer-legal" aria-label="Rechtliches">
-            <a href="/impressum" class="footer-link" data-cursor="link"
-              >Impressum</a
-            >
-            <span class="footer-sep" aria-hidden="true">·</span>
-            <a href="/datenschutz" class="footer-link" data-cursor="link"
-              >Datenschutz</a
-            >
-            <span class="footer-sep" aria-hidden="true">·</span>
-            <button
-              type="button"
-              class="footer-link"
-              onclick="siteConsent.open()"
-              data-cursor="link"
-            >
-              Cookie-Einstellungen
-            </button>
-            <span class="footer-sep" aria-hidden="true">·</span>
-            <a
-              href="/rss.xml"
-              class="footer-link"
-              data-cursor="link"
-              data-astro-reload>RSS</a
-            >
-          </nav>
-        </div>
-      </div>
-    </footer>
+            <div class="footer-bottom">
+              <span class="t-small text-muted-foreground">
+                © {new Date().getFullYear()} Patrick Schrödter
+              </span>
+              <nav class="footer-legal" aria-label="Rechtliches">
+                <a href="/impressum" class="footer-link" data-cursor="link">
+                  Impressum
+                </a>
+                <span class="footer-sep" aria-hidden="true">
+                  ·
+                </span>
+                <a href="/datenschutz" class="footer-link" data-cursor="link">
+                  Datenschutz
+                </a>
+                <span class="footer-sep" aria-hidden="true">
+                  ·
+                </span>
+                <button
+                  type="button"
+                  class="footer-link"
+                  onclick="siteConsent.open()"
+                  data-cursor="link"
+                >
+                  Cookie-Einstellungen
+                </button>
+                <span class="footer-sep" aria-hidden="true">
+                  ·
+                </span>
+                <a
+                  href="/rss.xml"
+                  class="footer-link"
+                  data-cursor="link"
+                  data-astro-reload
+                >
+                  RSS
+                </a>
+              </nav>
+            </div>
+          </div>
+        </footer>
+      )
+    }
 
     <script>
       import { initMagneticButtons } from "@/scripts/magnetic"

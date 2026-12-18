@@ -1,7 +1,7 @@
 # ptrckschrdtr.de — Design Styleguide
 
 **Status:** Living document — beschreibt den **Live-Stand** der Seite
-**Letzte Aktualisierung:** 2026-12-18 (Topografie: Gipfel-Highlight in Neon-Gelb; davor Primärfarbe Neon-Gelb `--primary` für Auswahl, Primär-Buttons und (auf Dunkel) Fokus und aktive Zustände; davor Blog: fünf Themen-Säulen als Tags, englische Fassungen unter `/en/blog` mit Sprachwechsel-Link; davor Footer: RSS-Link in der Rechtszeile; Basis `main` @ `214b232`)
+**Letzte Aktualisierung:** 2026-12-18 (Roadmap: Prototyp der neuen Startseite unter `/prototypes/startseite`; davor Topografie: Gipfel-Highlight in Neon-Gelb; davor Primärfarbe Neon-Gelb `--primary` für Auswahl, Primär-Buttons und (auf Dunkel) Fokus und aktive Zustände; davor Blog: fünf Themen-Säulen als Tags, englische Fassungen unter `/en/blog` mit Sprachwechsel-Link; davor Footer: RSS-Link in der Rechtszeile; Basis `main` @ `214b232`)
 
 > **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
 > Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
@@ -527,3 +527,4 @@ Hier stehen Ziele. Sobald etwas gebaut ist, wandert es in die Regelabschnitte ob
 | Ungenutzte shadcn-Tokens (`--chart-*`, `--sidebar-*` …) entfernen | Design-Audit, Tokens |
 | Eigene `view-transition-name`s für Seitenwechsel | Design-Audit, Motion |
 | Englische Navigation und Footer auf `/en/`-Seiten | Content-Strategie (Dez. 2026) |
+| Neue Startseite „Werkstatt“ (Figma „Startseite · Neu“): Kachelraster (12 Spalten, 1 px `--rule-strong`), Liste „Alle Inhalte“ mit Filtern, Inhaltszeile mit Hover (Marker 0→24 px, Neon-Dot mit kurzem Glow, Unterstrich von links mit 200 ms Nachlauf), schwarzer Sticky-Footer, der unter dem Inhalt freigelegt wird, Wortmarke PTRCKSCHRDTR randlos angeschnitten mit Topo-Reveal (WebGL2, am Anfang stark verzerrt, am Ende sauber; ohne WebGL oder bei reduzierter Bewegung statisch). Als Prototyp unter `/prototypes/startseite` (noindex, nicht verlinkt; `BaseLayout` hat dafür `hideFooter`) | Patrick, Figma (Dez. 2026) |
