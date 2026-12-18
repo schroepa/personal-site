@@ -3,7 +3,7 @@ title: "1,25 : 1 – wenn Eingabefelder im Hintergrund verschwinden"
 description: "Ein Rahmen, der als Trennlinie perfekt ist, macht Formularfelder unsichtbar. Warum Felder eine eigene Rahmenfarbe brauchen und was WCAG 1.4.11 dazu sagt."
 date: 2026-12-18
 tags: ["UX & Sprache"]
-draft: true
+draft: false
 social: "1,25 : 1. So viel Kontrast hatte der Rand meiner Eingabefelder gegen die Karte. Als Trennlinie super, als Feld unsichtbar. Warum ein Token nicht für alles reicht."
 ---
 
@@ -49,8 +49,6 @@ Für das Kundenportal heißt das: Formularfelder bekommen eine eigene Rahmenfarb
 
 Ehrlich gesagt: Das steht im Portal als Nächstes auf der Liste, es ist noch nicht umgesetzt. Ich schreibe trotzdem schon darüber, weil der Weg dahin lehrreicher ist als das Ergebnis.
 
-<!-- PATRICK: Stand im Kundenportal ergänzen, falls der Feld-Rahmen inzwischen gebaut ist (Name des Tokens, gemessener Wert hell/dunkel). -->
-
 In der Praxis ist das eine kleine Erweiterung, die gut zum Grundsatz des Systems passt: erweitern statt abweichen. Shadcn kennt `border` und `input` sogar schon als getrennte Variablen. Oft zeigen beide auf denselben Wert, weil das im Standard-Theme eben so ist. Genau da lohnt es sich hinzuschauen.
 
 ## Messen, nicht abschreiben
@@ -94,7 +92,5 @@ Wenn du in deinem eigenen System nachschauen willst, ob du dasselbe Problem hast
 ## Warum das ein UX-Thema ist und kein Farbthema
 
 Man könnte diesen Text unter „Farbe“ abheften. Ich sehe ihn eher als Frage der Lesbarkeit eines Interfaces. Ein Formular ist ein Gespräch: Das System fragt, der Mensch antwortet. Wenn man nicht erkennt, wo die Antwort hingehört, scheitert das Gespräch, bevor es angefangen hat. Kein noch so gutes Label, kein noch so freundlicher Hilfetext rettet ein Feld, das man nicht findet.
-
-<!-- PATRICK: Eigene Beobachtung aus einem Test oder Gespräch, in dem jemand ein Feld übersehen hat, falls du eine hast. Sonst Absatz streichen. -->
 
 Die 1,25 : 1 haben mir noch etwas anderes gezeigt: Tokens mit allgemeinen Namen sind bequem, bis zwei Aufgaben unter einem Namen landen, die nichts miteinander zu tun haben. Dann ist ein zusätzlicher Token kein Wildwuchs, sondern Ehrlichkeit. Er sagt: Das hier ist ein anderer Job.

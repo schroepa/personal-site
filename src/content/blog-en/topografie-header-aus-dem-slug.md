@@ -3,15 +3,13 @@ title: "Every post gets its own map"
 description: "Nobody draws the contour lines above my blog posts. They come from the file name, move in the browser and still look exactly the same every time."
 date: 2026-12-18
 tags: ["Motion & Shader"]
-draft: true
+draft: false
 social: "Above every post on my site there's a little map of contour lines. Nobody drew it, it comes from the file name. How that works and why there are two versions of it."
 ---
 
 Scroll back up for a second. Nobody drew those contour lines above this text. They don't exist as a finished image either. They're made from this post's file name and its topic. Every post on my site gets its own little map that way. And the best part: it looks exactly the same every single time.
 
 Before this, my posts had cover images made from photos with a halftone dot effect. Looked good, but every one was work: find a photo, crop it, upload it. And the image often didn't have much to do with the text. I wanted something that makes itself, fits the site and still looks different for every post.
-
-<!-- PATRICK: Why contour lines? Any personal connection (maps, hiking, graffiti lines …)? -->
 
 ## The name becomes a number
 
@@ -26,8 +24,6 @@ Then a terrain gets built. Very roughly: first a few big, soft hills, then small
 Then come the lines. Imagine slicing the terrain at even heights, like a loaf of bread. Wherever a slice hits the mountain, you get a line. That's exactly how contour lines on a hiking map work. Every fifth line is a bit thicker, also just like on a hiking map.
 
 The post's topic decides how many lines there are. Posts about design systems get more lines and look denser. Posts about UX and language get fewer and look calmer. You won't notice it consciously, but it gives the blog list a rhythm.
-
-<!-- PATRICK: This is where the live demo would go: type a name, pick a topic, watch the map appear. Needs a small component, plain text can't do it. -->
 
 ## The problem: two versions
 
@@ -61,4 +57,3 @@ An image that looks different on every load is a gimmick. One that always looks 
 
 And: if you make the same image two ways, you have to compare them. Without that comparison I'd only have hoped they match. With it, I know.
 
-<!-- PATRICK: Closing line or outlook, e.g. whether you'd use the same idea for projects or clients. -->

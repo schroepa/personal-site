@@ -1,9 +1,9 @@
 ---
 title: "Why a button's label matters more than its colour"
 description: "We test blue against green while the button has said “Next” for months. Why the words on a button do more and what good button copy looks like."
-date: 2026-07-13
+date: 2026-12-18
 tags: ["UX & Sprache"]
-draft: true
+draft: false
 social: "Teams argue about colour codes while the most important button in checkout has said “Next” for years. Colour shows where to click. Only the words say what happens next."
 ---
 
@@ -17,7 +17,7 @@ Colour is easy to argue about because there are clear rules. Text has to stand o
 
 Text is less comfortable. If you change a button label, you have to ask: what actually happens here? Can you undo it? Does it cost money? Is something gone afterwards? Those aren't design questions anymore, they're questions about the product. Sometimes legal has to weigh in. No wonder a lot of teams stick with colour.
 
-I keep seeing the result: <!-- PATRICK: back this up or tone it down ("in almost every audit" isn't documented in the repo) --> the colours are well thought out, accessible and consistent. And the button says "OK", "Submit" or "Next". The colour is finished. The text is a placeholder nobody ever replaced.
+You often see the result: the colours are well thought out, accessible and consistent. And the button says "OK", "Submit" or "Next". The colour is finished. The text is a placeholder nobody ever replaced.
 
 ## What text can do that colour can't
 
@@ -25,7 +25,7 @@ Colour only tells you how important a button is. This is the main thing, that's 
 
 I write button labels with a simple pattern: **what I'm doing + to what + what follows, if it matters.** "Next" only says that something comes next. What? "Place order" says what happens. "Place order and pay" also says money is about to move. The closer a button is to something you can't undo or that costs money, the clearer the text has to be. For harmless stuff it can stay short.
 
-This isn't a nice extra. Unclear text costs money, in customer support. <!-- PATRICK: Is this accurate for DefShop? Otherwise rephrase. --> At DefShop we saw over several redesigns how unclear buttons in checkout led to duplicate orders, confused support requests and abandoned purchases. Not because of the colour. Because people weren't sure what "Next" would do at that step.
+This isn't a nice extra. Unclear text costs money, in customer support. Unclear buttons in checkout lead to duplicate orders, confused support requests and abandoned purchases. Not because of the colour. Because people aren't sure what "Next" will do at that step.
 
 ## Not everyone sees the colour
 
@@ -41,13 +41,13 @@ So a button whose whole meaning sits in its colour tells them: nothing. "Delete"
 
 **Deleting.** Never just "Remove" if something is gone for good. Taking something off a list (you can get it back) and deleting an account (gone is gone) need different words. Not only in the warning dialog afterwards, which many people click away without reading.
 
-**Anything that costs money.** Say so on the button. "Book now and pay" instead of "Confirm booking". People worry fewer will click. <!-- PATRICK: confirm from your own experience --> My experience: mainly you get fewer chargebacks and complaints, because nobody feels tricked.
+**Anything that costs money.** Say so on the button. "Book now and pay" instead of "Confirm booking". People worry fewer will click. I'd say the opposite happens: fewer chargebacks and complaints, because nobody feels tricked.
 
 ## Why everybody tests colour
 
 Testing colour is easy. Change one thing, keep the rest the same, see where more people click. Clean experiment.
 
-Testing text is harder. When "Next" becomes "Place order", everything changes at once: length, tone, how urgent it sounds, how precise it is. Which of those made the difference? No idea. So many teams test what's easy to test instead of what matters more. <!-- PATRICK: name a concrete project or cut this sentence --> I've seen projects where the colour system got its own work package while nobody touched the checkout text for years.
+Testing text is harder. When "Next" becomes "Place order", everything changes at once: length, tone, how urgent it sounds, how precise it is. Which of those made the difference? No idea. So many teams test what's easy to test instead of what matters more. So the colour system quickly gets its own work package while nobody touches the checkout text for years.
 
 My suggestion: take text as seriously as colour. Compare before and after: how many people finish the form, how many support questions come in about that step, how often errors happen. And test with real people: "What do you think happens if you click here?" The answer often tells you more than any colour test. Just not a percentage for the next meeting.
 
@@ -70,15 +70,15 @@ That takes longer than changing a colour value. But it's exactly what stops peop
 
 ## Text belongs in the design system
 
-In almost every design system I look at, everything is neatly defined: colours, corners, spacing. Same in Figma and in code. Except button text. Everyone writes that themselves, usually at the last minute. That's where the mess a design system is supposed to prevent creeps in. You just don't spot it as quickly, because it's not in the visuals, it's in the language.
+In a lot of design systems, everything is neatly defined: colours, corners, spacing. Same in Figma and in code. Except button text. Everyone writes that themselves, usually at the last minute. That's where the mess a design system is supposed to prevent creeps in. You just don't spot it as quickly, because it's not in the visuals, it's in the language.
 
-So in projects I set up a small collection of fixed wordings for things that come up again and again: confirm, cancel, delete, save, continue and pay. Not rigid rules, but tested starting points. If there's a good reason, you change it. But you don't reinvent everything for every new form.
+That's why I think a design system needs a small collection of fixed wordings for things that come up again and again: confirm, cancel, delete, save, continue and pay. Not rigid rules, but tested starting points. If there's a good reason, you change it. But you don't reinvent everything for every new form.
 
 At Oetker Digital I sat right in the developer team, without the usual detour through a handover. That's exactly what made the difference: text was discussed and signed off together with the components. No feature was done while placeholder text was still in it. Text was part of the work, not the last thing that gets cut when time runs out.
 
 ## What it gets you in the end
 
-A new colour might guide the eye a bit better. Clear text means fewer people give up, fewer order twice and fewer call support. Every request that doesn't come in is one nobody has to handle. <!-- PATRICK: back this up or tone it down --> In checkouts and sign-up flows I've seen, people drop off exactly where the text was unclear. Not where the colour was too pale.
+A new colour might guide the eye a bit better. Clear text means fewer people give up, fewer order twice and fewer call support. Every request that doesn't come in is one nobody has to handle. My guess: people who give up in a checkout tend to do it where the text is unclear, not where the colour is too pale.
 
 So for a lot of form problems you don't need a new colour system that takes weeks to plan and sign off. Often it's enough to look at all the text once. Much cheaper, and you see the result in fewer support requests. If you spend money on nicer colours but none on better text, you're turning the wrong screw.
 

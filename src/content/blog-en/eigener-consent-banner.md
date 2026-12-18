@@ -3,13 +3,11 @@ title: "GA out, PostHog in: my consent banner has a 32-line API"
 description: "Why I threw out Cookiebot, Google Analytics and Tag Manager and built a tiny consent banner myself instead. With code, and two buttons of equal size."
 date: 2026-12-18
 tags: ["Design Engineering"]
-draft: true
+draft: false
 social: "Cookiebot, GA and Tag Manager are gone. Instead of three third-party scripts there's now my own banner: two equal buttons, one question, no layout shift. Why and how."
 ---
 
 Until recently this site ran the usual trio: Google Tag Manager loads Google Analytics, and Cookiebot asks beforehand whether that's okay. Three third-party scripts, just so I know how many people read a blog post. When I ran the site through Lighthouse, those three were the biggest brakes.
-
-<!-- PATRICK: Add Lighthouse scores before/after if you want to show them. -->
 
 So all of it went. PostHog now does the measuring instead of Google Analytics, in its EU cloud. And instead of Cookiebot there's a banner I built myself.
 
@@ -43,7 +41,5 @@ The banner is already part of the page, just invisible. If you haven't answered 
 ## What I learned
 
 A consent banner is interface design, not a legal appendix. It's often the first thing anyone reads on a site. If it feels like a government form, the first impression is gone. One sentence in plain language and two fair buttons cost nothing, except the nerve to collect a few fewer yeses.
-
-<!-- PATRICK: What share of visitors say yes? Number from PostHog, if you want to share it. -->
 
 And: off-the-shelf consent tools solve a problem you don't have if you only use one analytics tool. If you only measure one thing, you only need one question.

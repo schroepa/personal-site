@@ -3,13 +3,11 @@ title: "GA raus, PostHog rein: mein Consent-Banner hat 32 Zeilen API"
 description: "Warum ich Cookiebot, Google Analytics und den Tag Manager rausgeworfen und mir einen kleinen Einwilligungs-Banner selbst gebaut habe. Mit Code."
 date: 2026-12-18
 tags: ["Design Engineering"]
-draft: true
+draft: false
 social: "Cookiebot, GA und Tag Manager sind raus. Statt drei Fremd-Scripts gibt es jetzt einen eigenen Banner: zwei gleich große Buttons, eine Frage, kein Layout-Sprung. Warum und wie."
 ---
 
 Bis vor Kurzem lief auf dieser Seite der übliche Dreiklang: Google Tag Manager lädt Google Analytics, und Cookiebot fragt vorher, ob das okay ist. Drei Fremd-Scripts, damit ich weiß, wie viele Leute einen Blogpost lesen. Als ich die Seite durch Lighthouse geschickt habe, waren genau die drei die größten Bremsen.
-
-<!-- PATRICK: Lighthouse-Werte vorher/nachher einsetzen, wenn du sie zeigen willst. -->
 
 Also flog alles raus. Statt Google Analytics misst jetzt PostHog, in der EU-Cloud. Und statt Cookiebot gibt es einen eigenen Banner.
 
@@ -43,7 +41,5 @@ Der Banner steckt schon in der Seite, nur unsichtbar. Hast du noch nicht geantwo
 ## Was ich dabei gelernt habe
 
 Ein Consent-Banner ist Interface-Design, kein Rechtsanhang. Er ist oft das Erste, was jemand auf einer Seite liest. Wenn er sich wie ein Formular vom Amt anfühlt, ist der erste Eindruck schon durch. Ein Satz in normaler Sprache und zwei faire Buttons kosten nichts, außer dem Mut, ein paar Zustimmungen weniger zu bekommen.
-
-<!-- PATRICK: Wie viele Besucher stimmen zu? Zahl aus PostHog, falls du sie teilen magst. -->
 
 Und: Fertige Consent-Tools lösen ein Problem, das man mit nur einem Analyse-Tool gar nicht hat. Wer nur eine Sache misst, braucht nur eine Frage.

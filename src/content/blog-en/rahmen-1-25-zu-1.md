@@ -3,7 +3,7 @@ title: "1.25 : 1 – when input fields vanish into the background"
 description: "A border that's perfect for dividers makes form fields invisible. Why inputs need their own border colour and what WCAG 1.4.11 has to say about it."
 date: 2026-12-18
 tags: ["UX & Sprache"]
-draft: true
+draft: false
 social: "1.25 : 1. That was the contrast between my input borders and the card behind them. Great for a divider, invisible for a field. Why one token can't do every job."
 ---
 
@@ -49,8 +49,6 @@ For the customer portal that means form fields get their own border colour. Not 
 
 To be honest: that's next on the list for the portal, it isn't built yet. I'm writing about it anyway, because the path there teaches more than the result.
 
-<!-- PATRICK: Update with the portal's current state if the field border has shipped (token name, measured value light/dark). -->
-
 In practice it's a small extension that fits the system's principle nicely: extend, don't deviate. Shadcn even has `border` and `input` as separate variables already. They often point to the same value because that's how the default theme ships. That's exactly where it pays to take a closer look.
 
 ## Dark mode does its own maths
@@ -94,7 +92,5 @@ And measure against the surface the element actually sits on. Not the page backg
 ## Why this is a UX topic, not a colour topic
 
 You could file this text under "colour". I see it more as a question of how readable an interface is. A form is a conversation: the system asks, a person answers. If you can't tell where the answer goes, the conversation fails before it starts. No label, however good, and no helper text, however friendly, saves a field nobody can find.
-
-<!-- PATRICK: Your own observation from a test or conversation where someone missed a field, if you have one. Otherwise cut this paragraph. -->
 
 The 1.25 : 1 taught me something else too: tokens with general names are convenient until two jobs that have nothing in common end up under one name. Then an extra token isn't sprawl, it's honesty. It says: this is a different job.

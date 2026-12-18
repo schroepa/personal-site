@@ -3,15 +3,13 @@ title: "Jeder Post bekommt seine eigene Landkarte"
 description: "Die Höhenlinien über meinen Blogposts zeichnet niemand von Hand. Sie entstehen aus dem Dateinamen, bewegen sich im Browser und sehen trotzdem immer gleich aus."
 date: 2026-12-18
 tags: ["Motion & Shader"]
-draft: true
+draft: false
 social: "Über jedem Post auf meiner Seite liegt eine kleine Landkarte aus Höhenlinien. Gezeichnet hat sie niemand, sie entsteht aus dem Dateinamen. Wie das läuft und warum es zwei Versionen davon gibt."
 ---
 
 Scroll mal kurz nach oben. Die Höhenlinien über diesem Text hat niemand gezeichnet. Es gibt sie auch nicht als fertiges Bild. Sie entstehen aus dem Dateinamen dieses Posts und aus seinem Thema. Jeder Post auf meiner Seite hat so seine eigene kleine Landkarte. Und das Beste: Sie sieht jedes Mal genau gleich aus.
 
 Vorher hatten meine Posts Titelbilder aus Fotos mit Rasterpunkten. Sahen gut aus, waren aber jedes Mal Arbeit: Foto suchen, zuschneiden, hochladen. Und oft hatte das Bild mit dem Text nicht viel zu tun. Ich wollte etwas, das von alleine entsteht, zur Seite passt und trotzdem bei jedem Post anders ist.
-
-<!-- PATRICK: Warum Höhenlinien? Eigener Bezug (Karten, Wandern, Graffiti-Linien …)? -->
 
 ## Aus dem Namen wird eine Zahl
 
@@ -26,8 +24,6 @@ Dann wird ein Gelände gebaut. Ganz grob: Erst ein paar große, weiche Hügel, d
 Und dann kommen die Linien. Stell dir vor, du schneidest das Gelände in gleichmäßigen Höhen durch, wie ein Brot in Scheiben. Überall, wo ein Schnitt den Berg trifft, entsteht eine Linie. Genau so funktionieren Höhenlinien auf einer Wanderkarte. Jede fünfte Linie ist etwas dicker, auch wie auf der Wanderkarte.
 
 Das Thema des Posts entscheidet, wie viele Linien es gibt. Posts über Design Systems bekommen mehr Linien, sie sehen dichter aus. Posts über UX und Sprache bekommen weniger, sie wirken ruhiger. Bewusst merkt man das nicht. Aber in der Blogliste entsteht dadurch ein Rhythmus.
-
-<!-- PATRICK: Hier wäre die Live-Demo: Namen eintippen, Thema wählen, Landkarte entsteht. Braucht eine kleine Komponente, ein normaler Text kann das nicht. -->
 
 ## Das Problem: Zwei Versionen
 
@@ -61,4 +57,3 @@ Ein Bild, das bei jedem Laden anders aussieht, ist ein Gag. Eins, das immer glei
 
 Und: Wenn man dasselbe Bild auf zwei Wegen erzeugt, muss man die beiden vergleichen. Ohne den Vergleich hätte ich nur gehofft, dass beide gleich zeichnen. Mit ihm weiß ich es.
 
-<!-- PATRICK: Schlusssatz oder Ausblick, z. B. ob du das Prinzip auch für Projekte oder Kunden nutzen würdest. -->
