@@ -1,7 +1,7 @@
 # ptrckschrdtr.de — Design Styleguide
 
 **Status:** Living document — beschreibt den **Live-Stand** der Seite
-**Letzte Aktualisierung:** 2026-12-18 (Footer: RSS-Link in der Rechtszeile; davor Auffindbarkeit: Projekte und Artikel zuerst, Einstieg im Hero, Nav neu sortiert; Basis `main` @ `5c43d3e`)
+**Letzte Aktualisierung:** 2026-12-18 (Blog: fünf Themen-Säulen als Tags, englische Fassungen unter `/en/blog` mit Sprachwechsel-Link; davor Footer: RSS-Link in der Rechtszeile; Basis `main` @ `e4e163b`)
 
 > **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
 > Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
@@ -257,13 +257,21 @@ Keine `box-shadow`-Hover, kein Card-Lift.
 - **Hover-Vorschau** (Desktop ≥ 901 px, `hover: hover`): Cover-Bild erscheint fix rechts (`right: 10%`, Breite `clamp(200px, 22vw, 380px)`, 4:3), Fade 300 ms.
 - Liste und Label-Zeile sind gleich breit, überall auf `--text-max` begrenzt (Startseite und `/projects`).
 
-### Blog-Liste (`/blog`)
+### Blog-Liste (`/blog`, `/en/blog`)
+
+Komponente `BlogIndex.astro`, auf Deutsch und Englisch identisch (englisch: Lead, Filter- und Listen-Labels übersetzt, Datum `en-GB`). Ohne englische Fassungen zeigt `/en/blog` nur den Hero mit Link zum deutschen Blog und ist `noindex`.
 
 Filterzeile mit Tags + Anzahl (`--muted-foreground`, ohne Linie darunter, 0.375rem Abstand zwischen Tag und Anzahl; der Aktiv-Unterstrich liegt nur unter dem Tag-Namen). Mobil (≤ 640 px) eine horizontal wischbare Zeile ohne Scrollbar, randlos bis an den Viewport, darunter Einträge mit Thumbnail links, Datum · Lesezeit, Titel, Beschreibung (max. `--text-max`) und Tags als Großbuchstaben-Text.
 
 ### Tags
 
 Überall plain text: `--fs-xs`, UPPERCASE, `--tracking-wide`, `--muted-foreground`. Keine Pillen, kein Hintergrund (auch nicht im Artikel- und Projektkopf, `.post-tag-badge`).
+
+Blogposts tragen genau eine der fünf Themen-Säulen als Tag (Schema erzwingt das): Design Systems · Design Engineering · Motion & Shader · UX & Sprache · Werkstatt. Auf englischen Seiten erscheinen „UX & Sprache“ als „UX & Writing“ und „Werkstatt“ als „Workshop“. Projekte behalten freie Tags.
+
+### Sprachwechsel (Blogpost)
+
+Gibt es zu einem Post die andere Sprachfassung, steht in der Metazeile nach den Tags ein Link „Read in English →“ bzw. „Auf Deutsch lesen →“ (`.lang-switch`): `--fs-sm`, `--foreground`, unterstrichen (1 px, Abstand 0.2em), Hover `--muted-foreground` mit `--dur-fast`. Beide Fassungen verweisen per `hreflang` aufeinander, x-default ist die deutsche. Navigation und Footer bleiben auf englischen Seiten deutsch; Artikel-Footer (KI-Links, Teilen, Vor/Zurück) ist übersetzt.
 
 ### Buttons
 
@@ -340,7 +348,7 @@ Inline in `src/components/posthog.astro`. Erscheint nur nach Aufruf mit `?ps-not
 ## 7. Bilder & Medien
 
 - Bilder sind die Farbquelle der Seite.
-- **Blog-Header (Topografie):** Blogposts haben kein Cover-Foto mehr. Jeder Post bekommt automatisch ein eigenes Gelände aus Höhenlinien, berechnet aus dem Slug (Form) und dem ersten Tag (Dichte: Design Systems 1.3, Tech/Tooling 1.2, CSS/Astro 1.1, UX Design/UX Writing 0.8, Typografie 0.85, sonst 1). Gleicher Slug ergibt immer dasselbe Bild.
+- **Blog-Header (Topografie):** Blogposts haben kein Cover-Foto mehr. Jeder Post bekommt automatisch ein eigenes Gelände aus Höhenlinien, berechnet aus dem Slug (Form) und dem ersten Tag (Dichte: Design Systems 1.3, Design Engineering 1.2, Motion & Shader 1.1, Werkstatt 1, UX & Sprache 0.8). Gleicher Slug ergibt immer dasselbe Bild.
   - Linien `--foreground`, jede fünfte Linie kräftiger. Header: keine eigene Fläche, Linien liegen auf dem Seitenhintergrund und laufen nach unten aus (Maske `linear-gradient(to bottom, #000 40%, transparent)`). Vorschaubilder: auf `--muted`. Header: 18 Linien × Dichte, 0.6 / 1.1 px. Vorschaubild: 9 Linien × Dichte, 0.5 / 0.9 px.
   - **Standbild:** Der Build rechnet pro Post Header-, Vorschau- und OG-Standbild auf der CPU (`scripts/generate-topo-images.mjs`, kein WebGL) als Alpha-Maske nach `public/images/topo/` (nicht eingecheckt). Die Seite färbt sie per CSS-Maske ein, daher eine Datei für Hell und Dunkel.
   - **Animation:** Ein WebGL2-Shader (`src/lib/topo-field.mjs`, dieselbe Rechnung wie das Standbild) lässt die Linien langsam wandern. Er startet erst nach der ersten Interaktion (Scroll, Zeiger, Taste) oder nach 4 s, beginnt beim Standbild (t = 0) und blendet in `--dur-slow` / `--ease-out` über. Alle Flächen einer Seite teilen sich einen WebGL-Kontext; gezeichnet wird nur, was sichtbar ist, mit max. 30 fps.
@@ -471,6 +479,7 @@ src/
 │   ├── prose.css            Markdown-Styling
 │   └── fonts.css            @font-face Geist / Geist Mono
 docs/
+├── content-plan/            Content-Plan (README) und Ideen-Backlog
 └── styleguide.md            Dieses Dokument
 ```
 
@@ -487,3 +496,4 @@ Hier stehen Ziele. Sobald etwas gebaut ist, wandert es in die Regelabschnitte ob
 | Eine gemeinsame Footer-Komponente für alle Seiten (Startseite nutzt bisher eine gleich gestylte eigene Rechtszeile) | Design-Audit, Befund 13 |
 | Ungenutzte shadcn-Tokens (`--primary`, `--chart-*`, `--sidebar-*` …) entfernen | Design-Audit, Tokens |
 | Eigene `view-transition-name`s für Seitenwechsel | Design-Audit, Motion |
+| Englische Navigation und Footer auf `/en/`-Seiten | Content-Strategie (Dez. 2026) |

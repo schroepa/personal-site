@@ -3,6 +3,14 @@
 import { defineConfig } from "astro/config"
 import react from "@astrojs/react"
 import sitemap from "@astrojs/sitemap"
+import { readdirSync, readFileSync } from "node:fs"
+
+// Gibt es schon veröffentlichte englische Fassungen? Sonst ist /en/blog eine
+// leere noindex-Seite und gehört nicht in die Sitemap.
+const enDir = new URL("./src/content/blog-en/", import.meta.url)
+const hasEnglishPosts = readdirSync(enDir)
+  .filter((f) => /\.mdx?$/.test(f))
+  .some((f) => !/^draft:\s*true\s*$/m.test(readFileSync(new URL(f, enDir), "utf8")))
 
 export default defineConfig({
   site: 'https://www.ptrckschrdtr.de',
@@ -19,6 +27,7 @@ export default defineConfig({
       filter: (page) =>
         !page.includes('/og-render/') &&
         !page.includes('/prototypes/') &&
+        (hasEnglishPosts || !/\/en\/blog\/?$/.test(new URL(page).pathname)) &&
         !/\/cv\/?$/.test(new URL(page).pathname),
     }),
   ],

@@ -1,10 +1,11 @@
 ---
 import TopoField from "@/components/astro/TopoField.astro"
-import type { PrevNextPost } from "@/lib/content"
+import type { Lang, PrevNextPost } from "@/lib/content"
 
 function prevNextHref(entry: PrevNextPost): string {
   const segment = entry.kind ?? "blog"
-  return `/${segment}/${entry.slug}`
+  const prefix = entry.lang === "en" ? "/en" : ""
+  return `${prefix}/${segment}/${entry.slug}`
 }
 
 interface Props {
@@ -12,15 +13,45 @@ interface Props {
   pageUrl: string
   prev?: PrevNextPost
   next?: PrevNextPost
+  lang?: Lang
 }
 
-const { title, pageUrl, prev, next } = Astro.props
+const { title, pageUrl, prev, next, lang = "de" } = Astro.props
+
+const t =
+  lang === "en"
+    ? {
+        aiHeading: "Explore with AI",
+        aiSub: "Take this post further with an AI —",
+        aiLabel: (name: string) =>
+          `Explore this post with ${name} (opens external link)`,
+        aiPrompt: `Tell me more about this article: "${title}" — ${pageUrl}`,
+        share: "Share",
+        copy: "Copy link",
+        copied: "Copied ✓",
+        linkedin: "Share on LinkedIn (opens external link)",
+        more: "More articles",
+        prev: "Previous",
+        next: "Next",
+      }
+    : {
+        aiHeading: "Mit KI erkunden",
+        aiSub: "Diesen Beitrag mit einer KI weiterdenken —",
+        aiLabel: (name: string) =>
+          `Beitrag mit ${name} erkunden (öffnet externen Link)`,
+        aiPrompt: `Erkläre mir mehr zu diesem Artikel: "${title}" — ${pageUrl}`,
+        share: "Teilen",
+        copy: "Link kopieren",
+        copied: "Kopiert ✓",
+        linkedin: "Auf LinkedIn teilen (öffnet externen Link)",
+        more: "Weitere Artikel",
+        prev: "Vorheriger",
+        next: "Nächster",
+      }
 
 const encodedTitle = encodeURIComponent(title)
 const encodedUrl = encodeURIComponent(pageUrl)
-const prompt = encodeURIComponent(
-  `Erkläre mir mehr zu diesem Artikel: "${title}" — ${pageUrl}`
-)
+const prompt = encodeURIComponent(t.aiPrompt)
 
 const aiLinks = [
   {
@@ -47,8 +78,8 @@ const aiLinks = [
 
   <!-- ── MIT KI ERKUNDEN ───────────────────────────────────────────────── -->
   <section class="footer-section" aria-labelledby="ai-heading">
-    <h2 id="ai-heading" class="footer-label">Mit KI erkunden</h2>
-    <p class="footer-sub">Diesen Beitrag mit einer KI weiterdenken —</p>
+    <h2 id="ai-heading" class="footer-label">{t.aiHeading}</h2>
+    <p class="footer-sub">{t.aiSub}</p>
     <div class="ai-links">
       {
         aiLinks.map((ai) => (
@@ -59,7 +90,7 @@ const aiLinks = [
             class="ai-link"
             data-cursor="link"
             data-ai-name={ai.name}
-            aria-label={`Beitrag mit ${ai.name} erkunden (öffnet externen Link)`}
+            aria-label={t.aiLabel(ai.name)}
           >
             <span set:html={ai.icon} />
             <span>{ai.name}</span>
@@ -73,13 +104,15 @@ const aiLinks = [
 
   <!-- ── TEILEN ────────────────────────────────────────────────────────── -->
   <section class="footer-section share-section" aria-labelledby="share-heading">
-    <h2 id="share-heading" class="sr-only">Teilen</h2>
+    <h2 id="share-heading" class="sr-only">{t.share}</h2>
     <button
       id="copy-link-btn"
       type="button"
       class="share-link"
       aria-live="polite"
       data-url={pageUrl}
+      data-label={t.copy}
+      data-copied={t.copied}
       data-cursor="link"
     >
       <svg
@@ -98,7 +131,7 @@ const aiLinks = [
         <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
         ></path>
       </svg>
-      <span id="copy-link-label">Link kopieren</span>
+      <span id="copy-link-label">{t.copy}</span>
     </button>
 
     <a
@@ -107,7 +140,7 @@ const aiLinks = [
       rel="noopener noreferrer"
       class="share-link"
       data-cursor="link"
-      aria-label="Auf LinkedIn teilen (öffnet externen Link)"
+      aria-label={t.linkedin}
       data-share="linkedin"
     >
       <svg
@@ -132,7 +165,7 @@ const aiLinks = [
   <!-- ── PREV / NEXT ───────────────────────────────────────────────────── -->
   {
     (prev || next) && (
-      <nav class="prevnext" aria-label="Weitere Artikel">
+      <nav class="prevnext" aria-label={t.more}>
         {prev ? (
           <a
             href={prevNextHref(prev)}
@@ -140,7 +173,8 @@ const aiLinks = [
             data-cursor="link"
           >
             <span class="pn-dir">
-              <span aria-hidden="true">← </span>Vorheriger
+              <span aria-hidden="true">← </span>
+              {t.prev}
               <span class="sr-only">:</span>
             </span>
             <div class="pn-thumb">
@@ -178,7 +212,8 @@ const aiLinks = [
             data-cursor="link"
           >
             <span class="pn-dir">
-              Nächster<span class="sr-only">:</span>
+              {t.next}
+              <span class="sr-only">:</span>
               <span aria-hidden="true"> →</span>
             </span>
             <div class="pn-thumb">
@@ -441,10 +476,10 @@ const aiLinks = [
         const url = btn.dataset.url ?? window.location.href
         await copyToClipboard(url)
         window.posthog?.capture("article_shared", { method: "copy_link", url })
-        label.textContent = "Kopiert ✓"
+        label.textContent = btn.dataset.copied ?? "Kopiert ✓"
         btn.classList.add("copied")
         setTimeout(() => {
-          label.textContent = "Link kopieren"
+          label.textContent = btn.dataset.label ?? "Link kopieren"
           btn.classList.remove("copied")
         }, 2000)
       })

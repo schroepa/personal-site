@@ -26,6 +26,13 @@ interface Props {
   articleTags?: string[]
   /** Seite von Suchmaschinen ausschließen (interne Seiten, Prototypen) */
   noindex?: boolean
+  /** Sprache der Seite (html lang, og:locale). Standard: Deutsch */
+  lang?: "de" | "en"
+  /**
+   * Sprachfassungen derselben Seite für hreflang, inkl. der eigenen.
+   * Die deutsche Fassung ist zugleich x-default.
+   */
+  alternates?: { lang: "de" | "en"; href: string }[]
 }
 
 const {
@@ -39,7 +46,11 @@ const {
   articleAuthor,
   articleTags = [],
   noindex = false,
+  lang = "de",
+  alternates = [],
 } = Astro.props
+
+const xDefault = alternates.find((a) => a.lang === "de")
 
 // Canonical immer ohne Schrägstrich am Ende (außer Startseite), passend zu
 // trailingSlash: 'never' in astro.config.mjs und der Sitemap
@@ -176,7 +187,7 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
 ---
 
 <!doctype html>
-<html lang="de" class="overflow-x-hidden scroll-smooth">
+<html lang={lang} class="overflow-x-hidden scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -223,6 +234,25 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
     <meta name="description" content={metaDescription} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     {!noindex && <link rel="canonical" href={canonicalURL} />}
+    {
+      alternates.length > 1 &&
+        alternates.map((a) => (
+          <link
+            rel="alternate"
+            hreflang={a.lang}
+            href={new URL(a.href, siteUrl).href}
+          />
+        ))
+    }
+    {
+      alternates.length > 1 && xDefault && (
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={new URL(xDefault.href, siteUrl).href}
+        />
+      )
+    }
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -240,7 +270,7 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
     <meta property="og:image:width" content={String(ogImageWidth)} />
     <meta property="og:image:height" content={String(ogImageHeight)} />
     <meta property="og:image:alt" content={metaTitle} />
-    <meta property="og:locale" content="de_DE" />
+    <meta property="og:locale" content={lang === "en" ? "en_GB" : "de_DE"} />
     <meta property="og:logo" content={`${siteUrl}/logo.svg`} />
 
     <!-- Article-spezifische OG-Tags (nur bei og:type="article") -->

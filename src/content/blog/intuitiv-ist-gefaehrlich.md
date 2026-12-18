@@ -2,7 +2,7 @@
 title: "Warum \"intuitiv\" das gefährlichste Wort im UX-Vokabular ist"
 description: "\"Das sollte intuitiv sein\" ist keine Anforderung, sondern eine Behauptung, die niemand belegen muss. Warum das Wort in jedem Meeting ein Warnsignal sein sollte."
 date: 2026-07-09
-tags: ["UX Design"]
+tags: ["UX & Sprache"]
 draft: false
 ---
 

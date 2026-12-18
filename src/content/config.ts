@@ -1,18 +1,43 @@
 import { defineCollection, z } from "astro:content"
 
-const blog = defineCollection({
-  type: "content",
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    date: z.coerce.date(),
-    /** Datum der letzten inhaltlichen Überarbeitung (für dateModified) */
-    updated: z.coerce.date().optional(),
-    draft: z.boolean().default(false),
-    tags: z.array(z.string()).optional(),
-    coverImage: z.string().optional(),
-  }),
+/**
+ * Die fünf Themen-Säulen des Blogs (docs/content-plan/README.md).
+ * Jeder Blogpost trägt genau diese Tags; der erste steuert die Dichte des
+ * Topografie-Headers.
+ */
+export const PILLARS = [
+  "Design Systems",
+  "Design Engineering",
+  "Motion & Shader",
+  "UX & Sprache",
+  "Werkstatt",
+] as const
+
+const blogSchema = z.object({
+  title: z.string(),
+  description: z.string(),
+  date: z.coerce.date(),
+  /** Datum der letzten inhaltlichen Überarbeitung (für dateModified) */
+  updated: z.coerce.date().optional(),
+  draft: z.boolean().default(false),
+  tags: z.array(z.enum(PILLARS)).min(1).optional(),
+  coverImage: z.string().optional(),
+  /**
+   * Kurztext fürs automatische Posten auf Bluesky und Mastodon
+   * (.github/workflows/social-post.yml). Ohne ihn: Titel + Beschreibung.
+   */
+  social: z.string().max(240).optional(),
 })
+
+/** Deutsche Blogposts (Original), src/content/blog/<slug>.md → /blog/<slug> */
+const blog = defineCollection({ type: "content", schema: blogSchema })
+
+/**
+ * Englische Fassungen, src/content/blog-en/<slug>.md → /en/blog/<slug>.
+ * Gleicher Dateiname wie das deutsche Original, damit beide Fassungen
+ * sich per hreflang finden und denselben Topografie-Header teilen.
+ */
+const blogEn = defineCollection({ type: "content", schema: blogSchema })
 
 const projects = defineCollection({
   type: "content",
@@ -30,4 +55,4 @@ const projects = defineCollection({
   }),
 })
 
-export const collections = { blog, projects }
+export const collections = { blog, "blog-en": blogEn, projects }

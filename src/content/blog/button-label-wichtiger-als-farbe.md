@@ -2,7 +2,7 @@
 title: "Warum ein Button-Label wichtiger ist als seine Farbe"
 description: "Wir A/B-testen Blau gegen Grün, während der Text auf dem Button seit Monaten \"Weiter\" heißt. Eine Verteidigung der Microcopy gegen die Farbfixierung im UI Design."
 date: 2026-07-13
-tags: ["UX Writing"]
+tags: ["UX & Sprache"]
 draft: true
 ---
 

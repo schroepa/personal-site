@@ -1,0 +1,45 @@
+# Ideen-Backlog
+
+Sortiert nach Priorität, oben die nächsten Kandidaten. Format:
+`- [ ] Arbeitstitel — Säule · Format · Quelle`. Verwendete Ideen werden
+abgehakt und mit dem Slug versehen (`→ slug`). Neue Ideen nach Wichtigkeit
+einsortieren.
+
+## Offen
+
+- [ ] Warum ein Button-Label wichtiger ist als seine Farbe — UX & Sprache · Essay · fertiger Entwurf `button-label-wichtiger-als-farbe` (nur gegenlesen, englische Fassung fehlt)
+- [ ] Generative Blog-Header aus dem Slug: Höhenlinien, ein Hash und zwei Renderer, die dasselbe zeichnen — Motion & Shader · Interaktiver Beitrag · `src/lib/topo-field.mjs`, TopoField
+- [ ] 1,25 : 1 — wenn Eingabefelder im Hintergrund verschwinden — UX & Sprache · Essay · Case Study Kundenportal (Rahmenkontrast, WCAG 1.4.11)
+- [ ] Federn statt Kurven: Warum Teller keine Easing-Funktionen benutzt — Motion & Shader · Essay mit Demo · Case Study Teller
+- [ ] GA raus, PostHog rein: warum ich meinen Consent-Banner selbst gebaut habe — Design Engineering · Werkstattnotiz · Umbau Dez. 2026 (`src/components/consent`)
+- [ ] Eine Woche Audit mit KI-Agenten: was Lighthouse-, Security- und UX-Prüfung an meiner eigenen Seite gefunden haben — Design Engineering · Essay · Audits Dez. 2026
+- [ ] Figma-Variablen in drei Aliasketten: ein Token-Modell für Sparten, die es noch nicht gibt — Design Systems · Essay · Case Study Kundenportal
+- [ ] Ein Design System für genau eine Nutzerin — Design Systems · Essay · Case Study Teller
+- [ ] OKLCH-Farbskalen, die Kontrast garantieren — Werkstatt · Interaktiver Beitrag · Projekt Tintfield
+- [ ] Ein Markdown-Ordner als Datenbank: Local-First ohne Backend — Werkstatt · Essay · Projekt ProMan
+- [ ] Offline am Spielfeldrand: UX für schlechtes Netz und kalte Finger — UX & Sprache · Essay · Projekt Fusca
+- [ ] Vertrauen als Feature: ein Finanzrechner, der keine Daten sendet — UX & Sprache · Essay · Projekt alterli
+- [ ] Shader, die nicht nerven: Reduced Motion, Akku, Fallback, Start erst nach Interaktion — Motion & Shader · Werkstattnotiz · TopoField, Teller
+- [ ] Warum WebGL im Build abstürzt und ich Standbilder auf der CPU rechne — Motion & Shader · Werkstattnotiz · `scripts/generate-topo-images.mjs`
+- [ ] Die eigene Seite in Figma nachbauen: Designsystem rückwärts — Design Systems · Essay · Figma-Nachbau der Seite
+- [ ] Eine Projekt-Doku mit eigener Kommandozeile — Design Engineering · Werkstattnotiz · Case Study Kundenportal
+- [ ] Was Graffiti mir über visuelle Hierarchie beigebracht hat — UX & Sprache · Essay · Projekt Digital Art
+- [ ] Dark Mode ist ein Architektur-Test für dein Design System — Design Systems · Essay · Beispiele aus dieser Seite
+- [ ] Fehlerzustände sind die ehrlichste UX deines Produkts — UX & Sprache · Essay · Beispiele aus Fusca und Teller
+- [ ] `color-mix()` im Design System — Design Engineering · Werkstattnotiz · `src/styles`
+- [ ] Ton und Stimme als Tokens — UX & Sprache · Essay
+- [ ] Überarbeitung: Design Tokens und Typografie (Posts von 2024) — Design Systems · Überarbeitung · `design-tokens-in-der-praxis`, `typografie-im-web` (mit `updated:` statt neuem Post)
+
+## Aus dem alten Rotationsplan (Juli 2026), noch offen
+
+- [ ] Versionierung von Design Systems: Was Semver für Komponenten wirklich bedeutet — Design Systems · Essay
+- [ ] Warum Design-System-Dokumentation meistens ungelesen verstaubt — Design Systems · Essay
+- [ ] Wie man als Designer lernt, in States statt in Screens zu denken — Design Engineering · Essay
+- [ ] Astro Islands aus Design-Sicht: Partial Hydration als UX-Entscheidung — Design Engineering · Essay
+- [ ] Fehlermeldungen, die niemanden beschämen — UX & Sprache · Essay
+- [ ] Empty States, die nicht traurig wirken — UX & Sprache · Werkstattnotiz
+- [ ] Wann Humor in UX Writing funktioniert und wann er ein Produkt sabotiert — UX & Sprache · Essay
+
+## Erledigt
+
+- [x] Alle Posts bis Juli 2026 (siehe `src/content/blog/`)

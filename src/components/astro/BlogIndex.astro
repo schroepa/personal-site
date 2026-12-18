@@ -1,0 +1,424 @@
+---
+// Blog-Übersicht (Hero, Themen-Filter, Liste), geteilt von /blog und /en/blog.
+import type { BlogPost, BlogPostEn, Lang } from "@/lib/content"
+import { entrySlug } from "@/lib/content"
+import { formatMonthYear } from "@/lib/format"
+import { readingTime } from "@/lib/reading-time"
+import TopoField from "@/components/astro/TopoField.astro"
+
+interface Props {
+  posts: (BlogPost | BlogPostEn)[]
+  lang?: Lang
+}
+
+const { posts: sorted, lang = "de" } = Astro.props
+const prefix = lang === "en" ? "/en" : ""
+
+const t =
+  lang === "en"
+    ? {
+        lead: "Notes on design, frontend development and the tools in between.",
+        filter: "Filter by topic",
+        all: "All",
+        empty: "No posts with this topic.",
+        list: "All posts",
+      }
+    : {
+        lead: "Gedanken zu Design, Frontend-Entwicklung und den Tools dazwischen.",
+        filter: "Nach Thema filtern",
+        all: "Alle",
+        empty: "Keine Artikel mit diesem Tag.",
+        list: "Alle Artikel",
+      }
+
+// Säulen-Tags auf englischen Seiten übersetzt anzeigen (Filterwert bleibt gleich)
+const tagLabelsEn: Record<string, string> = {
+  "UX & Sprache": "UX & Writing",
+  Werkstatt: "Workshop",
+}
+const tagLabel = (tag: string) =>
+  lang === "en" ? (tagLabelsEn[tag] ?? tag) : tag
+
+// Tag-Häufigkeit für den Filter zählen, absteigend sortiert — häufigste
+// Themen zuerst, damit die Filterzeile mit dem Wichtigsten beginnt.
+const tagCounts = new Map<string, number>()
+for (const post of sorted) {
+  for (const tag of post.data.tags ?? []) {
+    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1)
+  }
+}
+const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
+---
+
+<!-- Hero: Header linksbündig am unteren Viewport-Rand -->
+<div class="page-grid page-hero">
+  <header class="blog-header">
+    <h1 class="t-h1 mb-4" data-reveal="lines">Blog</h1>
+    <p class="t-lead prose-col text-muted-foreground">
+      {t.lead}
+    </p>
+    {
+      sorted.length === 0 && lang === "en" && (
+        <p class="t-lead prose-col mt-4 text-muted-foreground">
+          English versions are on their way. Until then:{" "}
+          <a href="/blog" hreflang="de" lang="de">
+            read the German blog →
+          </a>
+        </p>
+      )
+    }
+  </header>
+</div>
+
+<!-- Liste scrollt darunter weiter -->
+<div class="page-grid pb-24">
+  {
+    tags.length > 0 && (
+      <div class="tag-filter" role="group" aria-label={t.filter}>
+        <button
+          type="button"
+          class="tag-filter-item is-active"
+          data-tag-filter=""
+          aria-pressed="true"
+        >
+          {t.all} <span class="tag-filter-count">{sorted.length}</span>
+        </button>
+        {tags.map(([tag, count]) => (
+          <button
+            type="button"
+            class="tag-filter-item"
+            data-tag-filter={tag}
+            aria-pressed="false"
+          >
+            {tagLabel(tag)} <span class="tag-filter-count">{count}</span>
+          </button>
+        ))}
+      </div>
+    )
+  }
+
+  <p class="tag-filter-empty" hidden>{t.empty}</p>
+
+  <ol class="post-list" aria-label={t.list}>
+    {
+      sorted.map((post) => {
+        const slug = entrySlug(post)
+        const mins = readingTime(post.body ?? "")
+
+        return (
+          <li class="post-item" data-tags={(post.data.tags ?? []).join("|")}>
+            <a
+              href={`${prefix}/blog/${slug}`}
+              class="post-link"
+              data-cursor="link"
+            >
+              {/* Thumbnail: immer sichtbar, kompakt */}
+              <div class="post-thumb" aria-hidden="true">
+                <TopoField slug={slug} tags={post.data.tags} variant="thumb" />
+              </div>
+
+              {/* Textblock: Meta, Titel, Beschreibung, Tags */}
+              <div class="post-body">
+                <div class="post-meta">
+                  <time datetime={post.data.date.toISOString()}>
+                    {formatMonthYear(post.data.date, lang)}
+                  </time>
+                  <span aria-hidden="true">·</span>
+                  <span>{mins} min</span>
+                </div>
+
+                <h2 class="post-title">{post.data.title}</h2>
+                <p class="post-desc">{post.data.description}</p>
+
+                {post.data.tags && post.data.tags.length > 0 && (
+                  <div class="post-tags">
+                    {post.data.tags.map((tag) => (
+                      <span class="post-tag">{tagLabel(tag)}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </a>
+          </li>
+        )
+      })
+    }
+  </ol>
+</div>
+
+<style>
+  /* ── Hero: volle Viewporthöhe, Header unten links ───────────────────── */
+  /* Index-Seiten: Hero nur 40dvh, damit die ersten Einträge im ersten
+     Viewport stehen (auch mobil) */
+  .page-hero {
+    min-height: 40dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 3rem;
+  }
+
+  /* ── Header ──────────────────────────────────────────────────────────── */
+  .blog-header {
+    margin-bottom: 0;
+  }
+
+  /* ── Tag-Filter: plain text wie .post-tag, kein Pill/Rahmen ───────────── */
+  .tag-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 0.625rem;
+    column-gap: 1.5rem;
+    padding-bottom: 1.5rem;
+    /* Keine eigene Linie: die Liste darunter beginnt mit ihrer Linie */
+  }
+
+  .tag-filter-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    flex-shrink: 0;
+    min-height: var(--hit-min);
+    appearance: none;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    text-underline-offset: 4px;
+    transition: color var(--dur-fast) var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .tag-filter-item:hover {
+    color: var(--foreground);
+  }
+
+  .tag-filter-item:focus-visible {
+    outline: var(--focus-width) solid var(--foreground);
+    outline-offset: var(--focus-offset);
+    border-radius: 2px;
+  }
+
+  .tag-filter-item.is-active {
+    color: var(--foreground);
+    text-decoration: underline;
+  }
+
+  .tag-filter-count {
+    /* inline-block: der Aktiv-Unterstrich bleibt am Tag-Namen */
+    display: inline-block;
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tag-filter-item.is-active .tag-filter-count {
+    color: var(--muted-foreground);
+  }
+
+  /* Mobil: eine wischbare Zeile statt vier umbrechender Zeilen,
+     damit die Artikel nicht unter die Falz rutschen */
+  @media (max-width: 640px) {
+    .tag-filter {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-inline: calc(var(--grid-pad) * -1);
+      padding-inline: var(--grid-pad);
+      scroll-padding-inline: var(--grid-pad);
+      padding-top: 0.25rem;
+    }
+    .tag-filter::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .tag-filter-empty {
+    font-size: var(--fs-sm);
+    color: var(--muted-foreground);
+    padding: 2rem 0;
+    margin: 0;
+  }
+
+  /* Gefilterte Items ausblenden statt aus dem DOM zu entfernen */
+  .post-item[hidden] {
+    display: none;
+  }
+
+  /* ── Liste ───────────────────────────────────────────────────────────── */
+  .post-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .post-item {
+    /* Link übernimmt die gesamte Fläche */
+  }
+
+  /* ── Zeile: Thumbnail | Text ─────────────────────────────────────────── */
+  .post-link {
+    display: grid;
+    grid-template-columns: clamp(80px, 12vw, 160px) 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+    color: var(--foreground);
+    transition: opacity var(--dur-base) var(--ease-out);
+  }
+
+  .post-link:focus-visible {
+    outline: var(--focus-width) solid var(--foreground);
+    outline-offset: var(--focus-offset-row);
+  }
+
+  /* Kontext-Dimming: nicht-gehoverte Einträge zurücktreten */
+  .post-list:has(.post-link:hover) .post-link:not(:hover) {
+    opacity: 0.4;
+  }
+
+  /* ── Thumbnail ───────────────────────────────────────────────────────── */
+  .post-thumb {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: var(--muted);
+    flex-shrink: 0;
+  }
+
+  /* ── Textblock ───────────────────────────────────────────────────────── */
+  .post-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-top: 0.125rem; /* optische Ausrichtung mit Thumbnail-Oberkante */
+  }
+
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--fs-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    margin-bottom: 0.25rem;
+  }
+
+  .post-title {
+    font-size: var(--fs-base);
+    font-weight: 500;
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-snug);
+    margin: 0;
+  }
+
+  .post-desc {
+    font-size: var(--fs-sm);
+    line-height: var(--leading-normal);
+    color: var(--muted-foreground);
+    max-width: var(--text-max);
+    margin: 0.125rem 0 0;
+    /* Maximal 2 Zeilen anzeigen */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ── Tags: plain text, kein Pill ────────────────────────────────────── */
+  .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin-top: 0.375rem;
+  }
+
+  .post-tag {
+    font-size: var(--fs-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  /* ── Mobile ──────────────────────────────────────────────────────────── */
+  @media (max-width: 480px) {
+    .post-link {
+      grid-template-columns: 80px 1fr;
+      gap: 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post-link {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  function initTagFilter() {
+    const filterGroup = document.querySelector<HTMLElement>(".tag-filter")
+    const items = document.querySelectorAll<HTMLLIElement>(".post-item")
+    const emptyMsg = document.querySelector<HTMLElement>(".tag-filter-empty")
+    if (!filterGroup || items.length === 0) return
+    if (filterGroup.dataset.filterInit) return
+    filterGroup.dataset.filterInit = "1"
+
+    const buttons =
+      filterGroup.querySelectorAll<HTMLButtonElement>("[data-tag-filter]")
+
+    function applyFilter(tag: string) {
+      let visibleCount = 0
+      items.forEach((item) => {
+        const itemTags = (item.dataset.tags ?? "").split("|")
+        const match = tag === "" || itemTags.includes(tag)
+        item.hidden = !match
+        if (match) visibleCount++
+      })
+      if (emptyMsg) emptyMsg.hidden = visibleCount > 0
+
+      buttons.forEach((btn) => {
+        const isActive = (btn.dataset.tagFilter ?? "") === tag
+        btn.classList.toggle("is-active", isActive)
+        btn.setAttribute("aria-pressed", String(isActive))
+      })
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tag = btn.dataset.tagFilter ?? ""
+        const url = new URL(window.location.href)
+        if (tag) {
+          url.searchParams.set("tag", tag)
+        } else {
+          url.searchParams.delete("tag")
+        }
+        window.history.pushState({}, "", url)
+        applyFilter(tag)
+      })
+    })
+
+    window.addEventListener("popstate", () => {
+      const tag = new URL(window.location.href).searchParams.get("tag") ?? ""
+      applyFilter(tag)
+    })
+
+    // Deep-Link: Filter aus der URL übernehmen, falls z.B. ein gefilterter
+    // Blog-Link geteilt wurde (?tag=Design%20Systems)
+    const initialTag =
+      new URL(window.location.href).searchParams.get("tag") ?? ""
+    if (initialTag) applyFilter(initialTag)
+  }
+
+  document.addEventListener("astro:page-load", initTagFilter)
+</script>
