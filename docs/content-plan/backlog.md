@@ -7,11 +7,11 @@ einsortieren.
 
 ## Offen
 
-- [ ] Warum ein Button-Label wichtiger ist als seine Farbe — UX & Sprache · Essay · fertiger Entwurf `button-label-wichtiger-als-farbe` (nur gegenlesen, englische Fassung fehlt)
-- [ ] Generative Blog-Header aus dem Slug: Höhenlinien, ein Hash und zwei Renderer, die dasselbe zeichnen — Motion & Shader · Interaktiver Beitrag · `src/lib/topo-field.mjs`, TopoField
-- [ ] 1,25 : 1 — wenn Eingabefelder im Hintergrund verschwinden — UX & Sprache · Essay · Case Study Kundenportal (Rahmenkontrast, WCAG 1.4.11)
-- [ ] Federn statt Kurven: Warum Teller keine Easing-Funktionen benutzt — Motion & Shader · Essay mit Demo · Case Study Teller
-- [ ] GA raus, PostHog rein: warum ich meinen Consent-Banner selbst gebaut habe — Design Engineering · Werkstattnotiz · Umbau Dez. 2026 (`src/components/consent`)
+- [x] Warum ein Button-Label wichtiger ist als seine Farbe — UX & Sprache · Essay · fertiger Entwurf, gegengelesen, englische Fassung ergänzt → button-label-wichtiger-als-farbe
+- [x] Generative Blog-Header aus dem Slug: Höhenlinien, ein Hash und zwei Renderer, die dasselbe zeichnen — Motion & Shader · Interaktiver Beitrag · `src/lib/topo-field.mjs`, TopoField → topografie-header-aus-dem-slug
+- [x] 1,25 : 1 — wenn Eingabefelder im Hintergrund verschwinden — UX & Sprache · Essay · Case Study Kundenportal (Rahmenkontrast, WCAG 1.4.11) → rahmen-1-25-zu-1
+- [x] Federn statt Kurven: Warum Teller keine Easing-Funktionen benutzt — Motion & Shader · Essay mit Demo · Case Study Teller → federn-statt-kurven
+- [x] GA raus, PostHog rein: warum ich meinen Consent-Banner selbst gebaut habe — Design Engineering · Werkstattnotiz · Umbau Dez. 2026 (`src/components/consent`) → eigener-consent-banner
 - [ ] Eine Woche Audit mit KI-Agenten: was Lighthouse-, Security- und UX-Prüfung an meiner eigenen Seite gefunden haben — Design Engineering · Essay · Audits Dez. 2026
 - [ ] Figma-Variablen in drei Aliasketten: ein Token-Modell für Sparten, die es noch nicht gibt — Design Systems · Essay · Case Study Kundenportal
 - [ ] Ein Design System für genau eine Nutzerin — Design Systems · Essay · Case Study Teller
