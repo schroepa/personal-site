@@ -2,7 +2,7 @@
 title: "Typografie ist das Interface"
 description: "Warum gute Schriftsetzung nicht Dekoration ist, sondern Infrastruktur — und wie man sie im Web richtig umsetzt."
 date: 2024-11-12
-tags: ["Design", "Typografie", "CSS"]
+tags: ["Design Engineering"]
 draft: false
 ---
 

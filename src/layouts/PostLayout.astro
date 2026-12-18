@@ -6,7 +6,7 @@ import ContactCta from "@/components/astro/ContactCta.astro"
 import Lightbox from "@/components/astro/Lightbox.astro"
 import { readingTime } from "@/lib/reading-time"
 import TopoField from "@/components/astro/TopoField.astro"
-import type { ContentKind, PrevNextPost } from "@/lib/content"
+import type { ContentKind, Lang, PrevNextPost } from "@/lib/content"
 import { formatDate } from "@/lib/format"
 
 interface Props {
@@ -27,6 +27,10 @@ interface Props {
   projectRepo?: string
   prev?: PrevNextPost
   next?: PrevNextPost
+  /** Sprache dieses Beitrags (nur Blog hat englische Fassungen) */
+  lang?: Lang
+  /** Andere Sprachfassung desselben Beitrags, falls veröffentlicht */
+  translation?: { lang: Lang; href: string }
 }
 
 const {
@@ -44,7 +48,25 @@ const {
   projectRepo,
   prev,
   next,
+  lang = "de",
+  translation,
 } = Astro.props
+
+const isEn = lang === "en"
+
+// Säulen-Tags auf englischen Seiten übersetzt anzeigen
+const tagLabelsEn: Record<string, string> = {
+  "UX & Sprache": "UX & Writing",
+  Werkstatt: "Workshop",
+}
+const tagLabel = (tag: string) => (isEn ? (tagLabelsEn[tag] ?? tag) : tag)
+
+const alternates = translation
+  ? [
+      { lang, href: pageUrl },
+      { lang: translation.lang, href: translation.href },
+    ]
+  : []
 
 const showProjectLinks = kind === "projects" && (projectUrl || projectRepo)
 
@@ -62,11 +84,11 @@ const ogImageAbsolute = ogImage
 
 const minutes = readingTime(body)
 
-const formattedDate = formatDate(date)
+const formattedDate = formatDate(date, lang)
 
 const personRef = { "@id": `${siteUrl}/#person` }
 const sectionName = kind === "blog" ? "Blog" : "Projekte"
-const sectionUrl = `${siteUrl}/${kind}`
+const sectionUrl = isEn ? `${siteUrl}/en/blog` : `${siteUrl}/${kind}`
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -89,7 +111,7 @@ const articleSchema = {
       url: pageUrl,
       mainEntityOfPage: pageUrl,
       isPartOf: { "@id": `${siteUrl}/#website` },
-      inLanguage: "de-DE",
+      inLanguage: isEn ? "en" : "de-DE",
       ...(kind === "blog" && {
         wordCount: body.split(/\s+/).filter(Boolean).length,
       }),
@@ -101,7 +123,7 @@ const articleSchema = {
         {
           "@type": "ListItem",
           position: 1,
-          name: "Start",
+          name: isEn ? "Home" : "Start",
           item: `${siteUrl}/`,
         },
         {
@@ -123,6 +145,8 @@ const articleSchema = {
   ogImage={ogImage}
   ogType="article"
   canonicalURL={pageUrl}
+  lang={lang}
+  alternates={alternates}
   articleDate={date}
   articleModified={updated}
   articleAuthor="Patrick Schrödter"
@@ -172,7 +196,9 @@ const articleSchema = {
           </time>
           <span
             class="t-small text-muted-foreground"
-            aria-label={`${minutes} Minuten Lesezeit`}
+            aria-label={isEn
+              ? `${minutes} minute read`
+              : `${minutes} Minuten Lesezeit`}
           >
             · {minutes} min
           </span>
@@ -180,9 +206,25 @@ const articleSchema = {
             tags.length > 0 && (
               <div class="flex flex-wrap gap-2">
                 {tags.map((tag) => (
-                  <span class="post-tag-badge">{tag}</span>
+                  <span class="post-tag-badge">{tagLabel(tag)}</span>
                 ))}
               </div>
+            )
+          }
+          {
+            translation && (
+              <a
+                href={translation.href}
+                hreflang={translation.lang}
+                lang={translation.lang}
+                class="lang-switch"
+                data-cursor="link"
+              >
+                {translation.lang === "en"
+                  ? "Read in English"
+                  : "Auf Deutsch lesen"}
+                <span aria-hidden="true"> →</span>
+              </a>
             )
           }
         </div>
@@ -259,7 +301,13 @@ const articleSchema = {
 
       {kind === "projects" && <ContactCta />}
 
-      <ArticleFooter title={title} pageUrl={pageUrl} prev={prev} next={next} />
+      <ArticleFooter
+        title={title}
+        pageUrl={pageUrl}
+        prev={prev}
+        next={next}
+        lang={lang}
+      />
     </div>
   </article>
 </BaseLayout>
@@ -288,6 +336,20 @@ const articleSchema = {
     font-size: var(--fs-xs);
     letter-spacing: var(--tracking-wide);
     text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  /* Sprachwechsel: Link-Stil wie im Fließtext, gleiche Größe wie Datum */
+  .lang-switch {
+    font-size: var(--fs-sm);
+    color: var(--foreground);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .lang-switch:hover {
     color: var(--muted-foreground);
   }
 

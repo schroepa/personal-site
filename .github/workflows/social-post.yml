@@ -1,0 +1,59 @@
+name: Social posts
+
+# Postet neu veröffentlichte Blogposts auf Bluesky, Mastodon und dev.to,
+# sobald sie live sind (scripts/social-post.mjs). Kanäle ohne Secrets werden
+# übersprungen. Der LinkedIn-Text steht in der Zusammenfassung des Laufs.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/content/blog/**"
+      - "src/content/blog-en/**"
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Post-Datei, z. B. src/content/blog/mein-post.md"
+        required: true
+      dry_run:
+        description: "Probelauf (nichts posten)"
+        type: boolean
+        default: true
+
+concurrency:
+  group: social-post
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Neue Posts teilen
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          MASTODON_URL: ${{ secrets.MASTODON_URL }}
+          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          FILE: ${{ inputs.file }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ -n "$FILE" ]; then
+            node scripts/social-post.mjs --file "$FILE" $([ "$DRY_RUN" = "true" ] && echo --dry-run)
+          else
+            node scripts/social-post.mjs --before "$BEFORE" --after "$AFTER"
+          fi

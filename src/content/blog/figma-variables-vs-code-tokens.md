@@ -2,7 +2,7 @@
 title: "Figma Variables vs. Code-Tokens: Wo die Synchronisation bricht"
 description: "Figma Variables sehen aus wie Design Tokens und heißen fast so — aber die Brücke zum Code ist keine Leitung, sondern eine Übersetzung, die an vier konkreten Stellen bricht."
 date: 2026-07-13
-tags: ["Tech", "Tooling"]
+tags: ["Design Systems"]
 draft: false
 ---
 

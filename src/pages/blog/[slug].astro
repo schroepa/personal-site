@@ -2,10 +2,16 @@
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro"
 import { render } from "astro:content"
 import PostLayout from "@/layouts/PostLayout.astro"
-import { entrySlug, getPublishedPosts, toPrevNext } from "@/lib/content"
+import {
+  entrySlug,
+  getEnglishSlugs,
+  getPublishedPosts,
+  toPrevNext,
+} from "@/lib/content"
 
 export const getStaticPaths = (async () => {
   const sorted = await getPublishedPosts()
+  const englishSlugs = await getEnglishSlugs()
 
   return sorted.map((post, index) => ({
     params: { slug: entrySlug(post) },
@@ -13,13 +19,14 @@ export const getStaticPaths = (async () => {
       post,
       prev: toPrevNext(sorted[index + 1], "blog"), // älter = vorheriger
       next: toPrevNext(sorted[index - 1], "blog"), // neuer = nächster
+      hasEnglish: englishSlugs.has(entrySlug(post)),
     },
   }))
 }) satisfies GetStaticPaths
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>
 
-const { post, prev, next } = Astro.props
+const { post, prev, next, hasEnglish } = Astro.props
 const { Content } = await render(post)
 const slug = entrySlug(post)
 ---
@@ -37,6 +44,9 @@ const slug = entrySlug(post)
   kind="blog"
   prev={prev}
   next={next}
+  translation={hasEnglish
+    ? { lang: "en", href: `/en/blog/${slug}` }
+    : undefined}
 >
   <Content />
 </PostLayout>

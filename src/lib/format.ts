@@ -11,14 +11,25 @@ const monthYear = new Intl.DateTimeFormat(LOCALE, {
 })
 const yearOnly = new Intl.DateTimeFormat(LOCALE, { year: "numeric" })
 
-/** „12. November 2024“ */
-export function formatDate(date: Date): string {
-  return longDate.format(date)
+const longDateEn = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+})
+
+/** „12. November 2024“ bzw. englisch „12 November 2024“ */
+export function formatDate(date: Date, lang: "de" | "en" = "de"): string {
+  return (lang === "en" ? longDateEn : longDate).format(date)
 }
 
-/** „Nov. 2024“ */
-export function formatMonthYear(date: Date): string {
-  return monthYear.format(date)
+const monthYearEn = new Intl.DateTimeFormat("en-GB", {
+  month: "short",
+  year: "numeric",
+})
+
+/** „Nov. 2024“ bzw. englisch „Nov 2024“ */
+export function formatMonthYear(date: Date, lang: "de" | "en" = "de"): string {
+  return (lang === "en" ? monthYearEn : monthYear).format(date)
 }
 
 /** „2024“ */

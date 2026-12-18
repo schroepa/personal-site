@@ -8,7 +8,7 @@
 // Plain JS (.mjs), damit Node-Skripte es ohne Build-Schritt importieren können.
 
 /** Erhöhen, sobald sich das Bild ändert: Standbilder werden neu erzeugt. */
-export const TOPO_VERSION = 1
+export const TOPO_VERSION = 2
 
 /**
  * Varianten. lines = Höhenlinien über den Wertebereich, lw = Linienstärke in
@@ -21,16 +21,13 @@ export const TOPO_VARIANTS = {
   og: { lines: 14, lw: [1.1, 2], still: [1200, 630], nominalH: 630 },
 }
 
-/** Tags verändern die Dichte: Systemthemen dichter, UX-Themen ruhiger. */
+/** Die Themen-Säule (erster Tag) verändert die Dichte: Systemthemen dichter, UX-Themen ruhiger. */
 const DENSITY = {
   "Design Systems": 1.3,
-  Tech: 1.2,
-  Tooling: 1.2,
-  CSS: 1.1,
-  Astro: 1.1,
-  "UX Design": 0.8,
-  "UX Writing": 0.8,
-  Typografie: 0.85,
+  "Design Engineering": 1.2,
+  "Motion & Shader": 1.1,
+  Werkstatt: 1,
+  "UX & Sprache": 0.8,
 }
 
 /** Deterministischer Startwert 0…1 aus dem Slug (FNV-1a). */

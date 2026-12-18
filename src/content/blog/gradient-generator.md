@@ -2,7 +2,7 @@
 title: "Grainy Gradient Generator — Ein Tool, das ich für diese Seite gebaut habe"
 description: "Warum ich einen eigenen Gradient-Generator entwickelt habe, wie er technisch funktioniert und was man damit machen kann."
 date: 2026-05-07
-tags: ["CSS", "Canvas API", "Tools", "Design"]
+tags: ["Werkstatt"]
 draft: false
 ---
 
