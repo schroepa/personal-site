@@ -59,8 +59,9 @@
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.15 0.005 75);
 
-    --primary: oklch(0.18 0.006 75);
-    --primary-foreground: oklch(1 0 0);
+    /* Primärfarbe: rotes Neon-Magenta. sRGB-Wert hier, P3-Wert weiter unten */
+    --primary: oklch(0.64 0.255 4);
+    --primary-foreground: oklch(0.15 0.005 75);
 
     --secondary: oklch(0.96 0.003 75);
     --secondary-foreground: oklch(0.15 0.005 75);
@@ -74,7 +75,7 @@
 
     --border: oklch(0.90 0.004 75);
     --input: oklch(0.90 0.004 75);
-    --ring: oklch(0.70 0.005 75);
+    --ring: var(--primary);
 
     --chart-1: oklch(0.90 0.004 75);
     --chart-2: oklch(0.50 0.007 75);
@@ -86,12 +87,12 @@
 
     --sidebar: oklch(0.96 0.003 75);
     --sidebar-foreground: oklch(0.15 0.005 75);
-    --sidebar-primary: oklch(0.18 0.006 75);
-    --sidebar-primary-foreground: oklch(1 0 0);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
     --sidebar-accent: oklch(0.96 0.003 75);
     --sidebar-accent-foreground: oklch(0.15 0.005 75);
     --sidebar-border: oklch(0.90 0.004 75);
-    --sidebar-ring: oklch(0.70 0.005 75);
+    --sidebar-ring: var(--primary);
 }
 
 .dark {
@@ -101,8 +102,8 @@
     --card-foreground: oklch(0.97 0.003 75);
     --popover: oklch(0.18 0.005 75);
     --popover-foreground: oklch(0.97 0.003 75);
-    --primary: oklch(0.92 0.004 75);
-    --primary-foreground: oklch(0.18 0.005 75);
+    --primary: oklch(0.64 0.255 4);
+    --primary-foreground: oklch(0.15 0.005 75);
     --secondary: oklch(0.24 0.005 75);
     --secondary-foreground: oklch(0.97 0.003 75);
     --muted: oklch(0.24 0.005 75);
@@ -112,7 +113,7 @@
     --destructive: oklch(0.704 0.191 22.216);
     --border: oklch(1 0 0 / 10%);
     --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.60 0.005 75);
+    --ring: var(--primary);
     --chart-1: oklch(0.88 0.004 75);
     --chart-2: oklch(0.65 0.006 75);
     --chart-3: oklch(0.50 0.007 75);
@@ -120,12 +121,21 @@
     --chart-5: oklch(0.25 0.005 75);
     --sidebar: oklch(0.18 0.005 75);
     --sidebar-foreground: oklch(0.97 0.003 75);
-    --sidebar-primary: oklch(0.92 0.004 75);
-    --sidebar-primary-foreground: oklch(0.97 0.003 75);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
     --sidebar-accent: oklch(0.24 0.005 75);
     --sidebar-accent-foreground: oklch(0.97 0.003 75);
     --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.60 0.005 75);
+    --sidebar-ring: var(--primary);
+}
+
+/* Neon auf P3-Bildschirmen: höchste Sättigung, die Display P3 bei diesem
+   Farbton hergibt (sRGB endet bei Chroma ~0.26, P3 bei ~0.30).          */
+@media (color-gamut: p3) {
+  :root,
+  .dark {
+    --primary: oklch(0.66 0.29 4);
+  }
 }
 
 @layer base {
@@ -146,8 +156,8 @@
 /* ─── Text-Selektion ─────────────────────────────────────────────────────────── */
 
 ::selection {
-  background-color: var(--foreground);
-  color: var(--background);
+  background-color: var(--primary);
+  color: var(--primary-foreground);
 }
 
 /* ─── No-Outline System: Cards vollständig unsichtbar ───────────────────────── */
@@ -202,9 +212,15 @@
   --hit-min: 1.5rem;                    /* Mindesthöhe kleiner Text-Links/Buttons (WCAG 2.5.8: 24 px) */
 
   /* ── Fokus ───────────────────────────────────────────────────────── */
+  --focus-color: var(--primary); /* ≥ 3:1 auf Hell und Dunkel (WCAG 1.4.11) */
   --focus-width: 2px;       /* Outline-Stärke */
   --focus-offset: 4px;      /* Abstand Outline ↔ Inhalt bei Links und Buttons */
   --focus-offset-row: 8px;  /* ganze Listenzeilen ohne Innenabstand links/rechts */
+
+  /* ── Neon-Leuchten (nur für --primary, nie als Schatten zur Hebung) ─ */
+  --primary-glow: color-mix(in oklch, var(--primary) 55%, transparent);
+  --glow-sm: 0 0 6px var(--primary-glow);   /* Linien, Punkte */
+  --glow-md: 0 0 20px var(--primary-glow);  /* Primär-Button beim Hover */
 
   /* ── Linien ──────────────────────────────────────────────────────── */
   --rule: color-mix(in oklch, var(--foreground) 12%, transparent);
@@ -222,7 +238,7 @@
    Greift überall, wo eine Komponente keinen eigenen Fokus-Stil setzt
    (:where hat Spezifität 0, Komponenten-Stile gewinnen).                   */
 :where(a, button, [tabindex]):focus-visible {
-  outline: var(--focus-width) solid var(--foreground);
+  outline: var(--focus-width) solid var(--focus-color);
   outline-offset: var(--focus-offset);
 }
 

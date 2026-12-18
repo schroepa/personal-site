@@ -164,7 +164,7 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
   }
 
   .tag-filter-item:focus-visible {
-    outline: var(--focus-width) solid var(--foreground);
+    outline: var(--focus-width) solid var(--focus-color);
     outline-offset: var(--focus-offset);
     border-radius: 2px;
   }
@@ -240,7 +240,7 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
   }
 
   .post-link:focus-visible {
-    outline: var(--focus-width) solid var(--foreground);
+    outline: var(--focus-width) solid var(--focus-color);
     outline-offset: var(--focus-offset-row);
   }
 

@@ -81,7 +81,7 @@
 }
 
 .prose a:hover {
-  text-decoration-color: var(--foreground);
+  text-decoration-color: var(--primary);
 }
 
 .prose code {

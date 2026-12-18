@@ -327,6 +327,7 @@ const articleSchema = {
       background-color var(--dur-fast) var(--ease-out),
       color var(--dur-fast) var(--ease-out),
       border-color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out),
       opacity var(--dur-fast) var(--ease-out);
   }
 
@@ -335,12 +336,12 @@ const articleSchema = {
   }
 
   .project-btn--primary {
-    background: var(--foreground);
-    color: var(--background);
-    border: 1px solid var(--foreground);
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border: 1px solid var(--primary);
   }
   .project-btn--primary:hover {
-    opacity: 0.85;
+    box-shadow: var(--glow-md);
   }
 
   .project-btn--secondary {
@@ -354,7 +355,7 @@ const articleSchema = {
   }
 
   .project-btn:focus-visible {
-    outline: var(--focus-width) solid var(--foreground);
+    outline: var(--focus-width) solid var(--focus-color);
     outline-offset: var(--focus-offset);
   }
 
