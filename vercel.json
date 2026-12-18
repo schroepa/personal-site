@@ -45,5 +45,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/prototypes/startseite",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }

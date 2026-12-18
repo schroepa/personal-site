@@ -27,6 +27,7 @@ export default defineConfig({
       filter: (page) =>
         !page.includes('/og-render/') &&
         !page.includes('/prototypes/') &&
+        !page.includes('/archiv/') &&
         (hasEnglishPosts || !/\/en\/blog\/?$/.test(new URL(page).pathname)) &&
         !/\/cv\/?$/.test(new URL(page).pathname),
     }),
