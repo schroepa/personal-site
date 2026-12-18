@@ -1,0 +1,45 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro"
+import { render } from "astro:content"
+import PostLayout from "@/layouts/PostLayout.astro"
+import { entrySlug, getPublishedPostsEn, toPrevNext } from "@/lib/content"
+
+// Englische Fassungen (src/content/blog-en/<slug>.md). Jede hat ein deutsches
+// Original mit gleichem Slug; beide verweisen per hreflang aufeinander.
+export const getStaticPaths = (async () => {
+  const sorted = await getPublishedPostsEn()
+
+  return sorted.map((post, index) => ({
+    params: { slug: entrySlug(post) },
+    props: {
+      post,
+      prev: toPrevNext(sorted[index + 1], "blog", "en"),
+      next: toPrevNext(sorted[index - 1], "blog", "en"),
+    },
+  }))
+}) satisfies GetStaticPaths
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>
+
+const { post, prev, next } = Astro.props
+const { Content } = await render(post)
+const slug = entrySlug(post)
+---
+
+<PostLayout
+  title={post.data.title}
+  description={post.data.description}
+  date={post.data.date}
+  updated={post.data.updated}
+  tags={post.data.tags}
+  body={post.body ?? ""}
+  pageUrl={new URL(`/en/blog/${slug}`, Astro.site).href}
+  slug={slug}
+  kind="blog"
+  prev={prev}
+  next={next}
+  lang="en"
+  translation={{ lang: "de", href: `/blog/${slug}` }}
+>
+  <Content />
+</PostLayout>

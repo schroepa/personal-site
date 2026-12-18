@@ -2,7 +2,7 @@
 title: "shadcn/ui ist keine Component Library — und das ist der Punkt"
 description: "Warum shadcn/ui absichtlich kein npm-Paket ist, sondern Copy-Paste-Code — und was das für Design Systems bedeutet."
 date: 2026-07-07
-tags: ["Tech", "Tooling", "Design Systems"]
+tags: ["Design Systems"]
 draft: false
 ---
 

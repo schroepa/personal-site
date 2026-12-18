@@ -1,0 +1,22 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro"
+import BlogIndex from "@/components/astro/BlogIndex.astro"
+import { getPublishedPostsEn } from "@/lib/content"
+
+// Englische Übersicht. Solange es keine englischen Fassungen gibt, bleibt sie
+// aus dem Index (noindex) und verweist auf den deutschen Blog.
+const posts = await getPublishedPostsEn()
+---
+
+<BaseLayout
+  title="Blog (English) — Patrick Schrödter"
+  description="Patrick Schrödter on design systems, design engineering, motion and UX writing. Practice over theory, from a design engineer's desk."
+  lang="en"
+  noindex={posts.length === 0}
+  alternates={[
+    { lang: "de", href: "/blog" },
+    { lang: "en", href: "/en/blog" },
+  ]}
+>
+  <BlogIndex posts={posts} lang="en" />
+</BaseLayout>
