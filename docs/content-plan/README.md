@@ -51,6 +51,17 @@ größte Lücke und das stärkste Alleinstellungsmerkmal.
   keine Aufzählungs-Wüsten. Genau dieses Profil suchen Auftraggeber.
 - Geschrieben für alle: Auftraggeber, Arbeitgeber, Design-Community. Fachlich
   tief, aber ohne Insider-Abkürzungen, die nicht erklärt werden.
+- **So schreiben, wie Patrick redet** (seine Ansage, 18.12.2026): einfache
+  Sprache, kurze Sätze. Patrick kann die Dinge bauen, erklärt sie aber nicht
+  wie ein Informatiker. Keine Fachwörter aus Mathe, Informatik oder
+  Beraterdeutsch (Beispiele, die rausmüssen: „deterministisch“, „Hash“,
+  „synchron“, „Domain Warping“, „Governance“, „Workstream“). Technik über
+  Vergleiche aus dem Alltag erklären (Landkarte, Brot in Scheiben,
+  Namensschild), nicht über Formeln. Code nur, wenn er für Leser wirklich
+  nützlich ist. Design-Begriffe, die Patrick selbst benutzt (Token, Kontrast,
+  Komponente, Figma-Variable), sind okay.
+- Keine nummerierten Aufzählungen, die nach Vorlage aussehen; lieber
+  Fließtext oder einfache Spiegelstriche.
 - Konkret statt allgemein: Zahlen, Code, Screens, Dateinamen, echte Projekte.
   Wo möglich auf eigene Projekte und ältere Posts verlinken.
 - **Nichts erfinden.** Persönliche Erlebnisse, Kunden, Zahlen und Zitate nur,
