@@ -82,10 +82,9 @@ const homeSections = [
 
         <ol class="home-list" aria-label="Ausgewählte Projekte">
           {
-            featuredProjects.map((project, i) => {
+            featuredProjects.map((project) => {
               const slug = entrySlug(project)
               const coverSrc = project.data.coverImage ?? undefined
-              const num = String(i + 1).padStart(2, "0")
               const year = formatYear(project.data.date)
               return (
                 <li>
@@ -95,9 +94,6 @@ const homeSections = [
                     data-cursor="link"
                     data-preview={coverSrc}
                   >
-                    <span class="home-list-num" aria-hidden="true">
-                      {num}
-                    </span>
                     <span class="home-list-text">
                       <span class="home-list-title">
                         <RowTitle>{project.data.title}</RowTitle>
@@ -143,9 +139,8 @@ const homeSections = [
 
         <ol class="home-list" aria-label="Neueste Artikel">
           {
-            latestPosts.map((post, i) => {
+            latestPosts.map((post) => {
               const slug = entrySlug(post)
-              const num = String(i + 1).padStart(2, "0")
               return (
                 <li>
                   <a
@@ -153,9 +148,6 @@ const homeSections = [
                     class="home-list-item row-hover"
                     data-cursor="link"
                   >
-                    <span class="home-list-num" aria-hidden="true">
-                      {num}
-                    </span>
                     <span class="home-list-text">
                       <span class="home-list-title">
                         <RowTitle>{post.data.title}</RowTitle>
@@ -602,7 +594,7 @@ const homeSections = [
 
   .home-list-item {
     display: grid;
-    grid-template-columns: 2.5rem 1fr auto;
+    grid-template-columns: 1fr auto;
     align-items: baseline;
     gap: 1.5rem;
     padding: 1.125rem 0;
@@ -619,13 +611,6 @@ const homeSections = [
   .home-list-item:focus-visible {
     outline: var(--focus-width) solid var(--focus-color);
     outline-offset: var(--focus-offset-row);
-  }
-
-  .home-list-num {
-    font-size: var(--fs-xs);
-    letter-spacing: var(--tracking-wide);
-    color: var(--muted-foreground);
-    font-variant-numeric: tabular-nums;
   }
 
   .home-list-title {
