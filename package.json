@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "@astrojs/react": "^4.4.2",
+    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.2",
     "@fontsource-variable/geist": "5.2.8",
     "@fontsource/geist-mono": "5.2.7",

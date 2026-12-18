@@ -1,7 +1,7 @@
 # ptrckschrdtr.de — Design Styleguide
 
 **Status:** Living document — beschreibt den **Live-Stand** der Seite
-**Letzte Aktualisierung:** 2026-12-11 (Topografie-Header ohne Fläche, läuft nach unten aus; Basis `main` @ `399bc67`)
+**Letzte Aktualisierung:** 2026-12-18 (Footer: RSS-Link in der Rechtszeile; Basis `main` @ `6cf2f38`)
 
 > **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
 > Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
@@ -277,7 +277,7 @@ Eigener Cursor, System-Cursor ausgeblendet (`cursor: none`):
 
 ### Footer
 
-- **Global:** Name + „Design Engineer — Berlin" links, Social-Links und E-Mail rechts; darunter © und Impressum · Datenschutz · Cookie-Einstellungen in Großbuchstaben (`--fs-xs`, `--tracking-wide`, `--muted-foreground`). Linke Kante `--grid-pad`.
+- **Global:** Name + „Design Engineer — Berlin" links, Social-Links und E-Mail rechts; darunter © und Impressum · Datenschutz · Cookie-Einstellungen · RSS in Großbuchstaben (`--fs-xs`, `--tracking-wide`, `--muted-foreground`). Linke Kante `--grid-pad`.
 - **Startseite:** Der globale Footer liegt außerhalb des Snap-Containers. Die Rechtszeile in der Kontakt-Section (`.kontakt-footer-link`) ist identisch gestylt wie die globale (`--fs-xs`, UPPERCASE, `--tracking-wide`, `--muted-foreground`).
 - „Cookie-Einstellungen“ öffnet in beiden Varianten den Consent-Banner erneut (`siteConsent.open()`).
 
