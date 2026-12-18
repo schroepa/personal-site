@@ -9,6 +9,7 @@ export interface TopoVariantConfig {
 
 export const TOPO_VERSION: number
 export const TOPO_VARIANTS: Record<TopoVariant, TopoVariantConfig>
+export const TOPO_GLSL_NOISE: string
 export const TOPO_VERT: string
 export const TOPO_FRAG: string
 export function topoSeed(slug: string): number

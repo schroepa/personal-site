@@ -78,17 +78,11 @@ export function topoHiLevel(variant, seed, lines) {
   return Math.round(vals[Math.floor(HI_QUANTILE * (vals.length - 1))] * lines)
 }
 
-export const TOPO_VERT = `#version 300 es
-in vec2 p;
-void main(){gl_Position=vec4(p,0.,1.);}`
-
-export const TOPO_FRAG = `#version 300 es
-precision highp float;
-uniform vec2 uRes;
-uniform float uT,uSeed,uLines,uLw,uLwMajor,uHiLevel,uFillA;
-uniform vec3 uColor,uHi,uInk;
-out vec4 o;
-float hash(vec2 p){
+/**
+ * GLSL-Bausteine des Feldes (hash, noise, fbm), auch für andere Shader, die
+ * dasselbe Gelände nutzen (z. B. die Rahmenlinien der Startseite).
+ */
+export const TOPO_GLSL_NOISE = `float hash(vec2 p){
   uvec2 q=uvec2(ivec2(p))*uvec2(1597334673u,3812015801u);
   uint n=(q.x^q.y)*1597334673u;
   return float(n)*(1./4294967295.);
@@ -101,7 +95,19 @@ float fbm(vec2 p){
   float v=0.,a=.5;
   for(int i=0;i<5;i++){v+=a*noise(p);p=vec2(1.6*p.x-1.2*p.y,1.2*p.x+1.6*p.y)+7.;a*=.5;}
   return v;
-}
+}`
+
+export const TOPO_VERT = `#version 300 es
+in vec2 p;
+void main(){gl_Position=vec4(p,0.,1.);}`
+
+export const TOPO_FRAG = `#version 300 es
+precision highp float;
+uniform vec2 uRes;
+uniform float uT,uSeed,uLines,uLw,uLwMajor,uHiLevel,uFillA;
+uniform vec3 uColor,uHi,uInk;
+out vec4 o;
+${TOPO_GLSL_NOISE}
 void main(){
   vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y;
   vec2 s=vec2(uSeed*83.1,uSeed*29.7);
