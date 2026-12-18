@@ -1,8 +1,11 @@
 ---
 // Titel einer Listenzeile mit Neon-Dot und Unterstrich beim Hover
 // (Styles: src/styles/row-hover.css, der Link trägt .row-hover).
-// Ohne Leerraum zwischen Marker und Text, sonst sitzt der Titel 4 px versetzt.
+// Der Titel rückt beim Hover per transform ein (kein Umbruch).
 ---
 
-<span class="row-marker" aria-hidden="true"><span class="row-dot"></span></span
-><span class="row-line"><slot /></span>
+<span class="row-title"
+  ><span class="row-marker" aria-hidden="true"
+    ><span class="row-dot"></span></span
+  ><span class="row-line"><slot /></span></span
+>

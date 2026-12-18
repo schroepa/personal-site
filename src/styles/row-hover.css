@@ -1,25 +1,34 @@
 /* ─── Zeilen-Hover: Neon-Dot + Unterstrich ─────────────────────────────────
    Für Listenzeilen (Startseite, Projekte, Blog). Figma: „Inhaltszeile“ 84:75.
 
-   Markup im Link mit Klasse .row-hover:
-     <span class="row-marker" aria-hidden="true"><span class="row-dot"></span></span>
-     <span class="row-line">Titel</span>
+   Markup (RowTitle.astro) im Link mit Klasse .row-hover:
+     <span class="row-title">
+       <span class="row-marker" aria-hidden="true"><span class="row-dot"></span></span>
+       <span class="row-line">Titel</span>
+     </span>
 
-   - Marker fährt auf 24 px auf, der Dot (Neon-Gelb, Rand --primary-edge)
-     skaliert ein und leuchtet einmal kurz auf.
+   - Der Titel rückt per transform 24 px ein, damit nichts neu umbricht.
+     Der Dot sitzt links davor im frei werdenden Platz, skaliert ein und
+     leuchtet einmal kurz auf.
    - Unterstrich zeichnet sich von links ein. Nach dem Verlassen bleibt er
      200 ms stehen und zieht dann nach rechts ab. Über Hintergrund statt
      Pseudo-Element, damit er auch umbrochene Titel Zeile für Zeile trägt.
    - Nur auf Geräten mit Hover; Tastatur-Fokus zeigt denselben Zustand.   */
 
+.row-title {
+  display: block;
+  position: relative;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
 .row-marker {
-  display: inline-flex;
+  position: absolute;
+  top: 0;
+  left: -24px;
+  display: flex;
   align-items: center;
-  vertical-align: middle;
-  width: 0;
-  height: 1em;
-  overflow: visible;
-  transition: width var(--dur-slow) var(--ease-out);
+  width: 24px;
+  height: 1lh;
 }
 
 .row-dot {
@@ -46,8 +55,8 @@
 }
 
 @media (hover: hover) {
-  .row-hover:hover .row-marker {
-    width: 24px;
+  .row-hover:hover .row-title {
+    transform: translateX(24px);
   }
   .row-hover:hover .row-dot {
     transform: scale(1);
@@ -60,8 +69,8 @@
   }
 }
 
-.row-hover:focus-visible .row-marker {
-  width: 24px;
+.row-hover:focus-visible .row-title {
+  transform: translateX(24px);
 }
 .row-hover:focus-visible .row-dot {
   transform: scale(1);
@@ -90,7 +99,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .row-marker,
+  .row-title,
   .row-dot,
   .row-line {
     transition: none;
