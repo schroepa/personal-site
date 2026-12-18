@@ -16,7 +16,10 @@ const {
   description = "Ein Tool von Patrick Schrödter.",
 } = Astro.props
 
-const canonicalURL = Astro.url.href
+// Ohne Schrägstrich am Ende, passend zu trailingSlash: 'never'
+const canonicalURL = new URL(Astro.url.pathname.replace(/\/+$/, ""), Astro.site)
+  .href
+const ogImageURL = new URL("/og-default.png", Astro.site).href
 ---
 
 <!doctype html>
@@ -31,6 +34,23 @@ const canonicalURL = Astro.url.href
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ptrckschrdtr.de" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@fertone" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Patrick Schrödter — Blog"
+      href="/rss.xml"
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <ViewTransitions />

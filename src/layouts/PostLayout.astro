@@ -13,6 +13,8 @@ interface Props {
   title: string
   description?: string
   date: Date
+  /** Letzte inhaltliche Überarbeitung (Frontmatter `updated`) */
+  updated?: Date
   tags?: string[]
   coverImage?: string
   body?: string
@@ -31,6 +33,7 @@ const {
   title,
   description = "",
   date,
+  updated,
   tags = [],
   coverImage,
   body = "",
@@ -61,27 +64,56 @@ const minutes = readingTime(body)
 
 const formattedDate = formatDate(date)
 
+const personRef = { "@id": `${siteUrl}/#person` }
+const sectionName = kind === "blog" ? "Blog" : "Projekte"
+const sectionUrl = `${siteUrl}/${kind}`
+
 const articleSchema = {
   "@context": "https://schema.org",
-  "@type": kind === "blog" ? "BlogPosting" : "Article",
-  headline: title,
-  description,
-  datePublished: date.toISOString(),
-  dateModified: date.toISOString(),
-  author: {
-    "@type": "Person",
-    name: "Patrick Schrödter",
-    url: siteUrl,
-  },
-  publisher: {
-    "@type": "Person",
-    name: "Patrick Schrödter",
-    url: siteUrl,
-  },
-  image: ogImageAbsolute,
-  url: pageUrl,
-  inLanguage: "de-DE",
-  ...(tags.length > 0 && { keywords: tags.join(", ") }),
+  "@graph": [
+    {
+      "@type": kind === "blog" ? "BlogPosting" : "Article",
+      "@id": `${pageUrl}#article`,
+      headline: title,
+      description,
+      datePublished: date.toISOString(),
+      dateModified: (updated ?? date).toISOString(),
+      author: {
+        ...personRef,
+        "@type": "Person",
+        name: "Patrick Schrödter",
+        url: siteUrl,
+      },
+      publisher: personRef,
+      image: ogImageAbsolute,
+      url: pageUrl,
+      mainEntityOfPage: pageUrl,
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      inLanguage: "de-DE",
+      ...(kind === "blog" && {
+        wordCount: body.split(/\s+/).filter(Boolean).length,
+      }),
+      ...(tags.length > 0 && { keywords: tags.join(", ") }),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Start",
+          item: `${siteUrl}/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: sectionName,
+          item: sectionUrl,
+        },
+        { "@type": "ListItem", position: 3, name: title, item: pageUrl },
+      ],
+    },
+  ],
 }
 ---
 
@@ -92,6 +124,7 @@ const articleSchema = {
   ogType="article"
   canonicalURL={pageUrl}
   articleDate={date}
+  articleModified={updated}
   articleAuthor="Patrick Schrödter"
   articleTags={tags}
 >

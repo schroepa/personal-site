@@ -21,6 +21,7 @@ interface Props {
   ogType?: "website" | "article"
   canonicalURL?: string
   articleDate?: Date
+  articleModified?: Date
   articleAuthor?: string
   articleTags?: string[]
   /** Seite von Suchmaschinen ausschließen (interne Seiten, Prototypen) */
@@ -32,12 +33,23 @@ const {
   description = "Patrick Schrödter, Design Engineer aus Berlin: Interfaces, Design Systems und Frontend aus einer Hand.",
   ogImage,
   ogType = "website",
-  canonicalURL = Astro.url.href,
+  canonicalURL: canonicalProp,
   articleDate,
+  articleModified,
   articleAuthor,
   articleTags = [],
   noindex = false,
 } = Astro.props
+
+// Canonical immer ohne Schrägstrich am Ende (außer Startseite), passend zu
+// trailingSlash: 'never' in astro.config.mjs und der Sitemap
+const canonicalURL = (() => {
+  const url = new URL(canonicalProp ?? Astro.url.href, Astro.site)
+  url.search = ""
+  url.hash = ""
+  if (url.pathname !== "/") url.pathname = url.pathname.replace(/\/+$/, "")
+  return url.href
+})()
 
 const siteName = "ptrckschrdtr.de"
 const siteUrl = "https://www.ptrckschrdtr.de"
@@ -60,15 +72,59 @@ function truncateTitle(value: string, max = 60): string {
 }
 const metaTitle = truncateTitle(title)
 
-const personSchema = {
+// Meta-Description auf ~160 Zeichen kürzen (Google schneidet sonst ab);
+// der volle Text bleibt in Teasern und auf der Seite.
+function truncateDescription(value: string, max = 160): string {
+  if (value.length <= max) return value
+  const cut = value.slice(0, max - 1).replace(/\s+\S*$/, "")
+  return `${cut.replace(/[,;:.–—-]+$/, "")}…`
+}
+const metaDescription = truncateDescription(description)
+
+// ── Strukturierte Daten (JSON-LD) ────────────────────────────────────────
+// Person + WebSite als verknüpfter Graph; Artikel referenzieren die Person
+// über ihre @id (siehe PostLayout.astro).
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Patrick Schrödter",
-  url: siteUrl,
-  jobTitle: "Design Engineer",
-  sameAs: [
-    "https://github.com/schroepa",
-    // LinkedIn ergänzen, sobald die Profil-URL bestätigt ist
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: "Patrick Schrödter",
+      url: siteUrl,
+      image: `${siteUrl}/images/portrait-640.webp`,
+      jobTitle: "Design Engineer",
+      description:
+        "Design Engineer aus Berlin: Interfaces, Design Systems und Frontend aus einer Hand.",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Berlin",
+        addressCountry: "DE",
+      },
+      knowsAbout: [
+        "Design Systems",
+        "Design Tokens",
+        "Interface Design",
+        "UX Design",
+        "UX Writing",
+        "Frontend-Entwicklung",
+        "Motion Design",
+      ],
+      sameAs: [
+        "https://www.linkedin.com/in/ptrckschrdtr",
+        "https://www.instagram.com/ptrckschrdtr",
+        "https://github.com/schroepa",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "Patrick Schrödter — Design Engineer",
+      alternateName: siteName,
+      inLanguage: "de-DE",
+      publisher: { "@id": `${siteUrl}/#person` },
+    },
   ],
 }
 
@@ -164,16 +220,22 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
 
     <!-- Primary -->
     <title>{metaTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={metaDescription} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="canonical" href={canonicalURL} />
+    {!noindex && <link rel="canonical" href={canonicalURL} />}
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Patrick Schrödter — Blog"
+      href={`${siteUrl}/rss.xml`}
+    />
 
     <!-- Open Graph -->
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={metaTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={metaDescription} />
     <meta property="og:image" content={ogImageURL} />
     <meta property="og:image:width" content={String(ogImageWidth)} />
     <meta property="og:image:height" content={String(ogImageHeight)} />
@@ -191,6 +253,14 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
       )
     }
     {
+      ogType === "article" && articleModified && (
+        <meta
+          property="article:modified_time"
+          content={articleModified.toISOString()}
+        />
+      )
+    }
+    {
       ogType === "article" && articleAuthor && (
         <meta property="article:author" content={articleAuthor} />
       )
@@ -204,14 +274,14 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@fertone" />
     <meta name="twitter:title" content={metaTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={ogImageURL} />
     <meta name="twitter:image:alt" content={metaTitle} />
 
     <!-- JSON-LD -->
     <script
       type="application/ld+json"
-      set:html={JSON.stringify(personSchema).replace(/</g, "\\u003c")}
+      set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")}
     />
 
     <slot name="head" />
@@ -379,6 +449,13 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
             >
               Cookie-Einstellungen
             </button>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a
+              href="/rss.xml"
+              class="footer-link"
+              data-cursor="link"
+              data-astro-reload>RSS</a
+            >
           </nav>
         </div>
       </div>
