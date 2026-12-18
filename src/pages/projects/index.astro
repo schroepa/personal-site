@@ -1,4 +1,5 @@
 ---
+import RowTitle from "@/components/astro/RowTitle.astro"
 import BaseLayout from "@/layouts/BaseLayout.astro"
 import { entrySlug, getProjects } from "@/lib/content"
 import { formatYear } from "@/lib/format"
@@ -37,7 +38,7 @@ const sorted = await getProjects()
             <li class="project-item">
               <a
                 href={href}
-                class="project-line"
+                class="project-line row-hover"
                 data-cursor="link"
                 data-preview={coverSrc}
               >
@@ -45,7 +46,9 @@ const sorted = await getProjects()
                   {num}
                 </span>
                 <span class="project-text">
-                  <span class="project-name">{project.data.title}</span>
+                  <span class="project-name">
+                    <RowTitle>{project.data.title}</RowTitle>
+                  </span>
                   <span class="project-desc">{project.data.description}</span>
                   {project.data.tags.length > 0 && (
                     <span class="project-tags">

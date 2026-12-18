@@ -1,0 +1,101 @@
+/* ─── Zeilen-Hover: Neon-Dot + Unterstrich ─────────────────────────────────
+   Für Listenzeilen (Startseite, Projekte, Blog). Figma: „Inhaltszeile“ 84:75.
+
+   Markup im Link mit Klasse .row-hover:
+     <span class="row-marker" aria-hidden="true"><span class="row-dot"></span></span>
+     <span class="row-line">Titel</span>
+
+   - Marker fährt auf 24 px auf, der Dot (Neon-Gelb, Rand --primary-edge)
+     skaliert ein und leuchtet einmal kurz auf.
+   - Unterstrich zeichnet sich von links ein. Nach dem Verlassen bleibt er
+     200 ms stehen und zieht dann nach rechts ab. Über Hintergrund statt
+     Pseudo-Element, damit er auch umbrochene Titel Zeile für Zeile trägt.
+   - Nur auf Geräten mit Hover; Tastatur-Fokus zeigt denselben Zustand.   */
+
+.row-marker {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  width: 0;
+  height: 1em;
+  overflow: visible;
+  transition: width var(--dur-slow) var(--ease-out);
+}
+
+.row-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary-edge);
+  transform: scale(0);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.row-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: right 100%;
+  background-size: 0% 1px;
+  padding-bottom: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  /* Abgang: 200 ms Nachlauf, dann 250 ms nach rechts weg */
+  transition: background-size var(--dur-base) var(--ease-in-out) 200ms;
+}
+
+@media (hover: hover) {
+  .row-hover:hover .row-marker {
+    width: 24px;
+  }
+  .row-hover:hover .row-dot {
+    transform: scale(1);
+    animation: row-glow 600ms var(--ease-out) 150ms both;
+  }
+  .row-hover:hover .row-line {
+    background-position: left 100%;
+    background-size: 100% 1px;
+    transition: background-size var(--dur-slow) var(--ease-out) 0ms;
+  }
+}
+
+.row-hover:focus-visible .row-marker {
+  width: 24px;
+}
+.row-hover:focus-visible .row-dot {
+  transform: scale(1);
+}
+.row-hover:focus-visible .row-line {
+  background-position: left 100%;
+  background-size: 100% 1px;
+}
+
+@keyframes row-glow {
+  0% {
+    box-shadow:
+      0 0 0 1px var(--primary-edge),
+      0 0 0 0 var(--primary-glow);
+  }
+  35% {
+    box-shadow:
+      0 0 0 1px var(--primary-edge),
+      0 0 12px 4px var(--primary-glow);
+  }
+  100% {
+    box-shadow:
+      0 0 0 1px var(--primary-edge),
+      0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row-marker,
+  .row-dot,
+  .row-line {
+    transition: none;
+  }
+  .row-hover:hover .row-dot {
+    animation: none;
+  }
+}

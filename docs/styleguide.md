@@ -1,7 +1,7 @@
 # ptrckschrdtr.de — Design Styleguide
 
 **Status:** Living document — beschreibt den **Live-Stand** der Seite
-**Letzte Aktualisierung:** 2026-12-18 (Roadmap: Prototyp der neuen Startseite unter `/prototypes/startseite`; davor Topografie: Gipfel-Highlight in Neon-Gelb; davor Primärfarbe Neon-Gelb `--primary` für Auswahl, Primär-Buttons und (auf Dunkel) Fokus und aktive Zustände; davor Blog: fünf Themen-Säulen als Tags, englische Fassungen unter `/en/blog` mit Sprachwechsel-Link; davor Footer: RSS-Link in der Rechtszeile; Basis `main` @ `214b232`)
+**Letzte Aktualisierung:** 2026-12-18 (Listenzeilen: Neon-Dot und Unterstrich beim Hover; Roadmap: Prototyp der neuen Startseite unter `/prototypes/startseite`; davor Topografie: Gipfel-Highlight in Neon-Gelb; davor Primärfarbe Neon-Gelb `--primary` für Auswahl, Primär-Buttons und (auf Dunkel) Fokus und aktive Zustände; davor Blog: fünf Themen-Säulen als Tags, englische Fassungen unter `/en/blog` mit Sprachwechsel-Link; davor Footer: RSS-Link in der Rechtszeile; Basis `main` @ `214b232`)
 
 > **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
 > Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
@@ -264,6 +264,7 @@ Live eingesetzte Hover-Muster:
 - `opacity` auf 0.6–0.85
 - Unterstrich wird kräftiger (Links, E-Mail, „Mehr über mich"); in Artikeln wird er `--primary-ink` (Dunkel: Neon-Gelb)
 - Textlisten: Nicht gehoverte Einträge dimmen auf 0.4
+- Listenzeilen (Startseite, `/projects`, `/blog`), `src/styles/row-hover.css`: Link trägt `.row-hover`, der Titel kommt über `RowTitle.astro` (`.row-marker` mit `.row-dot`, direkt ohne Leerraum gefolgt vom Titeltext in `.row-line`). Beim Hover fährt der Marker in `--dur-slow`/`--ease-out` von 0 auf 24 px auf, der Dot (8 px, `--primary`, 1 px Rand `--primary-edge`) skaliert ein und leuchtet nach 150 ms einmal 600 ms lang mit `--primary-glow` auf. Der Unterstrich (1 px, `currentColor`, als Hintergrund, trägt auch umbrochene Titel) zeichnet sich in `--dur-slow`/`--ease-out` von links ein; nach dem Verlassen bleibt er 200 ms stehen und zieht in `--dur-base`/`--ease-in-out` nach rechts ab. Tastatur-Fokus zeigt denselben Zustand ohne Animation. Nur bei `(hover: hover)`, bei reduzierter Bewegung ohne Übergänge.
 - Sekundärer Projekt-Button: Rahmen wird kräftiger, Hintergrund 4 % Foreground
 
 Keine `box-shadow`-Hover zur Hebung, kein Card-Lift. Einzige Ausnahme ist das Leuchten `--glow-md` auf Primär-Buttons (siehe Farbe).
