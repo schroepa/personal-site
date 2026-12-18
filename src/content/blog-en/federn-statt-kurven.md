@@ -7,7 +7,51 @@ draft: false
 social: "In my app Teller, everything moves as if it were on a spring. Five of them cover the whole app. Why that works better than regular animation curves, and how to build it."
 ---
 
-If you animate interfaces, you know the drill: give an animation a duration and a curve that says whether it starts fast or eases out. Try a few things, done.## When the finger has a say
+If you animate interfaces, you know the drill: give an animation a duration and a curve that says whether it starts fast or eases out. Try a few things, done. For Teller, a nutrition app for exactly one user, I set myself a rule that made that not good enough anymore: **every change is animated, and it feels natural.**
+
+Natural, to me, means things move as if they had weight. They speed up, slow down, sometimes wobble a tiny bit at the end. And when I swipe a panel away with my finger, it keeps flying at exactly the speed I let go of it. A regular curve can't do that. A spring can.
+
+## What bugs me about regular curves
+
+An animation curve says: get from here to there in 300 milliseconds, like this. That's great for fading things in and out. For movement there are three problems.
+
+First, a curve always starts from zero. If an element is already moving because my finger is dragging it, the curve slows it down first and then starts over. That causes a tiny jolt. You can't name it, but you feel it.
+
+Second, a curve can barely wobble. Overshooting once is possible, but that's it. The typical back and forth, getting smaller until it stops, isn't something you can do with it. And that's exactly what makes things feel real.
+
+And third, honestly the biggest one: curves are described with four numbers nobody can read. Is `0.32, 0.72, 0, 1` fast or soft? You have to try it to find out. That makes it hard to talk about as a team.
+
+## Two numbers anyone gets
+
+For Teller I borrowed Apple's model. A spring only has two values: **how long it feels** and **how much it wobbles** (bounce). Bounce 0 means it arrives calmly. Bounce 0.3 means it clearly bounces. Two numbers you can talk about without a physics degree.
+
+## Five springs for the whole app
+
+The surprise: you need very few. Teller gets by with five:
+
+| Spring | Duration | Bounce | Used for |
+| --- | --- | --- | --- |
+| snappy | 250 ms | 0 | Presses, switches, chips |
+| smooth | 400 ms | 0 | Panels, layout changes, blocks, calorie ring |
+| lively | 450 ms | 0.15 | Selection highlight, progress |
+| gooey | 550 ms | 0.25 | Blobs, notifications |
+| liquid | 700 ms | 0.35 | Reserve for more blob effect |
+
+On top of that there are exactly two regular curves: one for fading colour and opacity in (180 ms) and one for fading out (126 ms). Fading out is faster on purpose. Whatever's leaving shouldn't get in the way.
+
+And one fixed rule: **large surfaces never wobble.** A panel that jiggles at the end doesn't feel playful, it feels shaky. Only small, lively things get to bounce: the highlight behind the active tab, a notification, a blob.
+
+The names are on purpose too. When I build something, I don't ask "400 or 450 milliseconds?", I ask "should this feel calm or lively?". That's a design question, not a numbers question. And you can remember five springs. Not twenty-five.
+
+## How the spring gets into CSS
+
+For a long time CSS couldn't do springs. You needed JavaScript calculating every single frame. These days CSS can build a curve out of lots of individual points. That's enough to recreate a spring.
+
+In Teller, a small script runs through each of the five springs once, puts 40 points on the curve and saves the result as a ready-made value. It also works out how long the spring really takes to come to rest. With bounce, that's longer than the felt duration, and the animation has to run that long or the end gets cut off.
+
+So there's no fixed time anywhere in the code. There's just the name of the spring. A test makes sure it stays that way. If you build a new animation, you have to pick one of the five. That's exactly how I want it.
+
+## When the finger has a say
 
 For gestures, the pre-calculated version isn't enough. On a phone you can drag a panel down to close it. When you let go, the app decides: snap back or close. I borrowed the limits from a well-known library (Vaul): faster than 0.4 pixels per millisecond or further than a quarter of the height, and it closes.
 
