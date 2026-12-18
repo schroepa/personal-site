@@ -1,105 +1,90 @@
 ---
 title: "Federn statt Kurven: wie Teller sich bewegt"
-description: "Fünf Federn, zwei Kurven, null harte Zeiten: warum meine App Bewegung mit Dauer und Bounce beschreibt statt mit cubic-bezier, und wie das im CSS landet."
+description: "Fünf Federn, zwei Kurven, keine festen Zeiten im Code: warum sich in meiner App alles wie echte Dinge bewegt und wie ich das gebaut habe."
 date: 2026-12-18
 tags: ["Motion & Shader"]
 draft: true
-social: "Meine App Teller kennt fünf Federn und zwei Kurven. Mehr Motion-Tokens braucht sie nicht. Warum Dauer + Bounce besser funktioniert als cubic-bezier und wie die Feder ins CSS kommt."
+social: "In meiner App Teller bewegt sich alles wie an einer Feder. Fünf Stück reichen für die ganze App. Warum das besser funktioniert als normale Animationskurven und wie man das baut."
 ---
 
-Wer Interfaces animiert, kennt `cubic-bezier()`. Vier Zahlen, ein bisschen Rumschieben im Kurveneditor, fertig. <!-- PATRICK: eigener Satz, wie du bisher mit Easing gearbeitet hast --> Dann habe ich Teller gebaut, eine Ernährungs-App für genau eine Nutzerin, und mir eine Regel gesetzt, die cubic-bezier nicht mehr erfüllen konnte: **Jede Änderung ist animiert, und sie wirkt natürlich.**
+Wer Interfaces animiert, kennt das: Man gibt einer Animation eine Dauer und eine Kurve, die sagt, ob sie schnell startet oder langsam ausläuft. Ein bisschen rumprobieren, fertig. <!-- PATRICK: eigener Satz, wie du bisher animiert hast --> Bei Teller, einer Ernährungs-App für genau eine Nutzerin, hab ich mir eine Regel gesetzt, mit der das nicht mehr reicht: **Jede Änderung ist animiert, und sie fühlt sich natürlich an.**
 
-„Natürlich“ ist ein schwammiges Wort. Für mich heißt es: Dinge bewegen sich, als hätten sie Masse. Sie beschleunigen, laufen aus, schwingen manchmal ein kleines bisschen nach. Und wenn ich ein Sheet mit dem Finger wegwische, läuft es mit genau dem Tempo weiter, mit dem ich es losgelassen habe. Eine Kurve mit fester Dauer kann das nicht. Eine Feder schon.
+Natürlich heißt für mich: Dinge bewegen sich, als hätten sie Gewicht. Sie werden schneller, laufen aus, schwingen manchmal ein kleines bisschen nach. Und wenn ich ein Fenster mit dem Finger wegwische, fliegt es genau so schnell weiter, wie ich es losgelassen habe. Mit einer normalen Kurve geht das nicht. Mit einer Feder schon.
 
-## Das Problem mit Kurven
+## Was an normalen Kurven nervt
 
-Eine Easing-Kurve beschreibt, wie ein Wert in einer festen Zeit von A nach B kommt. Das ist super für Überblendungen. Für Bewegung hat es zwei Haken.
+Eine Animationskurve sagt: In 300 Millisekunden von hier nach da, und zwar so. Für Ein- und Ausblenden ist das super. Für Bewegung gibt es drei Probleme.
 
-Erstens kennt eine Kurve keinen Anfangsschwung. Wenn ein Element schon in Bewegung ist, etwa weil der Finger es gerade zieht, startet die Kurve trotzdem bei Tempo null. Das Ergebnis ist ein kleiner Ruck, den man nicht benennen kann, aber spürt.
+Erstens fängt eine Kurve immer bei null an. Wenn ein Element schon in Bewegung ist, weil mein Finger es gerade zieht, bremst die Kurve es erst mal ab und startet dann neu. Das gibt einen kleinen Ruck. Man kann ihn nicht benennen, aber man spürt ihn.
 
-Ein bisschen Überschwingen geht mit cubic-bezier übrigens schon: Man zieht einen Anfasser über 1 hinaus, und die Bewegung schießt kurz übers Ziel. Aber eben nur einmal. Ein echtes Einschwingen, bei dem das Element zwei-, dreimal immer kleiner um sein Ziel pendelt, bis es ruht, kann eine einzelne Bézierkurve nicht abbilden. Genau das ist aber das, was unser Auge als „hat Gewicht“ liest.
+Zweitens kann eine Kurve kaum nachschwingen. Ein bisschen übers Ziel hinaus geht, aber nur einmal. Dieses typische Hin und Her, immer kleiner, bis es stillsteht, kriegt man damit nicht hin. Genau das lässt Dinge aber echt wirken.
 
-Zweitens sind die vier Zahlen einer cubic-bezier für Menschen kaum lesbar. `cubic-bezier(0.32, 0.72, 0, 1)` – ist das jetzt schnell? Weich? Schwingt das? Man muss es ansehen, um es zu wissen. Das macht es schwer, über Bewegung zu sprechen, und noch schwerer, sie als Token in ein Design System zu schreiben.
+Und drittens, eigentlich das größte Problem: Kurven werden mit vier Zahlen beschrieben, die keiner lesen kann. Ist `0.32, 0.72, 0, 1` jetzt schnell oder weich? Man muss es ausprobieren. Darüber kann man im Team schlecht reden.
 
-## Zwei Zahlen, die Designer verstehen
+## Zwei Zahlen, die jeder versteht
 
-Physikalisch beschreibt man eine Feder mit Masse, Steifigkeit und Dämpfung. Das ist präzise, aber genauso unlesbar. Steifigkeit 170, Dämpfung 26 – und?
+Ich hab für Teller das Modell von Apple übernommen. Da hat eine Feder nur zwei Werte: **wie lange sie sich anfühlt** und **wie stark sie nachschwingt** (Bounce). Bounce 0 heißt, sie kommt ruhig an. Bounce 0,3 heißt, sie wippt deutlich nach. Zwei Zahlen, über die man reden kann, ohne Physik studiert zu haben.
 
-Apple hat dafür ein schöneres Modell eingeführt, und das habe ich für Teller übernommen: Eine Feder hat **eine wahrgenommene Dauer und einen Bounce**. Die Dauer sagt, wie lange die Bewegung sich anfühlt. Der Bounce sagt, wie stark sie nachschwingt: 0 heißt kein Überschwingen, 0,3 heißt deutlich lebendig. Zwei Zahlen, über die man im Team reden kann.
+## Fünf Federn für die ganze App
 
-Unter der Haube lässt sich das zurückrechnen. Bei Masse 1 ergibt sich die Steifigkeit aus der Dauer und die Dämpfung aus Dauer und Bounce, ungefähr so:
+Das Überraschende: Man braucht ganz wenige. Teller kommt mit fünf aus:
 
-```js
-const stiffness = (2 * Math.PI / duration) ** 2
-const damping = (4 * Math.PI * (1 - bounce)) / duration
-```
-
-Damit hat man wieder eine echte Feder, die man simulieren kann. Aber man denkt in Dauer und Bounce.
-
-## Fünf Federn für eine ganze App
-
-Das Überraschende war, wie wenig man braucht. Teller kommt mit fünf Federn aus:
-
-| Feder | Dauer | Bounce | Einsatz |
+| Feder | Dauer | Bounce | Wofür |
 | --- | --- | --- | --- |
-| snappy | 250 ms | 0 | Druck-Feedback, Toggles, Chips |
-| smooth | 400 ms | 0 | Sheet, Layout-Wechsel, Blöcke, kcal-Ring |
-| lively | 450 ms | 0,15 | Auswahl-Indikator, Fortschritt |
-| gooey | 550 ms | 0,25 | Tropfen, Toast |
-| liquid | 700 ms | 0,35 | Reserve für stärkeres Gooey |
+| snappy | 250 ms | 0 | Drücken, Schalter, Chips |
+| smooth | 400 ms | 0 | Fenster, Layout-Wechsel, Blöcke, Kalorienring |
+| lively | 450 ms | 0,15 | Auswahl-Markierung, Fortschritt |
+| gooey | 550 ms | 0,25 | Tropfen, Hinweise |
+| liquid | 700 ms | 0,35 | Reserve für mehr Tropfen-Effekt |
 
-Dazu kommen genau zwei Kurven ohne Feder: eine für Überblendungen von Deckkraft und Farbe mit 180 ms und eine fürs Ausblenden mit 126 ms. Das Ausblenden ist bewusst kürzer als das Einblenden. Was geht, soll nicht im Weg stehen.
+Dazu gibt es noch genau zwei normale Kurven: eine fürs Einblenden von Farbe und Deckkraft (180 ms) und eine fürs Ausblenden (126 ms). Ausblenden ist absichtlich schneller. Was geht, soll nicht im Weg stehen.
 
-Und eine Regel, die sich durch alles zieht: **Große Flächen schwingen nie über.** Ein Sheet, das am Ende nachwippt, fühlt sich nicht verspielt an, sondern wackelig. Bounce bekommen nur kleine, lebendige Dinge: der Indikator hinter dem aktiven Tab, ein Toast, ein Tropfen.
+Und eine feste Regel: **Große Flächen wippen nie nach.** Ein Fenster, das am Ende wackelt, wirkt nicht verspielt, sondern instabil. Nachschwingen dürfen nur kleine, lebendige Sachen: die Markierung hinter dem aktiven Tab, ein Hinweis, ein Tropfen.
+
+Die Namen sind übrigens Absicht. Beim Bauen frag ich mich nicht „400 oder 450 Millisekunden?“, sondern „Soll das ruhig sein oder lebendig?“. Das ist eine Design-Frage, keine Zahlenfrage. Und fünf Federn kann man sich merken, fünfundzwanzig nicht.
 
 ## Wie die Feder ins CSS kommt
 
-Lange war das der Haken: CSS kannte keine Federn. Man brauchte JavaScript, das jeden Frame selbst rechnet. Inzwischen gibt es `linear()`, eine Timing-Funktion, die beliebig viele Stützpunkte annimmt. Damit lässt sich jede Kurve annähern, auch eine Feder mit Überschwingen.
+Lange konnte CSS keine Federn. Man brauchte JavaScript, das jedes einzelne Bild selbst ausrechnet. Inzwischen kann CSS eine Kurve aus vielen einzelnen Punkten zusammensetzen. Damit kann man auch eine Feder nachbauen.
 
-In Teller rechnet ein Skript jede der fünf Federn einmal durch, legt 40 Stützpunkte auf die Kurve und schreibt sie als `linear(...)` in die Tokens. Gleichzeitig ermittelt es die echte Einschwingzeit, also wann die Feder praktisch zur Ruhe gekommen ist. Die ist bei Federn mit Bounce länger als die wahrgenommene Dauer, und genau so lang muss die CSS-Transition dann auch laufen, sonst schneidet sie das Ende ab.
+In Teller rechnet ein kleines Skript jede der fünf Federn einmal durch, setzt 40 Punkte auf die Kurve und legt das Ergebnis als fertigen Wert ab. Es rechnet auch aus, wie lange die Feder wirklich braucht, bis sie stillsteht. Bei Federn mit Bounce ist das länger als die gefühlte Dauer, und die Animation muss so lange laufen, sonst wird das Ende abgeschnitten.
 
-Das Ergebnis: Im Stylesheet steht kein `cubic-bezier` und keine Millisekunde. Dort steht `var(--spring-smooth)` und die passende Dauer als Token. Ein Test prüft, dass kein Style eine Zeit oder ein `scale` hart einträgt. Wer eine neue Animation baut, muss sich für eine der fünf Federn entscheiden. Das ist gewollt.
+Im Code steht deshalb nirgends eine feste Zeit. Da steht nur der Name der Feder. Ein Test passt auf, dass das so bleibt. Wer eine neue Animation baut, muss sich für eine der fünf entscheiden. Genau so will ich das.
 
-<!-- PATRICK: Codebeispiel aus dem Teller-Repo einsetzen (Spring-Skript oder generierter Token), falls du es zeigen willst. -->
+<!-- PATRICK: Codebeispiel aus dem Teller-Repo einsetzen, falls du es zeigen willst. -->
 
 ## Wenn der Finger mitredet
 
-Bei Gesten reicht das vorgerechnete CSS nicht, denn da kommt der Anfangsschwung ins Spiel. Ein Sheet lässt sich am Telefon nach unten wegziehen. Lässt man los, entscheidet die App: zurückschnappen oder schließen. Die Schwellen dafür habe ich von der Bibliothek Vaul übernommen: 0,4 Pixel pro Millisekunde Tempo oder ein Viertel der Höhe.
+Bei Gesten reicht das vorab Gerechnete nicht. Am Telefon kann man ein Fenster nach unten wegziehen. Lässt man los, entscheidet die App: zurückschnappen oder schließen. Die Grenzen dafür hab ich von einer bekannten Bibliothek (Vaul) übernommen: schneller als 0,4 Pixel pro Millisekunde oder weiter als ein Viertel der Höhe, dann geht es zu.
 
-Danach läuft dieselbe Feder, aber zur Laufzeit gerechnet und mit der Startgeschwindigkeit des Fingers. Das Sheet macht also genau da weiter, wo der Daumen aufgehört hat. Kein Ruck, kein Neustart. Genau das ist der Moment, in dem eine Web-App sich plötzlich wie eine native App anfühlt, und es ist der Moment, den eine Kurve nicht hinkriegt.
+Danach läuft dieselbe Feder, aber live gerechnet und mit dem Tempo des Fingers als Startschwung. Das Fenster macht genau da weiter, wo der Daumen aufgehört hat. Kein Ruck. Das ist der Moment, in dem sich eine Web-App plötzlich anfühlt wie eine echte App.
 
-## Bewegung als Eigenschaft der App
+## Bewegung, ohne an jedes Feature zu denken
 
-Die Federn sind nur das Material. Die eigentliche Arbeit war, dass sie überall greifen. Teller zeichnet seine Ansichten ohne UI-Framework neu, per `innerHTML`. Der Browser weiß danach nicht, welcher Block welcher war.
+Die Federn sind nur das Material. Die eigentliche Arbeit war, dass sie überall greifen, ohne dass ich bei jedem neuen Feature dran denken muss.
 
-Die Lösung ist FLIP (First, Last, Invert, Play) mit einem Gerüst aus Schlüsseln. Jeder Block trägt ein `data-m`-Attribut. Vor dem Neuzeichnen merkt sich die Motion-Schicht Position und Inhalt jedes Schlüssels, danach vergleicht sie: Neu heißt hereinwachsen, weg heißt als „Geist“ ausblenden, verschoben heißt gleiten, anderer Inhalt heißt überblenden. Alles mit den passenden Federn.
+Teller zeichnet seine Ansichten jedes Mal komplett neu. Danach weiß der Browser nicht mehr, welcher Block vorher welcher war. Also bekommt jeder Block ein kleines Namensschild. Vor dem Neuzeichnen merkt sich die App, wo welcher Block war. Danach vergleicht sie: Ist er neu, wächst er rein. Ist er weg, blendet er als „Geist“ aus. Ist er verschoben, gleitet er an die neue Stelle. Hat er neuen Inhalt, blendet er über.
 
-Damit ist Animation keine Aufgabe pro Feature mehr. Wer ein neues Feature baut, bekommt die Bewegung geschenkt. Das ist für mich der größte Unterschied zu meinen früheren Projekten, in denen jede Animation einzeln gebaut, einzeln getunt und irgendwann einzeln vergessen wurde.
+Damit ist Bewegung keine Aufgabe pro Feature mehr. Wer etwas Neues baut, bekommt die Animation geschenkt.
 
-<!-- PATRICK: Vergleich mit einem früheren Projekt, in dem Motion pro Feature gebaut wurde, falls du ein konkretes Beispiel nennen magst. -->
+<!-- PATRICK: Vergleich mit einem früheren Projekt, in dem jede Animation einzeln gebaut wurde, falls du ein Beispiel hast. -->
 
-## Wenn eine Feder nicht reicht: Gooey
+## Der Tropfen
 
-Ein Element in Teller ist mehr als eine Feder: die helle Fläche hinter dem aktiven Segment, dem aktiven Tab oder der aktiven Zeile in der Seitenleiste. Sie wandert nicht einfach zur neuen Position. Sie fließt als Tropfen hinüber und zieht zwei kleinere Tropfen hinter sich her, die kurz mit ihr verschmelzen.
+Ein Element in Teller ist mehr als eine Feder: die helle Markierung hinter dem aktiven Tab oder dem aktiven Menüpunkt. Sie springt nicht einfach rüber. Sie fließt als Tropfen zur neuen Stelle und zieht zwei kleine Tropfen hinter sich her, die kurz mit ihr verschmelzen.
 
-Der klassische Weg für diesen Effekt ist ein SVG-Filter aus Weichzeichner und Kontrast. In Safari franste er aus. Nach einem direkten Vergleich auf einer eigenen Laborseite habe ich ihn durch einen WebGL-Shader ersetzt: abgerundete Rechtecke als Signed Distance Fields, verbunden mit „smooth min“, einer Funktion, die zwei Formen weich ineinanderlaufen lässt. Alles in einem geteilten Kontext.
+Der übliche Trick dafür ist ein Filter aus Weichzeichnen und Kontrast. In Safari sah der ausgefranst aus. Ich hab beide Wege auf einer eigenen Testseite nebeneinandergelegt und mich dann für die Grafikkarte entschieden: Sie zeichnet die Formen so, dass sie weich ineinanderlaufen, wie zwei Wassertropfen.
 
-Auch hier steckt die Feinarbeit in Details. Die Weichheit wächst mit dem Abstand der Formen, weil smooth min nah beieinanderliegende Formen sonst aufbläht. Die Leinwand ragt 16 Pixel über ihre Ebene, damit nichts abgeschnitten wird. Und ohne WebGL gibt es kein Gooey, nur der Kopf federt. Lieber eine saubere einfache Fassung als eine halbe aufwendige.
-
-## Federn benennen
-
-Ein kleines Detail, das mehr ausmacht, als man denkt: Die Federn heißen nicht nach ihren Werten, sondern nach ihrem Charakter. „snappy“, „smooth“, „lively“, „gooey“, „liquid“. Wer eine Animation baut, fragt sich nicht „400 oder 450 Millisekunden?“, sondern „Soll das ruhig sein oder lebendig?“. Das ist eine Designfrage, und die kann man beantworten, ohne die Zahlen zu kennen.
-
-Gleichzeitig verhindert die kleine Auswahl, dass sich über die Zeit ein Zoo aus Fast-gleich-Werten ansammelt. Fünf Federn kann man sich merken. Fünfundzwanzig nicht. Und wenn eine Feder mal angepasst werden muss, ändert sich das Verhalten überall gleichzeitig, wo sie benutzt wird. Genau dafür sind Tokens da.
+Und wenn das Gerät das nicht kann? Dann gibt es keinen Tropfen, nur die Markierung selbst federt rüber. Lieber eine saubere einfache Version als eine halbe aufwendige.
 
 ## Und wer keine Bewegung will?
 
-Wer in den Systemeinstellungen „Bewegung reduzieren“ aktiviert hat, bekommt in Teller nur Überblendungen. Keine Wege, kein Gooey, keine Haptik. Die Information bleibt, die Bewegung geht. Die End-to-End-Tests laufen genau in diesem Modus. Weil man dabei die Geister und Federn nicht sieht, prüfe ich die volle Bewegung zusätzlich von Hand.
+Wer im System „Bewegung reduzieren“ eingestellt hat, bekommt in Teller nur Überblendungen. Keine Wege, keine Tropfen, kein Vibrieren. Die Info bleibt, die Bewegung geht. Die automatischen Tests laufen genau in diesem Modus. Die volle Bewegung prüfe ich deshalb zusätzlich von Hand.
 
-Für den Fall „Ich sehe gar keine Animationen“ gibt es außerdem eine kleine Diagnoseseite. Sie zeigt die Bewegungseinstellung, ob der Browser `linear()` kann, ob WebGL läuft, die Bildwiederholrate und den Browser. Spart viel Rätselraten.
+Für den Fall „Ich sehe gar keine Animationen“ gibt es eine kleine Prüfseite. Sie zeigt, ob Bewegung reduziert ist, ob der Browser die Federn kann, ob die Grafikkarte mitspielt und wie schnell der Bildschirm ist. Spart viel Rätselraten.
 
-## Was ich anders machen würde, wenn ich neu anfange
+## Was ich nächstes Mal anders mache
 
-Nichts Grundsätzliches. Aber ich würde früher aufschreiben. Die ganze Motion-Schicht von Teller ist inzwischen in einem Dokument mit 13 Grundsätzen, Tokens, wiederverwendbaren Mustern und einem Inventar jeder einzelnen Animation beschrieben. Das Dokument kam erst, als die App schon voller Bewegung war. Hätte ich es vorher gehabt, hätte ich mir ein paar Runden Nachjustieren gespart.
+Früher aufschreiben. Die ganze Bewegung in Teller ist inzwischen in einem Dokument beschrieben: 13 Grundsätze, die Federn, wiederverwendbare Muster und eine Liste jeder einzelnen Animation. Das kam aber erst, als die App schon voller Bewegung war. Mit dem Dokument vorher hätte ich mir ein paar Runden Nachjustieren gespart.
 
-Und ich würde jedem raten, es mal auszuprobieren: Nimm deine drei häufigsten Animationen, ersetz die Kurven durch eine Feder mit Dauer und Bounce, und schau, ob du zurückwillst. Ich wollte nicht.
+Und ein Tipp: Nimm deine drei häufigsten Animationen, ersetz die Kurve durch eine Feder mit Dauer und Bounce, und schau, ob du zurückwillst. Ich wollte nicht.

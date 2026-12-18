@@ -19,9 +19,9 @@ Der Banner stellt genau eine Frage: „Darf ich mitzählen?“ Darunter zwei Sä
 
 Die beiden Buttons sind gleich groß, gleich gefärbt, gleich weit weg vom Daumen. Kein knalliges „Alle akzeptieren“ neben einem grauen Link „Einstellungen“. Wer ablehnen will, soll das genauso leicht können wie zustimmen. Alles andere wäre ein Dark Pattern, und davon gibt es im Netz genug.
 
-## Die API
+## Der Code dahinter
 
-Die ganze Einwilligungslogik passt in eine Komponente mit 32 Zeilen, `ConsentScript.astro`. Sie läuft synchron im `<head>`, bevor irgendwas anderes nach der Einwilligung fragt:
+Das Ganze passt in eine Datei mit 32 Zeilen, `ConsentScript.astro`. Sie wird als Allererstes geladen, damit sie schon da ist, bevor irgendwas anderes fragt, ob es messen darf. Im Kern sind es drei Funktionen: nachschauen, merken, Banner wieder öffnen.
 
 ```js
 window.siteConsent = {
@@ -34,13 +34,11 @@ window.siteConsent = {
 }
 ```
 
-(Im Original mit `try/catch`, weil Local Storage im privaten Modus manchmal streikt.)
-
-Drei Zustände: `"granted"`, `"denied"` oder noch nichts. Gespeichert wird nur die Entscheidung selbst. Das ist technisch notwendig und braucht deshalb selbst keine Einwilligung. PostHog lädt erst, wenn `get()` „granted“ sagt, oder sobald das Event kommt. Der Link „Cookie-Einstellungen“ im Seitenfuß ruft `open()` auf, und der Banner ist wieder da, diesmal mit Fokus auf dem ersten Button.
+Es gibt nur drei Möglichkeiten: Ja, Nein oder noch nicht gefragt. Gespeichert wird nur diese eine Antwort, im Browser. Das braucht selbst keine Einwilligung, weil die Seite sich ja merken muss, was du gesagt hast. PostHog startet erst, wenn die Antwort Ja ist. Der Link „Cookie-Einstellungen“ unten auf jeder Seite holt den Banner zurück, falls du es dir anders überlegst.
 
 ## Kein Sprung
 
-Der Banner wird schon auf dem Server gerendert, versteckt. Ein winziges Inline-Script zeigt ihn sofort an, wenn noch keine Entscheidung vorliegt. Er schwebt unten rechts über dem Inhalt, statt ihn zu verschieben. Dadurch gibt es keinen nachträglichen Layout-Sprung und kein Warten auf ein Script von einem anderen Server.
+Der Banner steckt schon in der Seite, nur unsichtbar. Hast du noch nicht geantwortet, wird er sofort eingeblendet. Er schwebt unten rechts über dem Inhalt, statt ihn wegzuschieben. Nichts springt, und nichts muss erst von einem fremden Server nachgeladen werden.
 
 ## Was ich dabei gelernt habe
 

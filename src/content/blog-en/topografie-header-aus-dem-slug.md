@@ -1,75 +1,64 @@
 ---
-title: "One hash, two renderers, the same contour lines"
-description: "How every post on this site gets its own terrain of contour lines: computed from the slug, rendered with WebGL in the browser and on the CPU at build time."
+title: "Every post gets its own map"
+description: "Nobody draws the contour lines above my blog posts. They come from the file name, move in the browser and still look exactly the same every time."
 date: 2026-12-18
 tags: ["Motion & Shader"]
 draft: true
-social: "Every post on my site has its own terrain of contour lines. Computed from the slug, live as a shader, on the CPU at build time. Two renderers, one image, 1.4 out of 255 apart."
+social: "Above every post on my site there's a little map of contour lines. Nobody drew it, it comes from the file name. How that works and why there are two versions of it."
 ---
 
-Scroll back to the top for a second. Nobody drew those contour lines above this text. They don't exist as an image in the repo either. They're generated from this post's file name, `topografie-header-aus-dem-slug`, and its first tag. Every post on this site gets its own terrain that way, and it looks exactly the same on every build.
+Scroll back up for a second. Nobody drew those contour lines above this text. They don't exist as a finished image either. They're made from this post's file name and its topic. Every post on my site gets its own little map that way. And the best part: it looks exactly the same every single time.
 
-Before this, posts had halftone covers made from photos. Pretty, but every cover was work: find an image, crop it, commit it. And they often had little to do with the text. I wanted something that generates itself, fits the site and still feels unique to each post.
+Before this, my posts had cover images made from photos with a halftone dot effect. Looked good, but every one was work: find a photo, crop it, upload it. And the image often didn't have much to do with the text. I wanted something that makes itself, fits the site and still looks different for every post.
 
 <!-- PATRICK: Why contour lines? Any personal connection (maps, hiking, graffiti lines …)? -->
 
-## From slug to number
+## The name becomes a number
 
-Step one is boring, which is exactly why it matters: the slug becomes a number between 0 and 1. An FNV-1a hash does the job, a few lines in `src/lib/topo-field.mjs`:
+Every post has a file name, like `topografie-header-aus-dem-slug`. The site turns that name into a number. Always the same number for the same name. Change one letter and you get a completely different number.
 
-```js
-export function topoSeed(slug) {
-  let h = 2166136261
-  for (const c of slug) {
-    h ^= c.codePointAt(0)
-    h = Math.imul(h, 16777619)
-  }
-  return (h >>> 0) / 4294967296
-}
-```
+That number is the starting point for the landscape. Think of it like a world seed in a video game: same seed, same world. Different seed, different mountains. So I don't have to store anything. The map gets recalculated on every visit and still comes out exactly the same.
 
-No randomness, no `Math.random()`. The same slug always gives the same seed, on my machine, on Vercel and in your browser. The seed shifts the terrain that gets computed next. Add one letter to the file name and you get a completely different mountain.
+## The number becomes a landscape
 
-## From noise to contour lines
+Then a terrain gets built. Very roughly: first a few big, soft hills, then smaller ones on top, then even smaller ones. Five layers stacked. Then the whole thing gets twisted a little, so it doesn't look like an egg carton but flows like a real landscape.
 
-The terrain itself is a classic of generative graphics: value noise, layered five times (fbm, "fractal Brownian motion"), then distorted by itself once more. That domain warping turns polite hills into the flowing, slightly twisted shapes you see up there.
+Then come the lines. Imagine slicing the terrain at even heights, like a loaf of bread. Wherever a slice hits the mountain, you get a line. That's exactly how contour lines on a hiking map work. Every fifth line is a bit thicker, also just like on a hiking map.
 
-Getting contour lines out of it takes one trick: multiply the height by the number of lines and only look at the fractional part. Wherever it's close to a whole number, there's a line. To keep the line the same width no matter how steep the terrain is at that point, the shader divides the distance by `fwidth()`, the change to the neighbouring pixel. Every fifth line is a bit heavier, like on a real hiking map.
+The post's topic decides how many lines there are. Posts about design systems get more lines and look denser. Posts about UX and language get fewer and look calmer. You won't notice it consciously, but it gives the blog list a rhythm.
 
-And the tag? A post's first tag is its content pillar, and that sets the density. Design Systems gets 1.3 times the base number of lines, UX & Language (the German tag is "UX & Sprache") only 0.8 times. Systems topics look denser, language topics calmer. You won't notice it consciously, but it gives the blog list a rhythm.
+<!-- PATRICK: This is where the live demo would go: type a name, pick a topic, watch the map appear. Needs a small component, plain text can't do it. -->
 
-<!-- PATRICK: This is where the live demo would go: type a slug, pick a pillar, watch the terrain appear. Needs a small component, Markdown alone can't do it. -->
+## The problem: two versions
 
-## The problem: WebGL at build time
+In the browser, the map moves very slowly. That's the graphics card at work. But the site also needs still images: for the small thumbnails in the blog list, for the image that shows up on Bluesky or LinkedIn, and for anyone who doesn't want motion.
 
-In the browser this runs as a slowly animated WebGL2 shader. But a site also needs still images: thumbnails in the blog list, the image that shows up on Bluesky or LinkedIn, and a version for everyone who doesn't want motion.
+My first idea was to start a browser while building the site and take a picture of the map. Didn't work. On Vercel, where my site gets built, the browser crashes doing that. So a separate script draws the images instead, no graphics card needed.
 
-The obvious route would be to spin up a headless browser during the build and screenshot the shader. Tried it. Chromium crashes on WebGL in the Vercel build. So `scripts/generate-topo-images.mjs` renders the images without a GPU, in plain JavaScript.
+Which means the map exists twice. Once for the graphics card in the browser, once for the regular processor during the build. Both live in the same file, right below each other. On top, a note to myself: change one, change the other.
 
-Which means the same math exists twice. Once as GLSL in `TOPO_FRAG`, once as the JavaScript function `renderTopoAlpha()`. Both live in the same file, right below each other, with a comment on top: whoever changes the field changes both versions and bumps `TOPO_VERSION`.
+## Both have to draw exactly the same
 
-## Two renderers, one image
+This is where it gets tricky. A graphics card does maths a little less precisely than a regular processor. With the usual tricks for random-looking patterns, you quickly end up with two different images. Even two different graphics cards sometimes don't draw the same thing.
 
-That sounds easier than it is. GPUs compute with 32-bit floats, JavaScript with 64-bit. The usual shader hash, `fract(sin(...) * 43758.5453)`, already gives different results on different graphics cards, never mind the CPU.
+The fix was to stick to whole numbers wherever it matters. Every computer does whole-number maths the same way. What's left over is tiny: I compared both images, and on average they're 1.4 out of 255 brightness levels apart. Nobody can see that.
 
-The fix is an integer hash. The shader works with `uvec2` and 32-bit integer multiplication, and JavaScript does exactly the same with `Math.imul()` and `>>> 0`. Integers don't drift apart. What's left comes from the floating-point steps afterwards, and it's small: in a comparison, the GPU and CPU images were on average 1.4 out of 255 brightness levels apart. No human can see that.
+Why does it matter so much? When you open the page, you first see the still image. Only then does the moving version take over, right in the same spot. If the two didn't match, the header would jump at that exact moment.
 
-And that's precisely the moment the shader takes over: it starts at `t = 0`, exactly at the still image, and only then fades in. If the two renderers disagreed, the header would visibly jump right there.
+## Motion that doesn't get on your nerves
 
-## Less is more battery
+A header that spins up your laptop fan on the first visit isn't a feature. So the motion holds back on purpose:
 
-An animated header that greets every visit with fan noise isn't a feature. So the animation is careful:
-
-- First there's the still image, as a CSS mask, coloured with the text colour. One file covers light and dark mode.
-- The shader only starts after the first interaction (scroll, mouse, touch, key) or after four seconds. The first impression costs zero GPU.
-- All surfaces on a page share a single WebGL context. Browsers only allow around 16, and the blog list has more thumbnails than that.
-- Only what's visible gets rendered, at 30 frames per second max.
-- If you've set "reduce motion" in your system settings or don't have WebGL2, you get the still image. Nothing's missing, it just doesn't move.
+- First there's the still image. It's tinted in the text colour, so one file works for light and dark mode.
+- Motion only starts once you do something (scroll, mouse, tap, key) or after four seconds.
+- All maps on a page share the graphics card instead of each knocking on its own. Browsers only allow about 16 at once, and the blog list has more images than that.
+- Only what's on screen gets drawn, at 30 frames per second max.
+- If you've set "reduce motion" on your system, you only see the still image. Nothing's missing, it just doesn't move.
 
 ## What I'm taking away
 
-Generative graphics are good when they're deterministic. A header that looks different on every load is a gimmick. One that belongs to exactly this post is identity.
+An image that looks different on every load is a gimmick. One that always looks the same and belongs to exactly this post is a signature.
 
-And: if you render images two ways, you need one source and a comparison. Without checking GPU against CPU, I'd never have known whether they really draw the same thing. With it, it's a number.
+And: if you make the same image two ways, you have to compare them. Without that comparison I'd only have hoped they match. With it, I know.
 
 <!-- PATRICK: Closing line or outlook, e.g. whether you'd use the same idea for projects or clients. -->

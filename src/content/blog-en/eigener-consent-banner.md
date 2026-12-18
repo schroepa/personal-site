@@ -19,9 +19,9 @@ The banner asks exactly one question. In German it's "Darf ich mitzählen?", rou
 
 Both buttons are the same size, the same colour, the same distance from your thumb. No bright "Accept all" next to a grey "Settings" link. Saying no should be exactly as easy as saying yes. Anything else is a dark pattern, and the web has plenty of those already.
 
-## The API
+## The code behind it
 
-The whole consent logic fits into one 32-line component, `ConsentScript.astro`. It runs synchronously in the `<head>`, before anything else asks about consent:
+The whole thing fits into one 32-line file, `ConsentScript.astro`. It loads first thing, so it's there before anything else asks whether it's allowed to measure. At its core it's three functions: check, remember, reopen the banner.
 
 ```js
 window.siteConsent = {
@@ -34,13 +34,11 @@ window.siteConsent = {
 }
 ```
 
-(The real thing wraps this in `try/catch`, because local storage sometimes refuses to play along in private mode.)
-
-Three states: `"granted"`, `"denied"` or nothing yet. Only the decision itself gets stored. That's technically necessary, so under German law it doesn't need consent of its own. PostHog only loads once `get()` says "granted", or as soon as the event fires. The "Cookie settings" link in the footer calls `open()`, and the banner is back, this time with focus on the first button.
+There are only three options: yes, no or not asked yet. Only that one answer gets stored, in your browser. That doesn't need consent itself, because the site has to remember what you said. PostHog only starts once the answer is yes. The "Cookie settings" link at the bottom of every page brings the banner back if you change your mind.
 
 ## No jump
 
-The banner is rendered on the server, hidden. A tiny inline script shows it immediately if there's no decision yet. It floats bottom right on top of the content instead of pushing it around. So there's no late layout shift and no waiting for a script from someone else's server.
+The banner is already part of the page, just invisible. If you haven't answered yet, it shows up right away. It floats bottom right on top of the content instead of pushing it aside. Nothing jumps, and nothing has to load from someone else's server first.
 
 ## What I learned
 

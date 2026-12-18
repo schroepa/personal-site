@@ -1,105 +1,90 @@
 ---
 title: "Springs, not curves: how Teller moves"
-description: "Five springs, two curves, zero hard-coded timings: why my app describes motion with duration and bounce instead of cubic-bezier, and how that ends up in CSS."
+description: "Five springs, two curves, no fixed timings in the code: why everything in my app moves like real objects do, and how I built it."
 date: 2026-12-18
 tags: ["Motion & Shader"]
 draft: true
-social: "My app Teller knows five springs and two curves. That's all the motion tokens it needs. Why duration + bounce beats cubic-bezier, and how a spring gets into plain CSS."
+social: "In my app Teller, everything moves as if it were on a spring. Five of them cover the whole app. Why that works better than regular animation curves, and how to build it."
 ---
 
-If you animate interfaces, you know `cubic-bezier()`. Four numbers, a bit of dragging handles around in a curve editor, done. <!-- PATRICK: one line on how you used to work with easing --> Then I built Teller, a nutrition app for exactly one user, and set myself a rule that cubic-bezier couldn't keep up with: **every change is animated, and it feels natural.**
+If you animate interfaces, you know the drill: give an animation a duration and a curve that says whether it starts fast or eases out. Try a few things, done. <!-- PATRICK: one line on how you used to animate --> For Teller, a nutrition app for exactly one user, I set myself a rule that made that not good enough anymore: **every change is animated, and it feels natural.**
 
-"Natural" is a fuzzy word. To me it means things move as if they had mass. They accelerate, ease out, sometimes overshoot a tiny bit. And when I flick a sheet away with my finger, it keeps going at exactly the speed I let go of it. A curve with a fixed duration can't do that. A spring can.
+Natural, to me, means things move as if they had weight. They speed up, slow down, sometimes wobble a tiny bit at the end. And when I swipe a panel away with my finger, it keeps flying at exactly the speed I let go of it. A regular curve can't do that. A spring can.
 
-## The trouble with curves
+## What bugs me about regular curves
 
-An easing curve describes how a value gets from A to B in a fixed amount of time. That's great for fades. For movement it has two catches.
+An animation curve says: get from here to there in 300 milliseconds, like this. That's great for fading things in and out. For movement there are three problems.
 
-First, a curve has no initial momentum. If an element is already moving, say because a finger is dragging it, the curve still starts at zero velocity. The result is a tiny jolt you can't name but can definitely feel.
+First, a curve always starts from zero. If an element is already moving because my finger is dragging it, the curve slows it down first and then starts over. That causes a tiny jolt. You can't name it, but you feel it.
 
-You can get a bit of overshoot out of cubic-bezier, by the way: drag a handle past 1 and the motion shoots past its target briefly. But only once. A real settle, where the element swings around its target two or three times, smaller each time, until it rests, is something a single Bézier curve can't express. And that's exactly what our eyes read as "this has weight".
+Second, a curve can barely wobble. Overshooting once is possible, but that's it. The typical back and forth, getting smaller until it stops, isn't something you can do with it. And that's exactly what makes things feel real.
 
-Second, the four numbers of a cubic-bezier are barely readable by humans. `cubic-bezier(0.32, 0.72, 0, 1)` – is that fast? Soft? Does it bounce? You have to watch it to know. That makes it hard to talk about motion, and even harder to put it into a design system as a token.
+And third, honestly the biggest one: curves are described with four numbers nobody can read. Is `0.32, 0.72, 0, 1` fast or soft? You have to try it to find out. That makes it hard to talk about as a team.
 
-## Two numbers designers understand
+## Two numbers anyone gets
 
-Physically, a spring is described by mass, stiffness and damping. Precise, but just as unreadable. Stiffness 170, damping 26 – meaning what?
+For Teller I borrowed Apple's model. A spring only has two values: **how long it feels** and **how much it wobbles** (bounce). Bounce 0 means it arrives calmly. Bounce 0.3 means it clearly bounces. Two numbers you can talk about without a physics degree.
 
-Apple came up with a nicer model, and I adopted it for Teller: a spring has **a perceived duration and a bounce**. Duration says how long the movement feels. Bounce says how much it overshoots: 0 means none, 0.3 means clearly lively. Two numbers a team can actually discuss.
+## Five springs for the whole app
 
-Under the hood you can convert back. With a mass of 1, stiffness follows from duration, and damping from duration and bounce, roughly like this:
-
-```js
-const stiffness = (2 * Math.PI / duration) ** 2
-const damping = (4 * Math.PI * (1 - bounce)) / duration
-```
-
-Now you've got a real spring you can simulate again. But you think in duration and bounce.
-
-## Five springs for an entire app
-
-The surprise was how few you need. Teller gets by with five springs:
+The surprise: you need very few. Teller gets by with five:
 
 | Spring | Duration | Bounce | Used for |
 | --- | --- | --- | --- |
-| snappy | 250 ms | 0 | Press feedback, toggles, chips |
-| smooth | 400 ms | 0 | Sheet, layout changes, blocks, calorie ring |
-| lively | 450 ms | 0.15 | Selection indicator, progress |
-| gooey | 550 ms | 0.25 | Blobs, toast |
-| liquid | 700 ms | 0.35 | Reserve for stronger gooey |
+| snappy | 250 ms | 0 | Presses, switches, chips |
+| smooth | 400 ms | 0 | Panels, layout changes, blocks, calorie ring |
+| lively | 450 ms | 0.15 | Selection highlight, progress |
+| gooey | 550 ms | 0.25 | Blobs, notifications |
+| liquid | 700 ms | 0.35 | Reserve for more blob effect |
 
-Plus exactly two curves without a spring: one for opacity and colour fades at 180 ms and one for exits at 126 ms. Exits are deliberately shorter than entrances. Whatever's leaving shouldn't get in the way.
+On top of that there are exactly two regular curves: one for fading colour and opacity in (180 ms) and one for fading out (126 ms). Fading out is faster on purpose. Whatever's leaving shouldn't get in the way.
 
-And one rule runs through everything: **large surfaces never overshoot.** A sheet that wobbles at the end doesn't feel playful, it feels unstable. Bounce is reserved for small, lively things: the indicator behind the active tab, a toast, a blob.
+And one fixed rule: **large surfaces never wobble.** A panel that jiggles at the end doesn't feel playful, it feels shaky. Only small, lively things get to bounce: the highlight behind the active tab, a notification, a blob.
+
+The names are on purpose too. When I build something, I don't ask "400 or 450 milliseconds?", I ask "should this feel calm or lively?". That's a design question, not a numbers question. And you can remember five springs. Not twenty-five.
 
 ## How the spring gets into CSS
 
-For a long time this was the catch: CSS didn't do springs. You needed JavaScript computing every frame. These days there's `linear()`, a timing function that takes as many points as you like. With it you can approximate any curve, including a spring that overshoots.
+For a long time CSS couldn't do springs. You needed JavaScript calculating every single frame. These days CSS can build a curve out of lots of individual points. That's enough to recreate a spring.
 
-In Teller, a script runs each of the five springs once, places 40 points along the curve and writes it into the tokens as `linear(...)`. At the same time it works out the real settling time, i.e. when the spring has practically come to rest. For springs with bounce that's longer than the perceived duration, and the CSS transition has to run exactly that long, otherwise it chops off the end.
+In Teller, a small script runs through each of the five springs once, puts 40 points on the curve and saves the result as a ready-made value. It also works out how long the spring really takes to come to rest. With bounce, that's longer than the felt duration, and the animation has to run that long or the end gets cut off.
 
-The result: there's no `cubic-bezier` and no millisecond value in the stylesheets. There's `var(--spring-smooth)` and the matching duration as a token. A test checks that no style hard-codes a duration or a `scale`. Anyone building a new animation has to pick one of the five springs. That's the point.
+So there's no fixed time anywhere in the code. There's just the name of the spring. A test makes sure it stays that way. If you build a new animation, you have to pick one of the five. That's exactly how I want it.
 
-<!-- PATRICK: Drop in a code sample from the Teller repo (spring script or generated token) if you want to show it. -->
+<!-- PATRICK: Drop in a code sample from the Teller repo if you want to show it. -->
 
 ## When the finger has a say
 
-For gestures, precomputed CSS isn't enough, because momentum comes into play. On a phone you can drag a sheet down to dismiss it. When you let go, the app decides: snap back or close. I borrowed the thresholds from the Vaul library: 0.4 pixels per millisecond of velocity, or a quarter of the height.
+For gestures, the pre-calculated version isn't enough. On a phone you can drag a panel down to close it. When you let go, the app decides: snap back or close. I borrowed the limits from a well-known library (Vaul): faster than 0.4 pixels per millisecond or further than a quarter of the height, and it closes.
 
-After that the same spring runs, but computed at runtime and seeded with the finger's velocity. The sheet carries on exactly where your thumb left off. No jolt, no restart. That's the moment a web app suddenly feels native, and it's the moment a curve just can't deliver.
+After that the same spring runs, but calculated live and with the finger's speed as its starting push. The panel carries on exactly where your thumb stopped. No jolt. That's the moment a web app suddenly feels like a real app.
 
-## Motion as a property of the app
+## Motion without thinking about every feature
 
-The springs are just the material. The real work was making them apply everywhere. Teller redraws its views without a UI framework, via `innerHTML`. Afterwards the browser has no idea which block was which.
+The springs are just the material. The real work was making them apply everywhere, without me having to think about it for every new feature.
 
-The answer is FLIP (First, Last, Invert, Play) with a scaffold of keys. Every block carries a `data-m` attribute. Before a redraw, the motion layer remembers each key's position and content, then compares afterwards: new means grow in, gone means fade out as a "ghost", moved means glide, different content means crossfade. All with the right springs.
+Teller redraws its screens from scratch every time. Afterwards the browser has no idea which block used to be which. So every block gets a little name tag. Before redrawing, the app remembers where each block was. Afterwards it compares: if it's new, it grows in. If it's gone, it fades out as a "ghost". If it moved, it glides to its new spot. If its content changed, it crossfades.
 
-That turns animation from a per-feature task into a property of the app. Build a new feature and the motion comes for free. For me that's the biggest difference from earlier projects, where every animation was built individually, tuned individually and, eventually, forgotten individually.
+That turns motion from a per-feature job into something the app just does. Build something new and the animation comes for free.
 
-<!-- PATRICK: Comparison with an earlier project where motion was built per feature, if you want to name a concrete example. -->
+<!-- PATRICK: Comparison with an earlier project where each animation was built by hand, if you have an example. -->
 
-## When one spring isn't enough: gooey
+## The blob
 
-One element in Teller is more than a spring: the light surface behind the active segment, the active tab or the active sidebar row. It doesn't just slide to its new position. It flows over as a blob, dragging two smaller blobs behind it that briefly merge with it.
+One element in Teller is more than a spring: the light highlight behind the active tab or menu item. It doesn't just jump over. It flows to its new spot as a blob, pulling two little blobs behind it that briefly melt into it.
 
-The classic way to do this is an SVG filter made of blur and contrast. In Safari it frayed. After a side-by-side comparison on a separate lab page, I replaced it with a WebGL shader: rounded rectangles as signed distance fields, joined with "smooth min", a function that lets two shapes melt into each other. All in one shared context.
+The usual trick for this is a filter made of blur and contrast. In Safari it looked frayed. I put both approaches side by side on a separate test page and went with the graphics card: it draws the shapes so they melt into each other softly, like two drops of water.
 
-Again, the craft is in the details. Softness grows with the distance between shapes, because smooth min otherwise puffs up shapes that sit close together. The canvas extends 16 pixels beyond its layer so nothing gets clipped. And without WebGL there's no gooey, only the head springs. Better a clean simple version than half of a fancy one.
-
-## Naming springs
-
-A small detail that matters more than you'd think: the springs are named after their character, not their values. "snappy", "smooth", "lively", "gooey", "liquid". When you build an animation you don't ask "400 or 450 milliseconds?", you ask "should this feel calm or lively?". That's a design question, and you can answer it without knowing the numbers.
-
-The short list also keeps a zoo of almost-identical values from piling up over time. You can remember five springs. Not twenty-five. And when a spring needs tweaking, the behaviour changes everywhere it's used at once. That's what tokens are for.
+And if a device can't do that? Then there's no blob, just the highlight springing over. Better a clean simple version than half of a fancy one.
 
 ## And if you don't want motion?
 
-If you've turned on "reduce motion" in your system settings, Teller only gives you crossfades. No paths, no gooey, no haptics. The information stays, the movement goes. The end-to-end tests run in exactly this mode. Because you can't see the ghosts and springs there, I also check the full motion by hand.
+If you've set "reduce motion" on your system, Teller only gives you crossfades. No paths, no blobs, no vibration. The information stays, the movement goes. The automated tests run in exactly this mode, so I also check the full motion by hand.
 
-For the "I'm not seeing any animations" case there's also a small diagnostics page. It shows the motion setting, whether the browser supports `linear()`, whether WebGL works, the refresh rate and the browser. Saves a lot of guesswork.
+For the "I'm not seeing any animations" case there's a small check page. It shows whether motion is reduced, whether the browser can do the springs, whether the graphics card plays along and how fast the screen refreshes. Saves a lot of guesswork.
 
-## What I'd do differently starting over
+## What I'll do differently next time
 
-Nothing fundamental. But I'd write things down sooner. Teller's whole motion layer is now documented in one place: 13 principles, tokens, reusable patterns and an inventory of every single animation. That document came after the app was already full of motion. Had I had it first, I'd have saved myself a few rounds of re-tuning.
+Write things down sooner. All the motion in Teller is now described in one document: 13 principles, the springs, reusable patterns and a list of every single animation. But that only came once the app was already full of motion. Having it first would have saved me a few rounds of re-tuning.
 
-And I'd tell anyone to give it a shot: take your three most common animations, swap the curves for a spring with duration and bounce, and see if you want to go back. I didn't.
+And a tip: take your three most common animations, swap the curve for a spring with duration and bounce, and see if you want to go back. I didn't.
