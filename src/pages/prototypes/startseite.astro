@@ -268,6 +268,48 @@ const footerCols = [
         </section>
       </div>
 
+      <!-- ── Über mich (Inhalt wie auf der aktuellen Startseite) ─────────── -->
+      <section class="sp-about" aria-labelledby="sp-about-h">
+        <span class="t-label sp-about-label text-muted-foreground"
+          >Über mich</span
+        >
+        <div class="sp-about-left">
+          <h2 id="sp-about-h" class="sp-about-statement">
+            Design Engineer.<br />Berlin.<br />15+ Jahre.
+          </h2>
+          <p class="t-small text-muted-foreground">
+            Systeme. Prozesse.<br />Menschen. Pixel.
+          </p>
+        </div>
+        <div class="sp-about-right">
+          <p>
+            Seit über 15 Jahren gestalte ich digitale Produkte an der
+            Schnittstelle von Design und Code. Mein Weg führte mich von
+            High-Growth E-Commerce (DefShop) und Corporate Innovation (Oetker
+            Digital) bis hin zum Aufbau komplexer B2B-Plattformen und
+            Super-Apps.
+          </p>
+          <p>
+            Ich bezeichne mich selbst gerne als Design Engineer — weil ich die
+            Sprache der Entwickler spreche. Ob ich skalierbare Design-Systeme
+            auf Basis von shadcn/ui und Tailwind CSS entwerfe oder repetitive
+            Design-Ops durch n8n und KI-Workflows automatisiere — mein Ziel ist
+            immer ein nahtloser Übergang vom Pixel zum produktiven Code.
+          </p>
+          <p>
+            Ich glaube fest an die Kraft der physischen Zusammenarbeit. Deshalb
+            findet man mich meistens direkt im Berliner Office, wo ich am
+            liebsten in cross-funktionalen Teams komplexe Workflows in intuitive
+            Erlebnisse verwandele.
+          </p>
+          <a
+            href="/about"
+            class="t-label sp-cta sp-about-link"
+            data-cursor="link">Mehr über mich →</a
+          >
+        </div>
+      </section>
+
       <!-- ── Alle Inhalte ────────────────────────────────────────────────── -->
       <section class="sp-list" aria-labelledby="sp-list-h" data-sp-list>
         <div class="sp-list-head">
@@ -693,9 +735,54 @@ const footerCols = [
     outline-color: var(--primary);
   }
 
+  /* ── Über mich ───────────────────────────────────────────────────────── */
+  .sp-about {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 6rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .sp-about-label {
+    grid-column: 1 / -1;
+  }
+  .sp-about-left {
+    grid-column: span 5;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .sp-about-statement {
+    font-size: clamp(1.9375rem, 3vw, 3rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: var(--tracking-display-3);
+  }
+  .sp-about-right {
+    grid-column: 7 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 40rem;
+    font-size: var(--fs-base);
+    line-height: var(--leading-normal);
+  }
+  .sp-about-link {
+    margin-top: 0.5rem;
+    color: var(--foreground);
+    text-decoration: none;
+    align-self: flex-start;
+  }
+  .sp-about-link:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--primary-ink);
+    text-underline-offset: 6px;
+  }
+
   /* ── Liste aller Inhalte ─────────────────────────────────────────────── */
   .sp-list {
-    margin-top: 4rem;
+    margin-top: 6rem;
   }
   .sp-list-head {
     display: flex;
@@ -911,6 +998,10 @@ const footerCols = [
 
   /* ── Responsiv ───────────────────────────────────────────────────────── */
   @media (max-width: 1024px) {
+    .sp-about-left,
+    .sp-about-right {
+      grid-column: 1 / -1;
+    }
     .sp-haltung,
     .sp-jetzt,
     .sp-projekt,
