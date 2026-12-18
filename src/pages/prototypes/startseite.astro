@@ -124,7 +124,7 @@ const footerCols = [
   <div class="sp-page">
     <div class="page-grid sp-wrap">
       <!-- ── Kacheln ─────────────────────────────────────────────────────── -->
-      <div class="sp-tiles">
+      <div class="sp-tiles" data-grid-warp>
         <section class="sp-tile sp-haltung" aria-labelledby="sp-h1">
           <span class="t-label text-muted-foreground"
             >Design Engineer — Berlin</span
@@ -439,6 +439,7 @@ const footerCols = [
 
 <script>
   import { initFooterWordmark } from "@/scripts/footerWordmark"
+  import { initGridWarp } from "@/scripts/gridWarp"
 
   function initList() {
     const list = document.querySelector<HTMLElement>("[data-sp-list]")
@@ -500,6 +501,7 @@ const footerCols = [
     initList()
     initCopy()
     initFooterWordmark()
+    initGridWarp()
   })
 </script>
 
@@ -520,6 +522,24 @@ const footerCols = [
     gap: 1px;
     background: var(--rule-strong);
     border: 1px solid var(--rule-strong);
+  }
+
+  /* Rahmenlinien im Topo-Feld (src/scripts/gridWarp.ts): Solange die Canvas
+     läuft, zeichnet sie die Linien; die CSS-Linien treten zurück. */
+  .sp-tiles {
+    position: relative;
+  }
+  .sp-tiles.is-warp {
+    background: var(--background);
+    border-color: transparent;
+  }
+  .sp-tiles.is-warp .sp-kontakt {
+    box-shadow: 0 0 0 1px var(--sp-inv-bg);
+  }
+  .sp-tiles :global(.sp-warp-canvas) {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
   }
 
   .sp-tile {

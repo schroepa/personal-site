@@ -114,20 +114,33 @@ export function initFooterWordmark(): void {
     wrap.querySelector("canvas")?.replaceWith(img)
   }
 
-  document.fonts
-    .load(FONT)
-    .then(() => {
-      if (disposed) return
-      if (reduce) return showStatic()
-      const gl = canvas.getContext("webgl2", { premultipliedAlpha: true })
-      if (!gl) return showStatic()
-      try {
-        start(gl, canvas)
-      } catch {
-        showStatic()
-      }
-    })
-    .catch(() => !disposed && showStatic())
+  // WebGL erst kurz bevor der Footer freigelegt wird: So läuft oben auf der
+  // Seite nur der Kontext der Rahmenlinien (gridWarp.ts), nie beide.
+  const near = () => page.getBoundingClientRect().bottom < innerHeight * 1.5
+  const boot = () => {
+    removeEventListener("scroll", onApproach)
+    removeEventListener("resize", onApproach)
+    load()
+  }
+  const onApproach = () => near() && boot()
+  addEventListener("scroll", onApproach, { passive: true })
+  addEventListener("resize", onApproach, { passive: true })
+
+  const load = () =>
+    document.fonts
+      .load(FONT)
+      .then(() => {
+        if (disposed) return
+        if (reduce) return showStatic()
+        const gl = canvas.getContext("webgl2", { premultipliedAlpha: true })
+        if (!gl) return showStatic()
+        try {
+          start(gl, canvas)
+        } catch {
+          showStatic()
+        }
+      })
+      .catch(() => !disposed && showStatic())
 
   function start(gl: WebGL2RenderingContext, cv: HTMLCanvasElement) {
     const dpr = Math.min(2, devicePixelRatio || 1)
@@ -213,15 +226,20 @@ export function initFooterWordmark(): void {
       raf = requestAnimationFrame(frame)
     }
 
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
+    // Der Footer liegt immer im Viewport (sticky), sichtbar ist er aber erst,
+    // wenn die Seite darüber ihn freigibt. Nur dann zeichnen.
+    const check = () => {
+      visible = page!.getBoundingClientRect().bottom < innerHeight
       if (visible && !raf) raf = requestAnimationFrame(frame)
-    })
-    io.observe(wrap!)
+    }
+    addEventListener("scroll", check, { passive: true })
+    addEventListener("resize", check, { passive: true })
+    check()
 
     cleanup = () => {
       disposed = true
-      io.disconnect()
+      removeEventListener("scroll", check)
+      removeEventListener("resize", check)
       if (raf) cancelAnimationFrame(raf)
       gl.getExtension("WEBGL_lose_context")?.loseContext()
     }
@@ -229,7 +247,10 @@ export function initFooterWordmark(): void {
 
   cleanup = () => {
     disposed = true
+    removeEventListener("scroll", onApproach)
+    removeEventListener("resize", onApproach)
   }
+  if (near()) boot()
   document.addEventListener("astro:before-swap", () => cleanup?.(), {
     once: true,
   })
