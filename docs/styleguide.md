@@ -1,7 +1,7 @@
 # ptrckschrdtr.de — Design Styleguide
 
 **Status:** Living document — beschreibt den **Live-Stand** der Seite
-**Letzte Aktualisierung:** 2026-12-18 (Primärfarbe Neon-Magenta `--primary` für Fokus, Auswahl, aktive Zustände und Primär-Buttons; davor Footer: RSS-Link in der Rechtszeile; davor Auffindbarkeit: Projekte und Artikel zuerst, Einstieg im Hero, Nav neu sortiert; Basis `main` @ `e4e163b`)
+**Letzte Aktualisierung:** 2026-12-18 (Primärfarbe Neon-Gelb `--primary` für Auswahl, Primär-Buttons und (auf Dunkel) Fokus und aktive Zustände; davor Footer: RSS-Link in der Rechtszeile; davor Auffindbarkeit: Projekte und Artikel zuerst, Einstieg im Hero, Nav neu sortiert; Basis `main` @ `e4e163b`)
 
 > **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
 > Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
@@ -139,7 +139,7 @@ Artikel dürfen `<em>` für einzelne Begriffe und Zitate nutzen (live in mehrere
 
 ## 3. Farbe
 
-**Das UI ist monochrom, mit einer einzigen Signalfarbe.** Flächen, Text und Linien bleiben in der warmen Graustufen-Palette. Die Primärfarbe (rotes Neon-Magenta, `--primary`) markiert nur: Fokus, Auswahl, „hier bist du“ und die eine Hauptaktion. Sonst kommt Farbe aus Projektbildern, Bildern im Artikeltext und dem Gradient-Generator-Tool. Blog-Header (Topografie) sind ebenfalls monochrom: Linien in `--foreground`, im Header direkt auf dem Seitenhintergrund, in Vorschaubildern auf `--muted`.
+**Das UI ist monochrom, mit einer einzigen Signalfarbe.** Flächen, Text und Linien bleiben in der warmen Graustufen-Palette. Die Primärfarbe (Neon-Gelb, `--primary`) markiert nur: Fokus, Auswahl, „hier bist du“ und die eine Hauptaktion. Sonst kommt Farbe aus Projektbildern, Bildern im Artikeltext und dem Gradient-Generator-Tool. Blog-Header (Topografie) sind ebenfalls monochrom: Linien in `--foreground`, im Header direkt auf dem Seitenhintergrund, in Vorschaubildern auf `--muted`.
 
 ### Palette (OKLCH, warmer Farbton 75)
 
@@ -152,31 +152,32 @@ Artikel dürfen `<em>` für einzelne Begriffe und Zitate nutzen (live in mehrere
 | `--border` | `oklch(0.90 0.004 75)` | `oklch(1 0 0 / 10%)` |
 | `--mesh-warm` / `--mesh-cool` | `oklch(0.91 0.005 75)` / `oklch(0.88 0.004 90)` | `oklch(0.22 0.005 75)` / `oklch(0.20 0.004 90)` |
 
-### Primärfarbe: Neon-Magenta
+### Primärfarbe: Neon-Gelb
 
-| Token | Wert | Hinweis |
-|---|---|---|
-| `--primary` (sRGB) | `oklch(0.64 0.255 4)` ≈ `#fc097a` | Hell und Dunkel gleich; nahe an der sRGB-Grenze |
-| `--primary` (P3) | `oklch(0.66 0.29 4)` | Nur bei `@media (color-gamut: p3)`: maximale Sättigung, die Display P3 bei Farbton 4 hergibt — das „Neon“ |
-| `--primary-foreground` | `oklch(0.15 0.005 75)` | Text auf Magenta ist immer fast schwarz (≈ 5:1). Weiß auf Magenta nur ≈ 3.8:1 → nicht verwenden |
-| `--primary-glow` | `color-mix(in oklch, var(--primary) 55%, transparent)` | Basis für das Leuchten |
-| `--glow-sm` | `0 0 6px var(--primary-glow)` | Linien und Punkte (Lesefortschritt, aktiver Section-Indikator, Cursor-Punkt) |
-| `--glow-md` | `0 0 20px var(--primary-glow)` | Primär-Buttons beim Hover |
-| `--focus-color` | `var(--primary)` | Alle Fokus-Ringe |
-| `--ring`, `--sidebar-primary`, `--sidebar-ring` | `var(--primary)` | shadcn-Bausteine (Slider im Gradient-Tool, Dialog-Fokus) |
+| Token | Hell | Dunkel | Hinweis |
+|---|---|---|---|
+| `--primary` (sRGB) | `oklch(0.954 0.187 117)` ≈ `#E9FF58` | gleich | an der sRGB-Grenze |
+| `--primary` (P3) | `oklch(0.95 0.22 117)` | gleich | nur bei `@media (color-gamut: p3)` — das „Neon“ |
+| `--primary-foreground` | `oklch(0.15 0.005 75)` | gleich | Text auf Gelb immer fast schwarz (≈ 17:1) |
+| `--primary-ink` | `var(--foreground)` | `var(--primary)` | Linien, Punkte, Unterstriche |
+| `--primary-edge` | `var(--foreground)` | `var(--primary)` | 1 px Rand gelber Flächen |
+| `--focus-color` | `var(--primary-ink)` | ← | alle Fokus-Ringe, auch `--ring` / `--sidebar-ring` |
+| `--primary-glow` | `color-mix(in oklch, var(--primary) 55%, transparent)` | ← | Basis für das Leuchten |
+| `--glow-sm` | `none` | `0 0 6px var(--primary-glow)` | Linien und Punkte |
+| `--glow-md` | `none` | `0 0 20px var(--primary-glow)` | Primär-Buttons beim Hover |
 
-Kontrast: Magenta auf Weiß ≈ 3.8:1, auf `--background` dunkel ≈ 5.2:1. Das reicht für Nicht-Text (Fokus, Linien, WCAG 1.4.11) und Großtext ab 24 px, **nicht** für Fließtext. Deshalb nie als Farbe für normalen Text oder kleine Links.
+**Warum zwei Rollen:** Gelb auf Weiß hat nur ≈ 1.1:1 Kontrast, auf dem dunklen Hintergrund ≈ 17.9:1. Auf Hell ist Gelb deshalb nur **Fläche** (Buttons, Selektion, aktiver Link im dunklen Mobil-Overlay) mit fast schwarzem Text und Rand; Linien, Punkte und Fokus zeichnen in `--foreground`. Auf Dunkel leuchtet alles in Gelb, mit Glow.
 
 Einsatz (live):
 
+- Text-Selektion: Hintergrund `--primary`, Text `--primary-foreground` (beide Themes)
+- Primär-Buttons („Live-Version“, „Projekt anfragen“): Fläche `--primary`, Text `--primary-foreground`, Rand `--primary-edge`, Hover `--glow-md`
 - Fokus-Ringe überall (`--focus-color`)
-- Text-Selektion (Hintergrund `--primary`, Text `--primary-foreground`)
-- Aktiver Nav-Punkt: Unterstrich in `--primary`, 2 px; im mobilen Overlay der Link selbst in `--primary` (Großtext)
-- Fließtext-Links im Artikel: Unterstrich wird beim Hover magenta
-- Lesefortschritt, aktive Linie im Section-Indikator, Cursor-Punkt — jeweils mit `--glow-sm`
-- Primär-Buttons („Live-Version“, „Projekt anfragen“): Fläche `--primary`, Text `--primary-foreground`, Hover `--glow-md`
+- Aktiver Nav-Punkt: Unterstrich 2 px in `--primary-ink`; im mobilen Overlay der Link selbst in `--primary` (helles Theme, dunkles Overlay), im dunklen Theme gedimmt wie die übrigen Hover-Zustände
+- Fließtext-Links im Artikel: Unterstrich wird beim Hover `--primary-ink`
+- Lesefortschritt, aktive Linie im Section-Indikator, Cursor-Punkt, Slider im Gradient-Tool: `--primary-ink`, mit `--glow-sm`
 
-Nicht für: Flächen außer Primär-Buttons, Überschriften, Trennlinien, Consent-Buttons (beide Optionen bleiben gleichwertig), Blog-Header.
+Nicht für: Text auf hellem Grund, Überschriften, Trennlinien, Flächen außer Buttons und Selektion, Consent-Buttons (beide Optionen bleiben gleichwertig), Blog-Header.
 
 `--mesh-*` färbt nur noch die Platzhalter-Verläufe ohne Bild in der Blog-Liste und im Artikel-Footer.
 
@@ -195,7 +196,7 @@ Listen haben **eine** Linie oben (an der Liste, nicht an der Label-Zeile) und ei
 
 ### Text-Selektion
 
-Magenta: `background: var(--primary); color: var(--primary-foreground)`.
+Neon-Gelb: `background: var(--primary); color: var(--primary-foreground)`.
 
 ### Dark Mode
 
@@ -223,7 +224,7 @@ Ecke oben rechts:  Projekte · Blog · Über · CV · Suche ⌘K · Theme-Toggle
 - Nav-Links: `--fs-sm`, `--foreground`, Hover `opacity: 0.6`, dazu Text-Scramble beim Hover (380 ms, 30 fps).
 - Logo, Nav, Hamburger und Overlay stehen in einem `<header class="site-header">` (Landmark). Das Logo heißt für Screenreader „PTRCKSCHRDTR – zur Startseite“ (sichtbarer Text ist Teil des Namens).
 - „CV“ öffnet `/cv.pdf` mit `data-astro-reload` (am View-Transition-Router vorbei).
-- Aktiver Bereich über `aria-current="page"`, auch auf Unterseiten (`/blog/<slug>` markiert „Blog“). Sichtbar als 2 px Unterstrich in `--primary` mit `text-underline-offset: 6px`; im mobilen Overlay steht der aktive Link in `--primary`.
+- Aktiver Bereich über `aria-current="page"`, auch auf Unterseiten (`/blog/<slug>` markiert „Blog“). Sichtbar als 2 px Unterstrich in `--primary-ink` mit `text-underline-offset: 6px`; im mobilen Overlay steht der aktive Link in `--primary` (nur helles Theme, im dunklen gedimmt).
 - Suche: ⌘K-Palette (`SearchPalette.tsx`) über Seiten, Projekte und Blogartikel; durchsucht Titel, Beschreibung und Tags. Andere Seitenteile öffnen sie mit `window.dispatchEvent(new Event("open-search"))` (z. B. „Seite suchen →“ auf der 404-Seite). Leermeldung schlägt kürzere Begriffe und Themen vor.
 
 ### Mobil (≤ 640 px)
@@ -235,7 +236,7 @@ Ecke oben rechts:  Projekte · Blog · Über · CV · Suche ⌘K · Theme-Toggle
 
 ### Section-Indikator (nur Startseite, ≥ 1024 px)
 
-Fix bei `right: var(--grid-pad)`, vertikal zentriert, rechtsbündig. Zugänglicher Name „Springe zu: <Label>“ über einen `sr-only`-Präfix (kein `aria-label`). Nummer (`--muted-foreground`, aktiv/Hover `--foreground`) + Linie (aktiv: 28 px, `--primary`, `--glow-sm`); das Label steht absolut links daneben und verschiebt nichts.
+Fix bei `right: var(--grid-pad)`, vertikal zentriert, rechtsbündig. Zugänglicher Name „Springe zu: <Label>“ über einen `sr-only`-Präfix (kein `aria-label`). Nummer (`--muted-foreground`, aktiv/Hover `--foreground`) + Linie (aktiv: 28 px, `--primary-ink`, `--glow-sm`); das Label steht absolut links daneben und verschiebt nichts.
 
 ---
 
@@ -260,7 +261,7 @@ Live eingesetzte Hover-Muster:
 
 - Farbwechsel `--muted-foreground` → `--foreground`
 - `opacity` auf 0.6–0.85
-- Unterstrich wird kräftiger (Links, E-Mail, „Mehr über mich"); in Artikeln wird er magenta (`--primary`)
+- Unterstrich wird kräftiger (Links, E-Mail, „Mehr über mich"); in Artikeln wird er `--primary-ink` (Dunkel: Neon-Gelb)
 - Textlisten: Nicht gehoverte Einträge dimmen auf 0.4
 - Sekundärer Projekt-Button: Rahmen wird kräftiger, Hintergrund 4 % Foreground
 
@@ -295,16 +296,16 @@ Filterzeile mit Tags + Anzahl (`--muted-foreground`, ohne Linie darunter, 0.375r
 
 | Variante | Aussehen | Einsatz |
 |---|---|---|
-| Projekt primär | Hintergrund `--primary`, Text `--primary-foreground`, `border-radius: 0`, min. 2.75rem hoch, Hover `--glow-md` | „Live-Version" im Projektkopf |
+| Projekt primär | Hintergrund `--primary`, Text `--primary-foreground`, Rand `--primary-edge`, `border-radius: 0`, min. 2.75rem hoch, Hover `--glow-md` | „Live-Version" im Projektkopf |
 | Projekt sekundär | Transparent, Rahmen `--rule-strong`, `border-radius: 0` | „Repository" |
 | Textbutton | Unterstrichener Text, `data-magnetic` | Kontakt-E-Mail |
-| Link im Button-Stil | `<a>` mit `buttonVariants()`, Hintergrund `--primary`, Text `--primary-foreground`, Hover `--glow-md`, `data-magnetic` | „Projekt anfragen“ auf der About-Seite (kein Link im Button) |
+| Link im Button-Stil | `<a>` mit `buttonVariants()`, Hintergrund `--primary`, Text `--primary-foreground`, Rand `--primary-edge`, Hover `--glow-md`, `data-magnetic` | „Projekt anfragen“ auf der About-Seite (kein Link im Button) |
 
 ### Cursor (Desktop, `pointer: fine`)
 
 Eigener Cursor, System-Cursor ausgeblendet (`cursor: none`):
 
-- Punkt 6 px in `--primary` mit `--glow-sm`, folgt direkt.
+- Punkt 6 px in `--primary-ink` mit `--glow-sm`, folgt direkt.
 - Ring 28 px, 1.5 px Rahmen, 50 % Deckkraft, folgt per Lerp (0.12).
 - `data-cursor="link"`: Ring 48 px, Punkt aus. `data-cursor="button"`: Ring 44 px gefüllt (15 %). `data-cursor="text"`: schmaler Balken.
 - Aus bei `pointer: coarse` und `prefers-reduced-motion`.
@@ -349,7 +350,7 @@ Inline in `src/components/posthog.astro`. Erscheint nur nach Aufruf mit `?ps-not
 
 | Komponente | Datei | Live |
 |---|---|---|
-| `ReadingProgress` | `src/components/astro/ReadingProgress.astro` | Artikel: 2 px Linie oben in `--primary` mit `--glow-sm` |
+| `ReadingProgress` | `src/components/astro/ReadingProgress.astro` | Artikel: 2 px Linie oben in `--primary-ink` mit `--glow-sm` |
 | `Lightbox` | `src/components/astro/Lightbox.astro` | Artikel |
 | `ArticleFooter` | `src/components/astro/ArticleFooter.astro` | Artikel (Teilen, Prev/Next) |
 | `ContactCta` | `src/components/astro/ContactCta.astro` | Ende jeder Case Study: Überschrift `--fs-xl`/600, Text `--fs-base` muted (42ch), E-Mail als `mailto:`-Link (`--fs-lg`, Unterstrich `--rule-strong`, 2.75rem hoch), „E-Mail kopieren“ und „Lebenslauf (PDF)“ als Textbuttons; Linie `--rule` oben |
@@ -438,7 +439,7 @@ Keine Schatten im Seiten-UI. shadcn-Komponenten (Sheet, Slider) bringen eigene S
 ## 10. Barrierefreiheit (Ist-Stand)
 
 - Skip-Link „Zum Inhalt springen".
-- Sichtbare Fokus-Ringe: `outline: var(--focus-width) solid var(--focus-color)` (2 px, Magenta, ≥ 3:1 auf Hell und Dunkel) mit Abstand zum Inhalt. `--focus-offset` 4 px für Links und Buttons, `--focus-offset-row` 8 px für ganze Listenzeilen (Startseite, Projekte, Blog), die links und rechts keinen Innenabstand haben. Ein Grundstil auf `:where(a, button, [tabindex]):focus-visible` deckt alle Elemente ohne eigenen Fokus-Stil ab.
+- Sichtbare Fokus-Ringe: `outline: var(--focus-width) solid var(--focus-color)` (2 px, Hell `--foreground`, Dunkel Neon-Gelb, ≥ 3:1) mit Abstand zum Inhalt. `--focus-offset` 4 px für Links und Buttons, `--focus-offset-row` 8 px für ganze Listenzeilen (Startseite, Projekte, Blog), die links und rechts keinen Innenabstand haben. Ein Grundstil auf `:where(a, button, [tabindex]):focus-visible` deckt alle Elemente ohne eigenen Fokus-Stil ab.
 - Theme-Toggle als `role="switch"` mit Label.
 - Mobiles Menü mit `aria-expanded`, `inert` im geschlossenen Zustand, Escape schließt.
 - Kleine Text-Links und -Buttons mindestens 24 px hoch (`--hit-min`): Footer, Blog-Filter, Teilen/KI-Links, Kontaktzeilen.
@@ -467,7 +468,7 @@ Keine Schatten im Seiten-UI. shadcn-Komponenten (Sheet, Slider) bringen eigene S
 - ❌ Keine zweite Schriftfamilie (kein Font-Mix)
 - ❌ Keine Google Fonts / CDN-Fonts
 - ❌ Keine `box-shadow` im Seiten-UI (Ausnahme: `--glow-*` in `--primary`)
-- ❌ Kein Magenta für normalen Text, Überschriften oder große Flächen; keine zweite Akzentfarbe
+- ❌ Kein Gelb auf hellem Grund als Text, Linie oder Punkt (≈ 1.1:1); keine Überschriften, keine großen Flächen; keine zweite Akzentfarbe
 - ❌ Kein Card-Lift (`translateY(-Xpx)` als Hover)
 - ❌ Kein zentrierter Fließtext, kein Blocksatz
 - ❌ Keine hardcodierten Farben im UI — immer Tokens oder `color-mix()` mit `--foreground` bzw. `--primary`

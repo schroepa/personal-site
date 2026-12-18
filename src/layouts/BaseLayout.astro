@@ -548,7 +548,7 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
       /* Aktueller Bereich: Unterstrich, damit Besucher wissen, wo sie sind */
       .corner-nav-link[aria-current="page"] {
         text-decoration-line: underline;
-        text-decoration-color: var(--primary);
+        text-decoration-color: var(--primary-ink);
         text-decoration-thickness: 2px;
       }
 
@@ -679,9 +679,14 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
         color: color-mix(in oklch, var(--background) 55%, transparent);
       }
 
-      /* Aktueller Bereich in Primärfarbe (Großtext, ≥ 3:1 auf dem Overlay) */
+      /* Aktueller Bereich: auf dem dunklen Overlay (helles Theme) in Neon-Gelb,
+         auf dem hellen Overlay (dunkles Theme) gedimmt, weil Gelb dort verschwindet */
       .nav-overlay-link[aria-current="page"] {
         color: var(--primary);
+      }
+
+      :global(.dark) .nav-overlay-link[aria-current="page"] {
+        color: color-mix(in oklch, var(--background) 55%, transparent);
       }
 
       .nav-overlay.is-open .nav-overlay-link {

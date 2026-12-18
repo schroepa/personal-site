@@ -59,8 +59,8 @@
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.15 0.005 75);
 
-    /* Primärfarbe: rotes Neon-Magenta. sRGB-Wert hier, P3-Wert weiter unten */
-    --primary: oklch(0.64 0.255 4);
+    /* Primärfarbe: Neon-Gelb. sRGB-Wert hier, P3-Wert weiter unten */
+    --primary: oklch(0.954 0.187 117);
     --primary-foreground: oklch(0.15 0.005 75);
 
     --secondary: oklch(0.96 0.003 75);
@@ -75,7 +75,7 @@
 
     --border: oklch(0.90 0.004 75);
     --input: oklch(0.90 0.004 75);
-    --ring: var(--primary);
+    --ring: var(--focus-color);
 
     --chart-1: oklch(0.90 0.004 75);
     --chart-2: oklch(0.50 0.007 75);
@@ -92,7 +92,7 @@
     --sidebar-accent: oklch(0.96 0.003 75);
     --sidebar-accent-foreground: oklch(0.15 0.005 75);
     --sidebar-border: oklch(0.90 0.004 75);
-    --sidebar-ring: var(--primary);
+    --sidebar-ring: var(--focus-color);
 }
 
 .dark {
@@ -102,7 +102,7 @@
     --card-foreground: oklch(0.97 0.003 75);
     --popover: oklch(0.18 0.005 75);
     --popover-foreground: oklch(0.97 0.003 75);
-    --primary: oklch(0.64 0.255 4);
+    --primary: oklch(0.954 0.187 117);
     --primary-foreground: oklch(0.15 0.005 75);
     --secondary: oklch(0.24 0.005 75);
     --secondary-foreground: oklch(0.97 0.003 75);
@@ -113,7 +113,7 @@
     --destructive: oklch(0.704 0.191 22.216);
     --border: oklch(1 0 0 / 10%);
     --input: oklch(1 0 0 / 15%);
-    --ring: var(--primary);
+    --ring: var(--focus-color);
     --chart-1: oklch(0.88 0.004 75);
     --chart-2: oklch(0.65 0.006 75);
     --chart-3: oklch(0.50 0.007 75);
@@ -126,15 +126,15 @@
     --sidebar-accent: oklch(0.24 0.005 75);
     --sidebar-accent-foreground: oklch(0.97 0.003 75);
     --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: var(--primary);
+    --sidebar-ring: var(--focus-color);
 }
 
-/* Neon auf P3-Bildschirmen: höchste Sättigung, die Display P3 bei diesem
-   Farbton hergibt (sRGB endet bei Chroma ~0.26, P3 bei ~0.30).          */
+/* Neon auf P3-Bildschirmen: mehr Sättigung, als sRGB bei diesem Farbton
+   hergibt (sRGB endet bei Chroma ~0.19, P3 bei ~0.23).                  */
 @media (color-gamut: p3) {
   :root,
   .dark {
-    --primary: oklch(0.66 0.29 4);
+    --primary: oklch(0.95 0.22 117);
   }
 }
 
@@ -212,15 +212,20 @@
   --hit-min: 1.5rem;                    /* Mindesthöhe kleiner Text-Links/Buttons (WCAG 2.5.8: 24 px) */
 
   /* ── Fokus ───────────────────────────────────────────────────────── */
-  --focus-color: var(--primary); /* ≥ 3:1 auf Hell und Dunkel (WCAG 1.4.11) */
+  /* Gelb auf Weiß hat nur ~1.1:1. Auf Hell zeichnen Linien, Punkte und
+     Fokus deshalb in --foreground, auf Dunkel in Neon-Gelb. Flächen
+     (Buttons, Selektion) sind auf beiden Themes gelb.                    */
+  --primary-ink: var(--foreground);   /* Linien, Punkte, Unterstriche */
+  --primary-edge: var(--foreground);  /* Rand gelber Flächen auf Hell */
+  --focus-color: var(--primary-ink);  /* ≥ 3:1 auf Hell und Dunkel (WCAG 1.4.11) */
   --focus-width: 2px;       /* Outline-Stärke */
   --focus-offset: 4px;      /* Abstand Outline ↔ Inhalt bei Links und Buttons */
   --focus-offset-row: 8px;  /* ganze Listenzeilen ohne Innenabstand links/rechts */
 
   /* ── Neon-Leuchten (nur für --primary, nie als Schatten zur Hebung) ─ */
   --primary-glow: color-mix(in oklch, var(--primary) 55%, transparent);
-  --glow-sm: 0 0 6px var(--primary-glow);   /* Linien, Punkte */
-  --glow-md: 0 0 20px var(--primary-glow);  /* Primär-Button beim Hover */
+  --glow-sm: none;   /* Leuchten nur auf Dunkel, Gelb auf Weiß leuchtet nicht */
+  --glow-md: none;
 
   /* ── Linien ──────────────────────────────────────────────────────── */
   --rule: color-mix(in oklch, var(--foreground) 12%, transparent);
@@ -232,6 +237,13 @@
   --dur-slow: 450ms;   /* Reveals, Overlays */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);     /* alles, was erscheint */
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* Zustandswechsel */
+}
+
+.dark {
+  --primary-ink: var(--primary);
+  --primary-edge: var(--primary);
+  --glow-sm: 0 0 6px var(--primary-glow);   /* Linien, Punkte */
+  --glow-md: 0 0 20px var(--primary-glow);  /* Primär-Button beim Hover */
 }
 
 /* ─── Fokus-Grundstil ──────────────────────────────────────────────────────
