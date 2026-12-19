@@ -6,6 +6,8 @@ tags: ["Werkstatt"]
 draft: false
 ---
 
+> **Update Dezember 2026:** Das Tool heißt jetzt [Gradient Studio](/tools/gradient-generator) und kann deutlich mehr: Animation als nahtloser Loop, Export als MP4, WebM, GIF, CSS und Embed, Paletten aus Fotos, Text-Layer und bis zu acht Orbs. Vorschau und Export rendern inzwischen mit demselben WebGL-Shader. Der Text unten beschreibt die erste Version.
+
 Ich brauchte Cover-Bilder für Blog-Posts. Keine Fotos, keine Illustrationen — sondern abstrakte Farbverläufe, die zur Stimmung eines Texts passen und mit dem Design dieser Seite harmonieren.
 
 Also habe ich ein Tool gebaut.
@@ -36,7 +38,7 @@ Vier überlagerte `<div>`-Elemente, jedes ein farbiger Kreis. Das Geheimniss ist
 }
 ```
 
-Das Grain in der Vorschau ist ein SVG-Filter (`feTurbulence` + `fractalNoise`), der per CSS als Pseudo-Element über die Vorschau gelegt wird. Er wird dabei in kurzen Intervallen leicht verschoben — das erzeugt den Filmkorn-Effekt, den echtes Grain hat.
+Das Grain in der Vorschau ist ein SVG-Filter (`feTurbulence` + `fractalNoise`), der per CSS als Overlay über die Vorschau gelegt wird.
 
 **Export: Canvas API + Pixel-Manipulation**
 

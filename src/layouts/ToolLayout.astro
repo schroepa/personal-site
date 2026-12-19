@@ -9,11 +9,19 @@ import "@/styles/animations.css"
 interface Props {
   title?: string
   description?: string
+  lang?: "de" | "en"
+  /** Sprachfassungen derselben Seite für hreflang */
+  alternates?: { lang: "de" | "en"; href: string }[]
+  /** Kurzname im Tool-Header */
+  heading?: string
 }
 
 const {
   title = "Tool — Patrick Schrödter",
   description = "Ein Tool von Patrick Schrödter.",
+  lang = "de",
+  alternates = [],
+  heading,
 } = Astro.props
 
 // Ohne Schrägstrich am Ende, passend zu trailingSlash: 'never'
@@ -23,7 +31,7 @@ const ogImageURL = new URL("/og-default.png", Astro.site).href
 ---
 
 <!doctype html>
-<html lang="de" class="overflow-hidden">
+<html lang={lang} class="overflow-hidden">
   <head>
     <meta charset="UTF-8" />
     <ThemeScript />
@@ -36,7 +44,16 @@ const ogImageURL = new URL("/og-default.png", Astro.site).href
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ptrckschrdtr.de" />
-    <meta property="og:locale" content="de_DE" />
+    <meta property="og:locale" content={lang === "en" ? "en_US" : "de_DE"} />
+    {
+      alternates.map((a) => (
+        <link
+          rel="alternate"
+          hreflang={a.lang}
+          href={new URL(a.href, Astro.site).href}
+        />
+      ))
+    }
     <meta property="og:image" content={ogImageURL} />
     <meta property="og:image:width" content="1920" />
     <meta property="og:image:height" content="1080" />
@@ -87,9 +104,29 @@ const ogImageURL = new URL("/og-default.png", Astro.site).href
         </svg>
         ptrckschrdtr.de
       </a>
-      <h1 class="t-label m-0 text-muted-foreground">
-        {title.replace(" — Patrick Schrödter", "")}
-      </h1>
+      <div class="flex items-center gap-4">
+        <h1 class="t-label m-0 text-muted-foreground">
+          {heading ?? title.replace(" — Patrick Schrödter", "")}
+        </h1>
+        {
+          alternates
+            .filter((a) => a.lang !== lang)
+            .map((a) => (
+              <a
+                href={a.href}
+                hreflang={a.lang}
+                lang={a.lang}
+                aria-label={
+                  a.lang === "en" ? "English version" : "Deutsche Fassung"
+                }
+                class="t-label text-muted-foreground uppercase no-underline transition-colors duration-200 hover:text-foreground"
+                data-cursor="link"
+              >
+                {a.lang === "en" ? "EN" : "DE"}
+              </a>
+            ))
+        }
+      </div>
     </header>
 
     <!-- Tool area: fills remaining height -->

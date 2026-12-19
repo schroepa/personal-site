@@ -1,8 +1,8 @@
 ---
-title: "Grainy Gradient Generator"
-description: "Ein browserbasiertes Tool zum Erstellen und Exportieren körniger Mesh-Gradienten — gebaut für diese Site, kostenlos für alle."
+title: "Gradient Studio"
+description: "Ein Browser-Tool für weiche, körnige und animierte Farbverläufe. Export als Bild, Video, CSS oder Embed. Gebaut für diese Seite, kostenlos für alle."
 date: 2026-05-07
-tags: ["React", "Canvas API", "CSS", "Tool"]
+tags: ["React", "WebGL", "WebCodecs", "Tool"]
 featured: true
 url: "https://ptrckschrdtr.de/tools/gradient-generator"
 ---
@@ -13,17 +13,21 @@ Also habe ich ein Tool gebaut.
 
 ## Was es kann
 
-Sechs Presets in einer gedämpften Rose-Mauve-Creme-Palette dienen als Ausgangspunkt. Alle Parameter sind frei editierbar:
+Gestartet als kleiner Grainy Gradient Generator, inzwischen ein Studio. Alles läuft im Browser, ohne Konto, ohne Limit.
 
-- **Vier unabhängige Orbs** — Farbe, Position, Größe, Weichheit und Deckkraft pro Orb
-- **Hintergrundfarbe** und **Grain-Intensität** global steuerbar
-- **PNG-Export** in fünf Formaten (21:9 für Blog-Cover, 16:9, 3:2, 1:1, 9:16)
-- Funktioniert auf Desktop und Mobil
+- **1 bis 8 Orbs** mit Farbe, Position, Größe, Weichheit, Deckkraft und Mischmodus. Orbs lassen sich direkt in der Vorschau ziehen.
+- **13 Presets** in vier Gruppen: hell, dunkel, kräftig und die Farben dieser Seite.
+- **Paletten:** aus einer Grundfarbe ableiten (analog, komplementär, Triade, monochrom), aus einem Foto ziehen oder als Hex-Liste einfügen. Dazu ein Zufallsknopf mit Schloss pro Orb.
+- **Animation:** Wandern, Atmen, Farbwechsel und flackerndes Filmkorn, alles als nahtloser Loop. Dazu ein Flow-Modus, der die Fläche wie flüssige Farbe verwirbelt.
+- **Text-Layer** für Blog-Cover und OG-Bilder, mit Kontrastmessung nach WCAG.
+- **Export:** PNG, JPG, WebP und SVG in 13 Formaten oder eigener Größe, auf Wunsch in doppelter Auflösung. MP4, WebM, GIF und PNG-Sequenz für Bewegung. CSS (statisch und animiert), Tailwind-Klasse und ein Embed als Web Component.
+- **Teilen:** Der ganze Zustand steckt im Link. Favoriten bleiben im Browser, Undo und Redo gibt es auch.
+- Auf Deutsch und [auf Englisch](/en/tools/gradient-generator), auf Desktop und Mobil.
 
 ## Wie es gebaut ist
 
-Die Live-Vorschau nutzt CSS `filter: blur()` auf absolut positionierten `<div>`-Elementen. Der Effekt ist rein CSS — kein Canvas, kein WebGL in der Vorschau.
+Vorschau und Export zeichnen mit demselben WebGL-Shader. Was man sieht, wird exportiert, in jeder Auflösung. Jeder Orb ist ein weicher Gauß-Abfall, das Korn kommt aus einem Hash über die Pixelposition.
 
-Der Export dagegen rendert alles auf einem `<canvas>`-Element neu, weil CSS-Filter nicht pixelgenau exportierbar sind. Das Grain wird dabei direkt in die Pixel-Daten geschrieben — echter, statischer Filmkorn statt eines Overlay-Filters.
+Bewegung ist eine reine Funktion der Loop-Phase mit ganzzahligen Frequenzen. Deshalb passt das letzte Bild exakt an das erste, und das Standbild bleibt genau so, wie die Regler stehen.
 
-Die Controls nutzen shadcn/ui (Slider, Sheet, Accordion) und React für State-Management.
+Videos entstehen Bild für Bild über WebCodecs und [Mediabunny](https://mediabunny.dev), nicht als Bildschirmaufnahme. Die Bibliotheken für Video, GIF und ZIP lädt die Seite erst beim Klick. Das Embed ist eine eigenständige Web Component von rund 13 KB, die außerhalb des Sichtbereichs pausiert und `prefers-reduced-motion` respektiert.

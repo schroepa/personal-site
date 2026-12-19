@@ -1,11 +1,17 @@
 ---
 import ToolLayout from "@/layouts/ToolLayout.astro"
-import GradientGenerator from "@/components/GradientGenerator"
+import GradientStudio from "@/components/gradient-studio/GradientStudio"
 ---
 
 <ToolLayout
-  title="Grainy Gradient Generator — Patrick Schrödter"
-  description="Kostenloser Gradient Generator für weiche, körnige Farbverläufe. Presets anpassen, Farben und Formen steuern, als PNG exportieren."
+  title="Gradient Studio: animierte Grainy Gradients — Patrick Schrödter"
+  heading="Gradient Studio"
+  description="Kostenloser Gradient Generator für weiche, körnige und animierte Farbverläufe. Export als PNG, JPG, WebP, SVG, MP4, WebM, GIF, CSS oder Embed."
+  lang="de"
+  alternates={[
+    { lang: "de", href: "/tools/gradient-generator" },
+    { lang: "en", href: "/en/tools/gradient-generator" },
+  ]}
 >
-  <GradientGenerator client:load />
+  <GradientStudio lang="de" client:load />
 </ToolLayout>
