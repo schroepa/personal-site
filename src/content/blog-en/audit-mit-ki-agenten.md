@@ -75,7 +75,7 @@ The security thread could simply have rewritten the privacy policy. It did, with
 
 Same with the fonts. The agent asked: keep them or clean up? I decided: Geist only, everything else goes. Since then that question doesn't exist anymore. Not for me, and not for the next thread that works on the site.
 
-And then there were points that stayed open, because they need more than an afternoon. The postal address in the legal notice, for example. I don't want to put my home address online and had to find another way first. Or the big Astro upgrade that the last five package warnings depend on. The agents didn't hide those points. They collected them in every report under "needs your input". It's a small thing, but an important one: a good audit doesn't just say what it did, it also says what it didn't do.
+And then there were points that stayed open, because they need more than an afternoon. The postal address in the legal notice, for example, which needed the right solution first. Or the big Astro upgrade that the last five package warnings depend on. The agents didn't hide those points. They collected them in every report under "needs your input". It's a small thing, but an important one: a good audit doesn't just say what it did, it also says what it didn't do.
 
 That turned into a split of work that feels right. The agents find, measure and build. I decide what the site should be. That sounds like not much work for me. It isn't. But it's the work only I can do.
 
