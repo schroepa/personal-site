@@ -12,11 +12,11 @@ einsortieren.
 - [x] 1,25 : 1 — wenn Eingabefelder im Hintergrund verschwinden — UX & Sprache · Essay · Case Study Kundenportal (Rahmenkontrast, WCAG 1.4.11) → rahmen-1-25-zu-1
 - [x] Federn statt Kurven: Warum Teller keine Easing-Funktionen benutzt — Motion & Shader · Essay mit Demo · Case Study Teller → federn-statt-kurven
 - [x] GA raus, PostHog rein: warum ich meinen Consent-Banner selbst gebaut habe — Design Engineering · Werkstattnotiz · Umbau Dez. 2026 (`src/components/consent`) → eigener-consent-banner
-- [ ] Eine Woche Audit mit KI-Agenten: was Lighthouse-, Security- und UX-Prüfung an meiner eigenen Seite gefunden haben — Design Engineering · Essay · Audits Dez. 2026
-- [ ] Figma-Variablen in drei Aliasketten: ein Token-Modell für Sparten, die es noch nicht gibt — Design Systems · Essay · Case Study Kundenportal
-- [ ] Ein Design System für genau eine Nutzerin — Design Systems · Essay · Case Study Teller
-- [ ] OKLCH-Farbskalen, die Kontrast garantieren — Werkstatt · Interaktiver Beitrag · Projekt Tintfield
-- [ ] Ein Markdown-Ordner als Datenbank: Local-First ohne Backend — Werkstatt · Essay · Projekt ProMan
+- [x] Eine Woche Audit mit KI-Agenten: was Lighthouse-, Security- und UX-Prüfung an meiner eigenen Seite gefunden haben — Design Engineering · Essay · Audits Dez. 2026 (lief an einem Tag, 10.12., PRs #3, #4, #6, #15–#17) → audit-mit-ki-agenten
+- [x] Figma-Variablen in drei Aliasketten: ein Token-Modell für Sparten, die es noch nicht gibt — Design Systems · Essay · Case Study Kundenportal → figma-variablen-drei-ebenen
+- [x] Ein Design System für genau eine Nutzerin — Design Systems · Essay · Case Study Teller → design-system-fuer-eine-nutzerin
+- [x] OKLCH-Farbskalen, die Kontrast garantieren — Werkstatt · Interaktiver Beitrag · Projekt Tintfield → farbskalen-mit-kontrast
+- [x] Ein Markdown-Ordner als Datenbank: Local-First ohne Backend — Werkstatt · Essay · Projekt ProMan → markdown-ordner-als-datenbank
 - [ ] Offline am Spielfeldrand: UX für schlechtes Netz und kalte Finger — UX & Sprache · Essay · Projekt Fusca
 - [ ] Vertrauen als Feature: ein Finanzrechner, der keine Daten sendet — UX & Sprache · Essay · Projekt alterli
 - [ ] Shader, die nicht nerven: Reduced Motion, Akku, Fallback, Start erst nach Interaktion — Motion & Shader · Werkstattnotiz · TopoField, Teller
