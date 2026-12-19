@@ -75,7 +75,7 @@ Der Sicherheits-Thread hätte die Datenschutzerklärung einfach umschreiben kön
 
 Ähnlich bei den Schriften. Der Agent hat gefragt: Behalten oder aufräumen? Ich habe entschieden: nur noch Geist, alles andere raus. Seitdem gibt es diese Frage nicht mehr. Nicht für mich, und nicht für den nächsten Thread, der an der Seite arbeitet.
 
-Und dann gab es Punkte, die liegen geblieben sind, weil sie mehr brauchen als einen Nachmittag. Die Anschrift im Impressum zum Beispiel. Ich will meine Privatadresse nicht ins Netz stellen und musste erst eine andere Lösung finden. Oder das große Update von Astro, an dem die letzten fünf Paket-Warnungen hängen. Die Agenten haben diese Punkte nicht verschwiegen, sondern in jedem Bericht unter „Braucht deine Eingabe“ gesammelt. Das ist eine Kleinigkeit, aber eine wichtige: Ein gutes Audit sagt nicht nur, was es gemacht hat, sondern auch, was es nicht gemacht hat.
+Und dann gab es Punkte, die liegen geblieben sind, weil sie mehr brauchen als einen Nachmittag. Die Anschrift im Impressum zum Beispiel, für die es erst eine passende Lösung brauchte. Oder das große Update von Astro, an dem die letzten fünf Paket-Warnungen hängen. Die Agenten haben diese Punkte nicht verschwiegen, sondern in jedem Bericht unter „Braucht deine Eingabe“ gesammelt. Das ist eine Kleinigkeit, aber eine wichtige: Ein gutes Audit sagt nicht nur, was es gemacht hat, sondern auch, was es nicht gemacht hat.
 
 Daraus ist bei mir eine Arbeitsteilung entstanden, die sich gut anfühlt. Die Agenten finden, messen und bauen. Ich entscheide, was die Seite sein soll. Das klingt nach wenig Arbeit für mich. Ist es nicht. Aber es ist die Arbeit, die nur ich machen kann.
 
