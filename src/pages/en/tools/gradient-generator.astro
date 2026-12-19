@@ -1,0 +1,17 @@
+---
+import ToolLayout from "@/layouts/ToolLayout.astro"
+import GradientStudio from "@/components/gradient-studio/GradientStudio"
+---
+
+<ToolLayout
+  title="Gradient Studio: animated grainy gradients — Patrick Schrödter"
+  heading="Gradient Studio"
+  description="Free gradient generator for soft, grainy and animated gradients. Export as PNG, JPG, WebP, SVG, MP4, WebM, GIF, CSS or an embed."
+  lang="en"
+  alternates={[
+    { lang: "de", href: "/tools/gradient-generator" },
+    { lang: "en", href: "/en/tools/gradient-generator" },
+  ]}
+>
+  <GradientStudio lang="en" client:load />
+</ToolLayout>

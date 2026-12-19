@@ -1,7 +1,7 @@
 # ptrckschrdtr.de — Design Styleguide
 
 **Status:** Living document — beschreibt den **Live-Stand** der Seite
-**Letzte Aktualisierung:** 2026-12-18 (Startseite „Werkstatt“ live, alte Startseite unter `/archiv/startseite-2026`; davor Projekt- und Artikellisten ohne Nummerierung; davor Prototyp Startseite: Rahmenlinien im Topo-Feld; davor Listenzeilen: Neon-Dot und Unterstrich beim Hover; Roadmap: Prototyp der neuen Startseite unter `/prototypes/startseite`; davor Topografie: Gipfel-Highlight in Neon-Gelb; davor Primärfarbe Neon-Gelb `--primary` für Auswahl, Primär-Buttons und (auf Dunkel) Fokus und aktive Zustände; davor Blog: fünf Themen-Säulen als Tags, englische Fassungen unter `/en/blog` mit Sprachwechsel-Link; davor Footer: RSS-Link in der Rechtszeile; Basis `main` @ `c9ced4f`)
+**Letzte Aktualisierung:** 2026-12-19 (Gradient-Tool wird „Gradient Studio“: WebGL-Renderer für Vorschau und Export, Animation, Text-Layer, Exportformate, englische Fassung unter `/en/tools/gradient-generator`; davor 2026-12-18 Startseite „Werkstatt“ live, alte Startseite unter `/archiv/startseite-2026`; davor Projekt- und Artikellisten ohne Nummerierung; davor Prototyp Startseite: Rahmenlinien im Topo-Feld; davor Listenzeilen: Neon-Dot und Unterstrich beim Hover; Roadmap: Prototyp der neuen Startseite unter `/prototypes/startseite`; davor Topografie: Gipfel-Highlight in Neon-Gelb; davor Primärfarbe Neon-Gelb `--primary` für Auswahl, Primär-Buttons und (auf Dunkel) Fokus und aktive Zustände; davor Blog: fünf Themen-Säulen als Tags, englische Fassungen unter `/en/blog` mit Sprachwechsel-Link; davor Footer: RSS-Link in der Rechtszeile; Basis `main` @ `6a90e3a`)
 
 > **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
 > Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
@@ -151,7 +151,7 @@ Artikel dürfen `<em>` für einzelne Begriffe und Zitate nutzen (live in mehrere
 
 ## 3. Farbe
 
-**Das UI ist monochrom, mit einer einzigen Signalfarbe.** Flächen, Text und Linien bleiben in der warmen Graustufen-Palette. Die Primärfarbe (Neon-Gelb, `--primary`) markiert nur: Fokus, Auswahl, „hier bist du“ und die eine Hauptaktion. Sonst kommt Farbe aus Projektbildern, Bildern im Artikeltext und dem Gradient-Generator-Tool. Blog-Header (Topografie): Linien in `--foreground`, im Header direkt auf dem Seitenhintergrund, in Vorschaubildern auf `--muted`; einzige Farbe ist ein Gipfel-Highlight in Neon-Gelb (siehe Abschnitt 7).
+**Das UI ist monochrom, mit einer einzigen Signalfarbe.** Flächen, Text und Linien bleiben in der warmen Graustufen-Palette. Die Primärfarbe (Neon-Gelb, `--primary`) markiert nur: Fokus, Auswahl, „hier bist du“ und die eine Hauptaktion. Sonst kommt Farbe aus Projektbildern, Bildern im Artikeltext und dem Gradient Studio. Blog-Header (Topografie): Linien in `--foreground`, im Header direkt auf dem Seitenhintergrund, in Vorschaubildern auf `--muted`; einzige Farbe ist ein Gipfel-Highlight in Neon-Gelb (siehe Abschnitt 7).
 
 ### Palette (OKLCH, warmer Farbton 75)
 
@@ -187,7 +187,8 @@ Einsatz (live):
 - Fokus-Ringe überall (`--focus-color`)
 - Aktiver Nav-Punkt: Unterstrich 2 px in `--primary-ink`; im mobilen Overlay der Link selbst in `--primary` (helles Theme, dunkles Overlay), im dunklen Theme gedimmt wie die übrigen Hover-Zustände
 - Fließtext-Links im Artikel: Unterstrich wird beim Hover `--primary-ink`
-- Lesefortschritt, aktive Linie im Section-Indikator, Cursor-Punkt, Slider im Gradient-Tool: `--primary-ink`, mit `--glow-sm`
+- Lesefortschritt, aktive Linie im Section-Indikator, Cursor-Punkt: `--primary-ink`, mit `--glow-sm`
+- Gradient Studio: Slider, Schalter (an), aktiver Tab-Unterstrich, Fortschrittsbalken und Zeitleiste in `--primary-ink`; ausgewählter Orb-Griff mit Ring in `--primary`
 - Topografie: eine Gipfel-Höhenlinie in `--primary-ink`, die Fläche darüber in `--primary` mit `--topo-fill` (Hell 0.6, Dunkel 0.14)
 
 Nicht für: Text auf hellem Grund, Überschriften, Trennlinien, Flächen außer Buttons, Selektion und Topografie-Gipfel, Consent-Buttons (beide Optionen bleiben gleichwertig).
@@ -369,6 +370,21 @@ Inline in `src/components/posthog.astro`. Erscheint nur nach Aufruf mit `?ps-not
 - Fußzeile: „↑↓ Wählen · ↵ Öffnen · Esc Schließen“ als Labels, Tasten in `--foreground`/500. Auf Touch-Geräten (`hover: none`) ausgeblendet, ebenso „Esc“ in der Eingabe.
 - Leermeldung links, `--fs-sm` muted, schlägt kürzere Begriffe und Themen vor.
 
+### Gradient Studio (`/tools/gradient-generator`)
+
+Tool-Layout (`ToolLayout.astro`): 48 px Kopfzeile mit Zurück-Link, H1 „Gradient Studio“ (`t-label`) und Sprachwechsel `EN`/`DE` (`hreflang`). Darunter füllt das Tool die Höhe (`100dvh`).
+
+- **Aufbau:** Desktop (≥ 768 px) links die Vorschau, rechts ein Bedienfeld 22rem (`bg-card`, Linie links). Mobil oben die Vorschau (46 % Höhe), darunter das Bedienfeld.
+- **Vorschau:** Fläche `bg-muted/40`; das Bild steht im gewählten Exportformat zentriert darin (Abstand 32 px, mobil 12 px), mit leichtem Schatten. Gerendert mit `devicePixelRatio` bis 2, längste Kante max. 1600 px.
+- **Orb-Griffe:** 20 px Kreise in Orb-Farbe, 2 px weißer Rand; ausgewählt 125 % mit Ring in `--primary`. Ziehen mit Maus oder Finger, Pfeiltasten verschieben um 1 % (mit Shift 5 %). Ein- und ausblendbar („Griffe“).
+- **Zeitleiste:** unter der Vorschau, runder Play-Knopf 32 px (`bg-foreground`), Regler für den Zeitpunkt, Zeit in `t-mono`. Leertaste spielt ab.
+- **Bedienfeld:** Kopf mit Name (editierbar), Rückgängig/Wiederholen (⌘Z / ⇧⌘Z) und Zufall-Knopf (`bg-foreground`); Schalter „Neue Farben“. Vier Tabs (Gestalten, Bewegung, Text, Export), aktiver Tab mit 2 px Unterstrich in `--primary-ink`. Abschnitte mit `t-label`-Überschrift in Versalien und Linie unten, Reihen als Raster Label 6.75rem / Regler / Wert.
+- **Presets:** 13 Kacheln (16:10, Radius `md`) in Gruppen Hell, Dunkel, Kräftig, Diese Seite; aktiv mit 2 px Ring in `--foreground`.
+- **Buttons:** Primär `bg-foreground` / `text-background`, sekundär Rand + `bg-muted`; `t-small`, Radius `md`.
+- **Renderer:** ein WebGL-Shader für Vorschau, Bild-, Video- und Embed-Export (Fallback Canvas 2D). Orbs als weicher Gauß-Abfall (σ = Weichheit / 1100 der längeren Kante), Mischmodi Normal, Aufhellen, Multiplizieren, Weiches Licht. Korn als Overlay, Zellgröße wächst ab 1080 px kürzerer Kante mit der Ausgabegröße.
+- **Text-Layer:** Geist, Titel 600 mit −0.025 em Laufweite, Untertitel 400 mit 82 % Deckkraft; Größe relativ zur kürzeren Kante, Rand 7 %. Textfarbe automatisch Schwarz oder Weiß nach höherem WCAG-Kontrast; der Wert steht im Text-Tab.
+- **Export:** 13 Formate in vier Gruppen plus eigene Größe (16–8192 px) und 2×. Bild: PNG, JPG, WebP, SVG. Bewegung: MP4, WebM (WebCodecs + Mediabunny, Fallback MediaRecorder), GIF (max. 640 px, 15 fps, ohne Korn), PNG-Sequenz als ZIP. Code: CSS, CSS animiert, Tailwind, SVG, Embed. Video-, GIF- und ZIP-Bibliotheken laden erst beim Klick.
+
 ### Weitere Komponenten
 
 | Komponente | Datei | Live |
@@ -383,7 +399,8 @@ Inline in `src/components/posthog.astro`. Erscheint nur nach Aufruf mit `?ps-not
 | `LiquidToggle` | `src/components/LiquidToggle.tsx` | Theme-Toggle |
 | `SearchPalette` | `src/components/SearchPalette.tsx` | ⌘K-Suche |
 | `SectionIndicator` | `src/components/astro/SectionIndicator.astro` | Archiv-Startseite |
-| `GradientGenerator` | `src/components/GradientGenerator.tsx` | Tool |
+| `GradientStudio` | `src/components/gradient-studio/` + `src/lib/gradient/` | Tool `/tools/gradient-generator` und `/en/tools/gradient-generator` (Abschnitt „Gradient Studio“) |
+| `<gradient-studio>` | `src/lib/gradient/embed.ts` → `/embed/gradient-studio.js` | Web Component zum Einbetten auf fremden Seiten |
 
 ---
 
@@ -439,6 +456,9 @@ Alle Transitions in Astro-Komponenten und CSS-Dateien nutzen diese Tokens; keine
 | Consent-Banner | `--dur-base` | `--ease-out`, `translateY(12px)` + Fade; aus bei Reduced Motion |
 | Suchpalette | Öffnen `--dur-base`, Schließen `--dur-fast` | Öffnen `--ease-out`, `translateY(8px)` + Fade, Overlay Fade; Schließen `--ease-in-out` Fade; aus bei Reduced Motion |
 | Topografie-Header | `--dur-slow` Überblendung, danach Dauerbewegung (sehr langsam), max. 30 fps | `--ease-out`; Start nach erster Interaktion oder 4 s; aus bei Reduced Motion |
+| Gradient Studio: Animation | Loop 2–20 s (Standard 8 s), Vorschau mit `requestAnimationFrame` | Wandern (Lissajous, Frequenz 1–2), Atmen (Größe bis ±24 %), Farbwechsel (OKLCH-Farbton), Filmkorn pro Bild, Flow (Domain Warp). Bei t = 0 gelten die Reglerwerte; startet pausiert, Reduced Motion zeigt einen Hinweis |
+| Gradient Studio: Embed | wie eingestellt | pausiert außerhalb des Sichtbereichs, steht still bei Reduced Motion oder `static`; `interactive`: Orbs folgen der Maus (Dämpfung 0.08 pro Bild) |
+| Gradient Studio: UI | 150 ms | Tabs, Schalter, Preset-Ringe (Tailwind `duration-150`) |
 | Seitenwechsel | Standard | Astro `ViewTransitions`, kein eigenes `transition:name` |
 
 Ausnahmen mit festen Werten: Hero-Fade, Scroll-Hinweis, Nav-Scramble (JS) und Overlay-Staffelung.
@@ -448,6 +468,7 @@ Ausnahmen mit festen Werten: Hero-Fade, Scroll-Hinweis, Nav-Scramble (JS) und Ov
 - **Distort-Text (Three.js):** Hero- und Kontakt-Headline auf der Archiv-Startseite, nur Desktop (`hover: hover`, `pointer: fine`).
 - **Topografie:** Blog-Header und Vorschaubilder.
 - **Liquid Toggle:** Theme-Umschalter.
+- **Gradient Studio:** WebGL-Verläufe mit Korn, nahtlos loopend.
 - **Magnetische Elemente:** `data-magnetic` (Logo, E-Mail).
 
 ---
@@ -469,7 +490,7 @@ Keine Schatten im Seiten-UI. shadcn-Komponenten (Sheet, Slider) bringen eigene S
 - Kleine Text-Links und -Buttons mindestens 24 px hoch (`--hit-min`): Footer, Blog-Filter, Teilen/KI-Links, Kontaktzeilen.
 - Sichtbarer Text ist immer Teil des zugänglichen Namens (WCAG 2.5.3): keine abweichenden `aria-label`s auf Logo, Section-Indikator und Vor/Zurück-Links; Pfeile sind `aria-hidden`.
 - Externe PDF-Links nennen „(PDF)“ und tragen einen `sr-only`-Hinweis „öffnet in neuem Tab“.
-- Gradient-Tool: H1 im Tool-Header, Regler und Auswahlfelder mit Namen, Accordion-Überschriften als `h2`.
+- Gradient Studio: H1 im Tool-Header, Abschnittsüberschriften als `h2`, Tabs mit `role="tab"`/`tabpanel`, Schalter als `role="switch"`, Regler, Farbfelder und Auswahlfelder mit Namen, Orb-Griffe per Tastatur verschiebbar, Export-Fortschritt als `role="status"`, Kontrastanzeige für den Text-Layer.
 - Stand 2026-12-10: axe-core (WCAG 2.1 A/AA + Best Practices) ohne Befund auf allen Kernseiten, Hell und Dunkel, 1440 und 390 px.
 
 ---
@@ -508,13 +529,14 @@ src/
 ├── layouts/
 │   ├── BaseLayout.astro     Globales Layout, Corner-Nav, Mobile-Overlay, Footer, Cursor
 │   ├── PostLayout.astro     Artikel/Projekt mit Cover, Tags, Projekt-Buttons
-│   ├── ToolLayout.astro     Tools (Gradient Generator)
+│   ├── ToolLayout.astro     Tools (Gradient Studio), mit lang und hreflang
 │   └── PrintLayout.astro    CV / PDF
 ├── components/
 │   ├── astro/               ArticleFooter, CustomCursor, Lightbox, ReadingProgress, SectionIndicator, …
 │   ├── ui/                  shadcn-Komponenten
-│   └── *.tsx                LiquidToggle, SearchPalette, GradientGenerator
-├── lib/                     content (Abfragen, Slugs), format (Datum), theme (Dark Mode für React), topo-field (Topografie: Shader + CPU-Fassung)
+│   ├── gradient-studio/     Gradient Studio (UI: Stage, Tabs, Controls, i18n)
+│   └── *.tsx                LiquidToggle, SearchPalette
+├── lib/                     content (Abfragen, Slugs), format (Datum), theme (Dark Mode für React), topo-field (Topografie: Shader + CPU-Fassung), gradient/ (Zustand, Renderer, Bewegung, Export, Embed)
 ├── scripts/                 magnetic, mobileMenu, navScramble, contactLinks, pixelTextHover (lädt Three.js nach), textReveal, …
 ├── styles/
 │   ├── global.css           Tokens (fs, leading, tracking, rule, motion), Grid-Utilities
