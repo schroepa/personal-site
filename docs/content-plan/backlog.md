@@ -17,12 +17,12 @@ einsortieren.
 - [x] Ein Design System für genau eine Nutzerin — Design Systems · Essay · Case Study Teller → design-system-fuer-eine-nutzerin
 - [x] OKLCH-Farbskalen, die Kontrast garantieren — Werkstatt · Interaktiver Beitrag · Projekt Tintfield → farbskalen-mit-kontrast
 - [x] Ein Markdown-Ordner als Datenbank: Local-First ohne Backend — Werkstatt · Essay · Projekt ProMan → markdown-ordner-als-datenbank
-- [ ] Offline am Spielfeldrand: UX für schlechtes Netz und kalte Finger — UX & Sprache · Essay · Projekt Fusca
-- [ ] Vertrauen als Feature: ein Finanzrechner, der keine Daten sendet — UX & Sprache · Essay · Projekt alterli
-- [ ] Shader, die nicht nerven: Reduced Motion, Akku, Fallback, Start erst nach Interaktion — Motion & Shader · Werkstattnotiz · TopoField, Teller
-- [ ] Warum WebGL im Build abstürzt und ich Standbilder auf der CPU rechne — Motion & Shader · Werkstattnotiz · `scripts/generate-topo-images.mjs`
-- [ ] Die eigene Seite in Figma nachbauen: Designsystem rückwärts — Design Systems · Essay · Figma-Nachbau der Seite
-- [ ] Eine Projekt-Doku mit eigener Kommandozeile — Design Engineering · Werkstattnotiz · Case Study Kundenportal
+- [x] Offline am Spielfeldrand: UX für schlechtes Netz und kalte Finger — UX & Sprache · Essay · Projekt Fusca → offline-am-spielfeldrand
+- [x] Vertrauen als Feature: ein Finanzrechner, der keine Daten sendet — UX & Sprache · Essay · Projekt alterli → vertrauen-als-feature
+- [x] Shader, die nicht nerven: Reduced Motion, Akku, Fallback, Start erst nach Interaktion — Motion & Shader · Werkstattnotiz · TopoField, gridWarp, footerWordmark (ganze Seite statt nur Header) → bewegung-die-nicht-nervt
+- [x] Warum WebGL im Build abstürzt und ich Standbilder auf der CPU rechne — Motion & Shader · Werkstattnotiz · `scripts/generate-topo-images.mjs` → schon abgedeckt in topografie-header-aus-dem-slug (Abschnitt „Das Problem: Zwei Versionen“), kein eigener Post
+- [x] Die eigene Seite in Figma nachbauen: Designsystem rückwärts — Design Systems · Essay · Figma-Nachbau der Seite → seite-in-figma-nachbauen
+- [x] Eine Projekt-Doku mit eigener Kommandozeile — Design Engineering · Werkstattnotiz · Case Study Kundenportal → doku-mit-kommandozeile
 - [ ] Was Graffiti mir über visuelle Hierarchie beigebracht hat — UX & Sprache · Essay · Projekt Digital Art
 - [ ] Dark Mode ist ein Architektur-Test für dein Design System — Design Systems · Essay · Beispiele aus dieser Seite
 - [ ] Fehlerzustände sind die ehrlichste UX deines Produkts — UX & Sprache · Essay · Beispiele aus Fusca und Teller
