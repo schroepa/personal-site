@@ -25,7 +25,7 @@ Die Primärfarbe dieser Seite ist Neon-Gelb. Auf dem dunklen Hintergrund ist das
 
 Auf Weiß ist dasselbe Gelb eine Katastrophe. Rund 1,1 : 1. Man sieht es praktisch nicht. Ein gelber Fokusring auf weißem Grund ist kein Fokusring, sondern ein Gerücht.
 
-Mein erster Gedanke war: Dann nehme ich auf Hell eben ein dunkleres Gelb. Das Problem: Ein dunkles Gelb ist kein Neon mehr, sondern Senf. Die Farbe verliert genau das, wofür ich sie ausgesucht habe.
+Der naheliegende Ausweg wäre: auf Hell eben ein dunkleres Gelb. Das Problem: Ein dunkles Gelb ist kein Neon mehr, sondern Senf. Die Farbe verliert genau das, wofür ich sie ausgesucht habe.
 
 Die Lösung war, die eine Farbe in zwei Rollen aufzuteilen. Es gibt jetzt `--primary` für Flächen, also gelbe Buttons und die Textauswahl. Und es gibt `--primary-ink` für alles, was als Linie oder Punkt zeichnet: Fokusringe, Unterstriche, kleine Markierungen. Auf Dunkel zeigen beide auf Gelb. Auf Hell zeigt `--primary-ink` auf die Textfarbe, also fast Schwarz. Die gelbe Fläche bekommt dort zusätzlich einen dunklen Rand, damit sie sich vom Weiß abhebt.
 
@@ -75,7 +75,7 @@ Die Gelb-Frage auf dieser Seite war ein gutes Beispiel. Weil die Farbe in einem 
 
 ## Kontrast misst man zweimal
 
-Ein Dunkelmodus verdoppelt die Arbeit beim Kontrast. Jedes Farbpaar muss in beiden Themes funktionieren. Bei Teller prüft ein automatischer Test jedes Farbpaar der App, hell und dunkel, bevor es im Interface auftaucht. Auf dieser Seite lief Anfang Dezember eine automatische Barrierefreiheits-Prüfung über alle Kernseiten, in beiden Themes, auf Desktop und Handy. Ohne Befund. Als danach das Gelb dazukam, galt für jede gelbe Linie dieselbe Messlatte: mindestens 3 : 1, hell und dunkel. Genau daran ist die erste Idee gescheitert.
+Ein Dunkelmodus verdoppelt die Arbeit beim Kontrast. Jedes Farbpaar muss in beiden Themes funktionieren. Bei Teller prüft ein automatischer Test jedes Farbpaar der App, hell und dunkel, bevor es im Interface auftaucht. Auf dieser Seite lief Anfang Dezember eine automatische Barrierefreiheits-Prüfung über alle Kernseiten, in beiden Themes, auf Desktop und Handy. Ohne Befund. Als danach das Gelb dazukam, galt für jede gelbe Linie dieselbe Messlatte: mindestens 3 : 1, hell und dunkel. Ein dunkleres Gelb hätte das nur als Senf geschafft.
 
 Das Wichtige daran: Man misst nicht „den Kontrast der Seite“. Man misst ihn zweimal. Ein Farbpaar, das im Hellen 7 : 1 schafft, kann im Dunkeln bei 2 : 1 landen, wenn die Tokens nicht sauber getrennt sind. Und umgekehrt, siehe Gelb.
 

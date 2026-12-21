@@ -77,4 +77,4 @@ Wenn ich heute an eine Seite gehe, stelle ich mir dieselben Fragen wie früher a
 
 Die Antworten sind im Interface meistens langweiliger als an der Wand. Eine Überschrift, ein Satz, ein Button. Aber das Prinzip ist dasselbe: Eine klare Rangfolge ist kein Schmuck. Sie ist der Grund, warum jemand bleibt.
 
-Und vielleicht das Wichtigste: An der Wand gibt es kein „Ich mach das später schön“. Entweder es sitzt, oder du gehst mit einem schlechten Bild nach Hause. Diesen Anspruch versuche ich mitzunehmen. Nicht jede Seite wird ein Hall of Fame. Aber jede sollte auf den ersten Blick sagen, was sie will.
+Und vielleicht das Wichtigste: An der Wand gibt es kein „Ich mach das später schön“. Entweder es sitzt, oder du gehst mit einem schlechten Bild nach Hause. Diesen Anspruch versuche ich mitzunehmen. Nicht jede Seite wird eine Hall of Fame. Aber jede sollte auf den ersten Blick sagen, was sie will.

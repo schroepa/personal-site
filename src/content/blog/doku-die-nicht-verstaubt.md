@@ -59,11 +59,11 @@ Dazu kommen bei Teller automatische Prüfungen, die ich „Wächter“ nenne. Si
 
 Es gibt noch einen Grund, warum mir das so wichtig geworden ist, und der ist ziemlich neu. Diese Seite und auch Teller sind zu großen Teilen mit Claude Code entstanden, einem Coding-Agenten. Und dieser Agent liest die Doku. Jedes Mal. Wörtlich.
 
-Ein Mensch, der einen veralteten Wert in der Doku findet, wird vielleicht stutzig. Er schaut in den Code, fragt im Team, merkt, dass da etwas nicht stimmt. Ein Agent tut das nicht unbedingt. Er nimmt den Wert und baut damit weiter, freundlich und überzeugt. In der Teller-Case-Study steht ein Satz, den ich seitdem oft denke: Eine KI formuliert Fehler im selben Ton wie Erfolge.
+Ein Mensch, der einen veralteten Wert in der Doku findet, wird vielleicht stutzig. Er schaut in den Code, fragt im Team, merkt, dass da etwas nicht stimmt. Ein Agent tut das nicht unbedingt. Er nimmt den Wert und baut damit weiter, freundlich und überzeugt. In der Teller-Case-Study steht dazu ein Satz, der es gut trifft: Eine KI formuliert Fehler im selben Ton wie Erfolge.
 
 Das heißt: Eine veraltete Doku war früher ärgerlich. Mit einem Agenten im Team ist sie gefährlich. Sie erzeugt nicht nur Verwirrung, sie erzeugt neuen Code, der auf einer falschen Annahme steht.
 
-Die Regel mit dem Styleguide steht deshalb nicht in einem Wiki, sondern in der Datei, die der Agent bei jeder Arbeit zuerst liest. Er bekommt also nicht nur die Doku, sondern auch die Pflicht, sie mitzupflegen. Und weil er sie wörtlich nimmt, hält er sich daran zuverlässiger als die meisten Menschen, mich eingeschlossen. Am Ende jeder Design-Änderung steht der Abgleich: Stimmt der Styleguide noch mit dem Code? Erst dann ist die Arbeit fertig.
+Die Regel mit dem Styleguide steht deshalb nicht in einem Wiki, sondern in der Datei, die der Agent bei jeder Arbeit zuerst liest. Er bekommt also nicht nur die Doku, sondern auch die Pflicht, sie mitzupflegen. Und weil er sie wörtlich nimmt, hält er sich verlässlich daran. Am Ende jeder Design-Änderung steht der Abgleich: Stimmt der Styleguide noch mit dem Code? Erst dann ist die Arbeit fertig.
 
 Das ist eine schöne Umkehrung. Lange war Doku etwas, das Menschen für Menschen schreiben und dann vergessen. Jetzt ist sie auch eine Arbeitsanweisung für ein Werkzeug, das nichts vergisst, aber auch nichts hinterfragt. Umso wichtiger, dass drinsteht, was wirklich gilt.
 

@@ -59,11 +59,11 @@ On top of that, Teller has automated checks I call "guards". They measure every 
 
 There's one more reason this has become so important to me, and it's fairly new. This site, and Teller too, were built largely with Claude Code, a coding agent. And that agent reads the docs. Every time. Literally.
 
-A person who finds an outdated value in the docs might get suspicious. They check the code, ask the team, notice something's off. An agent doesn't necessarily do that. It takes the value and keeps building with it, friendly and convinced. There's a line in the Teller case study I think about a lot since: an AI phrases mistakes in the same tone as successes.
+A person who finds an outdated value in the docs might get suspicious. They check the code, ask the team, notice something's off. An agent doesn't necessarily do that. It takes the value and keeps building with it, friendly and convinced. There's a line in the Teller case study that nails it: an AI phrases mistakes in the same tone as successes.
 
 That means outdated docs used to be annoying. With an agent on the team they're dangerous. They don't just cause confusion, they produce new code that rests on a wrong assumption.
 
-That's why the style guide rule isn't in a wiki, but in the file the agent reads first for every task. So it doesn't just get the docs, it also gets the duty to keep them up to date. And because it takes that literally, it sticks to it more reliably than most people, me included. Every design change ends with a check: does the style guide still match the code? Only then is the work done.
+That's why the style guide rule isn't in a wiki, but in the file the agent reads first for every task. So it doesn't just get the docs, it also gets the duty to keep them up to date. And because it takes that literally, it sticks to it reliably. Every design change ends with a check: does the style guide still match the code? Only then is the work done.
 
 That's a nice reversal. For a long time, docs were something people wrote for people and then forgot. Now they're also instructions for a tool that forgets nothing, but also questions nothing. All the more reason they should say what's actually true.
 

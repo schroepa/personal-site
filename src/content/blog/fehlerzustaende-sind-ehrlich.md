@@ -37,7 +37,7 @@ Früh im Projekt meldete Teller auf dem iPhone: „Der Scanner lädt gerade nich
 
 Die technische Lösung habe ich in der Case Study beschrieben. Spannender ist, was die App jetzt sagt, wenn es trotzdem passiert. Sie vergleicht ihre Version mit der aktuellen und bietet „Neu laden“ an. Ein Knopf, der das Problem wirklich löst. Kein „Fehler 404“, kein „Etwas ist schiefgelaufen“, kein Kreis, der sich endlos dreht.
 
-Das ist die Regel, die ich seitdem überall versuche: Eine gute Fehlermeldung beantwortet zwei Fragen. Was ist passiert? Und was kann ich jetzt tun? Wenn die zweite Antwort fehlt, ist die Meldung nur eine Beschreibung deines Problems, keine Hilfe.
+Daraus wird eine einfache Regel: Eine gute Fehlermeldung beantwortet zwei Fragen. Was ist passiert? Und was kann ich jetzt tun? Wenn die zweite Antwort fehlt, ist die Meldung nur eine Beschreibung deines Problems, keine Hilfe.
 
 ## Den Zustand zeigen, bevor er zum Fehler wird
 
@@ -73,7 +73,7 @@ Die Suche: Wer etwas sucht, das es nicht gibt, bekommt nicht nur „Keine Treffe
 
 Die 404-Seite: „Seite nicht gefunden.“ Mehr Erklärung braucht es nicht. Wichtiger sind die drei Wege darunter: zur Startseite, zu den Projekten, zum Blog. Wer auf einer toten Seite landet, wollte irgendwas. Das Mindeste sind drei Türen, durch die man weiterkommt.
 
-Der Tag-Filter im Blog: Wenn ein Thema keine Artikel hat, steht dort „Keine Artikel mit diesem Tag.“ Ehrlich gesagt ist das noch zu knapp. Da fehlt die zweite Hälfte, der Hinweis, was man stattdessen tun kann. Steht auf meiner Liste.
+Der Tag-Filter im Blog: Wenn ein Thema keine Artikel hat, steht dort „Keine Artikel mit diesem Tag.“ Ehrlich gesagt ist das noch zu knapp. Da fehlt die zweite Hälfte, der Hinweis, was man stattdessen tun kann, zum Beispiel ein Link zu allen Artikeln.
 
 ## Der Ton macht den Fehler
 
@@ -92,7 +92,7 @@ Darüber habe ich schon mal ausführlicher geschrieben, in [Warum ein Button-Lab
 
 Der Grund, warum Fehlerzustände so oft schlecht sind, ist nicht Bosheit, sondern Reihenfolge. Im Entwurf wird der perfekte Ablauf gestaltet, die Fehler kommen „später“. Später heißt meistens: wenn die Entwicklung fragt, was hier stehen soll, und jemand schnell etwas hinschreibt.
 
-Mein Gegenmittel ist langweilig: Zu jedem Screen gehören die Zustände dazu, bevor er als fertig gilt. Leer, lädt, kein Netz, Fehler, zu viel Inhalt. Nicht als Extra-Seite am Ende der Figma-Datei, sondern direkt neben dem Screen, damit niemand sie übersehen kann.
+Das Gegenmittel ist langweilig: Zu jedem Screen gehören die Zustände dazu, bevor er als fertig gilt. Leer, lädt, kein Netz, Fehler, zu viel Inhalt. Nicht als Extra-Seite am Ende der Figma-Datei, sondern direkt neben dem Screen, damit niemand sie übersehen kann.
 
 <!-- PATRICK: Machst du das im Kundenportal oder anderswo konkret so? Wie sieht das in deinen Figma-Dateien aus? -->
 

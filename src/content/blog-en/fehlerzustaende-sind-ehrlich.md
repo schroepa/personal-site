@@ -37,7 +37,7 @@ Early in the project, Teller said on the iPhone: "The scanner isn't loading righ
 
 I described the technical fix in the case study. The more interesting part is what the app says now when it happens anyway. It compares its version with the current one and offers "Reload". A button that actually solves the problem. No "Error 404", no "Something went wrong", no spinner going round forever.
 
-That's the rule I've tried to apply everywhere since: a good error message answers two questions. What happened? And what can I do now? If the second answer is missing, the message is just a description of your problem, not help.
+That turns into a simple rule: a good error message answers two questions. What happened? And what can I do now? If the second answer is missing, the message is just a description of your problem, not help.
 
 ## Show the state before it becomes an error
 
@@ -73,7 +73,7 @@ Search: if you look for something that doesn't exist, you don't just get "No res
 
 The 404 page: "Page not found." No more explanation needed. What matters more are the three paths below it: home, projects, blog. Anyone landing on a dead page wanted something. The least you can do is offer three doors to keep going.
 
-The tag filter on the blog: if a topic has no posts, it says "No posts with this topic." Honestly, that's still too short. It's missing the second half, the hint at what to do instead. It's on my list.
+The tag filter on the blog: if a topic has no posts, it says "No posts with this topic." Honestly, that's still too short. It's missing the second half, the hint at what to do instead, like a link to all posts.
 
 ## Tone makes the error
 
@@ -92,7 +92,7 @@ I've written about this in more detail in [Why a button label matters more than 
 
 The reason error states are so often bad isn't malice, it's order. The design covers the happy path, errors come "later". Later usually means: when a developer asks what should go here and someone quickly types something.
 
-My antidote is boring: every screen comes with its states before it counts as done. Empty, loading, offline, error, too much content. Not as an extra page at the end of the Figma file, but right next to the screen, so nobody can miss them.
+The antidote is boring: every screen comes with its states before it counts as done. Empty, loading, offline, error, too much content. Not as an extra page at the end of the Figma file, but right next to the screen, so nobody can miss them.
 
 <!-- PATRICK: Do you actually do this in the customer portal or elsewhere? What does it look like in your Figma files? -->
 

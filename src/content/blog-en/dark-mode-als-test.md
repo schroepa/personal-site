@@ -25,7 +25,7 @@ This site's primary colour is neon yellow. On the dark background it's great. Ye
 
 On white, the same yellow is a disaster. Around 1.1 : 1. You basically can't see it. A yellow focus ring on white isn't a focus ring, it's a rumour.
 
-My first thought: fine, I'll use a darker yellow on light. The problem: a dark yellow isn't neon any more, it's mustard. The colour loses exactly what I picked it for.
+The obvious way out would be a darker yellow on light. The problem: a dark yellow isn't neon any more, it's mustard. The colour loses exactly what I picked it for.
 
 The fix was to split one colour into two roles. There's now `--primary` for surfaces, so yellow buttons and text selection. And there's `--primary-ink` for anything drawn as a line or dot: focus rings, underlines, small markers. On dark, both point to yellow. On light, `--primary-ink` points to the text colour, so near-black. The yellow surface also gets a dark edge there, so it stands out from the white.
 
@@ -75,7 +75,7 @@ The yellow question on this site was a good example. Because the colour landed i
 
 ## You measure contrast twice
 
-Dark mode doubles the contrast work. Every colour pair has to work in both themes. In Teller, an automated test checks every colour pair in the app, light and dark, before it appears in the interface. On this site, an automated accessibility check ran over all core pages in early December, both themes, desktop and phone. No findings. When the yellow arrived later, every yellow line had to meet the same bar: at least 3 : 1, light and dark. That's exactly where the first idea failed.
+Dark mode doubles the contrast work. Every colour pair has to work in both themes. In Teller, an automated test checks every colour pair in the app, light and dark, before it appears in the interface. On this site, an automated accessibility check ran over all core pages in early December, both themes, desktop and phone. No findings. When the yellow arrived later, every yellow line had to meet the same bar: at least 3 : 1, light and dark. A darker yellow would only have managed that as mustard.
 
 The point: you don't measure "the contrast of the site". You measure it twice. A colour pair that reaches 7 : 1 in light can land at 2 : 1 in dark if the tokens aren't cleanly separated. And vice versa, see yellow.
 
