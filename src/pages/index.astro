@@ -3,6 +3,7 @@
 // Die vorherige Startseite liegt unverändert unter /archiv/startseite-2026.
 import BaseLayout from "@/layouts/BaseLayout.astro"
 import RowTitle from "@/components/astro/RowTitle.astro"
+import TopoField from "@/components/astro/TopoField.astro"
 import { entrySlug, getProjects, getPublishedPosts } from "@/lib/content"
 import { formatDate, formatYear } from "@/lib/format"
 
@@ -136,8 +137,9 @@ const footerCols = [
           <span class="t-label text-muted-foreground"
             >Jetzt · {monthYear(new Date())}</span
           >
+          <!-- Übergang: Topografie in Primär, bis der 3D-Tag (Nomad Sculpt) fertig ist -->
           <div class="sp-media sp-media--tag" aria-hidden="true">
-            <span class="t-label">3D · Handstyle · Nomad Sculpt</span>
+            <TopoField slug="jetzt" variant="thumb" />
           </div>
           <dl class="sp-now">
             {
@@ -597,9 +599,15 @@ const footerCols = [
     transition: transform var(--dur-slow) var(--ease-out);
   }
   .sp-media--tag {
+    position: relative;
     aspect-ratio: auto;
     flex: 1;
     min-height: 10rem;
+  }
+  /* Platzhalter bis zum 3D-Tag: Topografie füllt die Fläche */
+  .sp-media--tag :global(.topo) {
+    position: absolute;
+    inset: 0;
   }
   .sp-media--gradient {
     aspect-ratio: 1 / 1;
