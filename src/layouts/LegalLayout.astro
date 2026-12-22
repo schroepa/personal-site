@@ -1,0 +1,138 @@
+---
+// Rechtstexte (Impressum, Datenschutz): Kopfkachel wie auf den Übersichten,
+// darunter links das Inhaltsverzeichnis, rechts der Text.
+import "@/styles/index-page.css"
+import BaseLayout from "@/layouts/BaseLayout.astro"
+
+interface Props {
+  title: string
+  description: string
+  /** Abschnitte: id der h2 im Text und Kurzname fürs Inhaltsverzeichnis */
+  sections: { id: string; label: string }[]
+}
+
+const { title, description, sections } = Astro.props
+---
+
+<BaseLayout title={`${title} — Patrick Schrödter`} description={description}>
+  <div class="page-grid index-page legal">
+    <div class="tiles tiles--empty" data-grid-warp="lazy">
+      <header class="tile tile-title">
+        <h1 class="t-h1"><slot name="heading">{title}</slot></h1>
+        <p class="t-lead tile-lead"><slot name="lead" /></p>
+      </header>
+    </div>
+
+    <div class="legal-body">
+      <nav class="legal-toc" aria-label="Inhalt">
+        <span class="t-label text-muted-foreground">Inhalt</span>
+        <ul>
+          {
+            sections.map((section) => (
+              <li>
+                <a href={`#${section.id}`} data-cursor="link">
+                  {section.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div class="prose legal-text">
+        <slot />
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { initGridWarp } from "@/scripts/gridWarp"
+
+  document.addEventListener("astro:page-load", initGridWarp)
+</script>
+
+<style>
+  .legal .tile-title {
+    min-height: 15rem;
+  }
+
+  .legal-body {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .legal-toc {
+    position: sticky;
+    top: var(--nav-clearance);
+    grid-column: span 4;
+    align-self: start;
+  }
+
+  .legal-toc ul {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .legal-toc a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    font-size: var(--fs-sm);
+    color: var(--muted-foreground);
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .legal-toc a:hover {
+    color: var(--foreground);
+  }
+
+  .legal-text {
+    grid-column: 5 / -1;
+  }
+
+  .legal-text :global(h2) {
+    font-size: var(--fs-lg);
+    scroll-margin-top: var(--nav-clearance);
+  }
+
+  .legal-text :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .legal-text :global(h3) {
+    font-size: var(--fs-md);
+  }
+
+  @media (max-width: 1100px) {
+    .legal-toc {
+      position: static;
+      grid-column: 1 / -1;
+      margin-bottom: 2.5rem;
+    }
+
+    .legal-text {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .legal .tile-title {
+      min-height: 12rem;
+    }
+
+    .legal-body {
+      margin-top: 2.5rem;
+    }
+
+    .legal-toc ul {
+      columns: 2;
+      column-gap: 1rem;
+    }
+  }
+</style>

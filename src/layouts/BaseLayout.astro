@@ -4,6 +4,7 @@ import { entrySlug, getProjects, getPublishedPosts } from "@/lib/content"
 import CustomCursor from "@/components/astro/CustomCursor.astro"
 import ThemeScript from "@/components/astro/ThemeScript.astro"
 import PostHog from "@/components/posthog.astro"
+import SiteFooter from "@/components/astro/SiteFooter.astro"
 import ConsentScript from "@/components/consent/ConsentScript.astro"
 import ConsentBanner from "@/components/consent/ConsentBanner.astro"
 import SearchPalette from "@/components/SearchPalette"
@@ -27,7 +28,7 @@ interface Props {
   articleTags?: string[]
   /** Seite von Suchmaschinen ausschließen (interne Seiten, Prototypen) */
   noindex?: boolean
-  /** Seiten-Footer weglassen, wenn die Seite einen eigenen mitbringt (Prototypen) */
+  /** Seiten-Footer weglassen, wenn die Seite einen eigenen mitbringt (Archiv) */
   hideFooter?: boolean
   /** Sprache der Seite (html lang, og:locale). Standard: Deutsch */
   lang?: "de" | "en"
@@ -179,15 +180,6 @@ const searchProjects = (await getProjects()).map((project) => ({
   tags: project.data.tags,
   href: `/projects/${entrySlug(project)}`,
 }))
-
-// ── Social Links — hier updaten ───────────────────────────────────────────
-const socialLinks = [
-  { label: "LinkedIn", href: "https://linkedin.com/in/ptrckschrdtr" },
-  { label: "Instagram", href: "https://instagram.com/ptrckschrdtr" },
-  { label: "GitHub", href: "https://github.com/schroepa" },
-]
-// ── E-Mail ───────────────────────────────────────────────────────────────
-const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
 ---
 
 <!doctype html>
@@ -424,84 +416,7 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
     </main>
 
     <!-- ── Footer ───────────────────────────────────────────────────────── -->
-    {
-      !hideFooter && (
-        <footer class="site-footer page-grid" aria-label="Seiten-Footer">
-          <div class="footer-inner">
-            <div class="footer-top">
-              <div class="footer-identity">
-                <span class="footer-name t-label">PTRCKSCHRDTR</span>
-                <span class="footer-tagline t-small text-muted-foreground">
-                  Design Engineer — Berlin
-                </span>
-              </div>
-
-              <nav class="footer-social" aria-label="Social Media">
-                {socialLinks.map((link) => (
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="footer-link footer-link--external"
-                    data-cursor="link"
-                    data-social={link.label}
-                    aria-label={`${link.label} Profil (öffnet externen Link)`}
-                  >
-                    {link.label}
-                  </a>
-                ))}
-                <a
-                  href={`mailto:${email.user}@${email.domain}`}
-                  class="footer-link footer-email"
-                  data-cursor="link"
-                >
-                  {email.user}@{email.domain}
-                </a>
-              </nav>
-            </div>
-
-            <div class="footer-bottom">
-              <span class="t-small text-muted-foreground">
-                © {new Date().getFullYear()} Patrick Schrödter
-              </span>
-              <nav class="footer-legal" aria-label="Rechtliches">
-                <a href="/impressum" class="footer-link" data-cursor="link">
-                  Impressum
-                </a>
-                <span class="footer-sep" aria-hidden="true">
-                  ·
-                </span>
-                <a href="/datenschutz" class="footer-link" data-cursor="link">
-                  Datenschutz
-                </a>
-                <span class="footer-sep" aria-hidden="true">
-                  ·
-                </span>
-                <button
-                  type="button"
-                  class="footer-link"
-                  onclick="siteConsent.open()"
-                  data-cursor="link"
-                >
-                  Cookie-Einstellungen
-                </button>
-                <span class="footer-sep" aria-hidden="true">
-                  ·
-                </span>
-                <a
-                  href="/rss.xml"
-                  class="footer-link"
-                  data-cursor="link"
-                  data-astro-reload
-                >
-                  RSS
-                </a>
-              </nav>
-            </div>
-          </div>
-        </footer>
-      )
-    }
+    {!hideFooter && <SiteFooter />}
 
     <script>
       import { initMagneticButtons } from "@/scripts/magnetic"
@@ -802,123 +717,11 @@ const email = { user: "kontakt", domain: "ptrckschrdtr.de" }
         }
       }
 
-      /* ── Footer ──────────────────────────────────────────────────────────── */
-      .site-footer {
-        margin-top: 6rem;
-        padding-top: 2.5rem;
-        padding-bottom: 3rem;
-        border-top: 1px solid var(--rule);
-      }
-
-      .footer-inner {
-        display: flex;
-        flex-direction: column;
-        gap: 2rem;
-      }
-
-      /* Obere Zeile */
-      .footer-top {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 2rem;
-        flex-wrap: wrap;
-      }
-
-      .footer-identity {
-        display: flex;
-        flex-direction: column;
-        gap: 0.375rem;
-      }
-
-      .footer-name {
-        color: var(--foreground);
-      }
-
-      /* Social + E-Mail Gruppe */
-      .footer-social {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1.5rem;
-        align-items: center;
-      }
-
-      /* Gemeinsame Link-Styles */
-      .footer-link {
-        display: inline-flex;
-        align-items: center;
-        min-height: var(--hit-min);
-        font-size: var(--fs-xs);
-        letter-spacing: var(--tracking-wide);
-        text-transform: uppercase;
-        color: var(--muted-foreground);
-        text-decoration: none;
-        background: none;
-        border: none;
-        padding: 0;
-        cursor: pointer;
-        font-family: var(--font-sans);
-        transition: color var(--dur-fast) var(--ease-out);
-      }
-
-      .footer-link--external {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.3em;
-      }
-
-      .footer-link--external::after {
-        content: "";
-        display: block;
-        width: 0.45em;
-        height: 0.45em;
-        border-top: 1.5px solid currentColor;
-        border-right: 1.5px solid currentColor;
-        transform: translateY(0.02em) rotate(45deg);
-      }
-
-      .footer-link:hover {
-        color: var(--foreground);
-      }
-
-      .footer-link:focus-visible {
-        outline: var(--focus-width) solid var(--focus-color);
-        outline-offset: var(--focus-offset);
-        border-radius: 2px;
-      }
-
-      /* Untere Zeile */
-      .footer-bottom {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        flex-wrap: wrap;
-        padding-top: 1.5rem;
-        border-top: 1px solid var(--rule);
-      }
-
-      .footer-legal {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.25rem 0.75rem;
-      }
-
-      .footer-sep {
-        color: var(--muted-foreground);
-        opacity: 0.4;
-      }
-
-      /* Mobile */
-      @media (max-width: 640px) {
-        .footer-top {
-          flex-direction: column;
-          gap: 1.5rem;
-        }
-        .footer-social {
-          gap: 1.25rem;
-        }
+      /* ── Inhalt liegt über dem sticky Footer und gibt ihn frei ───────────── */
+      main {
+        position: relative;
+        z-index: 1;
+        background: var(--background);
       }
     </style>
 

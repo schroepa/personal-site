@@ -28,9 +28,13 @@ const outDir = join(root, "public/images/topo")
 
 /**
  * Flächen ohne Blogpost: Slug + Tags wie im Frontmatter. „jetzt“ füllt die
- * Jetzt-Kachel der Startseite, bis der 3D-Tag fertig ist.
+ * Jetzt-Kachel der Startseite, bis der 3D-Tag fertig ist. „404“ ist die
+ * Fläche der Fehlerseite.
  */
-const EXTRA = [{ slug: "jetzt", tags: [] }]
+const EXTRA = [
+  { slug: "jetzt", tags: [] },
+  { slug: "404", tags: [] },
+]
 
 /** Minimaler Frontmatter-Leser: draft und tags (Inline- oder Listenform). */
 function readFrontmatter(src) {

@@ -1,6 +1,91 @@
 ---
+// „Über“: gleiches Gerüst wie die Übersichten (src/styles/index-page.css).
+// Kachelraster mit Name, Porträt, aktueller Station und Graffiti, darunter
+// Sprungmarken; dann Haltung, Werdegang, Werkzeuge und Kontakt.
+import "@/styles/index-page.css"
 import BaseLayout from "@/layouts/BaseLayout.astro"
-import { buttonVariants } from "@/components/ui/button"
+
+const stations = [
+  {
+    period: "2025 — Heute",
+    company: "Freelance — SWT Stadtwerke Trier & Sander Gruppe",
+    role: "Product Design Lead · UI/UX & Digital Transformation",
+    points: [
+      "Konzeption und Design eines interaktiven Solar-Beratungstools mit Live-Bedarfsermittlung und 10-Jahres-Planungssicherheit für Sales-Teams.",
+      "Digitalisierung des B2B-Vertriebs: Ablösung von PowerPoint-Präsentationen durch ein dynamisches, Figma-basiertes Slide-System mit granularen Zugriffsrechten.",
+      "Redesign der Corporate-Website auf modernem Astro-Frontend mit Grav-CMS-Anbindung.",
+    ],
+  },
+  {
+    period: "2022 — 2025",
+    company: "A Eins Digital Innovation",
+    role: "UX/UI Designer (Lead), Wittlich",
+    points: [
+      "Konzeption und Design von Portazon — der ersten deutschsprachigen Super-App.",
+      "Integration diverser Drittanbieter-Services in eine konsistente, holistische User Experience.",
+      "Verantwortung für die visuelle Skalierbarkeit des gesamten digitalen Ökosystems.",
+    ],
+  },
+  {
+    period: "2019 — 2022",
+    company: "Oetker Digital",
+    role: "UX/UI Designer, Berlin",
+    points: [
+      "Direkt im Engineering-Team gestafft, um die Lücke zwischen Design und produktivem Code zu schließen.",
+      "Validierung komplexer technischer Anforderungen durch funktionale Mockups statt statischer Screens.",
+      "Optimierung des Handoff-Prozesses durch technische Dokumentation und Komponenten-Logik.",
+    ],
+  },
+  {
+    period: "2012 — 2019",
+    company: "DefShop",
+    role: "Senior UI/UX Designer (Lead), Berlin",
+    points: [
+      "Gesamtverantwortung für drei umfangreiche Redesigns der E-Commerce-Plattform.",
+      "Lead-Design für zwei native Apps (iOS & Android).",
+      "Einführung und Pflege eines systemischen Design-Ansatzes zur Beschleunigung der Development-Zyklen.",
+    ],
+  },
+  {
+    period: "Davor",
+    company: "Graffiti / Straße",
+    role: "Visuelles Fundament",
+    points: [
+      "Wo alles begann. Letterformen, Komposition, Farbe — gelernt an Wänden, nicht in Klassenzimmern.",
+    ],
+  },
+]
+
+const tools = [
+  {
+    label: "Design & Product",
+    items: [
+      "Figma",
+      "Design Systems",
+      "shadcn/ui",
+      "Tailwind CSS v4",
+      "Astro, React",
+      "TypeScript",
+    ],
+  },
+  {
+    label: "Engineering & Automation",
+    items: ["n8n", "Claude / Gemini CLI", "Proxmox Homelab", "Vercel", "Git"],
+  },
+]
+
+const jumps = [
+  { id: "haltung", label: "Haltung", desc: "Vom Buchstaben zum System." },
+  { id: "werdegang", label: "Werdegang", desc: "Von der Straße zum Lead." },
+  { id: "werkzeuge", label: "Werkzeuge", desc: "Womit ich arbeite." },
+  { id: "kontakt", label: "Kontakt", desc: "Lass uns zusammenarbeiten." },
+]
+
+const portraitSet = [480, 640, 800]
+  .map((w) => `/images/portrait-${w}.webp ${w}w`)
+  .concat("/images/portrait.webp 1200w")
+  .join(", ")
+const portraitSizes = "(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 42vw"
 ---
 
 <BaseLayout
@@ -13,458 +98,457 @@ import { buttonVariants } from "@/components/ui/button"
     rel="preload"
     as="image"
     href="/images/portrait.webp"
-    imagesrcset="/images/portrait-480.webp 480w, /images/portrait-640.webp 640w, /images/portrait-800.webp 800w, /images/portrait.webp 1200w"
-    imagesizes="(min-width: 768px) 50vw, 100vw"
+    imagesrcset={portraitSet}
+    imagesizes={portraitSizes}
     fetchpriority="high"
   />
-  <div class="about-page">
-    <!-- ── 1. Hero: Portrait + Opening ──────────────────────────────── -->
-    <section class="about-hero">
-      <div class="page-grid pt-24 pb-20">
-        <div class="about-hero-grid">
-          <!-- Portrait halbseitig -->
-          <div class="about-portrait-col">
-            <div class="about-portrait-wrap">
-              <img
-                src="/images/portrait.webp"
-                srcset="/images/portrait-480.webp 480w, /images/portrait-640.webp 640w, /images/portrait-800.webp 800w, /images/portrait.webp 1200w"
-                sizes="(min-width: 768px) 50vw, 100vw"
-                width="1200"
-                height="1600"
-                alt="Patrick Schrödter"
-                class="about-portrait-img"
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-              />
-            </div>
-          </div>
-
-          <!-- Opening Text -->
-          <div class="about-opening-col">
-            <span class="t-label mb-4 block text-muted-foreground">
-              Design Engineer — Berlin
-            </span>
-            <h1 class="t-hero mb-8" data-reveal="words">Patrick Schrödter</h1>
-            <p class="t-lead text-muted-foreground">
-              Aufgewachsen mit Spraydosen,<br />
-              groß geworden mit Code.
-            </p>
-          </div>
+  <div class="page-grid index-page about">
+    <!-- ── Kachelraster: Name · Porträt · Jetzt · Graffiti · Sprungmarken ── -->
+    <div class="tiles" data-grid-warp="lazy">
+      <header class="tile tile-title">
+        <div class="about-head">
+          <span class="t-label text-muted-foreground">
+            Design Engineer — Berlin
+          </span>
+          <h1 class="t-h1">Patrick Schrödter</h1>
         </div>
-      </div>
-    </section>
+        <p class="t-lead tile-lead">
+          Aufgewachsen mit Spraydosen, groß geworden mit Code.
+        </p>
+      </header>
 
-    <!-- ── 2. Narrativ ───────────────────────────────────────────────── -->
-    <section class="page-grid pb-20">
-      <div class="prose-col">
-        <!-- Graffiti-Bild als visueller Anker -->
-        <div class="about-graffiti mb-16">
+      <div class="tile tile-portrait">
+        <img
+          src="/images/portrait.webp"
+          srcset={portraitSet}
+          sizes={portraitSizes}
+          width="1200"
+          height="2134"
+          alt="Patrick Schrödter"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+
+      <section class="tile tile-side" aria-labelledby="about-now">
+        <span class="t-label text-muted-foreground">
+          {stations[0].period}
+        </span>
+        <div class="tile-side-body">
+          <h2 id="about-now" class="pin-title">{stations[0].company}</h2>
+          <p class="desc">{stations[0].role}</p>
+        </div>
+      </section>
+
+      <a
+        href="/projects/digital-art"
+        class="tile tile-side pin pin--3 about-graffiti"
+        data-cursor="link"
+      >
+        <div class="pin-media">
           <img
             src="/images/gallery/digital-graffiti/IMG_0413.webp"
-            alt="Graffiti-Lettering von Patrick Schrödter"
-            class="about-graffiti-img"
+            alt=""
             loading="lazy"
             decoding="async"
           />
         </div>
-
-        <div class="about-narrative">
-          <p class="t-body mb-8">
-            Ich habe Buchstaben nicht mit dem Stift gelernt, sondern mit der
-            Dose. Graffiti hat mir beigebracht, wie Formen im Raum wirken, wie
-            Farbe Emotion trägt und warum Proportionen über Leben und Tod einer
-            Komposition entscheiden. Kein Kurs vermittelt das — man lernt es an
-            Wänden, bei Dunkelheit, unter Zeitdruck.
-          </p>
-
-          <p class="t-body mb-8">
-            Heute nenne ich mich Design Engineer — nicht weil es gut klingt,
-            sondern weil es beschreibt, was ich tue. Ich entwerfe nicht nur, ich
-            baue. Ich spreche die Sprache der Entwickler, denke in Komponenten,
-            Token und States. Design Systems sind mein Hauptwerkzeug: lebendige
-            Strukturen, die im Code leben, statt in statischen Dateien zu
-            vergilben.
-          </p>
-
-          <p class="t-body">
-            Privat betreibe ich ein Proxmox-Homelab, experimentiere mit
-            n8n-Workflows und finde heraus, wie Claude und Gemini die Art
-            verändern, wie ich über Design-Ops denke. Das ist kein Hobby — es
-            ist Methode. Wer versteht, wie Systeme gebaut sind, baut bessere
-            Interfaces für sie.
-          </p>
+        <div class="pin-body">
+          <span class="t-label pin-label">Herkunft · Graffiti</span>
+          <span class="pin-title">Lettering ansehen →</span>
         </div>
-      </div>
-    </section>
+      </a>
 
-    <!-- ── 3. Werdegang ──────────────────────────────────────────────── -->
-    <section class="page-grid pb-20">
-      <div class="prose-col">
-        <h2
-          class="t-label mb-10 tracking-widest text-muted-foreground uppercase"
-        >
-          Werdegang
-        </h2>
-
-        <div class="about-timeline">
-          <div class="timeline-entry">
-            <div class="timeline-meta">
-              <span class="timeline-period t-mono">2025 — Heute</span>
-              <span class="timeline-company"
-                >Freelance — SWT Stadtwerke Trier &amp; Sander Gruppe</span
-              >
-              <span class="timeline-role"
-                >Product Design Lead · UI/UX &amp; Digital Transformation</span
-              >
-            </div>
-            <ul class="timeline-achievements t-small text-muted-foreground">
-              <li>
-                Konzeption und Design eines interaktiven Solar-Beratungstools
-                mit Live-Bedarfsermittlung und 10-Jahres-Planungssicherheit für
-                Sales-Teams.
-              </li>
-              <li>
-                Digitalisierung des B2B-Vertriebs: Ablösung von
-                PowerPoint-Präsentationen durch ein dynamisches, Figma-basiertes
-                Slide-System mit granularen Zugriffsrechten.
-              </li>
-              <li>
-                Redesign der Corporate-Website auf modernem Astro-Frontend mit
-                Grav-CMS-Anbindung.
-              </li>
-            </ul>
-          </div>
-
-          <div class="timeline-entry">
-            <div class="timeline-meta">
-              <span class="timeline-period t-mono">2022 — 2025</span>
-              <span class="timeline-company">A Eins Digital Innovation</span>
-              <span class="timeline-role">UX/UI Designer (Lead), Wittlich</span>
-            </div>
-            <ul class="timeline-achievements t-small text-muted-foreground">
-              <li>
-                Konzeption und Design von Portazon — der ersten
-                deutschsprachigen Super-App.
-              </li>
-              <li>
-                Integration diverser Drittanbieter-Services in eine konsistente,
-                holistische User Experience.
-              </li>
-              <li>
-                Verantwortung für die visuelle Skalierbarkeit des gesamten
-                digitalen Ökosystems.
-              </li>
-            </ul>
-          </div>
-
-          <div class="timeline-entry">
-            <div class="timeline-meta">
-              <span class="timeline-period t-mono">2019 — 2022</span>
-              <span class="timeline-company">Oetker Digital</span>
-              <span class="timeline-role">UX/UI Designer, Berlin</span>
-            </div>
-            <ul class="timeline-achievements t-small text-muted-foreground">
-              <li>
-                Direkt im Engineering-Team gestafft, um die Lücke zwischen
-                Design und produktivem Code zu schließen.
-              </li>
-              <li>
-                Validierung komplexer technischer Anforderungen durch
-                funktionale Mockups statt statischer Screens.
-              </li>
-              <li>
-                Optimierung des Handoff-Prozesses durch technische Dokumentation
-                und Komponenten-Logik.
-              </li>
-            </ul>
-          </div>
-
-          <div class="timeline-entry">
-            <div class="timeline-meta">
-              <span class="timeline-period t-mono">2012 — 2019</span>
-              <span class="timeline-company">DefShop</span>
-              <span class="timeline-role"
-                >Senior UI/UX Designer (Lead), Berlin</span
-              >
-            </div>
-            <ul class="timeline-achievements t-small text-muted-foreground">
-              <li>
-                Gesamtverantwortung für drei umfangreiche Redesigns der
-                E-Commerce-Plattform.
-              </li>
-              <li>Lead-Design für zwei native Apps (iOS &amp; Android).</li>
-              <li>
-                Einführung und Pflege eines systemischen Design-Ansatzes zur
-                Beschleunigung der Development-Zyklen.
-              </li>
-            </ul>
-          </div>
-
-          <div class="timeline-entry timeline-entry--last">
-            <div class="timeline-meta">
-              <span class="timeline-company">Graffiti / Straße</span>
-              <span class="timeline-role">Visuelles Fundament</span>
-            </div>
-            <p class="timeline-desc t-small text-muted-foreground">
-              Wo alles begann. Letterformen, Komposition, Farbe — gelernt an
-              Wänden, nicht in Klassenzimmern.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── 4. Womit ich arbeite ──────────────────────────────────────── -->
-    <section class="page-grid pb-20">
-      <div class="prose-col">
-        <h2
-          class="t-label mb-10 tracking-widest text-muted-foreground uppercase"
-        >
-          Womit ich arbeite
-        </h2>
-
-        <div class="about-tools-grid">
-          <div class="tools-col">
-            <h3 class="t-label mb-4 tracking-widest text-foreground uppercase">
-              Design &amp; Product
-            </h3>
-            <ul class="tools-list">
-              <li>Figma</li>
-              <li>Design Systems</li>
-              <li>shadcn/ui</li>
-              <li>Tailwind CSS v4</li>
-              <li>Astro, React</li>
-              <li>TypeScript</li>
-            </ul>
-          </div>
-          <div class="tools-col">
-            <h3 class="t-label mb-4 tracking-widest text-foreground uppercase">
-              Engineering &amp; Automation
-            </h3>
-            <ul class="tools-list">
-              <li>n8n</li>
-              <li>Claude / Gemini CLI</li>
-              <li>Proxmox Homelab</li>
-              <li>Vercel</li>
-              <li>Git</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── 5. CTA ─────────────────────────────────────────────────────── -->
-    <section class="page-grid pb-32">
-      <div class="prose-col">
-        <div class="about-cta">
-          <h2 class="t-h2 mb-8">Lass uns zusammenarbeiten.</h2>
-          <div class="about-cta-actions">
-            <a
-              href="mailto:kontakt@ptrckschrdtr.de"
-              class={buttonVariants()}
-              data-magnetic
-              data-cursor="button"
-            >
-              Projekt anfragen
+      <nav
+        class="topics"
+        aria-label="Auf dieser Seite"
+        style={`--topic-cols: ${jumps.length}`}
+        data-warp-group
+      >
+        {
+          jumps.map((jump) => (
+            <a href={`#${jump.id}`} class="topic" data-cursor="link">
+              <span class="topic-head">
+                <span class="topic-label">{jump.label}</span>
+                <span class="topic-count" aria-hidden="true">
+                  ↓
+                </span>
+              </span>
+              <span class="topic-desc">{jump.desc}</span>
             </a>
-            <div class="about-cta-secondary">
-              <a
-                href="/cv.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="t-small hit-target text-muted-foreground underline underline-offset-4 transition-colors duration-200 hover:text-foreground"
-                data-cursor="link"
-              >
-                Lebenslauf (PDF)<span class="sr-only"
-                  >, öffnet in neuem Tab</span
-                >
-              </a>
-              <span class="t-small text-muted-foreground">·</span>
-              <a
-                href="/projects"
-                class="t-small hit-target text-muted-foreground underline underline-offset-4 transition-colors duration-200 hover:text-foreground"
-                data-cursor="link"
-              >
-                Projekte ansehen
-              </a>
+          ))
+        }
+      </nav>
+    </div>
+
+    <!-- ── Haltung: Statement links, Text rechts (wie Startseite) ───────── -->
+    <section id="haltung" class="about-split" aria-labelledby="haltung-h">
+      <h2 id="haltung-h" class="about-statement">
+        Ich entwerfe nicht nur, ich baue.
+      </h2>
+      <div class="about-text">
+        <p>
+          Ich habe Buchstaben nicht mit dem Stift gelernt, sondern mit der Dose.
+          Graffiti hat mir beigebracht, wie Formen im Raum wirken, wie Farbe
+          Emotion trägt und warum Proportionen über Leben und Tod einer
+          Komposition entscheiden. Kein Kurs vermittelt das — man lernt es an
+          Wänden, bei Dunkelheit, unter Zeitdruck.
+        </p>
+        <p>
+          Heute nenne ich mich Design Engineer — nicht weil es gut klingt,
+          sondern weil es beschreibt, was ich tue. Ich spreche die Sprache der
+          Entwickler, denke in Komponenten, Token und States. Design Systems
+          sind mein Hauptwerkzeug: lebendige Strukturen, die im Code leben,
+          statt in statischen Dateien zu vergilben.
+        </p>
+        <p>
+          Privat betreibe ich ein Proxmox-Homelab, experimentiere mit
+          n8n-Workflows und finde heraus, wie Claude und Gemini die Art
+          verändern, wie ich über Design-Ops denke. Das ist kein Hobby — es ist
+          Methode. Wer versteht, wie Systeme gebaut sind, baut bessere
+          Interfaces für sie.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── Werdegang ────────────────────────────────────────────────────── -->
+    <section id="werdegang" class="about-section" aria-labelledby="werdegang-h">
+      <h2 id="werdegang-h" class="t-label section-label">Werdegang</h2>
+      {
+        stations.map((station) => (
+          <div class="month">
+            <span class="t-label month-label">{station.period}</span>
+            <div class="station">
+              <div>
+                <h3 class="station-name">{station.company}</h3>
+                <p class="station-role">{station.role}</p>
+              </div>
+              <ul class="station-points">
+                {station.points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
             </div>
           </div>
-        </div>
+        ))
+      }
+    </section>
+
+    <!-- ── Werkzeuge ────────────────────────────────────────────────────── -->
+    <section id="werkzeuge" class="about-section" aria-labelledby="werkzeuge-h">
+      <h2 id="werkzeuge-h" class="t-label section-label">Womit ich arbeite</h2>
+      {
+        tools.map((group) => (
+          <div class="month">
+            <h3 class="t-label month-label">{group.label}</h3>
+            <ul class="kit">
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </section>
+
+    <!-- ── Kontakt ──────────────────────────────────────────────────────── -->
+    <section id="kontakt" class="about-split" aria-labelledby="kontakt-h">
+      <h2 id="kontakt-h" class="about-statement">Lass uns zusammenarbeiten.</h2>
+      <div class="about-actions">
+        <a
+          href="mailto:kontakt@ptrckschrdtr.de"
+          class="about-btn about-btn--primary"
+          data-magnetic
+          data-cursor="button">Projekt anfragen</a
+        >
+        <a
+          href="/cv.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="about-btn"
+          data-cursor="link"
+          >Lebenslauf (PDF)<span class="sr-only">, öffnet in neuem Tab</span></a
+        >
+        <a href="/projects" class="about-btn" data-cursor="link"
+          >Projekte ansehen</a
+        >
       </div>
     </section>
   </div>
 </BaseLayout>
 
+<script>
+  import { initGridWarp } from "@/scripts/gridWarp"
+
+  document.addEventListener("astro:page-load", initGridWarp)
+</script>
+
 <style>
-  /* ── Hero Grid: Portrait halbseitig ──────────────────────────────────── */
-  .about-hero-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 3rem;
+  /* Gerüst: src/styles/index-page.css. Hier nur, was „Über“ anders macht. */
+
+  /* ── Kacheln ─────────────────────────────────────────────────────────── */
+  .about-head {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
   }
 
-  @media (min-width: 768px) {
-    .about-hero-grid {
-      grid-template-columns: 1fr 1fr;
-      align-items: start;
-      gap: 5rem;
-    }
-  }
-
-  /* ── Portrait ─────────────────────────────────────────────────────────── */
-  .about-portrait-wrap {
-    width: 100%;
-    aspect-ratio: 3 / 4;
+  .about .tile-portrait {
+    position: relative;
+    grid-column: span 5;
+    grid-row: span 2;
+    padding: 0;
     overflow: hidden;
   }
 
-  .about-portrait-img {
+  .about .tile-portrait img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center top;
-    display: block;
   }
 
-  /* ── Opening ──────────────────────────────────────────────────────────── */
-  .about-opening-col {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding-bottom: 0.5rem;
+  .about .tile-side {
+    grid-column: span 3;
+    justify-content: space-between;
   }
 
-  @media (min-width: 768px) {
-    .about-opening-col {
-      padding-top: 4rem;
-    }
-  }
-
-  /* ── Graffiti-Anker ───────────────────────────────────────────────────── */
-  .about-graffiti {
-    width: 100%;
-    overflow: hidden;
-  }
-
-  .about-graffiti-img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  /* ── Narrative ────────────────────────────────────────────────────────── */
-  .about-narrative p {
-    line-height: var(--leading-loose);
-  }
-
-  /* ── Timeline ─────────────────────────────────────────────────────────── */
-  .about-timeline {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .timeline-entry {
-    padding-bottom: 2.5rem;
-    margin-bottom: 2.5rem;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .timeline-entry--last {
-    border-bottom: none;
-    margin-bottom: 0;
-  }
-
-  .timeline-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .timeline-company {
-    font-size: var(--fs-base);
-    font-weight: 500;
-    letter-spacing: var(--tracking-snug);
-    color: var(--foreground);
-  }
-
-  .timeline-role {
-    font-size: var(--fs-xs);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-    color: var(--muted-foreground);
-  }
-
-  .timeline-period {
-    font-size: var(--fs-xs);
-    letter-spacing: var(--tracking-wide);
-    color: var(--muted-foreground);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .timeline-achievements {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .tile-side-body {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
   }
 
-  .timeline-achievements li {
-    position: relative;
-    padding-left: 1.125rem;
-    line-height: var(--leading-normal);
-  }
-
-  .timeline-achievements li::before {
-    content: "—";
+  .about-graffiti .pin-media img {
     position: absolute;
-    left: 0;
-    color: color-mix(in oklch, var(--foreground) 30%, transparent);
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--dur-slow) var(--ease-out);
   }
 
-  /* ── Tools ────────────────────────────────────────────────────────────── */
-  .about-tools-grid {
+  .about-graffiti:hover .pin-media img {
+    transform: scale(1.02);
+  }
+
+  /* ── Haltung und Kontakt ─────────────────────────────────────────────── */
+  .about-split,
+  .about-section {
+    margin-top: 6rem;
+    scroll-margin-top: var(--nav-clearance);
+  }
+
+  .about-split {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule-strong);
   }
 
-  @media (max-width: 480px) {
-    .about-tools-grid {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-  }
-
-  .tools-list {
-    list-style: none;
-    padding: 0;
+  .about-statement {
+    grid-column: span 5;
     margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.625rem;
+    font-size: clamp(1.9375rem, 3vw, 3rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: var(--tracking-display-3);
+    text-wrap: balance;
   }
 
-  .tools-list li {
-    font-size: var(--fs-sm);
-    color: var(--muted-foreground);
-    line-height: var(--leading-normal);
+  .about-text,
+  .about-actions {
+    grid-column: 7 / -1;
   }
 
-  /* ── CTA ──────────────────────────────────────────────────────────────── */
-  .about-cta-actions {
+  .about-text {
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
-    align-items: flex-start;
+    max-width: 40rem;
+    line-height: var(--leading-normal);
   }
 
-  .about-cta-secondary {
+  .about-text p {
+    margin: 0;
+  }
+
+  .about-actions {
     display: flex;
-    align-items: center;
+    flex-wrap: wrap;
+    align-items: flex-start;
     gap: 0.75rem;
+  }
+
+  .about-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid var(--rule-strong);
+    color: var(--foreground);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
+
+  .about-btn:hover {
+    border-color: var(--foreground);
+    background: color-mix(in oklch, var(--foreground) 4%, transparent);
+  }
+
+  .about-btn--primary {
+    border-color: var(--primary-edge);
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .about-btn--primary:hover {
+    border-color: var(--primary-edge);
+    background: var(--primary);
+    box-shadow: var(--glow-md);
+  }
+
+  /* ── Werdegang ───────────────────────────────────────────────────────── */
+  .station {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 1.5rem;
+    padding: 1.25rem 0 2rem;
+  }
+
+  .station-name {
+    margin: 0;
+    font-size: var(--fs-md);
+    font-weight: 500;
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-snug);
+  }
+
+  .station-role {
+    margin: 0.25rem 0 0;
+    font-size: var(--fs-sm);
+    line-height: var(--leading-normal);
+    color: var(--muted-foreground);
+  }
+
+  .station-points {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--fs-sm);
+    line-height: var(--leading-normal);
+  }
+
+  .station-points li {
+    padding: 0.625rem 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .station-points li:first-child {
+    padding-top: 0.125rem;
+    border-top: 0;
+  }
+
+  /* ── Werkzeuge: Chips wie auf der Startseite ─────────────────────────── */
+  .kit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 1rem 0 2rem;
+    list-style: none;
+  }
+
+  .kit li {
+    padding: 0.375rem 0.625rem;
+    border: 1px solid var(--rule-strong);
+    font-size: var(--fs-sm);
+    line-height: 1.2;
+  }
+
+  /* ── Tablet ──────────────────────────────────────────────────────────── */
+  @media (max-width: 1100px) {
+    .about .tile-portrait,
+    .about .tile-side {
+      grid-column: span 6;
+      grid-row: auto;
+    }
+
+    .about .tile-side {
+      min-height: 16rem;
+    }
+
+    .about .topics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about .topic:last-child {
+      grid-column: auto;
+    }
+
+    .about-statement,
+    .about-text,
+    .about-actions {
+      grid-column: 1 / -1;
+    }
+
+    .kit {
+      padding-top: 0.75rem;
+    }
+  }
+
+  /* ── Mobil ───────────────────────────────────────────────────────────── */
+  @media (max-width: 640px) {
+    .about .tile-portrait,
+    .about .tile-side {
+      grid-column: 1 / -1;
+      min-height: 0;
+    }
+
+    .about .tile-portrait {
+      aspect-ratio: 1;
+    }
+
+    .about .about-graffiti {
+      justify-content: flex-start;
+    }
+
+    .about-split,
+    .about-section {
+      margin-top: 4rem;
+    }
+
+    .station {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+      padding-top: 0.75rem;
+    }
+
+    .about-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .about-btn {
+      min-height: 3rem;
+      font-size: var(--fs-base);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-graffiti .pin-media img {
+      transition: none;
+    }
   }
 </style>

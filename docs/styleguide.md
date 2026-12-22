@@ -1,7 +1,7 @@
 # ptrckschrdtr.de — Design Styleguide
 
 **Status:** Living document — beschreibt den **Live-Stand** der Seite
-**Letzte Aktualisierung:** 2026-12-22 (Projekt-Übersicht: Kachelraster wie im Blog, drei angepinnte Projekte, Liste nach Bereichen mit Vorschaubild; davor Blog-Übersicht: Kachelraster wie auf der Startseite mit Titel, drei angepinnten Beiträgen und Themen; davor Blog-Übersicht: Themen-Kacheln als Filter, Suche, drei neueste Artikel groß, Rest kompakt nach Monat; Footer-Rechtszeile bricht mobil um; davor Startseite: Bento-Reihe mit zweitem Projekt, Graffiti, weiteren Artikeln und Werkzeugen, Artikel-Kachel mit Topografie; davor Jetzt-Kachel zeigt bis zum 3D-Tag eine Topografie-Fläche statt des grauen Platzhalters; davor 2026-12-19 Gradient-Tool wird „Gradient Studio“: WebGL-Renderer für Vorschau und Export, Animation, Text-Layer, Exportformate, englische Fassung unter `/en/tools/gradient-generator`; davor 2026-12-18 Startseite „Werkstatt“ live, alte Startseite unter `/archiv/startseite-2026`; davor Projekt- und Artikellisten ohne Nummerierung; davor Prototyp Startseite: Rahmenlinien im Topo-Feld; davor Listenzeilen: Neon-Dot und Unterstrich beim Hover; Roadmap: Prototyp der neuen Startseite unter `/prototypes/startseite`; davor Topografie: Gipfel-Highlight in Neon-Gelb; davor Primärfarbe Neon-Gelb `--primary` für Auswahl, Primär-Buttons und (auf Dunkel) Fokus und aktive Zustände; davor Blog: fünf Themen-Säulen als Tags, englische Fassungen unter `/en/blog` mit Sprachwechsel-Link; davor Footer: RSS-Link in der Rechtszeile; Basis `main` @ `23ee024`)
+**Letzte Aktualisierung:** 2026-12-22 (Über, 404, Impressum und Datenschutz im Kachelraster, Startseiten-Footer auf allen Seiten, Vor/Zurück als Kacheln; davor Projekt-Übersicht: Kachelraster wie im Blog, drei angepinnte Projekte, Liste nach Bereichen mit Vorschaubild; davor Blog-Übersicht: Kachelraster wie auf der Startseite mit Titel, drei angepinnten Beiträgen und Themen; davor Blog-Übersicht: Themen-Kacheln als Filter, Suche, drei neueste Artikel groß, Rest kompakt nach Monat; Footer-Rechtszeile bricht mobil um; davor Startseite: Bento-Reihe mit zweitem Projekt, Graffiti, weiteren Artikeln und Werkzeugen, Artikel-Kachel mit Topografie; davor Jetzt-Kachel zeigt bis zum 3D-Tag eine Topografie-Fläche statt des grauen Platzhalters; davor 2026-12-19 Gradient-Tool wird „Gradient Studio“: WebGL-Renderer für Vorschau und Export, Animation, Text-Layer, Exportformate, englische Fassung unter `/en/tools/gradient-generator`; davor 2026-12-18 Startseite „Werkstatt“ live, alte Startseite unter `/archiv/startseite-2026`; davor Projekt- und Artikellisten ohne Nummerierung; davor Prototyp Startseite: Rahmenlinien im Topo-Feld; davor Listenzeilen: Neon-Dot und Unterstrich beim Hover; Roadmap: Prototyp der neuen Startseite unter `/prototypes/startseite`; davor Topografie: Gipfel-Highlight in Neon-Gelb; davor Primärfarbe Neon-Gelb `--primary` für Auswahl, Primär-Buttons und (auf Dunkel) Fokus und aktive Zustände; davor Blog: fünf Themen-Säulen als Tags, englische Fassungen unter `/en/blog` mit Sprachwechsel-Link; davor Footer: RSS-Link in der Rechtszeile; Basis `main` @ `5153b65`)
 
 > **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
 > Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
@@ -73,7 +73,23 @@ Ist der Inhalt höher als der Viewport, wächst die Section mit; nichts wird abg
 
 ### Unterseiten
 
-`/projects` und `/blog` beginnen ohne Hero direkt mit einem Kachelraster unter `--nav-clearance`. Das gemeinsame Gerüst (Raster, angepinnte Kacheln, Themen- bzw. Bereichskacheln, gruppierte Zeilen) steht in `src/styles/index-page.css` und gilt innerhalb von `.index-page`; Details unter Projekt-Liste und Blog-Liste.
+`/projects` und `/blog` beginnen ohne Hero direkt mit einem Kachelraster unter `--nav-clearance`. Das gemeinsame Gerüst (Raster, angepinnte Kacheln, Themen- bzw. Bereichskacheln, gruppierte Zeilen) steht in `src/styles/index-page.css` und gilt innerhalb von `.index-page`; Details unter Projekt-Liste und Blog-Liste. Über, 404, Impressum und Datenschutz nutzen dasselbe Gerüst (Linien ebenfalls `data-grid-warp="lazy"`).
+
+### Über (`/about`)
+
+- **Kachelraster:** Name (4 Spalten, Label, `t-h1`, Lead unten), Porträt randlos (5, oben ausgerichtet, zwei Reihen), aktuelle Station (3) über Graffiti-Kachel (3, Link auf `/projects/digital-art`). Darunter vier Sprungmarken mit „↓“: Haltung · Werdegang · Werkzeuge · Kontakt. Bis 1100 px je zwei nebeneinander, bis 640 px gestapelt (Porträt 1:1), Sprungmarken zweispaltig ohne Satz.
+- **Haltung und Kontakt:** 12 Spalten wie „Über mich“ auf der Startseite: Statement links (5 Spalten, `clamp(1.9375rem, 3vw, 3rem)`/800), Text (max. 40rem) bzw. Buttons ab Spalte 7, Linie `--rule-strong` oben.
+- **Werdegang:** Zeilen wie in den Übersichten, Zeitraum links (12rem, sticky), Station `--fs-md`/500 mit Rolle `--fs-sm` muted, daneben die Punkte in `--fs-sm`, getrennt durch `--rule`.
+- **Womit ich arbeite:** je Gruppe eine Zeile mit Werkzeug-Chips wie auf der Startseite.
+- Abschnitte mit 6rem Abstand (mobil 4rem).
+
+### 404
+
+Kachelraster füllt den ersten Bildschirm (`100svh`): Titel (6 Spalten) und Topografie (6, `TopoField slug="404" variant="card"`, ohne Fläche). Darunter vier Wege als Kacheln: Startseite · Projekte · Blog (mit Anzahl) · Suche (öffnet ⌘K).
+
+### Impressum, Datenschutz (`LegalLayout.astro`)
+
+Kopfkachel über die volle Breite (min. 15rem, mobil 12rem) mit `t-h1` und Lead. Darunter Inhaltsverzeichnis links (4 Spalten, sticky, `--fs-sm` muted), Text ab Spalte 5 in `.prose` mit h2 `--fs-lg` und h3 `--fs-md`. Bis 1100 px steht das Verzeichnis über dem Text, bis 640 px zweispaltig.
 
 ---
 
@@ -239,7 +255,7 @@ Ecke oben rechts:  Projekte · Blog · Über · CV · Suche ⌘K · Theme-Toggle
 - Logo, Nav, Hamburger und Overlay stehen in einem `<header class="site-header">` (Landmark). Das Logo heißt für Screenreader „PTRCKSCHRDTR – zur Startseite“ (sichtbarer Text ist Teil des Namens).
 - „CV“ öffnet `/cv.pdf` mit `data-astro-reload` (am View-Transition-Router vorbei).
 - Aktiver Bereich über `aria-current="page"`, auch auf Unterseiten (`/blog/<slug>` markiert „Blog“). Sichtbar als 2 px Unterstrich in `--primary-ink` mit `text-underline-offset: 6px`; im mobilen Overlay steht der aktive Link in `--primary` (nur helles Theme, im dunklen gedimmt).
-- Suche: ⌘K-Palette (`SearchPalette.tsx`) über Seiten, Projekte und Blogartikel; durchsucht Titel, Beschreibung und Tags. Andere Seitenteile öffnen sie mit `window.dispatchEvent(new Event("open-search"))` (z. B. „Seite suchen →“ auf der 404-Seite). Leermeldung schlägt kürzere Begriffe und Themen vor.
+- Suche: ⌘K-Palette (`SearchPalette.tsx`) über Seiten, Projekte und Blogartikel; durchsucht Titel, Beschreibung und Tags. Andere Seitenteile öffnen sie mit `window.dispatchEvent(new Event("open-search"))` (z. B. Kachel „Suche“ auf der 404-Seite). Leermeldung schlägt kürzere Begriffe und Themen vor.
 
 ### Mobil (≤ 640 px)
 
@@ -340,7 +356,7 @@ Gibt es zu einem Post die andere Sprachfassung, steht in der Metazeile nach den 
 | Projekt primär | Hintergrund `--primary`, Text `--primary-foreground`, Rand `--primary-edge`, `border-radius: 0`, min. 2.75rem hoch, Hover `--glow-md` | „Live-Version" im Projektkopf |
 | Projekt sekundär | Transparent, Rahmen `--rule-strong`, `border-radius: 0` | „Repository" |
 | Textbutton | Unterstrichener Text, `data-magnetic` | Kontakt-E-Mail |
-| Link im Button-Stil | `<a>` mit `buttonVariants()`, Hintergrund `--primary`, Text `--primary-foreground`, Rand `--primary-edge`, Hover `--glow-md`, `data-magnetic` | „Projekt anfragen“ auf der About-Seite (kein Link im Button) |
+| „Über“-Kontakt | `<a>` im Stil Projekt primär (`data-magnetic`) bzw. sekundär, eckig, min. 2.75rem hoch, mobil volle Breite | „Projekt anfragen“, „Lebenslauf (PDF)“, „Projekte ansehen“ |
 
 ### Cursor (Desktop, `pointer: fine`)
 
@@ -353,9 +369,8 @@ Eigener Cursor, System-Cursor ausgeblendet (`cursor: none`):
 
 ### Footer
 
-- **Global:** Name + „Design Engineer — Berlin" links, Social-Links und E-Mail rechts; darunter © und Impressum · Datenschutz · Cookie-Einstellungen · RSS in Großbuchstaben (`--fs-xs`, `--tracking-wide`, `--muted-foreground`). Linke Kante `--grid-pad`.
-- **Startseite:** eigener Footer statt des globalen (`BaseLayout` mit `hideFooter`). Fast schwarz (`oklch(0.15 0.005 75)`, auf Dunkel `oklch(0.1 0.004 75)`), liegt `position: sticky; bottom: 0` unter der Seite und wird beim Scrollen freigelegt. 10rem Luft oben, vier Spalten Kontakt · Seiten · Folgen · Rechtliches mit 1-px-Linien, Meta-Zeile (© / Design Engineer — Berlin). Darunter die Wortmarke PTRCKSCHRDTR, randlos und absichtlich angeschnitten (links/rechts je ~5 %, unten 22 %), Topo-Reveal per WebGL2 (`src/scripts/footerWordmark.ts`): Buchstaben als Höhenfeld unter Höhenlinien, Pegel sinkt mit dem freigelegten Anteil, Küste kurz Neon-Gelb; am Anfang stark verzerrt, am Ende sauber. Läuft nur, solange der Footer sichtbar ist; ohne WebGL2 oder bei Reduced Motion statisch.
-- **Archiv-Startseite:** Der globale Footer liegt außerhalb des Snap-Containers. Die Rechtszeile in der Kontakt-Section (`.kontakt-footer-link`) ist identisch gestylt wie die globale (`--fs-xs`, UPPERCASE, `--tracking-wide`, `--muted-foreground`).
+- **Alle Seiten:** `SiteFooter.astro`, von `BaseLayout` direkt nach `<main>` eingebunden (Ausnahmen: Tool, CV, Archiv). Fast schwarz (`oklch(0.15 0.005 75)`, auf Dunkel `oklch(0.1 0.004 75)`), liegt `position: sticky; bottom: 0` unter der Seite und wird beim Scrollen freigelegt (Fenster bis 700 px Höhe: ohne sticky, damit nichts verdeckt bleibt). 10rem Luft oben, vier Spalten Kontakt · Seiten · Folgen · Rechtliches mit 1-px-Linien (Links `--fs-base`, bis 1024 px `--fs-sm`, bis 640 px zwei Spalten), Meta-Zeile (© / Design Engineer — Berlin). Darunter die Wortmarke PTRCKSCHRDTR, randlos und absichtlich angeschnitten (links/rechts je ~5 %, unten 22 %), Topo-Reveal per WebGL2 (`src/scripts/footerWordmark.ts`): Buchstaben als Höhenfeld unter Höhenlinien, Pegel sinkt mit dem freigelegten Anteil, Küste kurz Neon-Gelb; am Anfang stark verzerrt, am Ende sauber. Läuft nur, solange der Footer sichtbar ist; ohne WebGL2 oder bei Reduced Motion statisch.
+- **Archiv-Startseite:** behält den alten hellen Footer (`ArchiveFooter.astro`, `BaseLayout` mit `hideFooter`). Er liegt außerhalb des Snap-Containers. Die Rechtszeile in der Kontakt-Section (`.kontakt-footer-link`) ist gestylt wie die im alten Footer (`--fs-xs`, UPPERCASE, `--tracking-wide`, `--muted-foreground`).
 - „Cookie-Einstellungen“ öffnet in beiden Varianten den Consent-Banner erneut (`siteConsent.open()`).
 
 ### Consent-Banner
@@ -409,7 +424,7 @@ Tool-Layout (`ToolLayout.astro`): 48 px Kopfzeile mit Zurück-Link, H1 „Gradie
 |---|---|---|
 | `ReadingProgress` | `src/components/astro/ReadingProgress.astro` | Artikel: 2 px Linie oben in `--primary-ink` mit `--glow-sm` |
 | `Lightbox` | `src/components/astro/Lightbox.astro` | Artikel |
-| `ArticleFooter` | `src/components/astro/ArticleFooter.astro` | Artikel (Teilen, Prev/Next) |
+| `ArticleFooter` | `src/components/astro/ArticleFooter.astro` | Artikel: KI-Links, Teilen, Vor/Zurück als zwei Kacheln (1 px `--rule-strong`, `padding: 1.5rem`, Hover 3 % `--foreground`, mobil gestapelt) |
 | `ContactCta` | `src/components/astro/ContactCta.astro` | Ende jeder Case Study: Überschrift `--fs-xl`/600, Text `--fs-base` muted (42ch), E-Mail als `mailto:`-Link (`--fs-lg`, Unterstrich `--rule-strong`, 2.75rem hoch), „E-Mail kopieren“ und „Lebenslauf (PDF)“ als Textbuttons; Linie `--rule` oben |
 | Kopieren-Buttons | `src/scripts/copyButtons.ts` | Jedes `[data-copy]` kopiert den Wert und zeigt 2 s „Kopiert“ im `[data-copy-label]` (Archiv-Startseite Kontakt, `ContactCta`) |
 | `TopoField` | `src/components/astro/TopoField.astro` + `src/scripts/topoField.ts` | Blog-Header (`variant="header"`), angepinnte Kacheln in der Blog-Übersicht (`variant="header"` und `"card"`), Vorschaubilder mobil in der Blog-Übersicht und in Prev/Next (`variant="thumb"`) |
@@ -546,10 +561,11 @@ src/
 ├── layouts/
 │   ├── BaseLayout.astro     Globales Layout, Corner-Nav, Mobile-Overlay, Footer, Cursor
 │   ├── PostLayout.astro     Artikel/Projekt mit Cover, Tags, Projekt-Buttons
+│   ├── LegalLayout.astro    Impressum, Datenschutz mit Inhaltsverzeichnis
 │   ├── ToolLayout.astro     Tools (Gradient Studio), mit lang und hreflang
 │   └── PrintLayout.astro    CV / PDF
 ├── components/
-│   ├── astro/               ArticleFooter, CustomCursor, Lightbox, ReadingProgress, SectionIndicator, …
+│   ├── astro/               ArticleFooter, CustomCursor, Lightbox, ReadingProgress, SectionIndicator, SiteFooter, …
 │   ├── ui/                  shadcn-Komponenten
 │   ├── gradient-studio/     Gradient Studio (UI: Stage, Tabs, Controls, i18n)
 │   └── *.tsx                LiquidToggle, SearchPalette
@@ -560,7 +576,7 @@ src/
 │   ├── typography.css       t-* Klassen
 │   ├── animations.css       Keyframes, Reveal, Reduced Motion
 │   ├── prose.css            Markdown-Styling
-│   ├── index-page.css       Gerüst der Übersichten /blog und /projects
+│   ├── index-page.css       Gerüst von /blog, /projects, /about, 404 und Rechtstexten
 │   └── fonts.css            @font-face Geist / Geist Mono
 docs/
 ├── content-plan/            Content-Plan (README) und Ideen-Backlog
@@ -577,7 +593,6 @@ Hier stehen Ziele. Sobald etwas gebaut ist, wandert es in die Regelabschnitte ob
 |---|---|
 | Akzentwort: ein Wort pro Headline in Geist Oblique 10° (`.accent-word`) | Styleguide alt |
 | Cursor als technisches Kreuz / Punkt ohne Ring-Expansion | Styleguide alt |
-| Eine gemeinsame Footer-Komponente für alle Seiten (Startseite hat den neuen Werkstatt-Footer, die übrigen Seiten den alten globalen) | Design-Audit, Befund 13 |
 | Ungenutzte shadcn-Tokens (`--chart-*`, `--sidebar-*` …) entfernen | Design-Audit, Tokens |
 | Eigene `view-transition-name`s für Seitenwechsel | Design-Audit, Motion |
 | Englische Navigation und Footer auf `/en/`-Seiten | Content-Strategie (Dez. 2026) |

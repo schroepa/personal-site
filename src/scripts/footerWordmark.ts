@@ -1,5 +1,5 @@
 /**
- * Footer-Wortmarke „Auftauchen wie Gelände“ (Prototyp der neuen Startseite).
+ * Footer-Wortmarke „Auftauchen wie Gelände“ (SiteFooter.astro, alle Seiten).
  *
  * Die Buchstaben sind ein Höhenfeld unter einem Feld aus Höhenlinien. Je
  * weiter der sticky Footer unter dem Inhalt freigelegt ist, desto tiefer sinkt
@@ -97,7 +97,7 @@ export function initFooterWordmark(): void {
   cleanup = undefined
 
   const wrap = document.querySelector<HTMLElement>("[data-wordmark]")
-  const footer = document.querySelector<HTMLElement>("[data-sp-footer]")
+  const footer = document.querySelector<HTMLElement>("[data-site-footer]")
   const page = footer?.previousElementSibling as HTMLElement | null
   const canvas = wrap?.querySelector("canvas")
   if (!wrap || !footer || !page || !canvas) return

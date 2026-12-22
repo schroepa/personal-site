@@ -160,8 +160,6 @@ const aiLinks = [
     </a>
   </section>
 
-  <hr class="footer-rule" aria-hidden="true" />
-
   <!-- ── PREV / NEXT ───────────────────────────────────────────────────── -->
   {
     (prev || next) && (
@@ -343,31 +341,46 @@ const aiLinks = [
     color: var(--foreground);
   }
 
-  /* ── Prev / Next: rein typografisch, kein Card-Look ─────────────────────── */
+  /* ── Prev / Next: zwei Kacheln, 1 px Linien wie im Kachelraster ──────────── */
   .prevnext {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--rule-strong);
+    border: 1px solid var(--rule-strong);
+  }
+
+  /* Fehlt eine Richtung, bleibt ihre Kachel leer */
+  .prevnext > div {
+    background: var(--background);
   }
 
   @media (max-width: 640px) {
     .prevnext {
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .prevnext > div {
+      display: none;
     }
   }
 
   .pn-link {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--background);
     text-decoration: none;
     color: var(--foreground);
-    transition: opacity var(--dur-fast) var(--ease-out);
+    transition: background-color var(--dur-fast) var(--ease-out);
   }
 
   .pn-link:hover {
-    opacity: 0.7;
+    background: color-mix(in oklch, var(--foreground) 3%, var(--background));
+  }
+
+  .pn-link:focus-visible {
+    outline-offset: calc(-1 * var(--focus-offset));
   }
 
   /* ── Richtungs-Label ─────────────────────────────────────────────────────── */
@@ -396,7 +409,7 @@ const aiLinks = [
   }
 
   .pn-link:hover .pn-thumb-img {
-    transform: scale(1.03);
+    transform: scale(1.02);
   }
 
   .pn-thumb-fallback {

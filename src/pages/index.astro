@@ -89,58 +89,11 @@ const INITIAL_ROWS = 12
 
 const monthYear = (d: Date) =>
   new Intl.DateTimeFormat("de-DE", { month: "long", year: "numeric" }).format(d)
-
-const footerCols = [
-  {
-    label: "Kontakt",
-    links: [
-      {
-        text: "kontakt@ptrckschrdtr.de",
-        href: "mailto:kontakt@ptrckschrdtr.de",
-      },
-      { text: "Lebenslauf (PDF)", href: "/cv.pdf" },
-    ],
-  },
-  {
-    label: "Seiten",
-    links: [
-      { text: "Projekte", href: "/projects" },
-      { text: "Blog", href: "/blog" },
-      { text: "Über", href: "/about" },
-      { text: "CV", href: "/cv" },
-    ],
-  },
-  {
-    label: "Folgen",
-    links: [
-      {
-        text: "LinkedIn",
-        href: "https://linkedin.com/in/ptrckschrdtr",
-        ext: true,
-      },
-      {
-        text: "Instagram",
-        href: "https://instagram.com/ptrckschrdtr",
-        ext: true,
-      },
-      { text: "GitHub", href: "https://github.com/schroepa", ext: true },
-      { text: "RSS", href: "/rss.xml" },
-    ],
-  },
-  {
-    label: "Rechtliches",
-    links: [
-      { text: "Impressum", href: "/impressum" },
-      { text: "Datenschutz", href: "/datenschutz" },
-    ],
-  },
-]
 ---
 
 <BaseLayout
   title="Patrick Schrödter — Design Engineer"
   description="Patrick Schrödter, Design Engineer aus Berlin: Interfaces, Design Systems und Frontend aus einer Hand. Aufgewachsen mit Spraydosen, groß geworden mit Code."
-  hideFooter
 >
   <div class="sp-page">
     <div class="page-grid sp-wrap">
@@ -490,59 +443,9 @@ const footerCols = [
       </section>
     </div>
   </div>
-
-  <!-- ── Footer: liegt sticky unter der Seite und wird freigelegt ───────── -->
-  <footer class="sp-footer" aria-label="Seiten-Footer" data-sp-footer>
-    <div class="page-grid">
-      <div class="sp-cols">
-        {
-          footerCols.map((col) => (
-            <nav class="sp-col" aria-label={col.label}>
-              <span class="t-label sp-inv-muted">{col.label}</span>
-              <ul>
-                {col.links.map((l) => (
-                  <li>
-                    <a
-                      href={l.href}
-                      class="sp-inv-link"
-                      {...("ext" in l && l.ext
-                        ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}
-                    >
-                      {l.text}
-                    </a>
-                  </li>
-                ))}
-                {col.label === "Rechtliches" && (
-                  <li>
-                    <button
-                      type="button"
-                      class="sp-inv-link"
-                      onclick="siteConsent.open()"
-                    >
-                      Cookie-Einstellungen
-                    </button>
-                  </li>
-                )}
-              </ul>
-            </nav>
-          ))
-        }
-      </div>
-      <div class="sp-meta t-label sp-inv-muted">
-        <span>© {new Date().getFullYear()} Patrick Schrödter</span>
-        <span>Design Engineer — Berlin</span>
-      </div>
-    </div>
-    <div class="sp-wordmark" data-wordmark>
-      <span class="sr-only">PTRCKSCHRDTR</span>
-      <canvas aria-hidden="true"></canvas>
-    </div>
-  </footer>
 </BaseLayout>
 
 <script>
-  import { initFooterWordmark } from "@/scripts/footerWordmark"
   import { initGridWarp } from "@/scripts/gridWarp"
 
   function initList() {
@@ -604,17 +507,12 @@ const footerCols = [
   document.addEventListener("astro:page-load", () => {
     initList()
     initCopy()
-    initFooterWordmark()
     initGridWarp()
   })
 </script>
 
 <style>
-  /* ── Seite liegt über dem Footer und gibt ihn beim Scrollen frei ───────── */
   .sp-page {
-    position: relative;
-    z-index: 1;
-    background: var(--background);
     padding-top: var(--nav-clearance);
     padding-bottom: 10rem;
   }
@@ -952,16 +850,13 @@ const footerCols = [
     margin-top: -0.75rem;
   }
 
-  /* Dunkle Flächen (Kontakt, Footer): auf beiden Themes dunkel */
-  .sp-page,
-  .sp-footer {
+  /* Dunkle Flächen (Graffiti, Kontakt): auf beiden Themes dunkel */
+  .sp-page {
     --sp-inv-bg: oklch(0.15 0.005 75);
     --sp-inv-fg: oklch(0.97 0.003 75);
     --sp-inv-muted: oklch(0.7 0.006 75);
-    --sp-inv-rule: oklch(1 0 0 / 14%);
   }
-  :global(.dark) .sp-page,
-  :global(.dark) .sp-footer {
+  :global(.dark) .sp-page {
     --sp-inv-bg: oklch(0.1 0.004 75);
   }
   .sp-inv-muted {
@@ -1122,61 +1017,6 @@ const footerCols = [
     color: var(--foreground);
   }
 
-  /* ── Footer ──────────────────────────────────────────────────────────── */
-  .sp-footer {
-    position: sticky;
-    bottom: 0;
-    z-index: 0;
-    padding-top: 10rem;
-    background: var(--sp-inv-bg);
-    color: var(--sp-inv-fg);
-    overflow: hidden;
-  }
-  .sp-cols {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-top: 1px solid var(--sp-inv-rule);
-    border-bottom: 1px solid var(--sp-inv-rule);
-  }
-  .sp-col {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    padding: 3rem 2rem 6rem;
-    border-left: 1px solid var(--sp-inv-rule);
-  }
-  .sp-col:first-child {
-    border-left: 0;
-    padding-left: 0;
-  }
-  .sp-col ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    font-size: var(--fs-base);
-  }
-  .sp-meta {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 2rem 0 6rem;
-  }
-
-  /* Wortmarke: absichtlich angeschnitten (links/rechts je ~5 %, unten 22 %) */
-  .sp-wordmark {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1440 / 300;
-  }
-  .sp-wordmark canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
   /* ── Responsiv ───────────────────────────────────────────────────────── */
   @media (max-width: 1024px) {
     .sp-about-left,
@@ -1238,26 +1078,6 @@ const footerCols = [
     }
     .sp-row > :nth-child(2) {
       display: none;
-    }
-    .sp-cols {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .sp-col {
-      padding: 2rem 1rem 3rem;
-    }
-    .sp-col:nth-child(odd) {
-      border-left: 0;
-      padding-left: 0;
-    }
-    .sp-col:nth-child(n + 3) {
-      border-top: 1px solid var(--sp-inv-rule);
-    }
-    .sp-meta {
-      flex-direction: column;
-      padding-bottom: 3rem;
-    }
-    .sp-footer {
-      padding-top: 6rem;
     }
   }
 
