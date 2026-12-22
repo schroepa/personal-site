@@ -27,12 +27,15 @@ einsortieren.
 - [ ] Dark Mode ist ein Architektur-Test für dein Design System — Design Systems · Essay · Beispiele aus dieser Seite
 - [ ] Fehlerzustände sind die ehrlichste UX deines Produkts — UX & Sprache · Essay · Beispiele aus Fusca und Teller
 - [ ] `color-mix()` im Design System — Design Engineering · Werkstattnotiz · `src/styles`
-- [ ] Ton und Stimme als Tokens — UX & Sprache · Essay
+- [x] Ton und Stimme als Tokens — UX & Sprache · Essay · Beispiele aus Teller, alterli, Kundenportal, dieser Seite → ton-als-token
+- [x] Vorschau gleich Export: warum im Gradient Studio ein einziger Shader alles zeichnet — Werkstatt · Werkstattnotiz · Gradient Studio, PR #41 → vorschau-gleich-export
+- [x] Eine Wortmarke, die beim Scrollen auftaucht wie Land aus dem Wasser — Motion & Shader · Interaktiver Beitrag · `src/scripts/footerWordmark.ts`, PR #36/#39 → wortmarke-taucht-auf
+- [x] Die neue Startseite erst als Prototyp auf der echten Seite testen — Design Engineering · Werkstattnotiz · PRs #36, #38, #39 → startseite-als-prototyp
 - [ ] Überarbeitung: Design Tokens und Typografie (Posts von 2024) — Design Systems · Überarbeitung · `design-tokens-in-der-praxis`, `typografie-im-web` (mit `updated:` statt neuem Post)
 
 ## Aus dem alten Rotationsplan (Juli 2026), noch offen
 
-- [ ] Versionierung von Design Systems: Was Semver für Komponenten wirklich bedeutet — Design Systems · Essay
+- [x] Versionierung von Design Systems: Was Semver für Komponenten wirklich bedeutet — Design Systems · Essay · neuer Dreh: Farbwechsel Magenta → Gelb (PR #33), Typo-Skala gerundet (PR #21) → neue-farbe-kein-kleines-update
 - [ ] Warum Design-System-Dokumentation meistens ungelesen verstaubt — Design Systems · Essay
 - [ ] Wie man als Designer lernt, in States statt in Screens zu denken — Design Engineering · Essay
 - [ ] Astro Islands aus Design-Sicht: Partial Hydration als UX-Entscheidung — Design Engineering · Essay
