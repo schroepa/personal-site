@@ -1,14 +1,13 @@
 ---
 // Blog-Übersicht, geteilt von /blog und /en/blog:
-// Hero · Themen-Kacheln (= Filter) · Suche · drei neueste groß · Rest kompakt
-// nach Monat. Beim Filtern oder Suchen fallen die großen Karten weg und die
-// Liste zeigt alle Treffer.
+// Kachelraster wie auf der Startseite (Titel, drei angepinnte Beiträge,
+// Themen = Filter) · Suche · alle Artikel kompakt nach Monat.
 import RowTitle from "@/components/astro/RowTitle.astro"
 import TopoField from "@/components/astro/TopoField.astro"
 import { PILLARS } from "@/content/config"
 import type { BlogPost, BlogPostEn, Lang } from "@/lib/content"
-import { entrySlug } from "@/lib/content"
-import { formatMonthYear, formatMonthYearLong } from "@/lib/format"
+import { entrySlug, getPinnedSlugs } from "@/lib/content"
+import { formatMonthYearLong } from "@/lib/format"
 import { readingTime } from "@/lib/reading-time"
 
 interface Props {
@@ -21,8 +20,8 @@ type Pillar = (typeof PILLARS)[number]
 const { posts: sorted, lang = "de" } = Astro.props
 const prefix = lang === "en" ? "/en" : ""
 
-/** So viele neueste Artikel stehen groß über der Liste. */
-const LEAD_COUNT = 3
+/** Plätze für angepinnte Beiträge: einer groß, zwei klein. */
+const PIN_COUNT = 3
 /** So viele Listenzeilen sind offen, der Rest kommt per „weitere anzeigen“. */
 const PAGE_SIZE = 12
 
@@ -37,8 +36,9 @@ const t =
         clear: "Clear",
         empty: "Nothing found. Try another word or topic.",
         reset: "Show all posts",
-        latest: "Latest",
-        rest: "More posts",
+        pinned: "Pinned",
+        read: "Read →",
+        rest: "All posts",
         results: "Results",
         one: "post",
         many: "posts",
@@ -53,8 +53,9 @@ const t =
         clear: "Löschen",
         empty: "Nichts gefunden. Probier ein anderes Wort oder Thema.",
         reset: "Alle Artikel zeigen",
-        latest: "Neu",
-        rest: "Weitere Artikel",
+        pinned: "Angepinnt",
+        read: "Lesen →",
+        rest: "Alle Artikel",
         results: "Treffer",
         one: "Artikel",
         many: "Artikel",
@@ -118,7 +119,16 @@ const items = sorted.map((post) => {
     search: `${post.data.title} ${post.data.description} ${topic}`,
   }
 })
-const lead = items.slice(0, LEAD_COUNT)
+
+// Angepinnte zuerst, freie Plätze füllen die neuesten Artikel
+const pinnedSlugs = await getPinnedSlugs()
+const pinned = pinnedSlugs.flatMap(
+  (slug) => items.find((item) => item.slug === slug) ?? []
+)
+const pins = [
+  ...pinned,
+  ...items.filter((item) => !pinned.includes(item)),
+].slice(0, PIN_COUNT)
 
 // Feste Reihenfolge der Säulen: die Kacheln bleiben an ihrem Platz, auch wenn
 // neue Artikel die Zahlen verschieben. Leere Themen erscheinen nicht.
@@ -145,230 +155,369 @@ items.forEach((item, i) => {
   months.at(-1)?.rows.push({ ...item, i })
 })
 
-// Startzustand ohne Filter: die großen Karten fehlen in der Liste
-const isHidden = (i: number) => i < LEAD_COUNT || i >= LEAD_COUNT + PAGE_SIZE
-const restCount = Math.max(0, items.length - LEAD_COUNT)
+const isHidden = (i: number) => i >= PAGE_SIZE
 const count = (n: number) => `${n} ${n === 1 ? t.one : t.many}`
 ---
 
-<!-- Hero: Header linksbündig am unteren Viewport-Rand -->
-<div class="page-grid page-hero">
-  <header>
-    <h1 class="t-h1 mb-4" data-reveal="lines">Blog</h1>
-    <p class="t-lead prose-col text-muted-foreground">
-      {t.lead}
-    </p>
+<div class="page-grid blog-page" data-blog-index data-page-size={PAGE_SIZE}>
+  {
+    /* ── Kachelraster: Titel · angepinnte Beiträge · Themen ───────────────── */
+  }
+  <div
+    class:list={["tiles", items.length === 0 && "tiles--empty"]}
+    data-grid-warp="lazy"
+  >
+    <header class="tile tile-title">
+      <h1 class="t-h1">Blog</h1>
+      <p class="t-lead tile-lead">{t.lead}</p>
+      {
+        items.length === 0 && lang === "en" && (
+          <p class="t-lead tile-lead">
+            English versions are on their way. Until then:{" "}
+            <a href="/blog" hreflang="de" lang="de">
+              read the German blog →
+            </a>
+          </p>
+        )
+      }
+    </header>
+
     {
-      items.length === 0 && lang === "en" && (
-        <p class="t-lead prose-col mt-4 text-muted-foreground">
-          English versions are on their way. Until then:{" "}
-          <a href="/blog" hreflang="de" lang="de">
-            read the German blog →
-          </a>
-        </p>
+      pins.map((item, i) => (
+        <a
+          href={item.href}
+          class:list={["tile", "pin", `pin--${i + 1}`]}
+          data-cursor="link"
+        >
+          <div class="pin-media" aria-hidden="true">
+            {/* Gleicher Bildstil, anderer Blick: 1 vollflächig, 2 nah, 3 weit */}
+            <TopoField
+              slug={item.slug}
+              tags={item.tags}
+              variant={i === 0 ? "header" : "card"}
+              class="pin-topo"
+            />
+            {i > 0 && (
+              <TopoField
+                slug={item.slug}
+                tags={item.tags}
+                variant="thumb"
+                class="pin-topo-sm"
+              />
+            )}
+          </div>
+          <div class="pin-body">
+            <span class="t-label pin-label">
+              {[i === 0 && pinned.length > 0 && t.pinned, item.topic]
+                .filter(Boolean)
+                .join(" · ")}
+            </span>
+            <h2 class="pin-title">{item.title}</h2>
+            {i === 0 && <p class="desc">{item.desc}</p>}
+            {i === 0 && <span class="t-label pin-cta">{t.read}</span>}
+          </div>
+        </a>
+      ))
+    }
+
+    {
+      items.length > 0 && (
+        <div
+          class="topics"
+          role="group"
+          aria-label={t.filter}
+          style={`--topic-cols: ${tiles.length}`}
+          data-warp-group
+        >
+          {tiles.map((tile) => (
+            <button
+              type="button"
+              class="topic"
+              data-topic={tile.value}
+              data-cursor="link"
+              aria-pressed={tile.value === "" ? "true" : "false"}
+            >
+              <span class="topic-head">
+                <span class="topic-label">{tile.label}</span>
+                <span class="topic-count">{tile.count}</span>
+              </span>
+              <span class="topic-desc">{tile.desc}</span>
+            </button>
+          ))}
+        </div>
       )
     }
-  </header>
-</div>
+  </div>
 
-{
-  items.length > 0 && (
-    <div
-      class="page-grid pb-24"
-      data-blog-index
-      data-lead-count={LEAD_COUNT}
-      data-page-size={PAGE_SIZE}
-    >
-      {/* ── Themen: Kacheln, zugleich Filter ─────────────────────────────── */}
-      <div
-        class="topics"
-        role="group"
-        aria-label={t.filter}
-        style={`--topic-cols: ${tiles.length}`}
-      >
-        {tiles.map((tile) => (
+  {
+    items.length > 0 && (
+      <>
+        {/* ── Suche in der Übersicht ───────────────────────────────────────── */}
+        <div class="finder" role="search">
+          <svg
+            class="finder-icon"
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="search"
+            class="finder-input"
+            placeholder={t.search}
+            aria-label={t.search}
+            autocomplete="off"
+            spellcheck="false"
+            enterkeyhint="search"
+            data-blog-search
+          />
           <button
             type="button"
-            class="topic"
-            data-topic={tile.value}
-            data-cursor="link"
-            aria-pressed={tile.value === "" ? "true" : "false"}
+            class="t-label text-button"
+            data-blog-clear
+            hidden
           >
-            <span class="topic-head">
-              <span class="topic-label">{tile.label}</span>
-              <span class="topic-count">{tile.count}</span>
-            </span>
-            <span class="topic-desc">{tile.desc}</span>
+            {t.clear}
           </button>
-        ))}
-      </div>
-
-      {/* ── Suche in der Übersicht ───────────────────────────────────────── */}
-      <div class="finder" role="search">
-        <svg
-          class="finder-icon"
-          viewBox="0 0 24 24"
-          width="16"
-          height="16"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="11" cy="11" r="8" />
-          <path d="m21 21-4.3-4.3" />
-        </svg>
-        <input
-          type="search"
-          class="finder-input"
-          placeholder={t.search}
-          aria-label={t.search}
-          autocomplete="off"
-          spellcheck="false"
-          enterkeyhint="search"
-          data-blog-search
-        />
-        <button
-          type="button"
-          class="t-label text-button"
-          data-blog-clear
-          hidden
-        >
-          {t.clear}
-        </button>
-        <p
-          class="t-label finder-status"
-          role="status"
-          data-one={t.one}
-          data-many={t.many}
-          data-blog-status
-        >
-          {count(items.length)}
-        </p>
-      </div>
-
-      {/* ── Neu: die drei neuesten groß ──────────────────────────────────── */}
-      <section class="latest" aria-labelledby="blog-latest" data-blog-latest>
-        <h2 id="blog-latest" class="t-label section-label">
-          {t.latest}
-        </h2>
-        <ul class="cards">
-          {lead.map((item) => (
-            <li>
-              <a href={item.href} class="card row-hover" data-cursor="link">
-                <div class="card-thumb" aria-hidden="true">
-                  {/* Mobil klein (thumb), sonst groß (card): eigene Linienstärke */}
-                  <TopoField
-                    slug={item.slug}
-                    tags={item.tags}
-                    variant="card"
-                    class="topo-lg"
-                  />
-                  <TopoField
-                    slug={item.slug}
-                    tags={item.tags}
-                    variant="thumb"
-                    class="topo-sm"
-                  />
-                </div>
-                <div class="card-body">
-                  <p class="meta">
-                    {item.topic && <span>{item.topic}</span>}
-                    <time datetime={item.date.toISOString()}>
-                      {formatMonthYear(item.date, lang)}
-                    </time>
-                  </p>
-                  <h3 class="card-title">
-                    <RowTitle>{item.title}</RowTitle>
-                  </h3>
-                  <p class="desc card-desc">{item.desc}</p>
-                </div>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* ── Liste nach Monaten ───────────────────────────────────────────── */}
-      <section
-        class="archive"
-        aria-labelledby="blog-list"
-        data-blog-list
-        hidden={restCount === 0}
-      >
-        <h2
-          id="blog-list"
-          class="t-label section-label"
-          data-rest={t.rest}
-          data-results={t.results}
-          data-blog-heading
-        >
-          {t.rest}
-        </h2>
-        {months.map((month) => (
-          <div
-            class="month"
-            data-month
-            data-off={month.rows.every((row) => isHidden(row.i)) || undefined}
+          <p
+            class="t-label finder-status"
+            role="status"
+            data-one={t.one}
+            data-many={t.many}
+            data-blog-status
           >
-            <h3 class="t-label month-label">{month.label}</h3>
-            <ul class="rows">
-              {month.rows.map((row) => (
-                <li
-                  data-row
-                  data-tags={row.tags.join("|")}
-                  data-search={row.search}
-                  data-off={isHidden(row.i) || undefined}
-                >
-                  <a href={row.href} class="row row-hover" data-cursor="link">
-                    <span class="row-text">
-                      <span class="row-name">
-                        <RowTitle>{row.title}</RowTitle>
-                      </span>
-                      <span class="desc">{row.desc}</span>
-                    </span>
-                    <span class="meta row-meta">
-                      {row.topic && <span>{row.topic}</span>}
-                      <span>{row.mins} min</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-        <button
-          type="button"
-          class="t-label text-button more"
-          data-blog-more
-          hidden={restCount <= PAGE_SIZE}
-        >
-          + <span data-blog-more-count>{restCount - PAGE_SIZE}</span> {t.more}
-        </button>
-      </section>
+            {count(items.length)}
+          </p>
+        </div>
 
-      <div class="empty" data-blog-empty hidden>
-        <p>{t.empty}</p>
-        <button type="button" class="t-label text-button" data-blog-reset>
-          {t.reset}
-        </button>
-      </div>
-    </div>
-  )
-}
+        {/* ── Liste nach Monaten ───────────────────────────────────────────── */}
+        <section class="archive" aria-labelledby="blog-list" data-blog-list>
+          <h2
+            id="blog-list"
+            class="t-label section-label"
+            data-rest={t.rest}
+            data-results={t.results}
+            data-blog-heading
+          >
+            {t.rest}
+          </h2>
+          {months.map((month) => (
+            <div
+              class="month"
+              data-month
+              data-off={month.rows.every((row) => isHidden(row.i)) || undefined}
+            >
+              <h3 class="t-label month-label">{month.label}</h3>
+              <ul class="rows">
+                {month.rows.map((row) => (
+                  <li
+                    data-row
+                    data-tags={row.tags.join("|")}
+                    data-search={row.search}
+                    data-off={isHidden(row.i) || undefined}
+                  >
+                    <a href={row.href} class="row row-hover" data-cursor="link">
+                      <span class="row-text">
+                        <span class="row-name">
+                          <RowTitle>{row.title}</RowTitle>
+                        </span>
+                        <span class="desc">{row.desc}</span>
+                      </span>
+                      <span class="meta row-meta">
+                        {row.topic && <span>{row.topic}</span>}
+                        <span>{row.mins} min</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <button
+            type="button"
+            class="t-label text-button more"
+            data-blog-more
+            hidden={items.length <= PAGE_SIZE}
+          >
+            + <span data-blog-more-count>{items.length - PAGE_SIZE}</span>{" "}
+            {t.more}
+          </button>
+        </section>
+
+        <div class="empty" data-blog-empty hidden>
+          <p>{t.empty}</p>
+          <button type="button" class="t-label text-button" data-blog-reset>
+            {t.reset}
+          </button>
+        </div>
+      </>
+    )
+  }
+</div>
 
 <style>
-  /* ── Hero ────────────────────────────────────────────────────────────── */
-  /* Index-Seiten: Hero nur 40dvh, damit die ersten Einträge im ersten
-     Viewport stehen (auch mobil) */
-  .page-hero {
-    min-height: 40dvh;
+  /* ── Seite: Raster beginnt wie auf der Startseite unter der Nav ──────── */
+  .blog-page {
+    padding-top: var(--nav-clearance);
+    padding-bottom: 6rem;
+  }
+
+  /* ── Kachelraster: 12 Spalten, 1 px Linien über gap + Hintergrund ────── */
+  .tiles {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(15rem, auto)) auto;
+    gap: 1px;
+    background: var(--rule-strong);
+    border: 1px solid var(--rule-strong);
+  }
+
+  .tiles--empty {
+    grid-template-rows: auto;
+  }
+
+  /* Solange die Canvas läuft (gridWarp.ts), zeichnet sie die Linien */
+  .tiles.is-warp {
+    background: var(--background);
+    border-color: transparent;
+  }
+
+  .tiles :global(.sp-warp-canvas) {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .tile {
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    padding-bottom: 3rem;
+    gap: 1.5rem;
+    min-width: 0;
+    padding: 1.5rem;
+    background: var(--background);
+    color: var(--foreground);
+    text-decoration: none;
+  }
+
+  .tile-title {
+    grid-column: span 4;
+    grid-row: span 2;
+    justify-content: space-between;
+  }
+
+  .tiles--empty .tile-title {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .tile-lead {
+    margin: 0;
+    max-width: 24rem;
+    color: var(--muted-foreground);
+  }
+
+  /* ── Angepinnte Beiträge ─────────────────────────────────────────────── */
+  .pin {
+    grid-column: span 3;
+    gap: 1rem;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .pin:hover {
+    background: color-mix(in oklch, var(--foreground) 3%, var(--background));
+  }
+
+  .pin:focus-visible {
+    outline: var(--focus-width) solid var(--focus-color);
+    outline-offset: calc(-1 * var(--focus-offset));
+  }
+
+  .pin-media {
+    position: relative;
+    flex: 1;
+    min-height: 6rem;
+    overflow: hidden;
+    background: var(--muted);
+  }
+
+  .pin-media :global(.pin-topo-sm) {
+    display: none;
+  }
+
+  /* Topografie größer als ihr Fenster: Ausschnitt statt neues Motiv */
+  .pin-media :global(.pin-topo) {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    transform: translate(-50%, -50%);
+  }
+  .pin--2 .pin-media :global(.pin-topo) {
+    width: 190%;
+  }
+  .pin--3 .pin-media :global(.pin-topo) {
+    width: 100%;
+  }
+
+  .pin-body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .pin-label {
+    color: var(--muted-foreground);
+  }
+
+  .pin-title {
+    margin: 0;
+    font-size: var(--fs-base);
+    font-weight: 500;
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-snug);
+    text-wrap: balance;
+  }
+
+  /* Platz 1: Topografie randlos, läuft nach unten zum Text hin aus */
+  .pin--1 {
+    grid-column: span 5;
+    grid-row: span 2;
+  }
+
+  .pin--1 .pin-media {
+    margin: -1.5rem -1.5rem 0;
+    background: none;
+  }
+
+  .pin--1 .pin-media :global(.pin-topo) {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    transform: none;
+  }
+
+  .pin--1 .pin-title {
+    font-size: clamp(var(--fs-lg), 2.4vw, var(--fs-2xl));
+    font-weight: 800;
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display-3);
+  }
+
+  .pin--1 .pin-cta {
+    margin-top: 0.5rem;
   }
 
   [data-blog-index] [hidden] {
@@ -433,19 +582,17 @@ const count = (n: number) => `${n} ${n === 1 ? t.one : t.many}`
   }
 
   .topic:focus-visible,
-  .text-button:focus-visible,
-  .card:focus-visible {
+  .text-button:focus-visible {
     outline: var(--focus-width) solid var(--focus-color);
     outline-offset: var(--focus-offset);
   }
 
   /* ── Themen-Kacheln ──────────────────────────────────────────────────── */
   .topics {
+    grid-column: 1 / -1;
     display: grid;
     grid-template-columns: repeat(var(--topic-cols), minmax(0, 1fr));
     gap: 1px;
-    padding: 1px;
-    background: var(--rule-strong);
   }
 
   .topic {
@@ -569,56 +716,6 @@ const count = (n: number) => `${n} ${n === 1 ? t.one : t.many}`
     font-variant-numeric: tabular-nums;
   }
 
-  /* ── Neu: drei Karten ────────────────────────────────────────────────── */
-  .latest {
-    margin-bottom: 5rem;
-  }
-
-  .cards {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .card {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    color: var(--foreground);
-    text-decoration: none;
-    transition: opacity var(--dur-base) var(--ease-out);
-  }
-
-  .card-thumb {
-    aspect-ratio: 3 / 2;
-    overflow: hidden;
-    background: var(--muted);
-  }
-
-  .card-thumb :global(.topo-sm) {
-    display: none;
-  }
-
-  .card-body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    min-width: 0;
-  }
-
-  .card-title {
-    margin: 0;
-    /* Platz für den Hover-Versatz des Titels (24 px) */
-    padding-right: 24px;
-    font-size: var(--fs-md);
-    font-weight: 500;
-    line-height: var(--leading-snug);
-    letter-spacing: var(--tracking-snug);
-  }
-
   /* ── Liste nach Monaten ──────────────────────────────────────────────── */
   .month {
     display: grid;
@@ -690,8 +787,7 @@ const count = (n: number) => `${n} ${n === 1 ? t.one : t.many}`
 
   /* Kontext-Dimming: nicht gehoverte Einträge zurücktreten */
   @media (hover: hover) {
-    .archive:has(.row:hover) .row:not(:hover),
-    .cards:has(.card:hover) .card:not(:hover) {
+    .archive:has(.row:hover) .row:not(:hover) {
       opacity: 0.4;
     }
   }
@@ -711,6 +807,28 @@ const count = (n: number) => `${n} ${n === 1 ? t.one : t.many}`
 
   /* ── Tablet ──────────────────────────────────────────────────────────── */
   @media (max-width: 1100px) {
+    .tiles {
+      grid-template-rows: auto;
+    }
+
+    .tile-title,
+    .pin--1,
+    .pin--2,
+    .pin--3 {
+      grid-column: span 6;
+      grid-row: auto;
+    }
+
+    .tile-title,
+    .pin--1 {
+      min-height: 24rem;
+    }
+
+    .pin--2,
+    .pin--3 {
+      min-height: 16rem;
+    }
+
     .topics {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -740,8 +858,50 @@ const count = (n: number) => `${n} ${n === 1 ? t.one : t.many}`
 
   /* ── Mobil ───────────────────────────────────────────────────────────── */
   @media (max-width: 640px) {
-    .page-hero {
-      padding-bottom: 2rem;
+    .tile-title,
+    .pin--1,
+    .pin--2,
+    .pin--3 {
+      grid-column: 1 / -1;
+      min-height: 0;
+    }
+
+    .tile {
+      padding: 1rem;
+    }
+
+    .tile-title {
+      gap: 0.75rem;
+    }
+
+    .pin--1 {
+      min-height: 22rem;
+    }
+
+    .pin--1 .pin-media {
+      margin: -1rem -1rem 0;
+    }
+
+    /* Platz 2 und 3 kompakt, damit die Themen nah am ersten Bildschirm sind */
+    .pin--2,
+    .pin--3 {
+      flex-direction: row;
+      align-items: flex-start;
+    }
+
+    .pin:not(.pin--1) .pin-media {
+      flex: none;
+      width: 80px;
+      min-height: 0;
+      aspect-ratio: 3 / 2;
+    }
+
+    .pin:not(.pin--1) .pin-media :global(.pin-topo) {
+      display: none;
+    }
+
+    .pin-media :global(.pin-topo-sm) {
+      display: block;
     }
 
     /* Zwei Spalten, nur Name und Anzahl: alle Themen auf einen Blick */
@@ -777,43 +937,11 @@ const count = (n: number) => `${n} ${n === 1 ? t.one : t.many}`
       margin-bottom: 2rem;
     }
 
-    .latest {
-      margin-bottom: 3rem;
-    }
-
     .section-label {
       margin-bottom: 1rem;
     }
 
-    .cards {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0;
-      border-top: 1px solid var(--rule);
-    }
-
-    .card {
-      display: grid;
-      grid-template-columns: 80px minmax(0, 1fr);
-      padding: 1.25rem 0;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .card-thumb {
-      align-self: start;
-    }
-    .card-thumb :global(.topo-lg) {
-      display: none;
-    }
-    .card-thumb :global(.topo-sm) {
-      display: block;
-    }
-
-    .card-title {
-      font-size: var(--fs-base);
-    }
-
     /* Kompakt: in der Liste trägt mobil der Titel allein */
-    .card-desc,
     .row .desc {
       display: none;
     }
@@ -831,7 +959,7 @@ const count = (n: number) => `${n} ${n === 1 ? t.one : t.many}`
 
   @media (prefers-reduced-motion: reduce) {
     .topic::before,
-    .card,
+    .pin,
     .row {
       transition: none;
     }
@@ -839,6 +967,8 @@ const count = (n: number) => `${n} ${n === 1 ? t.one : t.many}`
 </style>
 
 <script>
+  import { initGridWarp } from "@/scripts/gridWarp"
+
   /** Kleinschreibung, ohne Akzente: „ubersicht“ findet „Übersicht“. */
   const normalize = (s: string) =>
     s
@@ -849,6 +979,7 @@ const count = (n: number) => `${n} ${n === 1 ? t.one : t.many}`
   function initBlogIndex(doc: Document = document, pageUrl: URL | null = null) {
     const root = doc.querySelector<HTMLElement>("[data-blog-index]")
     if (!root || root.dataset.init) return
+    if (!root.querySelector("[data-row]")) return
     root.dataset.init = "1"
 
     const find = <T extends HTMLElement>(name: string) =>
@@ -856,7 +987,6 @@ const count = (n: number) => `${n} ${n === 1 ? t.one : t.many}`
     const input = find<HTMLInputElement>("search")
     const clear = find("clear")
     const status = find("status")
-    const latest = find("latest")
     const list = find("list")
     const heading = find("heading")
     const more = find("more")
@@ -872,7 +1002,6 @@ const count = (n: number) => `${n} ${n === 1 ? t.one : t.many}`
         text: normalize(el.dataset.search ?? ""),
       })
     )
-    const leadCount = Number(root.dataset.leadCount)
     const pageSize = Number(root.dataset.pageSize)
 
     // Zustand steckt in der URL (?tag=…&q=…&n=…): teilbar, und nach „Zurück“
@@ -902,8 +1031,7 @@ const count = (n: number) => `${n} ${n === 1 ? t.one : t.many}`
       const words = normalize(input.value).split(/\s+/).filter(Boolean)
       const filtered = tag !== "" || words.length > 0
       const matches = rows.filter(
-        (row, i) =>
-          (filtered || i >= leadCount) &&
+        (row) =>
           (tag === "" || row.tags.includes(tag)) &&
           words.every((word) => row.text.includes(word))
       )
@@ -918,9 +1046,8 @@ const count = (n: number) => `${n} ${n === 1 ? t.one : t.many}`
         )
       )
 
-      const total = filtered ? matches.length : rows.length
+      const total = matches.length
       status.textContent = `${total} ${total === 1 ? status.dataset.one : status.dataset.many}`
-      latest.hidden = filtered
       list.hidden = matches.length === 0
       empty.hidden = !filtered || matches.length > 0
       heading.textContent =
@@ -985,7 +1112,10 @@ const count = (n: number) => `${n} ${n === 1 ? t.one : t.many}`
     render()
   }
 
-  document.addEventListener("astro:page-load", () => initBlogIndex())
+  document.addEventListener("astro:page-load", () => {
+    initBlogIndex()
+    initGridWarp()
+  })
   // Seitenwechsel: Liste schon vor dem Einsetzen aufklappen, sonst ist die
   // Seite beim Wiederherstellen der Scrollposition („Zurück“) zu kurz
   document.addEventListener("astro:before-swap", (event) =>

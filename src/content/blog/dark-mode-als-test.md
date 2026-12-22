@@ -3,6 +3,7 @@ title: "Dark Mode ist ein Härtetest für dein Design System"
 description: "Ein Dunkelmodus ist kein Filter, der Farben umdreht. Er zeigt, ob deine Tokens Rollen beschreiben oder nur Farben. Beispiele von dieser Seite und aus Teller."
 date: 2026-12-22
 tags: ["Design Systems"]
+pinned: 3
 draft: false
 social: "Ein Dunkelmodus ist kein Filter, der Farben umdreht. Er ist der ehrlichste Test für dein Design System: Beschreiben deine Tokens Rollen oder nur Farben? Was ich an meiner Seite und an Teller gelernt habe."
 ---

@@ -3,6 +3,7 @@ title: "Was Graffiti mir über visuelle Hierarchie beigebracht hat"
 description: "Ich habe Buchstaben mit der Dose gelernt, nicht mit dem Stift. Was eine Wand bei Nacht über Kontrast, Rangfolge und Wiedererkennen lehrt, das kein Kurs kann."
 date: 2026-12-22
 tags: ["UX & Sprache"]
+pinned: 1
 draft: false
 social: "Ich habe Buchstaben mit der Dose gelernt, nicht mit dem Stift. Eine Wand bei Nacht lehrt dich Hierarchie schneller als jeder Kurs: Du hast Sekunden, und das Wichtigste muss zuerst ankommen."
 ---

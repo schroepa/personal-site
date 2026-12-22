@@ -3,6 +3,7 @@ title: "Federn statt Kurven: wie Teller sich bewegt"
 description: "Fünf Federn, zwei Kurven, keine festen Zeiten im Code: warum sich in meiner App alles wie echte Dinge bewegt und wie ich das gebaut habe."
 date: 2026-12-18
 tags: ["Motion & Shader"]
+pinned: 2
 draft: false
 social: "In meiner App Teller bewegt sich alles wie an einer Feder. Fünf Stück reichen für die ganze App. Warum das besser funktioniert als normale Animationskurven und wie man das baut."
 ---

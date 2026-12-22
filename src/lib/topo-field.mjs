@@ -17,7 +17,7 @@ export const TOPO_VERSION = 3
 export const TOPO_VARIANTS = {
   header: { lines: 18, lw: [0.6, 1.1], still: [2400, 840], nominalH: 420 },
   thumb: { lines: 9, lw: [0.5, 0.9], still: [480, 320], nominalH: 107 },
-  // Große Karten in der Blog-Übersicht
+  // Angepinnte Kacheln in der Blog-Übersicht
   card: { lines: 14, lw: [0.6, 1.1], still: [840, 560], nominalH: 270 },
   // Nur Standbild: OG-Bild 1200×630 (Linien kräftiger für kleine Vorschauen)
   og: { lines: 14, lw: [1.1, 2], still: [1200, 630], nominalH: 630 },
