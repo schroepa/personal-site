@@ -1,19 +1,30 @@
 ---
+// Blog-Übersicht, geteilt von /blog und /en/blog:
+// Hero · Themen-Kacheln (= Filter) · Suche · drei neueste groß · Rest kompakt
+// nach Monat. Beim Filtern oder Suchen fallen die großen Karten weg und die
+// Liste zeigt alle Treffer.
 import RowTitle from "@/components/astro/RowTitle.astro"
-// Blog-Übersicht (Hero, Themen-Filter, Liste), geteilt von /blog und /en/blog.
+import TopoField from "@/components/astro/TopoField.astro"
+import { PILLARS } from "@/content/config"
 import type { BlogPost, BlogPostEn, Lang } from "@/lib/content"
 import { entrySlug } from "@/lib/content"
-import { formatMonthYear } from "@/lib/format"
+import { formatMonthYear, formatMonthYearLong } from "@/lib/format"
 import { readingTime } from "@/lib/reading-time"
-import TopoField from "@/components/astro/TopoField.astro"
 
 interface Props {
   posts: (BlogPost | BlogPostEn)[]
   lang?: Lang
 }
 
+type Pillar = (typeof PILLARS)[number]
+
 const { posts: sorted, lang = "de" } = Astro.props
 const prefix = lang === "en" ? "/en" : ""
+
+/** So viele neueste Artikel stehen groß über der Liste. */
+const LEAD_COUNT = 3
+/** So viele Listenzeilen sind offen, der Rest kommt per „weitere anzeigen“. */
+const PAGE_SIZE = 12
 
 const t =
   lang === "en"
@@ -21,45 +32,134 @@ const t =
         lead: "Notes on design, frontend development and the tools in between.",
         filter: "Filter by topic",
         all: "All",
-        empty: "No posts with this topic.",
-        list: "All posts",
+        allDesc: "Everything, newest first.",
+        search: "Search posts",
+        clear: "Clear",
+        empty: "Nothing found. Try another word or topic.",
+        reset: "Show all posts",
+        latest: "Latest",
+        rest: "More posts",
+        results: "Results",
+        one: "post",
+        many: "posts",
+        more: "more",
       }
     : {
         lead: "Gedanken zu Design, Frontend-Entwicklung und den Tools dazwischen.",
         filter: "Nach Thema filtern",
         all: "Alle",
-        empty: "Keine Artikel mit diesem Tag.",
-        list: "Alle Artikel",
+        allDesc: "Alles, Neues zuerst.",
+        search: "Artikel suchen",
+        clear: "Löschen",
+        empty: "Nichts gefunden. Probier ein anderes Wort oder Thema.",
+        reset: "Alle Artikel zeigen",
+        latest: "Neu",
+        rest: "Weitere Artikel",
+        results: "Treffer",
+        one: "Artikel",
+        many: "Artikel",
+        more: "weitere anzeigen",
       }
 
-// Säulen-Tags auf englischen Seiten übersetzt anzeigen (Filterwert bleibt gleich)
-const tagLabelsEn: Record<string, string> = {
-  "UX & Sprache": "UX & Writing",
-  Werkstatt: "Workshop",
+// Säulen auf englischen Seiten übersetzt anzeigen (Filterwert bleibt gleich)
+const pillarText: Record<
+  Pillar,
+  { label: Record<Lang, string>; desc: Record<Lang, string> }
+> = {
+  "Design Systems": {
+    label: { de: "Design Systems", en: "Design Systems" },
+    desc: {
+      de: "Tokens, Komponenten und Doku.",
+      en: "Tokens, components and docs.",
+    },
+  },
+  "Design Engineering": {
+    label: { de: "Design Engineering", en: "Design Engineering" },
+    desc: {
+      de: "Wie aus Design echter Code wird.",
+      en: "How design turns into real code.",
+    },
+  },
+  "Motion & Shader": {
+    label: { de: "Motion & Shader", en: "Motion & Shader" },
+    desc: {
+      de: "Alles, was sich bewegt.",
+      en: "Everything that moves.",
+    },
+  },
+  "UX & Sprache": {
+    label: { de: "UX & Sprache", en: "UX & Writing" },
+    desc: {
+      de: "Bedienung und Texte, die man sofort versteht.",
+      en: "Interfaces and words you get right away.",
+    },
+  },
+  Werkstatt: {
+    label: { de: "Werkstatt", en: "Workshop" },
+    desc: {
+      de: "Eigene Tools und Projekte, auch diese Seite.",
+      en: "My own tools and projects, this site included.",
+    },
+  },
 }
-const tagLabel = (tag: string) =>
-  lang === "en" ? (tagLabelsEn[tag] ?? tag) : tag
 
-// Tag-Häufigkeit für den Filter zählen, absteigend sortiert — häufigste
-// Themen zuerst, damit die Filterzeile mit dem Wichtigsten beginnt.
-const tagCounts = new Map<string, number>()
-for (const post of sorted) {
-  for (const tag of post.data.tags ?? []) {
-    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1)
+const items = sorted.map((post) => {
+  const tags = post.data.tags ?? []
+  const topic = tags.map((tag) => pillarText[tag].label[lang]).join(" · ")
+  return {
+    slug: entrySlug(post),
+    href: `${prefix}/blog/${entrySlug(post)}`,
+    title: post.data.title,
+    desc: post.data.description,
+    date: post.data.date,
+    mins: readingTime(post.body ?? ""),
+    tags,
+    topic,
+    search: `${post.data.title} ${post.data.description} ${topic}`,
   }
-}
-const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
+})
+const lead = items.slice(0, LEAD_COUNT)
+
+// Feste Reihenfolge der Säulen: die Kacheln bleiben an ihrem Platz, auch wenn
+// neue Artikel die Zahlen verschieben. Leere Themen erscheinen nicht.
+const topics = PILLARS.map((pillar) => ({
+  value: pillar as string,
+  label: pillarText[pillar].label[lang],
+  desc: pillarText[pillar].desc[lang],
+  count: items.filter((item) => item.tags.includes(pillar)).length,
+})).filter((topic) => topic.count > 0)
+
+const tiles = [
+  { value: "", label: t.all, desc: t.allDesc, count: items.length },
+  ...topics,
+]
+
+// Liste nach Monaten gruppieren (items sind schon neueste zuerst)
+const months: {
+  label: string
+  rows: ((typeof items)[number] & { i: number })[]
+}[] = []
+items.forEach((item, i) => {
+  const label = formatMonthYearLong(item.date, lang)
+  if (months.at(-1)?.label !== label) months.push({ label, rows: [] })
+  months.at(-1)?.rows.push({ ...item, i })
+})
+
+// Startzustand ohne Filter: die großen Karten fehlen in der Liste
+const isHidden = (i: number) => i < LEAD_COUNT || i >= LEAD_COUNT + PAGE_SIZE
+const restCount = Math.max(0, items.length - LEAD_COUNT)
+const count = (n: number) => `${n} ${n === 1 ? t.one : t.many}`
 ---
 
 <!-- Hero: Header linksbündig am unteren Viewport-Rand -->
 <div class="page-grid page-hero">
-  <header class="blog-header">
+  <header>
     <h1 class="t-h1 mb-4" data-reveal="lines">Blog</h1>
     <p class="t-lead prose-col text-muted-foreground">
       {t.lead}
     </p>
     {
-      sorted.length === 0 && lang === "en" && (
+      items.length === 0 && lang === "en" && (
         <p class="t-lead prose-col mt-4 text-muted-foreground">
           English versions are on their way. Until then:{" "}
           <a href="/blog" hreflang="de" lang="de">
@@ -71,86 +171,196 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
   </header>
 </div>
 
-<!-- Liste scrollt darunter weiter -->
-<div class="page-grid pb-24">
-  {
-    tags.length > 0 && (
-      <div class="tag-filter" role="group" aria-label={t.filter}>
-        <button
-          type="button"
-          class="tag-filter-item is-active"
-          data-tag-filter=""
-          aria-pressed="true"
-        >
-          {t.all} <span class="tag-filter-count">{sorted.length}</span>
-        </button>
-        {tags.map(([tag, count]) => (
+{
+  items.length > 0 && (
+    <div
+      class="page-grid pb-24"
+      data-blog-index
+      data-lead-count={LEAD_COUNT}
+      data-page-size={PAGE_SIZE}
+    >
+      {/* ── Themen: Kacheln, zugleich Filter ─────────────────────────────── */}
+      <div
+        class="topics"
+        role="group"
+        aria-label={t.filter}
+        style={`--topic-cols: ${tiles.length}`}
+      >
+        {tiles.map((tile) => (
           <button
             type="button"
-            class="tag-filter-item"
-            data-tag-filter={tag}
-            aria-pressed="false"
+            class="topic"
+            data-topic={tile.value}
+            data-cursor="link"
+            aria-pressed={tile.value === "" ? "true" : "false"}
           >
-            {tagLabel(tag)} <span class="tag-filter-count">{count}</span>
+            <span class="topic-head">
+              <span class="topic-label">{tile.label}</span>
+              <span class="topic-count">{tile.count}</span>
+            </span>
+            <span class="topic-desc">{tile.desc}</span>
           </button>
         ))}
       </div>
-    )
-  }
 
-  <p class="tag-filter-empty" hidden>{t.empty}</p>
+      {/* ── Suche in der Übersicht ───────────────────────────────────────── */}
+      <div class="finder" role="search">
+        <svg
+          class="finder-icon"
+          viewBox="0 0 24 24"
+          width="16"
+          height="16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input
+          type="search"
+          class="finder-input"
+          placeholder={t.search}
+          aria-label={t.search}
+          autocomplete="off"
+          spellcheck="false"
+          enterkeyhint="search"
+          data-blog-search
+        />
+        <button
+          type="button"
+          class="t-label text-button"
+          data-blog-clear
+          hidden
+        >
+          {t.clear}
+        </button>
+        <p
+          class="t-label finder-status"
+          role="status"
+          data-one={t.one}
+          data-many={t.many}
+          data-blog-status
+        >
+          {count(items.length)}
+        </p>
+      </div>
 
-  <ol class="post-list" aria-label={t.list}>
-    {
-      sorted.map((post) => {
-        const slug = entrySlug(post)
-        const mins = readingTime(post.body ?? "")
-
-        return (
-          <li class="post-item" data-tags={(post.data.tags ?? []).join("|")}>
-            <a
-              href={`${prefix}/blog/${slug}`}
-              class="post-link row-hover"
-              data-cursor="link"
-            >
-              {/* Thumbnail: immer sichtbar, kompakt */}
-              <div class="post-thumb" aria-hidden="true">
-                <TopoField slug={slug} tags={post.data.tags} variant="thumb" />
-              </div>
-
-              {/* Textblock: Meta, Titel, Beschreibung, Tags */}
-              <div class="post-body">
-                <div class="post-meta">
-                  <time datetime={post.data.date.toISOString()}>
-                    {formatMonthYear(post.data.date, lang)}
-                  </time>
-                  <span aria-hidden="true">·</span>
-                  <span>{mins} min</span>
+      {/* ── Neu: die drei neuesten groß ──────────────────────────────────── */}
+      <section class="latest" aria-labelledby="blog-latest" data-blog-latest>
+        <h2 id="blog-latest" class="t-label section-label">
+          {t.latest}
+        </h2>
+        <ul class="cards">
+          {lead.map((item) => (
+            <li>
+              <a href={item.href} class="card row-hover" data-cursor="link">
+                <div class="card-thumb" aria-hidden="true">
+                  {/* Mobil klein (thumb), sonst groß (card): eigene Linienstärke */}
+                  <TopoField
+                    slug={item.slug}
+                    tags={item.tags}
+                    variant="card"
+                    class="topo-lg"
+                  />
+                  <TopoField
+                    slug={item.slug}
+                    tags={item.tags}
+                    variant="thumb"
+                    class="topo-sm"
+                  />
                 </div>
+                <div class="card-body">
+                  <p class="meta">
+                    {item.topic && <span>{item.topic}</span>}
+                    <time datetime={item.date.toISOString()}>
+                      {formatMonthYear(item.date, lang)}
+                    </time>
+                  </p>
+                  <h3 class="card-title">
+                    <RowTitle>{item.title}</RowTitle>
+                  </h3>
+                  <p class="desc card-desc">{item.desc}</p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-                <h2 class="post-title">
-                  <RowTitle>{post.data.title}</RowTitle>
-                </h2>
-                <p class="post-desc">{post.data.description}</p>
+      {/* ── Liste nach Monaten ───────────────────────────────────────────── */}
+      <section
+        class="archive"
+        aria-labelledby="blog-list"
+        data-blog-list
+        hidden={restCount === 0}
+      >
+        <h2
+          id="blog-list"
+          class="t-label section-label"
+          data-rest={t.rest}
+          data-results={t.results}
+          data-blog-heading
+        >
+          {t.rest}
+        </h2>
+        {months.map((month) => (
+          <div
+            class="month"
+            data-month
+            data-off={month.rows.every((row) => isHidden(row.i)) || undefined}
+          >
+            <h3 class="t-label month-label">{month.label}</h3>
+            <ul class="rows">
+              {month.rows.map((row) => (
+                <li
+                  data-row
+                  data-tags={row.tags.join("|")}
+                  data-search={row.search}
+                  data-off={isHidden(row.i) || undefined}
+                >
+                  <a href={row.href} class="row row-hover" data-cursor="link">
+                    <span class="row-text">
+                      <span class="row-name">
+                        <RowTitle>{row.title}</RowTitle>
+                      </span>
+                      <span class="desc">{row.desc}</span>
+                    </span>
+                    <span class="meta row-meta">
+                      {row.topic && <span>{row.topic}</span>}
+                      <span>{row.mins} min</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <button
+          type="button"
+          class="t-label text-button more"
+          data-blog-more
+          hidden={restCount <= PAGE_SIZE}
+        >
+          + <span data-blog-more-count>{restCount - PAGE_SIZE}</span> {t.more}
+        </button>
+      </section>
 
-                {post.data.tags && post.data.tags.length > 0 && (
-                  <div class="post-tags">
-                    {post.data.tags.map((tag) => (
-                      <span class="post-tag">{tagLabel(tag)}</span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </a>
-          </li>
-        )
-      })
-    }
-  </ol>
-</div>
+      <div class="empty" data-blog-empty hidden>
+        <p>{t.empty}</p>
+        <button type="button" class="t-label text-button" data-blog-reset>
+          {t.reset}
+        </button>
+      </div>
+    </div>
+  )
+}
 
 <style>
-  /* ── Hero: volle Viewporthöhe, Header unten links ───────────────────── */
+  /* ── Hero ────────────────────────────────────────────────────────────── */
   /* Index-Seiten: Hero nur 40dvh, damit die ersten Einträge im ersten
      Viewport stehen (auch mobil) */
   .page-hero {
@@ -161,267 +371,624 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])
     padding-bottom: 3rem;
   }
 
-  /* ── Header ──────────────────────────────────────────────────────────── */
-  .blog-header {
-    margin-bottom: 0;
+  [data-blog-index] [hidden] {
+    display: none;
   }
 
-  /* ── Tag-Filter: plain text wie .post-tag, kein Pill/Rahmen ───────────── */
-  .tag-filter {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    row-gap: 0.625rem;
-    column-gap: 1.5rem;
-    padding-bottom: 1.5rem;
-    /* Keine eigene Linie: die Liste darunter beginnt mit ihrer Linie */
-  }
-
-  .tag-filter-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    flex-shrink: 0;
-    min-height: var(--hit-min);
-    appearance: none;
-    background: none;
-    border: none;
-    padding: 0;
-    margin: 0;
-    cursor: pointer;
-    font-family: var(--font-sans);
-    font-size: var(--fs-xs);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-    color: var(--muted-foreground);
-    text-underline-offset: 4px;
-    transition: color var(--dur-fast) var(--ease-out);
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .tag-filter-item:hover {
-    color: var(--foreground);
-  }
-
-  .tag-filter-item:focus-visible {
-    outline: var(--focus-width) solid var(--focus-color);
-    outline-offset: var(--focus-offset);
-    border-radius: 2px;
-  }
-
-  .tag-filter-item.is-active {
-    color: var(--foreground);
-    text-decoration: underline;
-  }
-
-  .tag-filter-count {
-    /* inline-block: der Aktiv-Unterstrich bleibt am Tag-Namen */
-    display: inline-block;
-    color: var(--muted-foreground);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .tag-filter-item.is-active .tag-filter-count {
-    color: var(--muted-foreground);
-  }
-
-  /* Mobil: eine wischbare Zeile statt vier umbrechender Zeilen,
-     damit die Artikel nicht unter die Falz rutschen */
-  @media (max-width: 640px) {
-    .tag-filter {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-      margin-inline: calc(var(--grid-pad) * -1);
-      padding-inline: var(--grid-pad);
-      scroll-padding-inline: var(--grid-pad);
-      padding-top: 0.25rem;
-    }
-    .tag-filter::-webkit-scrollbar {
+  /* ── Gemeinsames ─────────────────────────────────────────────────────── */
+  /* Zeilen und Monate nutzen data-off statt hidden: Tailwind setzt [hidden]
+     mit !important, das ließe sich ohne JS nicht mehr aufheben */
+  @media (scripting: enabled) {
+    [data-blog-index] [data-off] {
       display: none;
     }
   }
 
-  .tag-filter-empty {
-    font-size: var(--fs-sm);
-    color: var(--muted-foreground);
-    padding: 2rem 0;
-    margin: 0;
+  /* Ohne JS: alles zeigen, Bedienelemente weg */
+  @media (scripting: none) {
+    [data-blog-index] :is(.topics, .finder, .more) {
+      display: none;
+    }
   }
 
-  /* Gefilterte Items ausblenden statt aus dem DOM zu entfernen */
-  .post-item[hidden] {
-    display: none;
+  .section-label {
+    margin: 0 0 1.5rem;
   }
 
-  /* ── Liste ───────────────────────────────────────────────────────────── */
-  .post-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    border-top: 1px solid var(--rule);
-  }
-
-  .post-item {
-    /* Link übernimmt die gesamte Fläche */
-  }
-
-  /* ── Zeile: Thumbnail | Text ─────────────────────────────────────────── */
-  .post-link {
-    display: grid;
-    grid-template-columns: clamp(80px, 12vw, 160px) 1fr;
-    gap: 1.5rem;
-    align-items: start;
-    padding: 1.25rem 0;
-    border-bottom: 1px solid var(--rule);
-    text-decoration: none;
-    color: var(--foreground);
-    transition: opacity var(--dur-base) var(--ease-out);
-  }
-
-  .post-link:focus-visible {
-    outline: var(--focus-width) solid var(--focus-color);
-    outline-offset: var(--focus-offset-row);
-  }
-
-  /* Kontext-Dimming: nicht-gehoverte Einträge zurücktreten */
-  .post-list:has(.post-link:hover) .post-link:not(:hover) {
-    opacity: 0.4;
-  }
-
-  /* ── Thumbnail ───────────────────────────────────────────────────────── */
-  .post-thumb {
-    width: 100%;
-    aspect-ratio: 3 / 2;
-    overflow: hidden;
-    background: var(--muted);
-    flex-shrink: 0;
-  }
-
-  /* ── Textblock ───────────────────────────────────────────────────────── */
-  .post-body {
+  .meta {
     display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    padding-top: 0.125rem; /* optische Ausrichtung mit Thumbnail-Oberkante */
-  }
-
-  .post-meta {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0;
     font-size: var(--fs-xs);
     letter-spacing: var(--tracking-wide);
     text-transform: uppercase;
     color: var(--muted-foreground);
-    margin-bottom: 0.25rem;
   }
 
-  .post-title {
+  .desc {
+    margin: 0;
+    font-size: var(--fs-sm);
+    line-height: var(--leading-normal);
+    color: var(--muted-foreground);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .text-button {
+    flex: none;
+    min-height: var(--hit-min);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--muted-foreground);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .text-button:hover {
+    color: var(--foreground);
+  }
+
+  .topic:focus-visible,
+  .text-button:focus-visible,
+  .card:focus-visible {
+    outline: var(--focus-width) solid var(--focus-color);
+    outline-offset: var(--focus-offset);
+  }
+
+  /* ── Themen-Kacheln ──────────────────────────────────────────────────── */
+  .topics {
+    display: grid;
+    grid-template-columns: repeat(var(--topic-cols), minmax(0, 1fr));
+    gap: 1px;
+    padding: 1px;
+    background: var(--rule-strong);
+  }
+
+  .topic {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 0;
+    background: var(--background);
+    color: var(--foreground);
+    text-align: left;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .topic:focus-visible {
+    z-index: 1;
+  }
+
+  /* „Hier bist du“: 2 px Linie oben in der Kachel */
+  .topic::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: var(--primary-ink);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .topic[aria-pressed="true"]::before {
+    transform: scaleX(1);
+  }
+
+  .topic-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .topic-label {
     font-size: var(--fs-base);
     font-weight: 500;
     line-height: var(--leading-snug);
     letter-spacing: var(--tracking-snug);
-    margin: 0;
   }
 
-  .post-desc {
-    font-size: var(--fs-sm);
-    line-height: var(--leading-normal);
-    color: var(--muted-foreground);
-    max-width: var(--text-max);
-    margin: 0.125rem 0 0;
-    /* Maximal 2 Zeilen anzeigen */
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  /* ── Tags: plain text, kein Pill ────────────────────────────────────── */
-  .post-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.625rem;
-    margin-top: 0.375rem;
-  }
-
-  .post-tag {
+  .topic-count {
     font-size: var(--fs-xs);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .topic-desc {
+    font-size: var(--fs-sm);
+    line-height: 1.45;
     color: var(--muted-foreground);
   }
 
-  /* ── Mobile ──────────────────────────────────────────────────────────── */
-  @media (max-width: 480px) {
-    .post-link {
-      grid-template-columns: 80px 1fr;
+  .topic-label,
+  .topic-desc {
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .topic:hover .topic-desc {
+      color: var(--foreground);
+    }
+  }
+
+  /* ── Suche ───────────────────────────────────────────────────────────── */
+  .finder {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--rule-strong);
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .finder:focus-within {
+    border-color: var(--primary-ink);
+    box-shadow: 0 1px 0 var(--primary-ink);
+  }
+
+  .finder-icon {
+    flex: none;
+    margin-right: -0.75rem;
+    color: var(--muted-foreground);
+  }
+
+  .finder-input {
+    flex: 1;
+    min-width: 0;
+    padding: 1.25rem 0;
+    border: 0;
+    border-radius: 0;
+    outline: none;
+    appearance: none;
+    background: transparent;
+    color: var(--foreground);
+    font-size: var(--fs-base);
+    letter-spacing: var(--tracking-snug);
+  }
+
+  .finder-input::placeholder {
+    color: var(--muted-foreground);
+    opacity: 1;
+  }
+
+  .finder-input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .finder-status {
+    flex: none;
+    margin: 0;
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── Neu: drei Karten ────────────────────────────────────────────────── */
+  .latest {
+    margin-bottom: 5rem;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    color: var(--foreground);
+    text-decoration: none;
+    transition: opacity var(--dur-base) var(--ease-out);
+  }
+
+  .card-thumb {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: var(--muted);
+  }
+
+  .card-thumb :global(.topo-sm) {
+    display: none;
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .card-title {
+    margin: 0;
+    /* Platz für den Hover-Versatz des Titels (24 px) */
+    padding-right: 24px;
+    font-size: var(--fs-md);
+    font-weight: 500;
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-snug);
+  }
+
+  /* ── Liste nach Monaten ──────────────────────────────────────────────── */
+  .month {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: 1.5rem;
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .month-label {
+    position: sticky;
+    top: var(--nav-clearance);
+    align-self: start;
+    margin: 0;
+    padding: 1.25rem 0;
+    color: var(--muted-foreground);
+  }
+
+  .rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 14rem;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--rule);
+    color: var(--foreground);
+    text-decoration: none;
+    transition: opacity var(--dur-base) var(--ease-out);
+  }
+
+  /* Letzte Zeile im Monat: die Linie des nächsten Monats reicht */
+  .month:not(:last-of-type) li:last-child .row {
+    border-bottom-color: transparent;
+  }
+
+  .row:focus-visible {
+    outline: var(--focus-width) solid var(--focus-color);
+    outline-offset: var(--focus-offset-row);
+  }
+
+  .row-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+    max-width: var(--text-max);
+  }
+
+  .row-name {
+    padding-right: 24px;
+    font-size: var(--fs-base);
+    font-weight: 500;
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-snug);
+  }
+
+  .row-meta {
+    justify-content: space-between;
+  }
+
+  .more {
+    margin-top: 1.5rem;
+  }
+
+  /* Kontext-Dimming: nicht gehoverte Einträge zurücktreten */
+  @media (hover: hover) {
+    .archive:has(.row:hover) .row:not(:hover),
+    .cards:has(.card:hover) .card:not(:hover) {
+      opacity: 0.4;
+    }
+  }
+
+  /* ── Leerzustand ─────────────────────────────────────────────────────── */
+  .empty p {
+    margin: 0 0 1rem;
+    color: var(--muted-foreground);
+  }
+
+  /* Schmale Kacheln: „Design Engineering“ soll in eine Zeile passen */
+  @media (max-width: 1400px) {
+    .topic-label {
+      font-size: var(--fs-sm);
+    }
+  }
+
+  /* ── Tablet ──────────────────────────────────────────────────────────── */
+  @media (max-width: 1100px) {
+    .topics {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .topic-label {
+      font-size: var(--fs-base);
+    }
+
+    /* Fehlt ein Thema, füllt die letzte Kachel die Reihe */
+    .topic:last-child:nth-child(3n + 1) {
+      grid-column: span 3;
+    }
+    .topic:last-child:nth-child(3n + 2) {
+      grid-column: span 2;
+    }
+
+    .month {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .month-label {
+      position: static;
+      padding-bottom: 0;
+    }
+  }
+
+  /* ── Mobil ───────────────────────────────────────────────────────────── */
+  @media (max-width: 640px) {
+    .page-hero {
+      padding-bottom: 2rem;
+    }
+
+    /* Zwei Spalten, nur Name und Anzahl: alle Themen auf einen Blick */
+    .topics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .topic:last-child:nth-child(n) {
+      grid-column: auto;
+    }
+    .topic:last-child:nth-child(odd) {
+      grid-column: span 2;
+    }
+
+    .topic {
+      padding: 0.875rem 0.75rem;
+    }
+
+    .topic-label {
+      font-size: var(--fs-sm);
+    }
+
+    .topic-desc {
+      display: none;
+    }
+
+    .finder-icon {
+      margin-right: -0.25rem;
+    }
+
+    .finder {
       gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .latest {
+      margin-bottom: 3rem;
+    }
+
+    .section-label {
+      margin-bottom: 1rem;
+    }
+
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .card {
+      display: grid;
+      grid-template-columns: 80px minmax(0, 1fr);
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .card-thumb {
+      align-self: start;
+    }
+    .card-thumb :global(.topo-lg) {
+      display: none;
+    }
+    .card-thumb :global(.topo-sm) {
+      display: block;
+    }
+
+    .card-title {
+      font-size: var(--fs-base);
+    }
+
+    /* Kompakt: in der Liste trägt mobil der Titel allein */
+    .card-desc,
+    .row .desc {
+      display: none;
+    }
+
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.5rem;
+      padding: 1rem 0;
+    }
+
+    .row-meta {
+      justify-content: flex-start;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .post-link {
+    .topic::before,
+    .card,
+    .row {
       transition: none;
     }
   }
 </style>
 
 <script>
-  function initTagFilter() {
-    const filterGroup = document.querySelector<HTMLElement>(".tag-filter")
-    const items = document.querySelectorAll<HTMLLIElement>(".post-item")
-    const emptyMsg = document.querySelector<HTMLElement>(".tag-filter-empty")
-    if (!filterGroup || items.length === 0) return
-    if (filterGroup.dataset.filterInit) return
-    filterGroup.dataset.filterInit = "1"
+  /** Kleinschreibung, ohne Akzente: „ubersicht“ findet „Übersicht“. */
+  const normalize = (s: string) =>
+    s
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
 
-    const buttons =
-      filterGroup.querySelectorAll<HTMLButtonElement>("[data-tag-filter]")
+  function initBlogIndex(doc: Document = document, pageUrl: URL | null = null) {
+    const root = doc.querySelector<HTMLElement>("[data-blog-index]")
+    if (!root || root.dataset.init) return
+    root.dataset.init = "1"
 
-    function applyFilter(tag: string) {
-      let visibleCount = 0
-      items.forEach((item) => {
-        const itemTags = (item.dataset.tags ?? "").split("|")
-        const match = tag === "" || itemTags.includes(tag)
-        item.hidden = !match
-        if (match) visibleCount++
+    const find = <T extends HTMLElement>(name: string) =>
+      root.querySelector<T>(`[data-blog-${name}]`)!
+    const input = find<HTMLInputElement>("search")
+    const clear = find("clear")
+    const status = find("status")
+    const latest = find("latest")
+    const list = find("list")
+    const heading = find("heading")
+    const more = find("more")
+    const moreCount = find("more-count")
+    const empty = find("empty")
+
+    const topics = [...root.querySelectorAll<HTMLButtonElement>("[data-topic]")]
+    const months = [...root.querySelectorAll<HTMLElement>("[data-month]")]
+    const rows = [...root.querySelectorAll<HTMLElement>("[data-row]")].map(
+      (el) => ({
+        el,
+        tags: (el.dataset.tags ?? "").split("|"),
+        text: normalize(el.dataset.search ?? ""),
       })
-      if (emptyMsg) emptyMsg.hidden = visibleCount > 0
+    )
+    const leadCount = Number(root.dataset.leadCount)
+    const pageSize = Number(root.dataset.pageSize)
 
-      buttons.forEach((btn) => {
-        const isActive = (btn.dataset.tagFilter ?? "") === tag
-        btn.classList.toggle("is-active", isActive)
-        btn.setAttribute("aria-pressed", String(isActive))
-      })
+    // Zustand steckt in der URL (?tag=…&q=…&n=…): teilbar, und nach „Zurück“
+    // aus einem Artikel steht die Liste wieder so da wie vorher.
+    let tag = ""
+    let limit = pageSize
+
+    function readUrl() {
+      const params = (pageUrl ?? new URL(location.href)).searchParams
+      const wanted = params.get("tag") ?? ""
+      tag = topics.some((b) => b.dataset.topic === wanted) ? wanted : ""
+      input.value = params.get("q") ?? ""
+      limit = Math.max(pageSize, Number(params.get("n")) || 0)
     }
 
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const tag = btn.dataset.tagFilter ?? ""
-        const url = new URL(window.location.href)
-        if (tag) {
-          url.searchParams.set("tag", tag)
-        } else {
-          url.searchParams.delete("tag")
-        }
-        window.history.pushState({}, "", url)
-        applyFilter(tag)
+    function writeUrl() {
+      const url = new URL(location.href)
+      const set = (key: string, value: string) =>
+        value ? url.searchParams.set(key, value) : url.searchParams.delete(key)
+      set("tag", tag)
+      set("q", input.value.trim())
+      set("n", limit > pageSize ? String(limit) : "")
+      history.replaceState(history.state, "", url)
+    }
+
+    function render() {
+      const words = normalize(input.value).split(/\s+/).filter(Boolean)
+      const filtered = tag !== "" || words.length > 0
+      const matches = rows.filter(
+        (row, i) =>
+          (filtered || i >= leadCount) &&
+          (tag === "" || row.tags.includes(tag)) &&
+          words.every((word) => row.text.includes(word))
+      )
+      const visible = new Set(matches.slice(0, limit))
+      rows.forEach((row) =>
+        row.el.toggleAttribute("data-off", !visible.has(row))
+      )
+      months.forEach((month) =>
+        month.toggleAttribute(
+          "data-off",
+          !month.querySelector("[data-row]:not([data-off])")
+        )
+      )
+
+      const total = filtered ? matches.length : rows.length
+      status.textContent = `${total} ${total === 1 ? status.dataset.one : status.dataset.many}`
+      latest.hidden = filtered
+      list.hidden = matches.length === 0
+      empty.hidden = !filtered || matches.length > 0
+      heading.textContent =
+        (filtered ? heading.dataset.results : heading.dataset.rest) ?? ""
+      more.hidden = matches.length <= limit
+      moreCount.textContent = String(matches.length - limit)
+      clear.hidden = input.value === ""
+      topics.forEach((b) =>
+        b.setAttribute("aria-pressed", String(b.dataset.topic === tag))
+      )
+    }
+
+    function update() {
+      render()
+      writeUrl()
+    }
+
+    topics.forEach((button) =>
+      button.addEventListener("click", () => {
+        const next = button.dataset.topic ?? ""
+        // Zweiter Klick auf das aktive Thema führt zurück zu „Alle“
+        tag = next === tag ? "" : next
+        limit = pageSize
+        update()
       })
+    )
+
+    input.addEventListener("input", () => {
+      limit = pageSize
+      update()
     })
 
-    window.addEventListener("popstate", () => {
-      const tag = new URL(window.location.href).searchParams.get("tag") ?? ""
-      applyFilter(tag)
+    clear.addEventListener("click", () => {
+      input.value = ""
+      limit = pageSize
+      update()
+      input.focus()
     })
 
-    // Deep-Link: Filter aus der URL übernehmen, falls z.B. ein gefilterter
-    // Blog-Link geteilt wurde (?tag=Design%20Systems)
-    const initialTag =
-      new URL(window.location.href).searchParams.get("tag") ?? ""
-    if (initialTag) applyFilter(initialTag)
+    find("reset").addEventListener("click", () => {
+      tag = ""
+      input.value = ""
+      limit = pageSize
+      update()
+      input.focus()
+    })
+
+    more.addEventListener("click", () => {
+      const before = new Set(
+        rows.filter((row) => !row.el.hasAttribute("data-off"))
+      )
+      limit += pageSize
+      update()
+      // Tastatur: beim ersten neuen Eintrag weitermachen
+      rows
+        .find((row) => !row.el.hasAttribute("data-off") && !before.has(row))
+        ?.el.querySelector("a")
+        ?.focus({ preventScroll: true })
+    })
+
+    readUrl()
+    render()
   }
 
-  document.addEventListener("astro:page-load", initTagFilter)
+  document.addEventListener("astro:page-load", () => initBlogIndex())
+  // Seitenwechsel: Liste schon vor dem Einsetzen aufklappen, sonst ist die
+  // Seite beim Wiederherstellen der Scrollposition („Zurück“) zu kurz
+  document.addEventListener("astro:before-swap", (event) =>
+    initBlogIndex(event.newDocument, event.to)
+  )
 </script>

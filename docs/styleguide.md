@@ -1,7 +1,7 @@
 # ptrckschrdtr.de — Design Styleguide
 
 **Status:** Living document — beschreibt den **Live-Stand** der Seite
-**Letzte Aktualisierung:** 2026-12-19 (Gradient-Tool wird „Gradient Studio“: WebGL-Renderer für Vorschau und Export, Animation, Text-Layer, Exportformate, englische Fassung unter `/en/tools/gradient-generator`; davor 2026-12-18 Startseite „Werkstatt“ live, alte Startseite unter `/archiv/startseite-2026`; davor Projekt- und Artikellisten ohne Nummerierung; davor Prototyp Startseite: Rahmenlinien im Topo-Feld; davor Listenzeilen: Neon-Dot und Unterstrich beim Hover; Roadmap: Prototyp der neuen Startseite unter `/prototypes/startseite`; davor Topografie: Gipfel-Highlight in Neon-Gelb; davor Primärfarbe Neon-Gelb `--primary` für Auswahl, Primär-Buttons und (auf Dunkel) Fokus und aktive Zustände; davor Blog: fünf Themen-Säulen als Tags, englische Fassungen unter `/en/blog` mit Sprachwechsel-Link; davor Footer: RSS-Link in der Rechtszeile; Basis `main` @ `6a90e3a`)
+**Letzte Aktualisierung:** 2026-12-22 (Blog-Übersicht: Themen-Kacheln als Filter, Suche, drei neueste Artikel groß, Rest kompakt nach Monat; Footer-Rechtszeile bricht mobil um; davor 2026-12-19 Gradient-Tool wird „Gradient Studio“: WebGL-Renderer für Vorschau und Export, Animation, Text-Layer, Exportformate, englische Fassung unter `/en/tools/gradient-generator`; davor 2026-12-18 Startseite „Werkstatt“ live, alte Startseite unter `/archiv/startseite-2026`; davor Projekt- und Artikellisten ohne Nummerierung; davor Prototyp Startseite: Rahmenlinien im Topo-Feld; davor Listenzeilen: Neon-Dot und Unterstrich beim Hover; Roadmap: Prototyp der neuen Startseite unter `/prototypes/startseite`; davor Topografie: Gipfel-Highlight in Neon-Gelb; davor Primärfarbe Neon-Gelb `--primary` für Auswahl, Primär-Buttons und (auf Dunkel) Fokus und aktive Zustände; davor Blog: fünf Themen-Säulen als Tags, englische Fassungen unter `/en/blog` mit Sprachwechsel-Link; davor Footer: RSS-Link in der Rechtszeile; Basis `main` @ `b297a8b`)
 
 > **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
 > Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
@@ -218,7 +218,7 @@ Klasse `.dark` auf `<html>`. Startwert aus `localStorage.theme`, sonst `prefers-
 
 ### Graustufen per Opacity (live)
 
-Lesbarer Text nutzt nur `--foreground` oder `--muted-foreground`, ohne zusätzliche `opacity` (Scroll-Hinweis, Stichworte, Section-Indikator-Nummern, Zähler im Blog-Filter). Opacity bleibt nur für Hover-Zustände: nicht gehoverte Listeneinträge dimmen auf 0.4, die Linie im Section-Indikator liegt bei 0.2.
+Lesbarer Text nutzt nur `--foreground` oder `--muted-foreground`, ohne zusätzliche `opacity` (Scroll-Hinweis, Stichworte, Section-Indikator-Nummern, Zähler in den Themen-Kacheln). Opacity bleibt nur für Hover-Zustände: nicht gehoverte Listeneinträge dimmen auf 0.4, die Linie im Section-Indikator liegt bei 0.2.
 
 ---
 
@@ -303,7 +303,15 @@ Eine Ernährungs-App für genau eine Nutzerin: …
 
 Komponente `BlogIndex.astro`, auf Deutsch und Englisch identisch (englisch: Lead, Filter- und Listen-Labels übersetzt, Datum `en-GB`). Ohne englische Fassungen zeigt `/en/blog` nur den Hero mit Link zum deutschen Blog und ist `noindex`.
 
-Filterzeile mit Tags + Anzahl (`--muted-foreground`, ohne Linie darunter, 0.375rem Abstand zwischen Tag und Anzahl; der Aktiv-Unterstrich liegt nur unter dem Tag-Namen). Mobil (≤ 640 px) eine horizontal wischbare Zeile ohne Scrollbar, randlos bis an den Viewport, darunter Einträge mit Thumbnail links, Datum · Lesezeit, Titel, Beschreibung (max. `--text-max`) und Tags als Großbuchstaben-Text.
+Ziel: Orientierung auch bei 100+ Artikeln. Aufbau von oben nach unten:
+
+- **Themen-Kacheln** (`.topics`), zugleich der Filter: „Alle“ plus die fünf Säulen in fester Reihenfolge (`PILLARS`), Themen ohne Artikel fehlen (die letzte Kachel füllt dann die Reihe). 1 px Linien in `--rule-strong` (Gap + Hintergrund wie im Kachelraster der Startseite), `padding: 1rem`. Name `--fs-base`/500, Anzahl `--fs-xs`, ein Satz dazu in `--fs-sm`, `--muted-foreground`. Aktiv (`aria-pressed`): 2 px Linie oben in `--primary-ink`, zeichnet sich in `--dur-base` von links ein. Klick auf das aktive Thema führt zurück zu „Alle“. Eine Reihe ab 1101 px (Name bis 1400 px in `--fs-sm`), darunter drei Spalten, bis 640 px zwei Spalten ohne Satz.
+- **Suche** (`.finder`): Eingabe mit Lupe (16 px) über Titel, Beschreibung und Thema, Linie unten in `--rule-strong`, bei Fokus 2 px `--primary-ink`. Rechts die Trefferzahl (`role="status"`), bei Eingabe „Löschen“. Groß/klein und Akzente egal, mehrere Wörter müssen alle vorkommen, wirkt zusammen mit dem Thema.
+- **Neu:** die drei neuesten Artikel als Karten (Topografie 3:2 `variant="card"`, Thema und Datum, Titel `--fs-md`/500, Beschreibung auf 2 Zeilen). Mobil als Zeilen mit 80 px Vorschaubild (`variant="thumb"`) ohne Beschreibung. Beim Filtern oder Suchen ausgeblendet.
+- **Weitere Artikel** (gefiltert: „Treffer“): kompakte Zeilen ohne Bild, nach Monat gruppiert. Monat links (12rem, `position: sticky` auf `--nav-clearance`), Zeile mit Titel `--fs-base`/500, Beschreibung und rechts Thema und Lesezeit. Linie je Monat `--rule-strong`, je Zeile `--rule`. Bis 1100 px steht der Monat über seinen Zeilen, bis 640 px entfällt die Beschreibung. 12 Zeilen, dann „+ n weitere anzeigen“ in Zwölferschritten.
+- **Leer:** „Nichts gefunden. Probier ein anderes Wort oder Thema.“ mit „Alle Artikel zeigen“.
+
+Der Zustand steht in der URL (`?tag=…&q=…&n=…`), ist teilbar und bleibt nach „Zurück“ aus einem Artikel erhalten. Ohne JS erscheinen alle Artikel, Filter und Suche sind ausgeblendet.
 
 ### Tags
 
@@ -394,7 +402,7 @@ Tool-Layout (`ToolLayout.astro`): 48 px Kopfzeile mit Zurück-Link, H1 „Gradie
 | `ArticleFooter` | `src/components/astro/ArticleFooter.astro` | Artikel (Teilen, Prev/Next) |
 | `ContactCta` | `src/components/astro/ContactCta.astro` | Ende jeder Case Study: Überschrift `--fs-xl`/600, Text `--fs-base` muted (42ch), E-Mail als `mailto:`-Link (`--fs-lg`, Unterstrich `--rule-strong`, 2.75rem hoch), „E-Mail kopieren“ und „Lebenslauf (PDF)“ als Textbuttons; Linie `--rule` oben |
 | Kopieren-Buttons | `src/scripts/copyButtons.ts` | Jedes `[data-copy]` kopiert den Wert und zeigt 2 s „Kopiert“ im `[data-copy-label]` (Archiv-Startseite Kontakt, `ContactCta`) |
-| `TopoField` | `src/components/astro/TopoField.astro` + `src/scripts/topoField.ts` | Blog-Header (`variant="header"`), Vorschaubilder in Blog-Liste und Prev/Next (`variant="thumb"`) |
+| `TopoField` | `src/components/astro/TopoField.astro` + `src/scripts/topoField.ts` | Blog-Header (`variant="header"`), große Karten in der Blog-Übersicht (`variant="card"`), Vorschaubilder mobil in der Blog-Übersicht und in Prev/Next (`variant="thumb"`) |
 | `ConsentBanner` | `src/components/consent/ConsentBanner.astro` | Global, bis zur Entscheidung |
 | `LiquidToggle` | `src/components/LiquidToggle.tsx` | Theme-Toggle |
 | `SearchPalette` | `src/components/SearchPalette.tsx` | ⌘K-Suche |
@@ -487,7 +495,7 @@ Keine Schatten im Seiten-UI. shadcn-Komponenten (Sheet, Slider) bringen eigene S
 - Sichtbare Fokus-Ringe: `outline: var(--focus-width) solid var(--focus-color)` (2 px, Hell `--foreground`, Dunkel Neon-Gelb, ≥ 3:1) mit Abstand zum Inhalt. `--focus-offset` 4 px für Links und Buttons, `--focus-offset-row` 8 px für ganze Listenzeilen (Startseite, Projekte, Blog), die links und rechts keinen Innenabstand haben. Ein Grundstil auf `:where(a, button, [tabindex]):focus-visible` deckt alle Elemente ohne eigenen Fokus-Stil ab.
 - Theme-Toggle als `role="switch"` mit Label.
 - Mobiles Menü mit `aria-expanded`, `inert` im geschlossenen Zustand, Escape schließt.
-- Kleine Text-Links und -Buttons mindestens 24 px hoch (`--hit-min`): Footer, Blog-Filter, Teilen/KI-Links, Kontaktzeilen.
+- Kleine Text-Links und -Buttons mindestens 24 px hoch (`--hit-min`): Footer, Textbuttons der Blog-Übersicht, Teilen/KI-Links, Kontaktzeilen.
 - Sichtbarer Text ist immer Teil des zugänglichen Namens (WCAG 2.5.3): keine abweichenden `aria-label`s auf Logo, Section-Indikator und Vor/Zurück-Links; Pfeile sind `aria-hidden`.
 - Externe PDF-Links nennen „(PDF)“ und tragen einen `sr-only`-Hinweis „öffnet in neuem Tab“.
 - Gradient Studio: H1 im Tool-Header, Abschnittsüberschriften als `h2`, Tabs mit `role="tab"`/`tabpanel`, Schalter als `role="switch"`, Regler, Farbfelder und Auswahlfelder mit Namen, Orb-Griffe per Tastatur verschiebbar, Export-Fortschritt als `role="status"`, Kontrastanzeige für den Text-Layer.
