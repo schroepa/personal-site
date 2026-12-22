@@ -1,15 +1,13 @@
 ---
 title: "Was Graffiti mir über visuelle Hierarchie beigebracht hat"
 description: "Ich habe Buchstaben mit der Dose gelernt, nicht mit dem Stift. Was eine Wand bei Nacht über Kontrast, Rangfolge und Wiedererkennen lehrt, das kein Kurs kann."
-date: 2026-12-21
+date: 2026-12-22
 tags: ["UX & Sprache"]
-draft: true
+draft: false
 social: "Ich habe Buchstaben mit der Dose gelernt, nicht mit dem Stift. Eine Wand bei Nacht lehrt dich Hierarchie schneller als jeder Kurs: Du hast Sekunden, und das Wichtigste muss zuerst ankommen."
 ---
 
 Auf meiner [Über-mich-Seite](/about) steht ein Satz, den ich ernst meine: Ich habe Buchstaben nicht mit dem Stift gelernt, sondern mit der Dose. Das klingt nach Pose. Ist es nicht. Fast alles, was ich heute über Hierarchie in Interfaces weiß, hat an einer Wand angefangen. Ich hatte damals nur keine Wörter dafür.
-
-<!-- PATRICK: Dein Einstieg ins Sprühen: wann, wo, mit wem, was war die erste Wand? Zwei, drei Sätze reichen. -->
 
 Hierarchie heißt im Design ganz einfach: Was sieht man zuerst, was danach, was ganz zum Schluss? Jede Seite, jede App, jedes Formular beantwortet diese Frage. Entweder mit Absicht oder aus Versehen. An der Wand gibt es kein „aus Versehen“. Da sieht man sofort, ob es funktioniert.
 
@@ -20,8 +18,6 @@ Ein Bild an der Wand wird im Vorbeigehen gesehen. Aus dem Auto, aus der Bahn, im
 Das ist exakt die Lage von fast jeder Startseite. Leute scrollen, überfliegen, springen. Die Nielsen Norman Group misst das seit Jahren: Online wird nicht gelesen, sondern gescannt. Wer das im Kopf hat, baut anders. Nicht „Wie bekomme ich alles unter?“, sondern „Was ist das eine, das hängen bleiben muss?“.
 
 An der Wand habe ich gelernt, diese Frage vorher zu beantworten. Nicht beim Sprühen. Davor. Wenn du erst an der Wand überlegst, was die Hauptsache ist, ist die Dose leer und die Zeit um.
-
-<!-- PATRICK: Ein Moment, in dem du an der Wand gemerkt hast, dass dein Bild aus der Entfernung nicht funktioniert. Was hast du danach anders gemacht? -->
 
 ## Ein Wort, eine Farbe, eine Bewegung
 
@@ -68,8 +64,6 @@ Ich finde, das ist ein guter Test für jedes Logo und jede Überschrift: Schneid
 Auf der Über-mich-Seite steht noch ein Satz: Proportionen entscheiden über Leben und Tod einer Komposition. Klingt dramatisch, ist aber so. Ein Buchstabe, der ein bisschen zu breit ist, zieht das ganze Bild auf seine Seite. Ein zu kleiner Abstand macht aus zwei Buchstaben einen Klumpen.
 
 Im Web nennen wir das Abstände und Raster. Diese Seite nutzt eine Typo-Skala mit festem Verhältnis, jede Stufe ist ein Viertel größer als die davor. Das ist kein Mathe-Fetisch. Es sorgt dafür, dass die Größen zueinander passen, ohne dass ich bei jeder Überschrift neu überlegen muss. An der Wand macht man das mit dem Auge und mit Übung. Im Code schreibt man es einmal auf, und dann hält es sich.
-
-<!-- PATRICK: Ein Beispiel, wo du an der Wand eine Proportion korrigiert hast, oder ein Bild, das du heute anders machen würdest. -->
 
 ## Was ich mitgenommen habe
 

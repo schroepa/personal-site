@@ -1,17 +1,15 @@
 ---
 title: "Fehlerzustände sind die ehrlichste UX deines Produkts"
 description: "Der perfekte Ablauf ist das Schaufenster. Wie ein Produkt mit dir umgeht, zeigt sich, wenn etwas schiefgeht. Beispiele aus Teller, Fusca und dieser Seite."
-date: 2026-12-21
+date: 2026-12-22
 tags: ["UX & Sprache"]
-draft: true
+draft: false
 social: "Der perfekte Ablauf ist das Schaufenster. Ehrlich wird ein Produkt erst, wenn etwas schiefgeht: kein Netz, kein Treffer, falsche Taste. Was ich in Teller und Fusca über Fehlerzustände gelernt habe."
 ---
 
 Es gibt einen schnellen Test für jedes neue Produkt: Mach als Erstes etwas falsch. Absichtlich. Tipp Quatsch in die Suche, schalte das WLAN aus, drück auf Löschen. Nicht aus Bosheit. Sondern weil man in diesen zehn Sekunden mehr über das Team lernt als in einer Stunde Klicken durch den perfekten Ablauf.
 
 Der perfekte Ablauf ist das Schaufenster. Den hat jemand in einer Präsentation gezeigt, der wurde getestet, poliert und abgenommen. Die Fehlerzustände dagegen sind meistens das, was übrig bleibt. Die Ecken, an die keiner gedacht hat, bis das erste Ticket kam. Darum sind sie so ehrlich. Sie zeigen, wie ein Produkt mit dir umgeht, wenn keiner hinschaut.
-
-<!-- PATRICK: Ein Fehlerzustand aus deinem Alltag (App, Automat, Behörde), der dich richtig geärgert oder positiv überrascht hat. Ein, zwei Sätze. -->
 
 ## Ein Fehler ist eine Information, kein Urteil
 
@@ -48,8 +46,6 @@ Deshalb speichert Fusca alles zuerst auf dem Gerät und schickt es später hoch.
 Das Entscheidende: Der Zustand „fehlgeschlagen“ ist kein Pop-up, das plötzlich aufpoppt. Er ist ein ruhiger Eintrag in einer Liste, die man jederzeit ansehen kann, mit der Möglichkeit, es noch mal zu versuchen. Man muss der App nicht blind glauben. Man kann nachsehen.
 
 Das ist vielleicht die ehrlichste Form von Fehler-UX: nicht verstecken, dass etwas schiefgehen kann. Sondern so offen damit umgehen, dass der Fehler keine Überraschung mehr ist.
-
-<!-- PATRICK: Gab es am Platz einen Moment, wo ein Bericht hing und die Anzeige geholfen hat? Oder wo sie gefehlt hätte? -->
 
 ## Der beste Fehler ist der, der gar nicht passiert
 
@@ -93,7 +89,5 @@ Darüber habe ich schon mal ausführlicher geschrieben, in [Warum ein Button-Lab
 Der Grund, warum Fehlerzustände so oft schlecht sind, ist nicht Bosheit, sondern Reihenfolge. Im Entwurf wird der perfekte Ablauf gestaltet, die Fehler kommen „später“. Später heißt meistens: wenn die Entwicklung fragt, was hier stehen soll, und jemand schnell etwas hinschreibt.
 
 Das Gegenmittel ist langweilig: Zu jedem Screen gehören die Zustände dazu, bevor er als fertig gilt. Leer, lädt, kein Netz, Fehler, zu viel Inhalt. Nicht als Extra-Seite am Ende der Figma-Datei, sondern direkt neben dem Screen, damit niemand sie übersehen kann.
-
-<!-- PATRICK: Machst du das im Kundenportal oder anderswo konkret so? Wie sieht das in deinen Figma-Dateien aus? -->
 
 Das kostet am Anfang etwas Zeit. Aber es ist die ehrlichste Investition, die man in ein Produkt machen kann. Denn den perfekten Ablauf erlebt jeder nur einmal. Die Fehler erlebt man immer wieder.

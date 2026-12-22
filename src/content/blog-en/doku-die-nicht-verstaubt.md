@@ -1,17 +1,15 @@
 ---
 title: "Why design system docs gather dust, and how mine doesn't"
 description: "Docs don't go stale because nobody reads them. They go stale because they're kept apart from the code. The one rule that keeps my style guide current."
-date: 2026-12-21
+date: 2026-12-22
 tags: ["Design Systems"]
-draft: true
+draft: false
 social: "Design system docs don't gather dust because nobody reads them. They gather dust because they live apart from the code. My rule: change the design, change the style guide in the same step. Otherwise it's not done."
 ---
 
 Every design system ends up with documentation. And almost every set of docs ends up in the same state: half of it is still true, a quarter was once planned, and nobody knows whether the rest was ever the case. From then on, nobody reads it. And because nobody reads it, nobody maintains it either. A loop that closes fast.
 
 The usual explanation: people just don't read docs. I think that's the wrong way round. People don't read docs they don't trust. And they don't trust them because they've been caught out by an outdated value before.
-
-<!-- PATRICK: An experience with outdated docs from a team or client project, no names. What happened, what did it cost? -->
 
 ## The real problem: docs live somewhere else
 
@@ -74,8 +72,6 @@ I won't pretend this is free. Every design change takes a few minutes longer. Yo
 But the maths still works out. Those few minutes happen exactly when the change is already in your head. Updating the same docs three months later in a big clean-up day takes hours just to work out what changed at all. And usually that clean-up day never comes.
 
 It also helps that the docs are a plain text file in the same repository. No logging into a second tool, no copying between windows. The code change and the docs change show up in the same list when someone reviews the pull request. If one is missing, it stands out.
-
-<!-- PATRICK: How do you handle this in client projects? Can the rule be enforced there, or do the docs inevitably live somewhere else? -->
 
 ## The point in one sentence
 

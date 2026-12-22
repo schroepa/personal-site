@@ -1,15 +1,13 @@
 ---
 title: "What graffiti taught me about visual hierarchy"
 description: "I learned letters with a spray can, not a pen. What a wall at night teaches you about contrast, order and recognition that no course ever will."
-date: 2026-12-21
+date: 2026-12-22
 tags: ["UX & Sprache"]
-draft: true
+draft: false
 social: "I learned letters with a spray can, not a pen. A wall at night teaches you hierarchy faster than any course: you've got seconds, and the most important thing has to land first."
 ---
 
 There's a line on my [about page](/about) that I mean seriously: I didn't learn letters with a pen, I learned them with a spray can. Sounds like a pose. It isn't. Almost everything I know today about hierarchy in interfaces started on a wall. I just didn't have the words for it back then.
-
-<!-- PATRICK: How you got into painting: when, where, with whom, what was the first wall? Two or three sentences. -->
 
 In design, hierarchy simply means: what do you see first, what next, what last? Every page, every app, every form answers that question. Either on purpose or by accident. On a wall there's no "by accident". You see straight away whether it works.
 
@@ -20,8 +18,6 @@ A piece on a wall gets seen in passing. From a car, from a train, out of the cor
 That's exactly the situation of almost every homepage. People scroll, skim, jump. Nielsen Norman Group has measured this for years: online, people don't read, they scan. Keep that in mind and you build differently. Not "how do I fit everything in?" but "what's the one thing that has to stick?".
 
 The wall taught me to answer that question beforehand. Not while painting. Before. If you only figure out what matters once you're standing at the wall, the can is empty and the time is up.
-
-<!-- PATRICK: A moment at the wall when you realised your piece didn't work from a distance. What did you do differently afterwards? -->
 
 ## One word, one colour, one move
 
@@ -68,8 +64,6 @@ I think that's a good test for any logo or headline: crop a piece off. Can you s
 There's another line on the about page: proportions decide whether a composition lives or dies. Sounds dramatic, but it's true. One letter that's slightly too wide pulls the whole piece to its side. A gap that's too small turns two letters into a lump.
 
 On the web we call that spacing and grids. This site uses a type scale with a fixed ratio, each step a quarter bigger than the one before. That's not a maths fetish. It makes sure the sizes fit together without me rethinking every headline. On the wall you do it by eye and with practice. In code you write it down once, and then it holds.
-
-<!-- PATRICK: An example where you corrected a proportion on a wall, or a piece you'd do differently today. -->
 
 ## What I took with me
 

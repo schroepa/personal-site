@@ -1,9 +1,9 @@
 ---
 title: "Dark mode is a stress test for your design system"
 description: "Dark mode isn't a filter that flips colours. It shows mercilessly whether your tokens describe roles or just colours. Examples from this site and from Teller."
-date: 2026-12-21
+date: 2026-12-22
 tags: ["Design Systems"]
-draft: true
+draft: false
 social: "Dark mode isn't a filter that flips colours. It's the most honest test your design system can take: do your tokens describe roles or just colours? What I learned on my own site and in Teller."
 ---
 
@@ -78,8 +78,6 @@ The yellow question on this site was a good example. Because the colour landed i
 Dark mode doubles the contrast work. Every colour pair has to work in both themes. In Teller, an automated test checks every colour pair in the app, light and dark, before it appears in the interface. On this site, an automated accessibility check ran over all core pages in early December, both themes, desktop and phone. No findings. When the yellow arrived later, every yellow line had to meet the same bar: at least 3 : 1, light and dark. A darker yellow would only have managed that as mustard.
 
 The point: you don't measure "the contrast of the site". You measure it twice. A colour pair that reaches 7 : 1 in light can land at 2 : 1 in dark if the tokens aren't cleanly separated. And vice versa, see yellow.
-
-<!-- PATRICK: Is there a client project where dark mode was requested later and the system hit its limits? No names, just what happened. -->
 
 ## The small things around it
 

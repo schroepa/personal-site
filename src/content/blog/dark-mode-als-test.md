@@ -1,9 +1,9 @@
 ---
 title: "Dark Mode ist ein Härtetest für dein Design System"
 description: "Ein Dunkelmodus ist kein Filter, der Farben umdreht. Er zeigt, ob deine Tokens Rollen beschreiben oder nur Farben. Beispiele von dieser Seite und aus Teller."
-date: 2026-12-21
+date: 2026-12-22
 tags: ["Design Systems"]
-draft: true
+draft: false
 social: "Ein Dunkelmodus ist kein Filter, der Farben umdreht. Er ist der ehrlichste Test für dein Design System: Beschreiben deine Tokens Rollen oder nur Farben? Was ich an meiner Seite und an Teller gelernt habe."
 ---
 
@@ -78,8 +78,6 @@ Die Gelb-Frage auf dieser Seite war ein gutes Beispiel. Weil die Farbe in einem 
 Ein Dunkelmodus verdoppelt die Arbeit beim Kontrast. Jedes Farbpaar muss in beiden Themes funktionieren. Bei Teller prüft ein automatischer Test jedes Farbpaar der App, hell und dunkel, bevor es im Interface auftaucht. Auf dieser Seite lief Anfang Dezember eine automatische Barrierefreiheits-Prüfung über alle Kernseiten, in beiden Themes, auf Desktop und Handy. Ohne Befund. Als danach das Gelb dazukam, galt für jede gelbe Linie dieselbe Messlatte: mindestens 3 : 1, hell und dunkel. Ein dunkleres Gelb hätte das nur als Senf geschafft.
 
 Das Wichtige daran: Man misst nicht „den Kontrast der Seite“. Man misst ihn zweimal. Ein Farbpaar, das im Hellen 7 : 1 schafft, kann im Dunkeln bei 2 : 1 landen, wenn die Tokens nicht sauber getrennt sind. Und umgekehrt, siehe Gelb.
-
-<!-- PATRICK: Gibt es ein Kundenprojekt, in dem ein Dunkelmodus nachträglich gewünscht wurde und das System dabei an seine Grenzen kam? Ohne Namen, nur was passiert ist. -->
 
 ## Die kleinen Dinge drumherum
 

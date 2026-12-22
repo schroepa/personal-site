@@ -1,17 +1,15 @@
 ---
 title: "Warum Design-System-Doku verstaubt und wie meine es nicht tut"
 description: "Doku veraltet nicht, weil keiner sie liest. Sie veraltet, weil sie getrennt vom Code gepflegt wird. Die eine Regel, mit der mein Styleguide aktuell bleibt."
-date: 2026-12-21
+date: 2026-12-22
 tags: ["Design Systems"]
-draft: true
+draft: false
 social: "Design-System-Doku verstaubt nicht, weil keiner sie liest. Sie verstaubt, weil sie getrennt vom Code gepflegt wird. Meine Regel: Wer das Design ändert, ändert im selben Schritt den Styleguide. Sonst ist es nicht fertig."
 ---
 
 Jedes Design System hat irgendwann eine Doku. Und fast jede Doku hat irgendwann denselben Zustand: Die Hälfte stimmt noch, ein Viertel war mal geplant, und beim Rest weiß keiner, ob das jemals so war. Ab da liest sie niemand mehr. Und weil sie niemand liest, pflegt sie auch niemand. Ein Kreis, der sich schnell schließt.
 
 Die übliche Erklärung lautet: Die Leute lesen eben keine Doku. Ich glaube, das ist falsch herum. Die Leute lesen keine Doku, der sie nicht trauen. Und sie trauen ihr nicht, weil sie schon einmal auf einen veralteten Wert reingefallen sind.
-
-<!-- PATRICK: Ein Erlebnis mit veralteter Doku aus einem Team oder Kundenprojekt, ohne Namen. Was ist passiert, was hat es gekostet? -->
 
 ## Das eigentliche Problem: Doku lebt woanders
 
@@ -74,8 +72,6 @@ Ich will nicht so tun, als wäre das gratis. Jede Design-Änderung dauert ein pa
 Aber die Rechnung geht trotzdem auf. Die paar Minuten fallen genau in dem Moment an, in dem man die Änderung ohnehin im Kopf hat. Wer dieselbe Doku drei Monate später in einem großen Aufräum-Tag nachzieht, braucht Stunden, um herauszufinden, was sich überhaupt geändert hat. Und meistens kommt dieser Aufräum-Tag nie.
 
 Es hilft auch, dass die Doku eine einfache Textdatei im selben Repository ist. Keine Anmeldung in einem zweiten Werkzeug, kein Kopieren zwischen Fenstern. Die Änderung am Code und die Änderung an der Doku stehen in derselben Liste, wenn jemand den Pull Request prüft. Fehlt eine, fällt das auf.
-
-<!-- PATRICK: Wie hältst du es in Kundenprojekten? Lässt sich die Regel dort durchsetzen, oder liegt die Doku da zwangsläufig woanders? -->
 
 ## Der Kern in einem Satz
 

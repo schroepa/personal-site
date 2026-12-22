@@ -1,17 +1,15 @@
 ---
 title: "Error states are the most honest UX your product has"
 description: "The happy path is the shop window. How a product treats you shows when something goes wrong. Examples from Teller, Fusca and this site, and what they taught me."
-date: 2026-12-21
+date: 2026-12-22
 tags: ["UX & Sprache"]
-draft: true
+draft: false
 social: "The happy path is the shop window. A product only gets honest when something goes wrong: no signal, no results, wrong tap. What I learned about error states building Teller and Fusca."
 ---
 
 There's a quick test for any new product: do something wrong first. On purpose. Type nonsense into the search, switch off the Wi-Fi, hit delete. Not out of spite. Because in those ten seconds you learn more about the team than in an hour of clicking through the happy path.
 
 The happy path is the shop window. Someone showed it in a presentation, it was tested, polished and signed off. Error states, on the other hand, are usually what's left over. The corners nobody thought about until the first ticket came in. That's why they're so honest. They show how a product treats you when nobody's watching.
-
-<!-- PATRICK: An error state from everyday life (app, ticket machine, public office) that really annoyed or pleasantly surprised you. One or two sentences. -->
 
 ## An error is information, not a verdict
 
@@ -48,8 +46,6 @@ So Fusca saves everything on the device first and uploads it later. Every change
 The key bit: "failed" isn't a pop-up that suddenly appears. It's a calm entry in a list you can look at any time, with the option to try again. You don't have to trust the app blindly. You can check.
 
 That might be the most honest form of error UX: not hiding that things can go wrong. Instead, being so open about it that the error is no longer a surprise.
-
-<!-- PATRICK: Was there a moment at the pitch when a report got stuck and the indicator helped? Or when it would have been missing? -->
 
 ## The best error is the one that never happens
 
@@ -93,7 +89,5 @@ I've written about this in more detail in [Why a button label matters more than 
 The reason error states are so often bad isn't malice, it's order. The design covers the happy path, errors come "later". Later usually means: when a developer asks what should go here and someone quickly types something.
 
 The antidote is boring: every screen comes with its states before it counts as done. Empty, loading, offline, error, too much content. Not as an extra page at the end of the Figma file, but right next to the screen, so nobody can miss them.
-
-<!-- PATRICK: Do you actually do this in the customer portal or elsewhere? What does it look like in your Figma files? -->
 
 It costs some time up front. But it's the most honest investment you can make in a product. Everyone experiences the happy path once. The errors you experience again and again.

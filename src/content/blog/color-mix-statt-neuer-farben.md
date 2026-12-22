@@ -1,9 +1,9 @@
 ---
 title: "color-mix(): wie ich mir zehn Grautöne spare"
 description: "Statt für jede Linie und jede Fläche eine eigene Farbe anzulegen, mische ich sie aus der Textfarbe. Ein CSS-Befehl, der hell und dunkel automatisch mitgeht."
-date: 2026-12-21
+date: 2026-12-22
 tags: ["Design Engineering"]
-draft: true
+draft: false
 social: "Meine Trennlinien haben keine eigene Farbe. Sie sind die Textfarbe mit 12 % Deckkraft, gemischt per color-mix() in CSS. Ergebnis: zehn Grautöne weniger, und der Dunkelmodus geht von selbst mit."
 ---
 

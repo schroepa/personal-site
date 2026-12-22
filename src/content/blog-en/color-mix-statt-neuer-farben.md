@@ -1,9 +1,9 @@
 ---
 title: "color-mix(): how I skip ten shades of grey"
 description: "Instead of defining a separate colour for every line and surface, I mix them from the text colour. One CSS function that follows light and dark mode on its own."
-date: 2026-12-21
+date: 2026-12-22
 tags: ["Design Engineering"]
-draft: true
+draft: false
 social: "My dividers don't have their own colour. They're the text colour at 12% opacity, mixed with color-mix() in CSS. Result: ten fewer shades of grey, and dark mode just follows along."
 ---
 
