@@ -23,10 +23,10 @@ einsortieren.
 - [ ] Warum WebGL im Build abstürzt und ich Standbilder auf der CPU rechne — Motion & Shader · Werkstattnotiz · `scripts/generate-topo-images.mjs`
 - [ ] Die eigene Seite in Figma nachbauen: Designsystem rückwärts — Design Systems · Essay · Figma-Nachbau der Seite
 - [ ] Eine Projekt-Doku mit eigener Kommandozeile — Design Engineering · Werkstattnotiz · Case Study Kundenportal
-- [ ] Was Graffiti mir über visuelle Hierarchie beigebracht hat — UX & Sprache · Essay · Projekt Digital Art
-- [ ] Dark Mode ist ein Architektur-Test für dein Design System — Design Systems · Essay · Beispiele aus dieser Seite
-- [ ] Fehlerzustände sind die ehrlichste UX deines Produkts — UX & Sprache · Essay · Beispiele aus Fusca und Teller
-- [ ] `color-mix()` im Design System — Design Engineering · Werkstattnotiz · `src/styles`
+- [x] Was Graffiti mir über visuelle Hierarchie beigebracht hat — UX & Sprache · Essay · Projekt Digital Art → graffiti-und-hierarchie
+- [x] Dark Mode ist ein Architektur-Test für dein Design System — Design Systems · Essay · Beispiele aus dieser Seite → dark-mode-als-test
+- [x] Fehlerzustände sind die ehrlichste UX deines Produkts — UX & Sprache · Essay · Beispiele aus Fusca und Teller → fehlerzustaende-sind-ehrlich
+- [x] `color-mix()` im Design System — Design Engineering · Werkstattnotiz · `src/styles` → color-mix-statt-neuer-farben
 - [ ] Ton und Stimme als Tokens — UX & Sprache · Essay
 - [ ] Vorschau gleich Export: warum im Gradient Studio ein einziger Shader alles zeichnet — Werkstatt · Werkstattnotiz · Gradient Studio, PR #41 (CSS-Blur-Vorschau und Canvas-PNG sahen verschieden aus)
 - [ ] Eine Wortmarke, die beim Scrollen auftaucht wie Land aus dem Wasser — Motion & Shader · Interaktiver Beitrag · `src/scripts/footerWordmark.ts`, PR #36/#39
@@ -35,8 +35,8 @@ einsortieren.
 
 ## Aus dem alten Rotationsplan (Juli 2026), noch offen
 
-- [ ] Versionierung von Design Systems: Was Semver für Komponenten wirklich bedeutet — Design Systems · Essay
-- [ ] Warum Design-System-Dokumentation meistens ungelesen verstaubt — Design Systems · Essay
+- [ ] Versionierung von Design Systems: Was Semver für Komponenten wirklich bedeutet — Design Systems · Essay · Achtung: Kern steht schon in `tokens-vs-komponenten-infrastruktur` (Abschnitt „Der Versionierungs-Test“), braucht einen neuen Dreh
+- [x] Warum Design-System-Dokumentation meistens ungelesen verstaubt — Design Systems · Essay · Styleguide-Regel dieser Seite (CLAUDE.md, PR #5), Teller → doku-die-nicht-verstaubt
 - [ ] Wie man als Designer lernt, in States statt in Screens zu denken — Design Engineering · Essay
 - [ ] Astro Islands aus Design-Sicht: Partial Hydration als UX-Entscheidung — Design Engineering · Essay
 - [ ] Fehlermeldungen, die niemanden beschämen — UX & Sprache · Essay
