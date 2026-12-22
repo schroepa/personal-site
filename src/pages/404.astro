@@ -1,5 +1,26 @@
 ---
+// Fehlerseite: gleiches Gerüst wie die Übersichten (src/styles/index-page.css).
+// Titel und Topografie, darunter die vier Wege zurück als Kacheln.
+import "@/styles/index-page.css"
+import TopoField from "@/components/astro/TopoField.astro"
 import BaseLayout from "@/layouts/BaseLayout.astro"
+import { getProjects, getPublishedPosts } from "@/lib/content"
+
+const ways = [
+  { href: "/", label: "Startseite", desc: "Einmal zurück auf Anfang." },
+  {
+    href: "/projects",
+    label: "Projekte",
+    count: (await getProjects()).length,
+    desc: "Case Studies und eigene Produkte.",
+  },
+  {
+    href: "/blog",
+    label: "Blog",
+    count: (await getPublishedPosts()).length,
+    desc: "Artikel über Design und Code.",
+  },
+]
 ---
 
 <BaseLayout
@@ -7,31 +28,63 @@ import BaseLayout from "@/layouts/BaseLayout.astro"
   description="Diese Seite existiert nicht oder wurde verschoben."
   noindex
 >
-  <div class="page-grid not-found">
-    <span class="t-label not-found-eyebrow text-muted-foreground">404</span>
-    <h1 class="t-hero not-found-heading">Seite nicht gefunden.</h1>
-    <p class="t-lead not-found-text text-muted-foreground">
-      Die Seite existiert nicht oder wurde verschoben.
-    </p>
-    <div class="not-found-links">
-      <a href="/" class="not-found-link" data-cursor="link">Zur Startseite →</a>
-      <a href="/projects" class="not-found-link" data-cursor="link"
-        >Projekte ansehen →</a
+  <div class="page-grid index-page not-found">
+    <div class="tiles" data-grid-warp="lazy">
+      <header class="tile tile-title">
+        <div class="not-found-head">
+          <span class="t-label text-muted-foreground">Fehler 404</span>
+          <h1 class="t-h1">Seite nicht gefunden.</h1>
+        </div>
+        <p class="t-lead tile-lead">
+          Die Seite existiert nicht oder wurde verschoben.
+        </p>
+      </header>
+
+      <div class="tile tile-topo" aria-hidden="true">
+        <TopoField slug="404" variant="card" />
+      </div>
+
+      <nav
+        class="topics"
+        aria-label="Wie es weitergeht"
+        style="--topic-cols: 4"
+        data-warp-group
       >
-      <a href="/blog" class="not-found-link" data-cursor="link">Blog lesen →</a>
-      <button
-        type="button"
-        class="not-found-link not-found-search"
-        data-open-search
-        data-cursor="button"
-      >
-        Seite suchen →
-      </button>
+        {
+          ways.map((way) => (
+            <a href={way.href} class="topic" data-cursor="link">
+              <span class="topic-head">
+                <span class="topic-label">{way.label}</span>
+                <span class="topic-count">
+                  {way.count} <span aria-hidden="true">→</span>
+                </span>
+              </span>
+              <span class="topic-desc">{way.desc}</span>
+            </a>
+          ))
+        }
+        <button
+          type="button"
+          class="topic"
+          data-open-search
+          data-cursor="button"
+        >
+          <span class="topic-head">
+            <span class="topic-label">Suche</span>
+            <span class="topic-count" aria-hidden="true">→</span>
+          </span>
+          <span class="topic-desc">Alle Seiten, Projekte und Artikel.</span>
+        </button>
+      </nav>
     </div>
   </div>
 </BaseLayout>
 
 <script>
+  import { initGridWarp } from "@/scripts/gridWarp"
+
+  document.addEventListener("astro:page-load", initGridWarp)
+
   // Öffnet die ⌘K-Suche aus der Navigation
   document.addEventListener("click", (event) => {
     const target = event.target
@@ -42,62 +95,57 @@ import BaseLayout from "@/layouts/BaseLayout.astro"
 </script>
 
 <style>
+  /* Raster füllt den ersten Bildschirm, der Footer beginnt darunter */
   .not-found {
-    min-height: 100dvh;
+    display: flex;
+    min-height: 100svh;
+    padding-bottom: 2rem;
+  }
+
+  .not-found .tiles {
+    flex: 1;
+    grid-template-rows: minmax(24rem, 1fr) auto;
+  }
+
+  .not-found .tile-title {
+    grid-column: span 6;
+    grid-row: auto;
+  }
+
+  .not-found-head {
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    padding-bottom: 5rem;
+    gap: 1.5rem;
   }
 
-  .not-found-eyebrow {
-    margin-bottom: 1.5rem;
+  .not-found .tile-topo {
+    position: relative;
+    grid-column: span 6;
+    padding: 0;
   }
 
-  .not-found-heading {
-    line-height: 0.95;
-    margin-bottom: 1rem;
-  }
-
-  .not-found-text {
-    margin-bottom: 2.5rem;
-  }
-
-  .not-found-links {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    align-items: flex-start;
-  }
-
-  .not-found-search {
+  .not-found .tile-topo > :global(.topo) {
+    position: absolute;
+    inset: 0;
     background: none;
-    border-top: none;
-    border-left: none;
-    border-right: none;
-    padding-inline: 0;
-    font: inherit;
-    cursor: pointer;
   }
 
-  .not-found-link {
-    color: var(--foreground);
-    text-decoration: none;
-    border-bottom: 1px solid var(--rule-strong);
-    padding-bottom: 0.125rem;
-    transition:
-      border-color var(--dur-fast) var(--ease-out),
-      opacity var(--dur-fast) var(--ease-out);
-  }
-
-  .not-found-link:hover {
-    border-color: var(--foreground);
-    opacity: 0.7;
+  @media (max-width: 1100px) {
+    .not-found .topics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .not-found .topic:last-child {
+      grid-column: auto;
+    }
   }
 
   @media (max-width: 640px) {
-    .not-found-links {
-      gap: 1rem;
+    .not-found .tiles {
+      grid-template-rows: auto minmax(14rem, 1fr) auto;
+    }
+    .not-found .tile-title,
+    .not-found .tile-topo {
+      grid-column: 1 / -1;
     }
   }
 </style>

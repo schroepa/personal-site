@@ -1,0 +1,240 @@
+---
+// Seiten-Footer für alle Seiten (bis Dez. 2026 nur auf der Startseite).
+// Liegt sticky unter <main> und wird beim Scrollen freigelegt; die Wortmarke
+// zeichnet src/scripts/footerWordmark.ts. Muss direkt auf <main> folgen.
+const footerCols = [
+  {
+    label: "Kontakt",
+    links: [
+      {
+        text: "kontakt@ptrckschrdtr.de",
+        href: "mailto:kontakt@ptrckschrdtr.de",
+      },
+      { text: "Lebenslauf (PDF)", href: "/cv.pdf" },
+    ],
+  },
+  {
+    label: "Seiten",
+    links: [
+      { text: "Projekte", href: "/projects" },
+      { text: "Blog", href: "/blog" },
+      { text: "Über", href: "/about" },
+      { text: "CV", href: "/cv" },
+    ],
+  },
+  {
+    label: "Folgen",
+    links: [
+      {
+        text: "LinkedIn",
+        href: "https://linkedin.com/in/ptrckschrdtr",
+        ext: true,
+      },
+      {
+        text: "Instagram",
+        href: "https://instagram.com/ptrckschrdtr",
+        ext: true,
+      },
+      { text: "GitHub", href: "https://github.com/schroepa", ext: true },
+      { text: "RSS", href: "/rss.xml" },
+    ],
+  },
+  {
+    label: "Rechtliches",
+    links: [
+      { text: "Impressum", href: "/impressum" },
+      { text: "Datenschutz", href: "/datenschutz" },
+    ],
+  },
+]
+---
+
+<!-- ── Footer: liegt sticky unter der Seite und wird freigelegt ───────── -->
+<footer class="site-footer" aria-label="Seiten-Footer" data-site-footer>
+  <div class="page-grid">
+    <div class="sf-cols">
+      {
+        footerCols.map((col) => (
+          <nav class="sf-col" aria-label={col.label}>
+            <span class="t-label sf-inv-muted">{col.label}</span>
+            <ul>
+              {col.links.map((l) => (
+                <li>
+                  <a
+                    href={l.href}
+                    class="sf-inv-link"
+                    data-cursor="link"
+                    data-astro-reload={/\.(pdf|xml)$/.test(l.href) || undefined}
+                    {...("ext" in l && l.ext
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                  >
+                    {l.text}
+                  </a>
+                </li>
+              ))}
+              {col.label === "Rechtliches" && (
+                <li>
+                  <button
+                    type="button"
+                    class="sf-inv-link"
+                    onclick="siteConsent.open()"
+                    data-cursor="link"
+                  >
+                    Cookie-Einstellungen
+                  </button>
+                </li>
+              )}
+            </ul>
+          </nav>
+        ))
+      }
+    </div>
+    <div class="sf-meta t-label sf-inv-muted">
+      <span>© {new Date().getFullYear()} Patrick Schrödter</span>
+      <span>Design Engineer — Berlin</span>
+    </div>
+  </div>
+  <div class="sf-wordmark" data-wordmark>
+    <span class="sr-only">PTRCKSCHRDTR</span>
+    <canvas aria-hidden="true"></canvas>
+  </div>
+</footer>
+
+<script>
+  import { initFooterWordmark } from "@/scripts/footerWordmark"
+
+  document.addEventListener("astro:page-load", initFooterWordmark)
+</script>
+
+<style>
+  /* ── Footer ──────────────────────────────────────────────────────────── */
+  .site-footer {
+    /* Auf beiden Themes dunkel */
+    --sf-inv-bg: oklch(0.15 0.005 75);
+    --sf-inv-fg: oklch(0.97 0.003 75);
+    --sf-inv-muted: oklch(0.7 0.006 75);
+    --sf-inv-rule: oklch(1 0 0 / 14%);
+    position: sticky;
+    bottom: 0;
+    z-index: 0;
+    padding-top: 10rem;
+    background: var(--sf-inv-bg);
+    color: var(--sf-inv-fg);
+    overflow: hidden;
+  }
+  .sf-cols {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--sf-inv-rule);
+    border-bottom: 1px solid var(--sf-inv-rule);
+  }
+  .sf-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 3rem 2rem 6rem;
+    border-left: 1px solid var(--sf-inv-rule);
+  }
+  .sf-col:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .sf-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: var(--fs-base);
+  }
+  .sf-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 2rem 0 6rem;
+  }
+
+  /* Wortmarke: absichtlich angeschnitten (links/rechts je ~5 %, unten 22 %) */
+  .sf-wordmark {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1440 / 300;
+  }
+  .sf-wordmark canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  :global(.dark) .site-footer {
+    --sf-inv-bg: oklch(0.1 0.004 75);
+  }
+
+  .sf-inv-muted {
+    color: var(--sf-inv-muted);
+  }
+
+  .sf-inv-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--hit-min);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    text-transform: inherit;
+    text-decoration: none;
+  }
+
+  .sf-inv-link:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-underline-offset: 4px;
+  }
+
+  .sf-inv-link:focus-visible {
+    outline-color: var(--primary);
+  }
+
+  /* Schmale Spalten: E-Mail-Adresse muss hineinpassen */
+  @media (max-width: 1024px) {
+    .sf-col ul {
+      font-size: var(--fs-sm);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .sf-cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sf-col {
+      padding: 2rem 1rem 3rem;
+    }
+    .sf-col:nth-child(odd) {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .sf-col:nth-child(n + 3) {
+      border-top: 1px solid var(--sf-inv-rule);
+    }
+    .sf-meta {
+      flex-direction: column;
+      padding-bottom: 3rem;
+    }
+    .site-footer {
+      padding-top: 6rem;
+    }
+  }
+
+  /* Niedrige Fenster (Handy quer): sticky würde den oberen Teil verdecken */
+  @media (max-height: 700px) {
+    .site-footer {
+      position: relative;
+    }
+  }
+</style>

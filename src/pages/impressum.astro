@@ -1,73 +1,75 @@
 ---
-import BaseLayout from "@/layouts/BaseLayout.astro"
+import LegalLayout from "@/layouts/LegalLayout.astro"
+
+const sections = [
+  { id: "angaben", label: "Angaben" },
+  { id: "kontakt", label: "Kontakt" },
+  { id: "verantwortlich", label: "Verantwortlich" },
+  { id: "haftung-inhalte", label: "Haftung für Inhalte" },
+  { id: "haftung-links", label: "Haftung für Links" },
+  { id: "urheberrecht", label: "Urheberrecht" },
+]
 ---
 
-<BaseLayout
-  title="Impressum — Patrick Schrödter"
+<LegalLayout
+  title="Impressum"
   description="Impressum und Kontaktangaben gemäß § 5 DDG."
+  sections={sections}
 >
-  <div class="page-grid pt-24 pb-24">
-    <h1 class="t-h1 prose-col mb-12">Impressum</h1>
+  <Fragment slot="lead">Angaben gemäß § 5 DDG.</Fragment>
 
-    <div class="prose prose-col">
-      <h2>Angaben gemäß § 5 DDG</h2>
-      <p>
-        Patrick Schrödter<br />
-        [PLACEHOLDER: Straße und Hausnummer]<br />
-        [PLACEHOLDER: PLZ] [PLACEHOLDER: Ort]<br />
-        Deutschland
-      </p>
+  <h2 id="angaben">Angaben gemäß § 5 DDG</h2>
+  <p>
+    Patrick Schrödter<br />
+    [PLACEHOLDER: Straße und Hausnummer]<br />
+    [PLACEHOLDER: PLZ] [PLACEHOLDER: Ort]<br />
+    Deutschland
+  </p>
 
-      <h2>Kontakt</h2>
-      <p>
-        E-Mail: <a href="mailto:kontakt@ptrckschrdtr.de"
-          >kontakt@ptrckschrdtr.de</a
-        >
-      </p>
+  <h2 id="kontakt">Kontakt</h2>
+  <p>
+    E-Mail: <a href="mailto:kontakt@ptrckschrdtr.de">kontakt@ptrckschrdtr.de</a>
+  </p>
 
-      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-      <p>
-        Patrick Schrödter<br />
-        [PLACEHOLDER: Straße und Hausnummer]<br />
-        [PLACEHOLDER: PLZ] [PLACEHOLDER: Ort]
-      </p>
+  <h2 id="verantwortlich">
+    Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
+  </h2>
+  <p>
+    Patrick Schrödter<br />
+    [PLACEHOLDER: Straße und Hausnummer]<br />
+    [PLACEHOLDER: PLZ] [PLACEHOLDER: Ort]
+  </p>
 
-      <h2>Haftung für Inhalte</h2>
-      <p>
-        Als Diensteanbieter bin ich gemäß § 7 Abs. 1 DDG für eigene Inhalte auf
-        dieser Website nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8
-        bis 10 DDG bin ich als Diensteanbieter jedoch nicht verpflichtet,
-        übermittelte oder gespeicherte fremde Informationen zu überwachen oder
-        nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit
-        hinweisen.
-      </p>
-      <p>
-        Verpflichtungen zur Entfernung oder Sperrung der Nutzung von
-        Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt.
-        Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der
-        Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von
-        entsprechenden Rechtsverletzungen werde ich diese Inhalte umgehend
-        entfernen.
-      </p>
+  <h2 id="haftung-inhalte">Haftung für Inhalte</h2>
+  <p>
+    Als Diensteanbieter bin ich gemäß § 7 Abs. 1 DDG für eigene Inhalte auf
+    dieser Website nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis
+    10 DDG bin ich als Diensteanbieter jedoch nicht verpflichtet, übermittelte
+    oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu
+    forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
+  </p>
+  <p>
+    Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen
+    nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche
+    Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten
+    Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden
+    Rechtsverletzungen werde ich diese Inhalte umgehend entfernen.
+  </p>
 
-      <h2>Haftung für Links</h2>
-      <p>
-        Diese Website enthält Links zu externen Websites Dritter, auf deren
-        Inhalte ich keinen Einfluss habe. Deshalb kann ich für diese fremden
-        Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten
-        Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten
-        verantwortlich.
-      </p>
+  <h2 id="haftung-links">Haftung für Links</h2>
+  <p>
+    Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte
+    ich keinen Einfluss habe. Deshalb kann ich für diese fremden Inhalte auch
+    keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der
+    jeweilige Anbieter oder Betreiber der Seiten verantwortlich.
+  </p>
 
-      <h2>Urheberrecht</h2>
-      <p>
-        Die durch mich erstellten Inhalte und Werke auf dieser Website
-        unterliegen dem deutschen Urheberrecht. Die Vervielfältigung,
-        Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der
-        Grenzen des Urheberrechtes bedürfen meiner schriftlichen Zustimmung.
-        Downloads und Kopien dieser Seite sind nur für den privaten, nicht
-        kommerziellen Gebrauch gestattet.
-      </p>
-    </div>
-  </div>
-</BaseLayout>
+  <h2 id="urheberrecht">Urheberrecht</h2>
+  <p>
+    Die durch mich erstellten Inhalte und Werke auf dieser Website unterliegen
+    dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung
+    und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes
+    bedürfen meiner schriftlichen Zustimmung. Downloads und Kopien dieser Seite
+    sind nur für den privaten, nicht kommerziellen Gebrauch gestattet.
+  </p>
+</LegalLayout>

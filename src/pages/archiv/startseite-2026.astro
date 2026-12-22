@@ -2,6 +2,7 @@
 // Archiv: die Startseite bis 18.12.2026 (fünf Snap-Sections), unverändert
 // aufgehoben. Nicht verlinkt, noindex, nicht in der Sitemap.
 import RowTitle from "@/components/astro/RowTitle.astro"
+import ArchiveFooter from "@/components/astro/ArchiveFooter.astro"
 import BaseLayout from "@/layouts/BaseLayout.astro"
 import SectionIndicator from "@/components/astro/SectionIndicator.astro"
 import { entrySlug, getProjects, getPublishedPosts } from "@/lib/content"
@@ -26,6 +27,7 @@ const homeSections = [
 
 <BaseLayout
   noindex
+  hideFooter
   title="Archiv: Startseite bis Dezember 2026 — Patrick Schrödter"
   description="Patrick Schrödter, Design Engineer aus Berlin: Interfaces, Design Systems und Frontend aus einer Hand. Aufgewachsen mit Spraydosen, groß geworden mit Code."
 >
@@ -303,6 +305,7 @@ const homeSections = [
       </div>
     </section>
   </div>
+  <ArchiveFooter />
 </BaseLayout>
 
 <style>
