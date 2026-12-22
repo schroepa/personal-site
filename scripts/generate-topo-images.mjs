@@ -26,6 +26,12 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..")
 const blogDir = join(root, "src/content/blog")
 const outDir = join(root, "public/images/topo")
 
+/**
+ * Flächen ohne Blogpost: Slug + Tags wie im Frontmatter. „jetzt“ füllt die
+ * Jetzt-Kachel der Startseite, bis der 3D-Tag fertig ist.
+ */
+const EXTRA = [{ slug: "jetzt", tags: [] }]
+
 /** Minimaler Frontmatter-Leser: draft und tags (Inline- oder Listenform). */
 function readFrontmatter(src) {
   const fm = src.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? ""
@@ -79,14 +85,16 @@ async function writeMask(alpha, w, h, out) {
 async function main() {
   await mkdir(outDir, { recursive: true })
   const files = (await readdir(blogDir)).filter((f) => /\.mdx?$/.test(f))
-  let made = 0
-  const start = Date.now()
+  const entries = [...EXTRA]
   for (const file of files) {
-    const slug = file.replace(/\.mdx?$/, "")
     const { draft, tags } = readFrontmatter(
       await readFile(join(blogDir, file), "utf8")
     )
-    if (draft) continue
+    if (!draft) entries.push({ slug: file.replace(/\.mdx?$/, ""), tags })
+  }
+  let made = 0
+  const start = Date.now()
+  for (const { slug, tags } of entries) {
     for (const [variant, cfg] of Object.entries(TOPO_VARIANTS)) {
       const out = join(outDir, topoFileName(slug, variant))
       if (await exists(out)) continue
