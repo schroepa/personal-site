@@ -3,6 +3,7 @@ title: "alterli — Der ehrliche Altersvorsorge-Analyst"
 description: "Riester, Rürup, Pension und das neue Altersvorsorgedepot 2027 — ehrlich verglichen, für jede Berufsgruppe, ganz ohne Server und ohne Verkaufsabsicht."
 coverImage: "/images/gallery/alterli/alterli-hero.jpg"
 date: 2026-07-30
+area: "Eigene Produkte"
 tags: ["Astro", "React", "TypeScript", "FinTech", "Personal Finance"]
 url: "https://alterli.vercel.app"
 repo: "https://github.com/schroepa/Alterli"

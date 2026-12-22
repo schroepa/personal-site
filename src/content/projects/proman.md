@@ -3,6 +3,7 @@ title: "ProMan — Local-First Projektmanagement"
 description: "Kanban, Liste, Gantt, Kalender und Docs in einer App — gespeichert als Markdown in einem Ordner auf deiner Festplatte. Kein Backend, keine Telemetrie, Obsidian-kompatibel."
 coverImage: "/images/gallery/proman/proman-board.jpg"
 date: 2026-10-07
+area: "Eigene Produkte"
 tags: ["TypeScript", "Vite", "Local-First", "Design Systems", "Accessibility"]
 url: "https://proman.ptrckschrdtr.de"
 repo: "https://github.com/schroepa/pro-man"

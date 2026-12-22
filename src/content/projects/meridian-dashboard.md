@@ -2,6 +2,7 @@
 title: "Meridian — Analytics Dashboard"
 description: "Redesign eines komplexen Daten-Dashboards mit Fokus auf kognitive Last, Informationshierarchie und Echtzeit-Interaktion."
 date: 2024-07-15
+area: "Für Unternehmen"
 tags: ["UI Design", "Data Visualization", "React", "Recharts"]
 featured: true
 ---

@@ -4,9 +4,9 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "predev": "node scripts/generate-topo-images.mjs",
+    "predev": "node scripts/generate-topo-images.mjs && node scripts/generate-project-thumbs.mjs",
     "dev": "astro dev",
-    "prebuild": "node scripts/copy-fonts.mjs && node scripts/generate-topo-images.mjs",
+    "prebuild": "node scripts/copy-fonts.mjs && node scripts/generate-topo-images.mjs && node scripts/generate-project-thumbs.mjs",
     "build": "NODE_OPTIONS=--max-old-space-size=8192 astro build",
     "postbuild": "node scripts/generate-cv-pdf.mjs && node scripts/generate-og-images.mjs",
     "postinstall": "playwright install chromium && node scripts/copy-fonts.mjs",

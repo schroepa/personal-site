@@ -3,6 +3,7 @@ title: "Tintfield — Farbskalen, die einfach funktionieren"
 description: "Eine Farbe rein, eine komplette, kontrastsichere Skala raus — im System, das du ohnehin nutzt: Tailwind, Radix, Material und mehr. Ohne Einstellungen, ohne Anmeldung."
 coverImage: "/images/gallery/tintfield/tintfield-hero.jpg"
 date: 2026-09-24
+area: "Eigene Produkte"
 tags: ["Astro", "React", "TypeScript", "OKLCH", "Design Systems", "Tool"]
 url: "https://tintfield.ptrckschrdtr.de"
 repo: "https://github.com/schroepa/Color-Ramp-Generator-"

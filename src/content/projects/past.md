@@ -3,7 +3,8 @@ title: "PAST — Versuchen wir’s mal analog"
 description: "Wenn wir es zurückführen wollen müssen wir unser Muscle Memory abrufen können – wir gehen aufs Ganze!"
 coverImage: "/images/gallery/past/past-3.webp"
 date: 2024-07-15
-tags: ["UI Design", "Data Visualization", "React", "Recharts"]
+area: "Graffiti & Lettering"
+tags: ["Graffiti", "Lettering", "Analog"]
 featured: true
 ---
 

@@ -79,6 +79,17 @@ export async function getProjects(): Promise<Project[]> {
   return [...projects].sort(byDateDesc)
 }
 
+/**
+ * Projekttitel in Name und Unterzeile teilen: „Teller — ausgewogen essen“
+ * wird zu „Teller“ und „Ausgewogen essen“. Ohne „ — “ gibt es keine Unterzeile.
+ */
+export function splitTitle(title: string): { name: string; sub?: string } {
+  const [name, ...rest] = title.split(" — ")
+  const sub = rest.join(" — ")
+  if (!sub) return { name }
+  return { name, sub: sub.charAt(0).toUpperCase() + sub.slice(1) }
+}
+
 /** Wandelt einen Eintrag in das Prev/Next-Format um. */
 export function toPrevNext(
   entry: BlogPost | BlogPostEn | Project | undefined,
