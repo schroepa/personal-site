@@ -1,4 +1,4 @@
-export type TopoVariant = "header" | "thumb" | "og"
+export type TopoVariant = "header" | "thumb" | "card" | "og"
 
 export interface TopoVariantConfig {
   lines: number

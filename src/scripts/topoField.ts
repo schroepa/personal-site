@@ -204,7 +204,9 @@ function start(): void {
     if (!ctx) return
     el.appendChild(canvas)
     const variant = (
-      el.dataset.topo === "thumb" ? "thumb" : "header"
+      el.dataset.topo && el.dataset.topo in TOPO_VARIANTS
+        ? el.dataset.topo
+        : "header"
     ) as TopoVariant
     const s: Surface = {
       el,
