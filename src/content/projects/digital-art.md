@@ -3,7 +3,9 @@ title: "Digital Art — Lettering, Graffiti, Tags & Styles"
 description: "Lesbarkeit ist dann doch nicht immer Respekt"
 coverImage: "/images/gallery/digital-graffiti/IMG_0132.webp"
 date: 2026-11-05
-tags: ["UI Design", "Data Visualization", "React", "Recharts"]
+area: "Graffiti & Lettering"
+pinned: 3
+tags: ["Graffiti", "Lettering", "Procreate", "Digital Art"]
 featured: true
 ---
 

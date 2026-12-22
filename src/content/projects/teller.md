@@ -3,6 +3,8 @@ title: "Teller — ausgewogen essen, ohne zu zählen"
 description: "Eine Ernährungs-App für genau eine Nutzerin: aus einem Küchen-Spickzettel wird ein Teller-Baukasten mit eigenem Design System, Federn, WebGL-Shadern und Wissen an der richtigen Stelle."
 coverImage: "/images/gallery/teller/teller-hero.jpg"
 date: 2026-12-09
+area: "Eigene Produkte"
+pinned: 1
 tags: ["Design Systems", "Motion", "Accessibility", "Astro", "WebGL", "Figma", "KI"]
 url: "https://lenas-teller.vercel.app"
 featured: true

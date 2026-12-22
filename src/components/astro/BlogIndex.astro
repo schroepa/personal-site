@@ -2,6 +2,7 @@
 // Blog-Übersicht, geteilt von /blog und /en/blog:
 // Kachelraster wie auf der Startseite (Titel, drei angepinnte Beiträge,
 // Themen = Filter) · Suche · alle Artikel kompakt nach Monat.
+import "@/styles/index-page.css"
 import RowTitle from "@/components/astro/RowTitle.astro"
 import TopoField from "@/components/astro/TopoField.astro"
 import { PILLARS } from "@/content/config"
@@ -159,7 +160,7 @@ const isHidden = (i: number) => i >= PAGE_SIZE
 const count = (n: number) => `${n} ${n === 1 ? t.one : t.many}`
 ---
 
-<div class="page-grid blog-page" data-blog-index data-page-size={PAGE_SIZE}>
+<div class="page-grid index-page" data-blog-index data-page-size={PAGE_SIZE}>
   {
     /* ── Kachelraster: Titel · angepinnte Beiträge · Themen ───────────────── */
   }
@@ -364,161 +365,8 @@ const count = (n: number) => `${n} ${n === 1 ? t.one : t.many}`
 </div>
 
 <style>
-  /* ── Seite: Raster beginnt wie auf der Startseite unter der Nav ──────── */
-  .blog-page {
-    padding-top: var(--nav-clearance);
-    padding-bottom: 6rem;
-  }
-
-  /* ── Kachelraster: 12 Spalten, 1 px Linien über gap + Hintergrund ────── */
-  .tiles {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(15rem, auto)) auto;
-    gap: 1px;
-    background: var(--rule-strong);
-    border: 1px solid var(--rule-strong);
-  }
-
-  .tiles--empty {
-    grid-template-rows: auto;
-  }
-
-  /* Solange die Canvas läuft (gridWarp.ts), zeichnet sie die Linien */
-  .tiles.is-warp {
-    background: var(--background);
-    border-color: transparent;
-  }
-
-  .tiles :global(.sp-warp-canvas) {
-    position: absolute;
-    z-index: 2;
-    pointer-events: none;
-  }
-
-  .tile {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    min-width: 0;
-    padding: 1.5rem;
-    background: var(--background);
-    color: var(--foreground);
-    text-decoration: none;
-  }
-
-  .tile-title {
-    grid-column: span 4;
-    grid-row: span 2;
-    justify-content: space-between;
-  }
-
-  .tiles--empty .tile-title {
-    grid-column: 1 / -1;
-    grid-row: auto;
-  }
-
-  .tile-lead {
-    margin: 0;
-    max-width: 24rem;
-    color: var(--muted-foreground);
-  }
-
-  /* ── Angepinnte Beiträge ─────────────────────────────────────────────── */
-  .pin {
-    grid-column: span 3;
-    gap: 1rem;
-    transition: background-color var(--dur-fast) var(--ease-out);
-  }
-
-  .pin:hover {
-    background: color-mix(in oklch, var(--foreground) 3%, var(--background));
-  }
-
-  .pin:focus-visible {
-    outline: var(--focus-width) solid var(--focus-color);
-    outline-offset: calc(-1 * var(--focus-offset));
-  }
-
-  .pin-media {
-    position: relative;
-    flex: 1;
-    min-height: 6rem;
-    overflow: hidden;
-    background: var(--muted);
-  }
-
-  .pin-media :global(.pin-topo-sm) {
-    display: none;
-  }
-
-  /* Topografie größer als ihr Fenster: Ausschnitt statt neues Motiv */
-  .pin-media :global(.pin-topo) {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    height: auto;
-    aspect-ratio: 3 / 2;
-    transform: translate(-50%, -50%);
-  }
-  .pin--2 .pin-media :global(.pin-topo) {
-    width: 190%;
-  }
-  .pin--3 .pin-media :global(.pin-topo) {
-    width: 100%;
-  }
-
-  .pin-body {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    min-width: 0;
-  }
-
-  .pin-label {
-    color: var(--muted-foreground);
-  }
-
-  .pin-title {
-    margin: 0;
-    font-size: var(--fs-base);
-    font-weight: 500;
-    line-height: var(--leading-snug);
-    letter-spacing: var(--tracking-snug);
-    text-wrap: balance;
-  }
-
-  /* Platz 1: Topografie randlos, läuft nach unten zum Text hin aus */
-  .pin--1 {
-    grid-column: span 5;
-    grid-row: span 2;
-  }
-
-  .pin--1 .pin-media {
-    margin: -1.5rem -1.5rem 0;
-    background: none;
-  }
-
-  .pin--1 .pin-media :global(.pin-topo) {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    aspect-ratio: auto;
-    transform: none;
-  }
-
-  .pin--1 .pin-title {
-    font-size: clamp(var(--fs-lg), 2.4vw, var(--fs-2xl));
-    font-weight: 800;
-    line-height: var(--leading-tight);
-    letter-spacing: var(--tracking-display-3);
-  }
-
-  .pin--1 .pin-cta {
-    margin-top: 0.5rem;
-  }
+  /* Raster, Kacheln und Zeilen: src/styles/index-page.css (geteilt mit
+     /projects). Hier nur Suche, Filter-Zustand und Leerzustand. */
 
   [data-blog-index] [hidden] {
     display: none;
@@ -540,33 +388,6 @@ const count = (n: number) => `${n} ${n === 1 ? t.one : t.many}`
     }
   }
 
-  .section-label {
-    margin: 0 0 1.5rem;
-  }
-
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1rem;
-    margin: 0;
-    font-size: var(--fs-xs);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-    color: var(--muted-foreground);
-  }
-
-  .desc {
-    margin: 0;
-    font-size: var(--fs-sm);
-    line-height: var(--leading-normal);
-    color: var(--muted-foreground);
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    overflow: hidden;
-  }
-
   .text-button {
     flex: none;
     min-height: var(--hit-min);
@@ -581,88 +402,9 @@ const count = (n: number) => `${n} ${n === 1 ? t.one : t.many}`
     color: var(--foreground);
   }
 
-  .topic:focus-visible,
   .text-button:focus-visible {
     outline: var(--focus-width) solid var(--focus-color);
     outline-offset: var(--focus-offset);
-  }
-
-  /* ── Themen-Kacheln ──────────────────────────────────────────────────── */
-  .topics {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(var(--topic-cols), minmax(0, 1fr));
-    gap: 1px;
-  }
-
-  .topic {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 1rem;
-    border: 0;
-    background: var(--background);
-    color: var(--foreground);
-    text-align: left;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .topic:focus-visible {
-    z-index: 1;
-  }
-
-  /* „Hier bist du“: 2 px Linie oben in der Kachel */
-  .topic::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 2px;
-    background: var(--primary-ink);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--dur-base) var(--ease-out);
-  }
-
-  .topic[aria-pressed="true"]::before {
-    transform: scaleX(1);
-  }
-
-  .topic-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0.5rem;
-  }
-
-  .topic-label {
-    font-size: var(--fs-base);
-    font-weight: 500;
-    line-height: var(--leading-snug);
-    letter-spacing: var(--tracking-snug);
-  }
-
-  .topic-count {
-    font-size: var(--fs-xs);
-    color: var(--muted-foreground);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .topic-desc {
-    font-size: var(--fs-sm);
-    line-height: 1.45;
-    color: var(--muted-foreground);
-  }
-
-  .topic-label,
-  .topic-desc {
-    transition: color var(--dur-fast) var(--ease-out);
-  }
-
-  @media (hover: hover) {
-    .topic:hover .topic-desc {
-      color: var(--foreground);
-    }
   }
 
   /* ── Suche ───────────────────────────────────────────────────────────── */
@@ -716,80 +458,8 @@ const count = (n: number) => `${n} ${n === 1 ? t.one : t.many}`
     font-variant-numeric: tabular-nums;
   }
 
-  /* ── Liste nach Monaten ──────────────────────────────────────────────── */
-  .month {
-    display: grid;
-    grid-template-columns: 12rem minmax(0, 1fr);
-    gap: 1.5rem;
-    border-top: 1px solid var(--rule-strong);
-  }
-
-  .month-label {
-    position: sticky;
-    top: var(--nav-clearance);
-    align-self: start;
-    margin: 0;
-    padding: 1.25rem 0;
-    color: var(--muted-foreground);
-  }
-
-  .rows {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 14rem;
-    gap: 1.5rem;
-    align-items: baseline;
-    padding: 1.25rem 0;
-    border-bottom: 1px solid var(--rule);
-    color: var(--foreground);
-    text-decoration: none;
-    transition: opacity var(--dur-base) var(--ease-out);
-  }
-
-  /* Letzte Zeile im Monat: die Linie des nächsten Monats reicht */
-  .month:not(:last-of-type) li:last-child .row {
-    border-bottom-color: transparent;
-  }
-
-  .row:focus-visible {
-    outline: var(--focus-width) solid var(--focus-color);
-    outline-offset: var(--focus-offset-row);
-  }
-
-  .row-text {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    min-width: 0;
-    max-width: var(--text-max);
-  }
-
-  .row-name {
-    padding-right: 24px;
-    font-size: var(--fs-base);
-    font-weight: 500;
-    line-height: var(--leading-snug);
-    letter-spacing: var(--tracking-snug);
-  }
-
-  .row-meta {
-    justify-content: space-between;
-  }
-
   .more {
     margin-top: 1.5rem;
-  }
-
-  /* Kontext-Dimming: nicht gehoverte Einträge zurücktreten */
-  @media (hover: hover) {
-    .archive:has(.row:hover) .row:not(:hover) {
-      opacity: 0.4;
-    }
   }
 
   /* ── Leerzustand ─────────────────────────────────────────────────────── */
@@ -798,136 +468,8 @@ const count = (n: number) => `${n} ${n === 1 ? t.one : t.many}`
     color: var(--muted-foreground);
   }
 
-  /* Schmale Kacheln: „Design Engineering“ soll in eine Zeile passen */
-  @media (max-width: 1400px) {
-    .topic-label {
-      font-size: var(--fs-sm);
-    }
-  }
-
-  /* ── Tablet ──────────────────────────────────────────────────────────── */
-  @media (max-width: 1100px) {
-    .tiles {
-      grid-template-rows: auto;
-    }
-
-    .tile-title,
-    .pin--1,
-    .pin--2,
-    .pin--3 {
-      grid-column: span 6;
-      grid-row: auto;
-    }
-
-    .tile-title,
-    .pin--1 {
-      min-height: 24rem;
-    }
-
-    .pin--2,
-    .pin--3 {
-      min-height: 16rem;
-    }
-
-    .topics {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .topic-label {
-      font-size: var(--fs-base);
-    }
-
-    /* Fehlt ein Thema, füllt die letzte Kachel die Reihe */
-    .topic:last-child:nth-child(3n + 1) {
-      grid-column: span 3;
-    }
-    .topic:last-child:nth-child(3n + 2) {
-      grid-column: span 2;
-    }
-
-    .month {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0;
-    }
-
-    .month-label {
-      position: static;
-      padding-bottom: 0;
-    }
-  }
-
   /* ── Mobil ───────────────────────────────────────────────────────────── */
   @media (max-width: 640px) {
-    .tile-title,
-    .pin--1,
-    .pin--2,
-    .pin--3 {
-      grid-column: 1 / -1;
-      min-height: 0;
-    }
-
-    .tile {
-      padding: 1rem;
-    }
-
-    .tile-title {
-      gap: 0.75rem;
-    }
-
-    .pin--1 {
-      min-height: 22rem;
-    }
-
-    .pin--1 .pin-media {
-      margin: -1rem -1rem 0;
-    }
-
-    /* Platz 2 und 3 kompakt, damit die Themen nah am ersten Bildschirm sind */
-    .pin--2,
-    .pin--3 {
-      flex-direction: row;
-      align-items: flex-start;
-    }
-
-    .pin:not(.pin--1) .pin-media {
-      flex: none;
-      width: 80px;
-      min-height: 0;
-      aspect-ratio: 3 / 2;
-    }
-
-    .pin:not(.pin--1) .pin-media :global(.pin-topo) {
-      display: none;
-    }
-
-    .pin-media :global(.pin-topo-sm) {
-      display: block;
-    }
-
-    /* Zwei Spalten, nur Name und Anzahl: alle Themen auf einen Blick */
-    .topics {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .topic:last-child:nth-child(n) {
-      grid-column: auto;
-    }
-    .topic:last-child:nth-child(odd) {
-      grid-column: span 2;
-    }
-
-    .topic {
-      padding: 0.875rem 0.75rem;
-    }
-
-    .topic-label {
-      font-size: var(--fs-sm);
-    }
-
-    .topic-desc {
-      display: none;
-    }
-
     .finder-icon {
       margin-right: -0.25rem;
     }
@@ -935,33 +477,6 @@ const count = (n: number) => `${n} ${n === 1 ? t.one : t.many}`
     .finder {
       gap: 1rem;
       margin-bottom: 2rem;
-    }
-
-    .section-label {
-      margin-bottom: 1rem;
-    }
-
-    /* Kompakt: in der Liste trägt mobil der Titel allein */
-    .row .desc {
-      display: none;
-    }
-
-    .row {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.5rem;
-      padding: 1rem 0;
-    }
-
-    .row-meta {
-      justify-content: flex-start;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .topic::before,
-    .pin,
-    .row {
-      transition: none;
     }
   }
 </style>

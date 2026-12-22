@@ -2,6 +2,8 @@
 title: "Kundenportal — gebaut für Sparten, die es noch nicht gibt"
 description: "Strom, Wasser, Bus und Schwimmbad in einem Konto: wie ich für einen regionalen Versorger ein Kundenportal gestalte, das mit jeder neuen Sparte mitwächst. Mit Figma-Variablen in drei Aliasketten, einer Rahmenfarbe mit nur 1,25 : 1 Kontrast, bei der Eingabefelder fast mit dem Hintergrund verschmelzen, und einer Projekt-Doku, die am Ende ihre eigene Kommandozeile bekam."
 date: 2026-12-09
+area: "Für Unternehmen"
+pinned: 2
 tags: ["Design Systems", "UX Design", "Accessibility", "Figma", "Dokumentation", "KI"]
 featured: false
 ---

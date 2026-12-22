@@ -2,6 +2,7 @@
 title: "Gradient Studio"
 description: "Ein Browser-Tool für weiche, körnige und animierte Farbverläufe. Export als Bild, Video, CSS oder Embed. Gebaut für diese Seite, kostenlos für alle."
 date: 2026-05-07
+area: "Eigene Produkte"
 tags: ["React", "WebGL", "WebCodecs", "Tool"]
 featured: true
 url: "https://ptrckschrdtr.de/tools/gradient-generator"

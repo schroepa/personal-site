@@ -3,7 +3,8 @@ title: "A new digital sketch comes to life…"
 description: "On some soccer evening while Union Berlin wins"
 coverImage: "/images/gallery/roser-sketch-01/IMG_0432.webp"
 date: 2024-07-15
-tags: ["Pro Create", "Digital Art", "Graffiti", "Lettering"]
+area: "Graffiti & Lettering"
+tags: ["Procreate", "Digital Art", "Graffiti", "Lettering"]
 featured: true
 ---
 

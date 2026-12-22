@@ -13,6 +13,16 @@ export const PILLARS = [
   "Werkstatt",
 ] as const
 
+/**
+ * Bereiche der Projekt-Übersicht, in dieser Reihenfolge. Jedes Projekt gehört
+ * zu genau einem; die Tags bleiben frei.
+ */
+export const AREAS = [
+  "Für Unternehmen",
+  "Eigene Produkte",
+  "Graffiti & Lettering",
+] as const
+
 const blogSchema = z.object({
   title: z.string(),
   description: z.string(),
@@ -53,6 +63,10 @@ const projects = defineCollection({
     date: z.coerce.date(),
     /** Datum der letzten inhaltlichen Überarbeitung (für dateModified) */
     updated: z.coerce.date().optional(),
+    /** Bereich in der Projekt-Übersicht (/projects) */
+    area: z.enum(AREAS),
+    /** In der Übersicht anpinnen: 1 = große Kachel, 2 und 3 = kleine */
+    pinned: z.number().int().min(1).max(3).optional(),
     tags: z.array(z.string()),
     url: z.string().url().optional(),
     repo: z.string().url().optional(),

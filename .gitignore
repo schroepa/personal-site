@@ -31,3 +31,6 @@ pnpm-debug.log*
 
 # generierte Topografie-Standbilder (scripts/generate-topo-images.mjs)
 public/images/topo/
+
+# generierte Projekt-Vorschaubilder (scripts/generate-project-thumbs.mjs)
+public/images/thumbs/

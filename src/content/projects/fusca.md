@@ -3,6 +3,7 @@ title: "Fussball Scouting — vom Spielfeldrand direkt in die Analyse"
 description: "Eine mobile-first Scouting-App für den Amateur- und Jugendfußball: am Platz erfassen, offline arbeiten, zu Hause am Desktop auswerten."
 coverImage: "/images/gallery/fusca/fusca-uebersicht.jpg"
 date: 2026-07-30
+area: "Eigene Produkte"
 tags: ["Astro", "React", "Supabase", "PWA", "Sports Tech"]
 url: "https://fusca-sepia.vercel.app"
 repo: "https://github.com/schroepa/fussball-scouting-app"

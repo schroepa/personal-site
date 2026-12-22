@@ -1,7 +1,7 @@
 # ptrckschrdtr.de — Design Styleguide
 
 **Status:** Living document — beschreibt den **Live-Stand** der Seite
-**Letzte Aktualisierung:** 2026-12-22 (Blog-Übersicht: Kachelraster wie auf der Startseite mit Titel, drei angepinnten Beiträgen und Themen; davor Blog-Übersicht: Themen-Kacheln als Filter, Suche, drei neueste Artikel groß, Rest kompakt nach Monat; Footer-Rechtszeile bricht mobil um; davor Startseite: Bento-Reihe mit zweitem Projekt, Graffiti, weiteren Artikeln und Werkzeugen, Artikel-Kachel mit Topografie; davor Jetzt-Kachel zeigt bis zum 3D-Tag eine Topografie-Fläche statt des grauen Platzhalters; davor 2026-12-19 Gradient-Tool wird „Gradient Studio“: WebGL-Renderer für Vorschau und Export, Animation, Text-Layer, Exportformate, englische Fassung unter `/en/tools/gradient-generator`; davor 2026-12-18 Startseite „Werkstatt“ live, alte Startseite unter `/archiv/startseite-2026`; davor Projekt- und Artikellisten ohne Nummerierung; davor Prototyp Startseite: Rahmenlinien im Topo-Feld; davor Listenzeilen: Neon-Dot und Unterstrich beim Hover; Roadmap: Prototyp der neuen Startseite unter `/prototypes/startseite`; davor Topografie: Gipfel-Highlight in Neon-Gelb; davor Primärfarbe Neon-Gelb `--primary` für Auswahl, Primär-Buttons und (auf Dunkel) Fokus und aktive Zustände; davor Blog: fünf Themen-Säulen als Tags, englische Fassungen unter `/en/blog` mit Sprachwechsel-Link; davor Footer: RSS-Link in der Rechtszeile; Basis `main` @ `a8e2b21`)
+**Letzte Aktualisierung:** 2026-12-22 (Projekt-Übersicht: Kachelraster wie im Blog, drei angepinnte Projekte, Liste nach Bereichen mit Vorschaubild; davor Blog-Übersicht: Kachelraster wie auf der Startseite mit Titel, drei angepinnten Beiträgen und Themen; davor Blog-Übersicht: Themen-Kacheln als Filter, Suche, drei neueste Artikel groß, Rest kompakt nach Monat; Footer-Rechtszeile bricht mobil um; davor Startseite: Bento-Reihe mit zweitem Projekt, Graffiti, weiteren Artikeln und Werkzeugen, Artikel-Kachel mit Topografie; davor Jetzt-Kachel zeigt bis zum 3D-Tag eine Topografie-Fläche statt des grauen Platzhalters; davor 2026-12-19 Gradient-Tool wird „Gradient Studio“: WebGL-Renderer für Vorschau und Export, Animation, Text-Layer, Exportformate, englische Fassung unter `/en/tools/gradient-generator`; davor 2026-12-18 Startseite „Werkstatt“ live, alte Startseite unter `/archiv/startseite-2026`; davor Projekt- und Artikellisten ohne Nummerierung; davor Prototyp Startseite: Rahmenlinien im Topo-Feld; davor Listenzeilen: Neon-Dot und Unterstrich beim Hover; Roadmap: Prototyp der neuen Startseite unter `/prototypes/startseite`; davor Topografie: Gipfel-Highlight in Neon-Gelb; davor Primärfarbe Neon-Gelb `--primary` für Auswahl, Primär-Buttons und (auf Dunkel) Fokus und aktive Zustände; davor Blog: fünf Themen-Säulen als Tags, englische Fassungen unter `/en/blog` mit Sprachwechsel-Link; davor Footer: RSS-Link in der Rechtszeile; Basis `main` @ `23ee024`)
 
 > **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
 > Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
@@ -73,7 +73,7 @@ Ist der Inhalt höher als der Viewport, wächst die Section mit; nichts wird abg
 
 ### Unterseiten
 
-`/projects` startet mit einem Hero über `min-height: 40dvh`, Titel und Lead unten links (`padding-bottom: 3rem`), damit die ersten Einträge schon im ersten Viewport stehen (auch mobil). `/blog` beginnt stattdessen direkt mit einem Kachelraster (siehe Blog-Liste).
+`/projects` und `/blog` beginnen ohne Hero direkt mit einem Kachelraster unter `--nav-clearance`. Das gemeinsame Gerüst (Raster, angepinnte Kacheln, Themen- bzw. Bereichskacheln, gruppierte Zeilen) steht in `src/styles/index-page.css` und gilt innerhalb von `.index-page`; Details unter Projekt-Liste und Blog-Liste.
 
 ---
 
@@ -286,7 +286,7 @@ Keine `box-shadow`-Hover zur Hebung, kein Card-Lift. Einzige Ausnahme ist das Le
 
 ## 6. UI-Komponenten
 
-### Textverzeichnis (Projekte, Artikel)
+### Textverzeichnis (Archiv-Startseite)
 
 ```
 Teller — ausgewogen essen, ohne zu zählen     2026
@@ -295,13 +295,22 @@ Eine Ernährungs-App für genau eine Nutzerin: …
 
 - Grid `1fr auto` ohne Nummerierung (Nummern wirken KI-entworfen, Patrick Dez. 2026), Trennlinie `--rule` oben an der Liste und unter jedem Eintrag.
 - Jahr: `--fs-xs`, `--muted-foreground`, Titel `--fs-base`, Gewicht 500.
-- Auf `/projects` stehen unter dem Titel die Beschreibung (`--fs-sm`, `--muted-foreground`, max. 60ch, auf 2 Zeilen gekürzt) und bis zu drei Tags (Tag-Stil, mit ` · ` getrennt). Sortierung: neueste zuerst, gleiche Reihenfolge wie Vor/Zurück in den Case Studies. Die Startseite zeigt unter dem Titel die Beschreibung als einzeiligen Teaser (`.home-list-desc`, `--fs-sm`, `--muted-foreground`, mit Auslassungspunkten gekürzt).
-- **Hover-Vorschau** (Desktop ≥ 901 px, `hover: hover`): Cover-Bild erscheint fix rechts (`right: 10%`, Breite `clamp(200px, 22vw, 380px)`, 4:3), Fade 300 ms.
-- Liste und Label-Zeile sind gleich breit, überall auf `--text-max` begrenzt (`/projects` und Archiv-Startseite).
+- Unter dem Titel steht die Beschreibung als einzeiliger Teaser (`.home-list-desc`, `--fs-sm`, `--muted-foreground`, mit Auslassungspunkten gekürzt).
+- Liste und Label-Zeile sind gleich breit, auf `--text-max` begrenzt.
+
+### Projekt-Liste (`/projects`)
+
+Gleiches Gerüst wie die Blog-Liste (`src/styles/index-page.css`), Unterschiede:
+
+- **Kachelraster:** Titel (4 Spalten), Platz 1 (5), Platz 2 und 3 (3), darunter die Bereiche. Angepinnt wird per Frontmatter `pinned: 1` bis `3`, freie Plätze füllen die neuesten Projekte. Statt Topografie das Projekt-Cover, `object-fit: cover`, Platz 1 randlos und links ausgerichtet; beim Hover `scale(1.02)` in `--dur-slow`. Projekte ohne Cover (vertraulich) zeigen nur Text: Bereich oben, Name unten. Platz 1 mit Beschreibung und „Ansehen →“, Platz 2 und 3 mit Unterzeile.
+- **Bereiche:** Jedes Projekt gehört per Frontmatter `area` zu genau einem: Für Unternehmen · Eigene Produkte · Graffiti & Lettering (`AREAS`, feste Reihenfolge). Die Kacheln sind Sprungmarken mit Anzahl und „↓“, kein Filter: bei rund einem Dutzend Projekten bleibt alles sichtbar, daher auch keine Suche.
+- **Alle Projekte:** nach Bereich gruppiert, darin neueste zuerst. Zeile: Name `--fs-base`/500, Unterzeile `--fs-sm` `--muted-foreground`, zwei Stichworte und Jahr (18rem, Tag-Stil), Vorschaubild 7.5rem breit, 3:2 (bis 1100 px 6rem, bis 640 px 80 px rechts neben dem Text). Ohne Cover bleibt der Platz leer.
+- **Name und Unterzeile** kommen aus dem Titel, geteilt am „ — “ (`splitTitle()`); ohne Unterzeile steht die Beschreibung.
+- **Vorschaubilder:** `scripts/generate-project-thumbs.mjs` verkleinert die Cover beim Build auf 320 und 960 px (WebP, nicht eingecheckt).
 
 ### Blog-Liste (`/blog`, `/en/blog`)
 
-Komponente `BlogIndex.astro`, auf Deutsch und Englisch identisch (englisch: Lead, Filter- und Listen-Labels übersetzt, Datum `en-GB`). Ohne englische Fassungen zeigt `/en/blog` nur den Hero mit Link zum deutschen Blog und ist `noindex`.
+Komponente `BlogIndex.astro`, Gerüst in `src/styles/index-page.css`, auf Deutsch und Englisch identisch (englisch: Lead, Filter- und Listen-Labels übersetzt, Datum `en-GB`). Ohne englische Fassungen zeigt `/en/blog` nur den Hero mit Link zum deutschen Blog und ist `noindex`.
 
 Ziel: Orientierung auch bei 100+ Artikeln. Aufbau von oben nach unten:
 
@@ -459,7 +468,6 @@ Alle Transitions in Astro-Komponenten und CSS-Dateien nutzen diese Tokens; keine
 | Wort-Reveal (`reveal-word`) | `--dur-slow`, 35 ms Versatz pro Wort | `--ease-out`, `translateY(110%)` → 0 |
 | Hero-Fade (Archiv-Startseite) | 600 ms | `--ease-out` |
 | Mobiles Overlay | 280 ms, Links 450 ms gestaffelt | Hauskurve, `translateY(12px)` |
-| Hover-Vorschau | 300 ms | Hauskurve |
 | Scroll-Hinweis | 2.5 s, 3 Durchläufe, dann Ruhe | `--ease-in-out`, 5 px auf und ab |
 | Nav-Scramble | 380 ms | 30 fps |
 | Consent-Banner | `--dur-base` | `--ease-out`, `translateY(12px)` + Fade; aus bei Reduced Motion |
@@ -552,6 +560,7 @@ src/
 │   ├── typography.css       t-* Klassen
 │   ├── animations.css       Keyframes, Reveal, Reduced Motion
 │   ├── prose.css            Markdown-Styling
+│   ├── index-page.css       Gerüst der Übersichten /blog und /projects
 │   └── fonts.css            @font-face Geist / Geist Mono
 docs/
 ├── content-plan/            Content-Plan (README) und Ideen-Backlog
