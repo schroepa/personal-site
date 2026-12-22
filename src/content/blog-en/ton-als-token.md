@@ -3,7 +3,7 @@ title: "Tone as a token: making a product sound like one person"
 description: "“Friendly and approachable” helps nobody write an error message. How I break tone down into situations, rules and examples, and test part of it automatically."
 date: 2026-12-22
 tags: ["UX & Sprache"]
-draft: true
+draft: false
 social: "“Friendly and approachable” is in almost every tone guide. When you're writing an error message, it helps exactly zero. So I treat tone like colour in a design system: fixed roles, clear rules, one test."
 ---
 
@@ -29,13 +29,13 @@ So if you've only defined the voice, you've picked the font. You still need the 
 
 A good colour token isn't called "light grey", it's called "line". It describes the job, not the look. That works for tone as well. Instead of "friendly" I need names for situations:
 
-| Situation | Rule | What it sounds like |
-| --- | --- | --- |
-| Asking for something | Say what you want and what it means | "Mind if I count?" |
-| Showing where things stand | Give the number, don't judge it | "120 kcal over your budget" |
-| Something went well | Name what's new, no applause | "Newly discovered: tempeh" |
-| Nothing to see here | Say what's going on and show a way out | "Page not found." plus four ways on |
-| Things get sensitive | Reassure right here, not in the small print | "No data stored" |
+| Situation                  | Rule                                        | What it sounds like                 |
+| -------------------------- | ------------------------------------------- | ----------------------------------- |
+| Asking for something       | Say what you want and what it means         | "Mind if I count?"                  |
+| Showing where things stand | Give the number, don't judge it             | "120 kcal over your budget"         |
+| Something went well        | Name what's new, no applause                | "Newly discovered: tempeh"          |
+| Nothing to see here        | Say what's going on and show a way out      | "Page not found." plus four ways on |
+| Things get sensitive       | Reassure right here, not in the small print | "No data stored"                    |
 
 These are real examples, translated from German. The first is from the consent banner on this site, the fourth from my 404 page. The two in between are from [Teller](/projects/teller), my nutrition app. And the last one is from [alterli](/projects/alterli), my pension calculator.
 
@@ -52,8 +52,6 @@ Something I noticed while sorting: my own projects sound different from each oth
 **The customer portal** I'm working on for an [energy supplier](/projects/kundenportal-versorger) should sound calm and trustworthy. It's about bills and electricity, not entertainment. It's still allowed to be fun, but through the design, not through jokes on your invoice.
 
 One designer, three different tones. "Friendly and approachable" would fit all three. Which is exactly why it's useless as a description.
-
-<!-- PATRICK: A product or project where the tone jumped from page to page (formal and informal mixed, relaxed homepage, stiff form). What did that cause? No names needed. -->
 
 ## The list of banned words
 
@@ -86,8 +84,6 @@ Next, sort them by situation. My guess is five to eight piles, not more. For eac
 Then the word list. What do you never want to say? Mine has words that judge. A bank's might have words that play things down. Five words is a good start.
 
 Where it lives hardly matters, as long as it's next to the components and not in a slide deck. Besides colours and numbers, Figma can also store text as variables. That's handy for labels that keep coming back. I'd put the rules themselves wherever it says which button is meant for what. Why button texts in particular belong in the design system is something I've [written about before](/en/blog/button-label-wichtiger-als-farbe).
-
-<!-- PATRICK: Have you ever documented copy or tone rules right on the components in Figma? One sentence on what that looked like and whether anyone used it. -->
 
 ## Where the comparison ends
 

@@ -9,6 +9,8 @@
  * - Maus mit Hover: Linse um den Cursor (Linien weichen aus) plus Gelände-Unruhe.
  * - Touch/kein Hover: einmal pro Sitzung ein Intro (Raster legt sich glatt),
  *   danach eine Welle beim Tippen.
+ * - `data-grid-warp="lazy"` (Blog): kein Intro, WebGL startet erst mit der
+ *   ersten Mausbewegung oder Berührung. Hält das Laden der Seite frei.
  * - Je stärker eine Stelle ausgelenkt ist, desto mehr geht die Linie von
  *   `--rule-strong` nach `--primary-ink`.
  * - Der WebGL-Kontext existiert nur, solange das Raster sichtbar ist, und die
@@ -255,7 +257,11 @@ export function initGridWarp(): void {
       l.push([a, b])
       m.set(k, l)
     }
-    for (const el of tiles!.children) {
+    // Kachelgruppen (data-warp-group) zählen mit ihren einzelnen Kacheln
+    const cells = [...tiles!.children].flatMap((el) =>
+      el.hasAttribute("data-warp-group") ? [...el.children] : [el]
+    )
+    for (const el of cells) {
       if (el === canvas) continue
       const r = el.getBoundingClientRect()
       // Kachel um 0,5 px erweitert = Mitte der 1-px-Fuge bzw. des Rands
@@ -370,9 +376,19 @@ export function initGridWarp(): void {
     return { x: x - r.left, y: y - r.top, r }
   }
   let lastClient: [number, number] | null = null
+  const lazy = tiles.dataset.gridWarp === "lazy"
+  let armed = !lazy
+  let inView = false
+  const arm = () => {
+    if (armed) return
+    armed = true
+    if (inView && !gl) start()
+  }
 
   const onMove = (e: PointerEvent) => {
-    if (e.pointerType === "touch" || !gl) return
+    if (e.pointerType === "touch") return
+    arm()
+    if (!gl) return
     lastClient = [e.clientX, e.clientY]
     const { x, y, r } = local(e.clientX, e.clientY)
     const pad = RADIUS * 0.5
@@ -389,7 +405,9 @@ export function initGridWarp(): void {
     kick()
   }
   const onDown = (e: PointerEvent) => {
-    if (!isTouch() || !gl) return
+    if (!isTouch()) return
+    arm()
+    if (!gl) return
     const { x, y } = local(e.clientX, e.clientY)
     rips.push({ x, y, age: 0 })
     kick()
@@ -401,8 +419,11 @@ export function initGridWarp(): void {
   }
 
   const io = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) {
+    inView = entry.isIntersecting
+    if (inView) {
+      if (!armed) return
       if (!gl && !start()) return
+      if (lazy) return
       let played = false
       try {
         played = sessionStorage.getItem(INTRO_KEY) === "1"

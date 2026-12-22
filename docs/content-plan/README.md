@@ -114,8 +114,18 @@ erstem Tag.
    Säulen gemischt; ist der Backlog leer, neue Ideen aus Projekten und
    Repo-Historie ableiten und im Backlog ergänzen. Verwendete Ideen werden im
    selben PR im Backlog abgehakt (`- [x]`, mit Slug).
+   **Zum Lesen und Bearbeiten in der Claude-App** (Patricks Wunsch,
+   19.12.2026): Jeder Entwurf bekommt zusätzlich ein Claude Doc mit dem
+   Titel des Posts und zwei Tabs, „Deutsch“ und „English“. Oben stehen
+   Beschreibung, Social-Text, Säule und Slug, dann der Text. Platzhalter
+   erscheinen dort als sichtbares Zitat „**PATRICK:** …“, interne Links als
+   volle URL auf `https://www.ptrckschrdtr.de`. Die fünf Doc-Links stehen in
+   der PR-Beschreibung und in der Antwort im Projekt-Thread.
 4. **Auswahl (Patrick):** sagt im PR oder im Projekt, welche Entwürfe er will.
-   Diese werden überarbeitet; nur die ausgewählten bleiben im PR, der Rest
+   Hat er ein Doc bearbeitet, gilt **das Doc**: Claude liest beide Tabs und
+   übernimmt den Text in die Markdown-Dateien (Platzhalter-Zitate zurück in
+   `<!-- PATRICK: … -->` bzw. entfernt, Links wieder relativ). Danach werden
+   die Entwürfe überarbeitet; nur die ausgewählten bleiben im PR, der Rest
    fliegt raus (die Idee wandert im Backlog wieder auf offen).
 5. **Veröffentlichen:** `draft: false` für beide Sprachen, Merge. Vercel
    deployt, Header und OG-Bild entstehen automatisch.

@@ -3,7 +3,7 @@ title: "My new homepage was already online, but nobody knew"
 description: "Before my new homepage went live, it sat at a hidden address on the real site. What you find there that Figma won't show you."
 date: 2026-12-22
 tags: ["Design Engineering"]
-draft: true
+draft: false
 social: "My new homepage was online before anyone could see it: at a hidden address, with real content. That's where you find the bugs Figma doesn't show you."
 ---
 
@@ -38,8 +38,6 @@ And then things turned up there that weren't in the design at all. The lines bet
 The switch itself was almost boring. The prototype page became the homepage. If you still open the old prototype address, you automatically end up at the front. From the first prototype on the site to the switch took one evening.
 
 I didn't delete the old homepage. It's now at `/archiv/startseite-2026`, unchanged and just as hidden as the prototype used to be. Partly out of nostalgia. But also because it lets me check at any time whether the new one is really better.
-
-<!-- PATRICK: Is there anything about the old homepage you miss? Or has anyone said something about the new one? One sentence. -->
 
 ## When it's worth it
 

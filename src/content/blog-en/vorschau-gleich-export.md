@@ -3,7 +3,7 @@ title: "What you see is what comes out: preview equals export"
 description: "My gradient tool used to draw everything twice: once for the screen, once for the file. Why the two never quite matched, and what I changed."
 date: 2026-12-22
 tags: ["Werkstatt"]
-draft: true
+draft: false
 social: "Perfect in the preview, somehow different in the exported file. My gradient tool drew everything twice, in two different ways. Now there's only one."
 ---
 

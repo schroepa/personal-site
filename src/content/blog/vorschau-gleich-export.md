@@ -3,7 +3,7 @@ title: "Was du siehst, kommt auch raus: Vorschau gleich Export"
 description: "Mein Farbverlauf-Tool hat zweimal gezeichnet: einmal für den Bildschirm, einmal für die Datei. Warum das nie ganz gleich aussah und was ich geändert habe."
 date: 2026-12-22
 tags: ["Werkstatt"]
-draft: true
+draft: false
 social: "In der Vorschau perfekt, in der exportierten Datei irgendwie anders. Mein Farbverlauf-Tool hat alles zweimal gezeichnet, auf zwei verschiedenen Wegen. Jetzt gibt es nur noch einen."
 ---
 

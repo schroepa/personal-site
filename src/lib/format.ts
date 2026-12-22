@@ -32,6 +32,23 @@ export function formatMonthYear(date: Date, lang: "de" | "en" = "de"): string {
   return (lang === "en" ? monthYearEn : monthYear).format(date)
 }
 
+const monthYearLong = new Intl.DateTimeFormat(LOCALE, {
+  month: "long",
+  year: "numeric",
+})
+const monthYearLongEn = new Intl.DateTimeFormat("en-GB", {
+  month: "long",
+  year: "numeric",
+})
+
+/** „November 2024“ (beide Sprachen, Monat ausgeschrieben) */
+export function formatMonthYearLong(
+  date: Date,
+  lang: "de" | "en" = "de"
+): string {
+  return (lang === "en" ? monthYearLongEn : monthYearLong).format(date)
+}
+
 /** „2024“ */
 export function formatYear(date: Date): string {
   return yearOnly.format(date)

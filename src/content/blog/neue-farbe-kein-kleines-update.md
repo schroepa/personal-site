@@ -3,7 +3,7 @@ title: "Eine neue Farbe ist kein kleines Update"
 description: "Eine Zeile geändert, der Name bleibt gleich, und trotzdem ist auf Weiß plötzlich jeder Fokusring weg. Woran ich erkenne, wie groß eine Änderung wirklich ist."
 date: 2026-12-22
 tags: ["Design Systems"]
-draft: true
+draft: false
 social: "Magenta gegen Gelb getauscht. Eine Zeile Code, gleicher Name. Und auf Weiß wäre jeder Fokusring unsichtbar gewesen. Wie groß eine Änderung im Design System ist, steht nicht in der Anzahl der Zeilen."
 ---
 
@@ -56,8 +56,6 @@ Wenn man kann, aber nicht muss, ist es eine Erweiterung. Ein neuer Token, eine n
 Wenn ja, ist es groß. Auch wenn es nur eine Zeile ist. Auch wenn der Name gleich geblieben ist. Gerade dann, weil man es sonst nicht mitkriegt.
 
 Das hilft auch gegen den umgekehrten Fehler. Manche Teams haben so viel Angst vor der großen Zahl, dass sie Änderungen verstecken. „Ist doch nur eine Farbe, das machen wir im kleinen Update mit.“ Und dann fragt drei Wochen später jemand, warum die Rahmen in seinem Formular weg sind.
-
-<!-- PATRICK: Ein „kleines Update“ aus einem Team, das doch größer war (Oetker Digital, DefShop, A Eins oder anderswo). Was ist passiert, wer hat es gemerkt? Ohne Namen reicht. -->
 
 ## Woran man eine große Änderung erkennt
 

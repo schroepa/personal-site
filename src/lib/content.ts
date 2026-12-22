@@ -64,6 +64,15 @@ export async function getEnglishSlugs(): Promise<Set<string>> {
   return new Set(posts.map(entrySlug))
 }
 
+/** Slugs der angepinnten Posts, nach Platz (`pinned: 1…3`) sortiert. */
+export async function getPinnedSlugs(): Promise<string[]> {
+  const posts = await getPublishedPosts()
+  return posts
+    .filter((post) => post.data.pinned !== undefined)
+    .sort((a, b) => (a.data.pinned ?? 0) - (b.data.pinned ?? 0))
+    .map(entrySlug)
+}
+
 /** Alle Projekte, neueste zuerst. */
 export async function getProjects(): Promise<Project[]> {
   const projects = await getCollection("projects")

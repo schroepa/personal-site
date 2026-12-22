@@ -3,7 +3,7 @@ title: "A new colour is not a small update"
 description: "One line changed, same name, and suddenly every focus ring on white would be gone. How I tell how big a change in a design system really is."
 date: 2026-12-22
 tags: ["Design Systems"]
-draft: true
+draft: false
 social: "Swapped magenta for yellow. One line of code, same name. And on white, every focus ring would have been invisible. The size of a design system change isn't measured in lines."
 ---
 
@@ -56,8 +56,6 @@ If they can but don't have to, it's an addition. A new token, a new variant. `--
 If they do, it's big. Even if it's one line. Even if the name stayed the same. Especially then, because otherwise nobody finds out.
 
 This also helps with the opposite mistake. Some teams are so scared of the big number that they hide changes. "It's only a colour, we'll slip it into the small update." And three weeks later somebody asks why the borders in their form are gone.
-
-<!-- PATRICK: A "small update" from a team that turned out to be bigger (Oetker Digital, DefShop, A Eins or elsewhere). What happened, who noticed? No names needed. -->
 
 ## How to spot a big change
 

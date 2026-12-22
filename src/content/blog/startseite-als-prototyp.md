@@ -3,7 +3,7 @@ title: "Die neue Startseite war schon online, nur wusste es keiner"
 description: "Bevor meine neue Startseite live ging, lag sie unter einer versteckten Adresse auf der echten Seite. Was man dort findet, das Figma einem nicht zeigt."
 date: 2026-12-22
 tags: ["Design Engineering"]
-draft: true
+draft: false
 social: "Meine neue Startseite war schon online, bevor sie jemand sehen konnte: unter einer versteckten Adresse, mit echten Inhalten. Dort findet man Fehler, die Figma nicht zeigt."
 ---
 
@@ -38,8 +38,6 @@ Und dann kamen dort Sachen dazu, die im Entwurf noch gar nicht drin waren. Zum B
 Das Umschalten selbst war dann fast langweilig. Die Prototyp-Seite wurde zur Startseite. Wer noch die alte Prototyp-Adresse aufruft, landet automatisch vorne. Vom ersten Prototyp auf der Seite bis zum Umschalten hat es einen Abend gedauert.
 
 Die alte Startseite habe ich nicht gelöscht. Sie liegt jetzt unter `/archiv/startseite-2026`, unverändert und genauso versteckt wie vorher der Prototyp. Ein bisschen aus Nostalgie. Aber auch, weil man so jederzeit vergleichen kann, ob die neue wirklich besser ist.
-
-<!-- PATRICK: Gibt es etwas an der alten Startseite, das du vermisst? Oder hat dir jemand etwas zur neuen gesagt? Ein Satz. -->
 
 ## Wann sich das lohnt
 

@@ -3,15 +3,13 @@ title: "Eine Wortmarke, die auftaucht wie Land aus dem Wasser"
 description: "Ganz unten auf meiner Startseite sinkt der Wasserspiegel, bis mein Name dasteht. Wie das funktioniert und warum er am Anfang unlesbar sein muss."
 date: 2026-12-22
 tags: ["Motion & Shader"]
-draft: true
+draft: false
 social: "Scroll auf meiner Startseite ganz nach unten: Erst siehst du nur Höhenlinien, dann sinkt das Wasser und mein Name taucht als Land auf. So funktioniert der Trick, ohne Formeln erklärt."
 ---
 
 Geh mal auf meine [Startseite](/) und scroll ganz nach unten. Langsam. Die Seite schiebt sich hoch wie ein Vorhang, darunter liegt ein schwarzer Footer. Und ganz unten passiert was: Erst siehst du nur dünne Linien, die durcheinanderfließen. Dann tauchen helle Flecken auf, kurz mit einem gelben Rand. Und dann steht da groß PTRCKSCHRDTR.
 
 Der Footer ist auf den meisten Seiten der Ort, an dem Impressum und Datenschutz wohnen. Kein Mensch freut sich drauf. Ich fand, wer bis dahin scrollt, hat eine kleine Belohnung verdient.
-
-<!-- PATRICK: Hier die Demo einbauen. Vorschlag: die Wortmarke als eigenes Feld mit einem Regler „Wasserstand“ von 0 bis 100 Prozent, damit man den Ablauf selbst vor- und zurückziehen kann. Grundlage ist src/scripts/footerWordmark.ts bzw. der Prototyp shader-header/footer-wortmarke.html. Bis dahin funktionieren auch die Standbilder aus footer-phasen. -->
 
 ## Die Buchstaben sind Berge
 

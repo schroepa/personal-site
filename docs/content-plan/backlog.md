@@ -17,16 +17,16 @@ einsortieren.
 - [x] Ein Design System für genau eine Nutzerin — Design Systems · Essay · Case Study Teller → design-system-fuer-eine-nutzerin
 - [x] OKLCH-Farbskalen, die Kontrast garantieren — Werkstatt · Interaktiver Beitrag · Projekt Tintfield → farbskalen-mit-kontrast
 - [x] Ein Markdown-Ordner als Datenbank: Local-First ohne Backend — Werkstatt · Essay · Projekt ProMan → markdown-ordner-als-datenbank
-- [ ] Offline am Spielfeldrand: UX für schlechtes Netz und kalte Finger — UX & Sprache · Essay · Projekt Fusca
-- [ ] Vertrauen als Feature: ein Finanzrechner, der keine Daten sendet — UX & Sprache · Essay · Projekt alterli
-- [ ] Shader, die nicht nerven: Reduced Motion, Akku, Fallback, Start erst nach Interaktion — Motion & Shader · Werkstattnotiz · TopoField, Teller
-- [ ] Warum WebGL im Build abstürzt und ich Standbilder auf der CPU rechne — Motion & Shader · Werkstattnotiz · `scripts/generate-topo-images.mjs`
-- [ ] Die eigene Seite in Figma nachbauen: Designsystem rückwärts — Design Systems · Essay · Figma-Nachbau der Seite
-- [ ] Eine Projekt-Doku mit eigener Kommandozeile — Design Engineering · Werkstattnotiz · Case Study Kundenportal
-- [ ] Was Graffiti mir über visuelle Hierarchie beigebracht hat — UX & Sprache · Essay · Projekt Digital Art
-- [ ] Dark Mode ist ein Architektur-Test für dein Design System — Design Systems · Essay · Beispiele aus dieser Seite
-- [ ] Fehlerzustände sind die ehrlichste UX deines Produkts — UX & Sprache · Essay · Beispiele aus Fusca und Teller
-- [ ] `color-mix()` im Design System — Design Engineering · Werkstattnotiz · `src/styles`
+- [x] Offline am Spielfeldrand: UX für schlechtes Netz und kalte Finger — UX & Sprache · Essay · Projekt Fusca → offline-am-spielfeldrand
+- [x] Vertrauen als Feature: ein Finanzrechner, der keine Daten sendet — UX & Sprache · Essay · Projekt alterli → vertrauen-als-feature
+- [x] Shader, die nicht nerven: Reduced Motion, Akku, Fallback, Start erst nach Interaktion — Motion & Shader · Werkstattnotiz · TopoField, gridWarp, footerWordmark (ganze Seite statt nur Header) → bewegung-die-nicht-nervt
+- [x] Warum WebGL im Build abstürzt und ich Standbilder auf der CPU rechne — Motion & Shader · Werkstattnotiz · `scripts/generate-topo-images.mjs` → schon abgedeckt in topografie-header-aus-dem-slug (Abschnitt „Das Problem: Zwei Versionen“), kein eigener Post
+- [x] Die eigene Seite in Figma nachbauen: Designsystem rückwärts — Design Systems · Essay · Figma-Nachbau der Seite → seite-in-figma-nachbauen
+- [x] Eine Projekt-Doku mit eigener Kommandozeile — Design Engineering · Werkstattnotiz · Case Study Kundenportal → doku-mit-kommandozeile
+- [x] Was Graffiti mir über visuelle Hierarchie beigebracht hat — UX & Sprache · Essay · Projekt Digital Art → graffiti-und-hierarchie
+- [x] Dark Mode ist ein Architektur-Test für dein Design System — Design Systems · Essay · Beispiele aus dieser Seite → dark-mode-als-test
+- [x] Fehlerzustände sind die ehrlichste UX deines Produkts — UX & Sprache · Essay · Beispiele aus Fusca und Teller → fehlerzustaende-sind-ehrlich
+- [x] `color-mix()` im Design System — Design Engineering · Werkstattnotiz · `src/styles` → color-mix-statt-neuer-farben
 - [x] Ton und Stimme als Tokens — UX & Sprache · Essay · Beispiele aus Teller, alterli, Kundenportal, dieser Seite → ton-als-token
 - [x] Vorschau gleich Export: warum im Gradient Studio ein einziger Shader alles zeichnet — Werkstatt · Werkstattnotiz · Gradient Studio, PR #41 → vorschau-gleich-export
 - [x] Eine Wortmarke, die beim Scrollen auftaucht wie Land aus dem Wasser — Motion & Shader · Interaktiver Beitrag · `src/scripts/footerWordmark.ts`, PR #36/#39 → wortmarke-taucht-auf
@@ -36,7 +36,7 @@ einsortieren.
 ## Aus dem alten Rotationsplan (Juli 2026), noch offen
 
 - [x] Versionierung von Design Systems: Was Semver für Komponenten wirklich bedeutet — Design Systems · Essay · neuer Dreh: Farbwechsel Magenta → Gelb (PR #33), Typo-Skala gerundet (PR #21) → neue-farbe-kein-kleines-update
-- [ ] Warum Design-System-Dokumentation meistens ungelesen verstaubt — Design Systems · Essay
+- [x] Warum Design-System-Dokumentation meistens ungelesen verstaubt — Design Systems · Essay · Styleguide-Regel dieser Seite (CLAUDE.md, PR #5), Teller → doku-die-nicht-verstaubt
 - [ ] Wie man als Designer lernt, in States statt in Screens zu denken — Design Engineering · Essay
 - [ ] Astro Islands aus Design-Sicht: Partial Hydration als UX-Entscheidung — Design Engineering · Essay
 - [ ] Fehlermeldungen, die niemanden beschämen — UX & Sprache · Essay

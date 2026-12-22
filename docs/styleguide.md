@@ -1,7 +1,7 @@
 # ptrckschrdtr.de — Design Styleguide
 
 **Status:** Living document — beschreibt den **Live-Stand** der Seite
-**Letzte Aktualisierung:** 2026-12-19 (Gradient-Tool wird „Gradient Studio“: WebGL-Renderer für Vorschau und Export, Animation, Text-Layer, Exportformate, englische Fassung unter `/en/tools/gradient-generator`; davor 2026-12-18 Startseite „Werkstatt“ live, alte Startseite unter `/archiv/startseite-2026`; davor Projekt- und Artikellisten ohne Nummerierung; davor Prototyp Startseite: Rahmenlinien im Topo-Feld; davor Listenzeilen: Neon-Dot und Unterstrich beim Hover; Roadmap: Prototyp der neuen Startseite unter `/prototypes/startseite`; davor Topografie: Gipfel-Highlight in Neon-Gelb; davor Primärfarbe Neon-Gelb `--primary` für Auswahl, Primär-Buttons und (auf Dunkel) Fokus und aktive Zustände; davor Blog: fünf Themen-Säulen als Tags, englische Fassungen unter `/en/blog` mit Sprachwechsel-Link; davor Footer: RSS-Link in der Rechtszeile; Basis `main` @ `6a90e3a`)
+**Letzte Aktualisierung:** 2026-12-22 (Blog-Übersicht: Kachelraster wie auf der Startseite mit Titel, drei angepinnten Beiträgen und Themen; davor Blog-Übersicht: Themen-Kacheln als Filter, Suche, drei neueste Artikel groß, Rest kompakt nach Monat; Footer-Rechtszeile bricht mobil um; davor Startseite: Bento-Reihe mit zweitem Projekt, Graffiti, weiteren Artikeln und Werkzeugen, Artikel-Kachel mit Topografie; davor Jetzt-Kachel zeigt bis zum 3D-Tag eine Topografie-Fläche statt des grauen Platzhalters; davor 2026-12-19 Gradient-Tool wird „Gradient Studio“: WebGL-Renderer für Vorschau und Export, Animation, Text-Layer, Exportformate, englische Fassung unter `/en/tools/gradient-generator`; davor 2026-12-18 Startseite „Werkstatt“ live, alte Startseite unter `/archiv/startseite-2026`; davor Projekt- und Artikellisten ohne Nummerierung; davor Prototyp Startseite: Rahmenlinien im Topo-Feld; davor Listenzeilen: Neon-Dot und Unterstrich beim Hover; Roadmap: Prototyp der neuen Startseite unter `/prototypes/startseite`; davor Topografie: Gipfel-Highlight in Neon-Gelb; davor Primärfarbe Neon-Gelb `--primary` für Auswahl, Primär-Buttons und (auf Dunkel) Fokus und aktive Zustände; davor Blog: fünf Themen-Säulen als Tags, englische Fassungen unter `/en/blog` mit Sprachwechsel-Link; davor Footer: RSS-Link in der Rechtszeile; Basis `main` @ `a8e2b21`)
 
 > **Regel:** Dieses Dokument muss immer dem entsprechen, was live ist.
 > Jede Änderung an Design, Tokens, Typografie, Layout, Komponenten oder Motion
@@ -49,7 +49,7 @@ Jede Entscheidung ist bewusst — nie der bequeme Mittelweg, nie Effekt um des E
 
 Figma „Startseite · Neu“ (Variante C). Reihenfolge: Kachelraster · Über mich · Alle Inhalte · Footer.
 
-- **Kachelraster:** 12 Spalten, 1 px Linien in `--rule-strong` (Gap + Hintergrund), Kacheln `padding: 1.5rem`. Reihe 1: Haltung (8, Label + Headline `clamp(2.4375rem, 4.5vw, 4.0625rem)`/800/`--tracking-display-2`) und Jetzt (4, Platzhalter für den 3D-Tag, Zeilen „Entwerfen“/„Bauen“). Reihe 2: Projekt (6, Cover), Artikel (3), Tool (3). Reihe 3: Zähler Projekte und Artikel (je 3, `--fs-3xl`/800) und Kontakt (6, dunkle Fläche, E-Mail groß, „E-Mail kopieren · Lebenslauf (PDF)“). Bis 1024 px stapeln die großen Kacheln, bis 640 px auch Artikel und Tool.
+- **Kachelraster:** 12 Spalten, 1 px Linien in `--rule-strong` (Gap + Hintergrund), Kacheln `padding: 1.5rem`. Reihe 1: Haltung (8, Label + Headline `clamp(2.4375rem, 4.5vw, 4.0625rem)`/800/`--tracking-display-2`) und Jetzt (4, bis zum 3D-Tag eine Topografie-Fläche `TopoField slug="jetzt" variant="thumb"` mit Gipfel-Highlight in `--primary`, Standbild aus `scripts/generate-topo-images.mjs` (Liste `EXTRA`); Zeilen „Entwerfen“/„Bauen“). Reihe 2: Projekt (6, Cover), Artikel (3, Topografie-Vorschau des Posts), Tool (3). Reihe 3 (Bento, je 3, `min-height: 24rem`): zweites Projekt mit Bild (nicht schon oben oder in „Jetzt“), Graffiti-Kachel (Bild vollflächig, dunkler Verlauf `--sp-inv-bg`, Titel `--fs-lg`/800, CTA in `--primary`, Link auf /projects/digital-art), „Weitere Artikel“ (die zwei nächsten Posts, getrennt durch `--rule`), „Womit ich arbeite“ (Werkzeug-Chips mit 1 px `--rule-strong`, beim Hover `--primary-edge`, Link /about). Reihe 4: Zähler Projekte und Artikel (je 3, `--fs-3xl`/800) und Kontakt (6, dunkle Fläche, E-Mail groß, „E-Mail kopieren · Lebenslauf (PDF)“). Bis 1024 px stapeln die großen Kacheln, die Bento-Kacheln stehen zu zweit; bis 640 px stapeln auch Artikel, Tool und alle Bento-Kacheln (Graffiti `min-height: 22rem`).
 - **Rahmenlinien im Topo-Feld** (`src/scripts/gridWarp.ts`): Die 1-px-Linien des Rasters zeichnet WebGL2 als Geometrie und verschiebt sie mit dem Topografie-Rauschen (`TOPO_GLSL_NOISE` aus `topo-field.mjs`); nur Linien bewegen sich, nie Text oder Flächen. Maus mit Hover: Linse um den Cursor (Radius 180 px, max. 10 px Auslenkung, Position und Stärke gefedert). Touch: einmal pro Sitzung ein Intro (volle Auslenkung, in ~1,4 s glatt), danach eine Welle beim Tippen (1,6 s). Ausgelenkte Stellen gehen von `--rule-strong` nach `--primary-ink`. Der Kontext existiert nur, solange das Raster sichtbar ist. Reduced Motion oder kein WebGL2: CSS-Linien.
 - **Über mich:** 12 Spalten, Statement links (5 Spalten, `clamp(1.9375rem, 3vw, 3rem)`/800), Bio rechts (ab Spalte 7, max. 40rem), Link „Mehr über mich →“. Linie `--rule-strong` oben, 6rem Abstand.
 - **Alle Inhalte:** Projekte, Artikel und Tool nach Datum, Filter Alle · Projekte · Artikel · Tools (`aria-pressed`, aktiv mit Unterstrich `--primary-ink`), 12 Zeilen, dann „+ n weitere anzeigen“. Spalten Titel · Typ · Thema · Jahr (bis 1024 px ohne Thema, bis 640 px ohne Typ), keine Nummerierung, Zeilen-Hover aus „Links & Hover“.
@@ -73,7 +73,7 @@ Ist der Inhalt höher als der Viewport, wächst die Section mit; nichts wird abg
 
 ### Unterseiten
 
-Index-Seiten (`/projects`, `/blog`) starten mit einem Hero über `min-height: 40dvh`, Titel und Lead unten links (`padding-bottom: 3rem`), damit die ersten Einträge schon im ersten Viewport stehen (auch mobil).
+`/projects` startet mit einem Hero über `min-height: 40dvh`, Titel und Lead unten links (`padding-bottom: 3rem`), damit die ersten Einträge schon im ersten Viewport stehen (auch mobil). `/blog` beginnt stattdessen direkt mit einem Kachelraster (siehe Blog-Liste).
 
 ---
 
@@ -218,7 +218,7 @@ Klasse `.dark` auf `<html>`. Startwert aus `localStorage.theme`, sonst `prefers-
 
 ### Graustufen per Opacity (live)
 
-Lesbarer Text nutzt nur `--foreground` oder `--muted-foreground`, ohne zusätzliche `opacity` (Scroll-Hinweis, Stichworte, Section-Indikator-Nummern, Zähler im Blog-Filter). Opacity bleibt nur für Hover-Zustände: nicht gehoverte Listeneinträge dimmen auf 0.4, die Linie im Section-Indikator liegt bei 0.2.
+Lesbarer Text nutzt nur `--foreground` oder `--muted-foreground`, ohne zusätzliche `opacity` (Scroll-Hinweis, Stichworte, Section-Indikator-Nummern, Zähler in den Themen-Kacheln). Opacity bleibt nur für Hover-Zustände: nicht gehoverte Listeneinträge dimmen auf 0.4, die Linie im Section-Indikator liegt bei 0.2.
 
 ---
 
@@ -303,7 +303,16 @@ Eine Ernährungs-App für genau eine Nutzerin: …
 
 Komponente `BlogIndex.astro`, auf Deutsch und Englisch identisch (englisch: Lead, Filter- und Listen-Labels übersetzt, Datum `en-GB`). Ohne englische Fassungen zeigt `/en/blog` nur den Hero mit Link zum deutschen Blog und ist `noindex`.
 
-Filterzeile mit Tags + Anzahl (`--muted-foreground`, ohne Linie darunter, 0.375rem Abstand zwischen Tag und Anzahl; der Aktiv-Unterstrich liegt nur unter dem Tag-Namen). Mobil (≤ 640 px) eine horizontal wischbare Zeile ohne Scrollbar, randlos bis an den Viewport, darunter Einträge mit Thumbnail links, Datum · Lesezeit, Titel, Beschreibung (max. `--text-max`) und Tags als Großbuchstaben-Text.
+Ziel: Orientierung auch bei 100+ Artikeln. Aufbau von oben nach unten:
+
+- **Kachelraster** (`.tiles`, `data-grid-warp`) wie auf der Startseite: 12 Spalten, 1 px Linien in `--rule-strong`, Kacheln `padding: 1.5rem`, Beginn unter `--nav-clearance`, Linien im Topo-Feld (`gridWarp.ts`, `data-grid-warp="lazy"`: ohne Intro, startet erst mit der ersten Mausbewegung oder Berührung; Kachelgruppen mit `data-warp-group` zählen mit ihren einzelnen Kacheln). Zwei Reihen à min. 15rem: Titel (4 Spalten, `t-h1` oben, Lead unten), Platz 1 (5 Spalten), Platz 2 und 3 übereinander (3 Spalten). Darunter die Themen. Bis 1100 px je zwei Kacheln nebeneinander, bis 640 px gestapelt (`padding: 1rem`), Platz 2 und 3 als Zeile mit 80 px Vorschaubild.
+- **Angepinnte Beiträge:** Frontmatter `pinned: 1` bis `3` im deutschen Original, die englische Fassung zieht mit. Freie Plätze füllen die neuesten Artikel. Alle im Topografie-Stil, unterschieden über Größe und Ausschnitt: Platz 1 randlos (`variant="header"`, läuft zum Text aus), Titel `clamp(--fs-lg, 2.4vw, --fs-2xl)`/800, Beschreibung und „Lesen →“; Platz 2 nah (190 % Breite), Platz 3 weit (100 %), beide `variant="card"`, Titel `--fs-base`/500. Hover: Fläche 3 % `--foreground`.
+- **Themen-Kacheln** (`.topics`), zugleich der Filter: „Alle“ plus die fünf Säulen in fester Reihenfolge (`PILLARS`), Themen ohne Artikel fehlen (die letzte Kachel füllt dann die Reihe). 1 px Linien in `--rule-strong` (Gap + Hintergrund wie im Kachelraster der Startseite), `padding: 1rem`. Name `--fs-base`/500, Anzahl `--fs-xs`, ein Satz dazu in `--fs-sm`, `--muted-foreground`. Aktiv (`aria-pressed`): 2 px Linie oben in `--primary-ink`, zeichnet sich in `--dur-base` von links ein. Klick auf das aktive Thema führt zurück zu „Alle“. Eine Reihe ab 1101 px (Name bis 1400 px in `--fs-sm`), darunter drei Spalten, bis 640 px zwei Spalten ohne Satz.
+- **Suche** (`.finder`): Eingabe mit Lupe (16 px) über Titel, Beschreibung und Thema, Linie unten in `--rule-strong`, bei Fokus 2 px `--primary-ink`. Rechts die Trefferzahl (`role="status"`), bei Eingabe „Löschen“. Groß/klein und Akzente egal, mehrere Wörter müssen alle vorkommen, wirkt zusammen mit dem Thema.
+- **Alle Artikel** (gefiltert: „Treffer“): kompakte Zeilen ohne Bild, nach Monat gruppiert. Monat links (12rem, `position: sticky` auf `--nav-clearance`), Zeile mit Titel `--fs-base`/500, Beschreibung und rechts Thema und Lesezeit. Linie je Monat `--rule-strong`, je Zeile `--rule`. Bis 1100 px steht der Monat über seinen Zeilen, bis 640 px entfällt die Beschreibung. 12 Zeilen, dann „+ n weitere anzeigen“ in Zwölferschritten.
+- **Leer:** „Nichts gefunden. Probier ein anderes Wort oder Thema.“ mit „Alle Artikel zeigen“.
+
+Der Zustand steht in der URL (`?tag=…&q=…&n=…`), ist teilbar und bleibt nach „Zurück“ aus einem Artikel erhalten. Ohne JS erscheinen alle Artikel, Filter und Suche sind ausgeblendet.
 
 ### Tags
 
@@ -394,7 +403,7 @@ Tool-Layout (`ToolLayout.astro`): 48 px Kopfzeile mit Zurück-Link, H1 „Gradie
 | `ArticleFooter` | `src/components/astro/ArticleFooter.astro` | Artikel (Teilen, Prev/Next) |
 | `ContactCta` | `src/components/astro/ContactCta.astro` | Ende jeder Case Study: Überschrift `--fs-xl`/600, Text `--fs-base` muted (42ch), E-Mail als `mailto:`-Link (`--fs-lg`, Unterstrich `--rule-strong`, 2.75rem hoch), „E-Mail kopieren“ und „Lebenslauf (PDF)“ als Textbuttons; Linie `--rule` oben |
 | Kopieren-Buttons | `src/scripts/copyButtons.ts` | Jedes `[data-copy]` kopiert den Wert und zeigt 2 s „Kopiert“ im `[data-copy-label]` (Archiv-Startseite Kontakt, `ContactCta`) |
-| `TopoField` | `src/components/astro/TopoField.astro` + `src/scripts/topoField.ts` | Blog-Header (`variant="header"`), Vorschaubilder in Blog-Liste und Prev/Next (`variant="thumb"`) |
+| `TopoField` | `src/components/astro/TopoField.astro` + `src/scripts/topoField.ts` | Blog-Header (`variant="header"`), angepinnte Kacheln in der Blog-Übersicht (`variant="header"` und `"card"`), Vorschaubilder mobil in der Blog-Übersicht und in Prev/Next (`variant="thumb"`) |
 | `ConsentBanner` | `src/components/consent/ConsentBanner.astro` | Global, bis zur Entscheidung |
 | `LiquidToggle` | `src/components/LiquidToggle.tsx` | Theme-Toggle |
 | `SearchPalette` | `src/components/SearchPalette.tsx` | ⌘K-Suche |
@@ -487,7 +496,7 @@ Keine Schatten im Seiten-UI. shadcn-Komponenten (Sheet, Slider) bringen eigene S
 - Sichtbare Fokus-Ringe: `outline: var(--focus-width) solid var(--focus-color)` (2 px, Hell `--foreground`, Dunkel Neon-Gelb, ≥ 3:1) mit Abstand zum Inhalt. `--focus-offset` 4 px für Links und Buttons, `--focus-offset-row` 8 px für ganze Listenzeilen (Startseite, Projekte, Blog), die links und rechts keinen Innenabstand haben. Ein Grundstil auf `:where(a, button, [tabindex]):focus-visible` deckt alle Elemente ohne eigenen Fokus-Stil ab.
 - Theme-Toggle als `role="switch"` mit Label.
 - Mobiles Menü mit `aria-expanded`, `inert` im geschlossenen Zustand, Escape schließt.
-- Kleine Text-Links und -Buttons mindestens 24 px hoch (`--hit-min`): Footer, Blog-Filter, Teilen/KI-Links, Kontaktzeilen.
+- Kleine Text-Links und -Buttons mindestens 24 px hoch (`--hit-min`): Footer, Textbuttons der Blog-Übersicht, Teilen/KI-Links, Kontaktzeilen.
 - Sichtbarer Text ist immer Teil des zugänglichen Namens (WCAG 2.5.3): keine abweichenden `aria-label`s auf Logo, Section-Indikator und Vor/Zurück-Links; Pfeile sind `aria-hidden`.
 - Externe PDF-Links nennen „(PDF)“ und tragen einen `sr-only`-Hinweis „öffnet in neuem Tab“.
 - Gradient Studio: H1 im Tool-Header, Abschnittsüberschriften als `h2`, Tabs mit `role="tab"`/`tabpanel`, Schalter als `role="switch"`, Regler, Farbfelder und Auswahlfelder mit Namen, Orb-Griffe per Tastatur verschiebbar, Export-Fortschritt als `role="status"`, Kontrastanzeige für den Text-Layer.

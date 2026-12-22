@@ -3,15 +3,13 @@ title: "A wordmark that surfaces like land from the sea"
 description: "At the very bottom of my homepage the water level drops until my name is standing there. How it works, and why it has to be unreadable at first."
 date: 2026-12-22
 tags: ["Motion & Shader"]
-draft: true
+draft: false
 social: "Scroll to the very bottom of my homepage: first you only see contour lines, then the water drops and my name surfaces as land. Here's how the trick works, no formulas."
 ---
 
 Go to my [homepage](/) and scroll all the way down. Slowly. The page lifts like a curtain, and underneath there's a black footer. At the very bottom, something happens: first you only see thin lines drifting around. Then bright patches appear, with a yellow edge for a moment. And then, in huge letters, there's PTRCKSCHRDTR.
 
 On most sites the footer is where the legal notice and the privacy policy live. Nobody looks forward to it. I figured anyone who scrolls that far deserves a little reward.
-
-<!-- PATRICK: Add the demo here. Suggestion: the wordmark in its own box with a "water level" slider from 0 to 100 percent, so people can drag the whole thing back and forth. Based on src/scripts/footerWordmark.ts or the prototype shader-header/footer-wortmarke.html. Until then, the stills from footer-phasen would work too. -->
 
 ## The letters are mountains
 

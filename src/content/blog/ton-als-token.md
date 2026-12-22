@@ -3,7 +3,7 @@ title: "Ton als Token: wie ein Produkt überall gleich klingt"
 description: "„Freundlich und nahbar“ hilft niemandem beim Schreiben. Wie ich den Ton einer App in Situationen, Regeln und Beispiele zerlege und einen Teil davon teste."
 date: 2026-12-22
 tags: ["UX & Sprache"]
-draft: true
+draft: false
 social: "„Freundlich und nahbar“ steht in fast jedem Ton-Leitfaden. Beim Schreiben einer Fehlermeldung hilft das genau null. Ich behandle Ton deshalb wie Farben im Design System: feste Rollen, klare Regeln, ein Test."
 ---
 
@@ -29,13 +29,13 @@ Wer nur die Stimme festlegt, hat also erst die Schriftart ausgesucht. Die Größ
 
 Ein guter Farb-Token heißt nicht „Hellgrau“, sondern „Linie“. Er beschreibt den Job, nicht das Aussehen. Beim Ton funktioniert das auch. Statt „freundlich“ brauche ich Namen für Situationen:
 
-| Situation | Regel | So klingt es |
-| --- | --- | --- |
-| Um etwas bitten | Sagen, was man will und was es bedeutet | „Darf ich mitzählen?“ |
-| Stand zeigen | Zahl nennen, nicht bewerten | „120 kcal über Rahmen“ |
-| Etwas ist schön gelaufen | Benennen, was neu ist, kein Applaus | „Neu entdeckt: Tempeh“ |
-| Es gibt nichts zu sehen | Sagen, was los ist, und einen Weg zeigen | „Seite nicht gefunden.“ und vier Wege weiter |
-| Es wird heikel | Genau hier beruhigen, nicht im Kleingedruckten | „Keine Datenspeicherung“ |
+| Situation                | Regel                                          | So klingt es                                 |
+| ------------------------ | ---------------------------------------------- | -------------------------------------------- |
+| Um etwas bitten          | Sagen, was man will und was es bedeutet        | „Darf ich mitzählen?“                        |
+| Stand zeigen             | Zahl nennen, nicht bewerten                    | „120 kcal über Rahmen“                       |
+| Etwas ist schön gelaufen | Benennen, was neu ist, kein Applaus            | „Neu entdeckt: Tempeh“                       |
+| Es gibt nichts zu sehen  | Sagen, was los ist, und einen Weg zeigen       | „Seite nicht gefunden.“ und vier Wege weiter |
+| Es wird heikel           | Genau hier beruhigen, nicht im Kleingedruckten | „Keine Datenspeicherung“                     |
 
 Die Beispiele sind echt. Das erste steht im Consent-Banner dieser Seite, das vierte auf meiner 404-Seite. Die beiden in der Mitte kommen aus [Teller](/projects/teller), meiner Ernährungs-App. Und das letzte steht in [alterli](/projects/alterli), meinem Rechner für die Altersvorsorge.
 
@@ -52,8 +52,6 @@ Was mir beim Sortieren aufgefallen ist: Meine eigenen Sachen klingen verschieden
 **Das Kundenportal**, an dem ich für einen [Energieversorger](/projects/kundenportal-versorger) arbeite, soll ruhig und vertrauenswürdig klingen. Es geht um Rechnungen und um Strom, nicht um Unterhaltung. Spaß machen darf es trotzdem, aber über die Gestaltung, nicht über Witze im Rechnungstext.
 
 Dreimal derselbe Gestalter, drei verschiedene Töne. Mit „freundlich und nahbar“ könnte man alle drei beschreiben. Und genau darum taugt die Beschreibung nichts.
-
-<!-- PATRICK: Ein Produkt oder Projekt, bei dem der Ton von Seite zu Seite gesprungen ist (Du/Sie gemischt, lockere Startseite, steifes Formular). Was hat das ausgelöst? Ohne Namen reicht. -->
 
 ## Die Liste der verbotenen Wörter
 
@@ -86,8 +84,6 @@ Danach sortierst du sie nach Situation. Ich tippe auf fünf bis acht Häufchen, 
 Und dann die Wortliste. Was wollt ihr nie sagen? Bei mir stehen da Wörter, die bewerten. Bei einer Bank wären es vielleicht welche, die verharmlosen. Fünf Wörter sind ein guter Anfang.
 
 Wo das liegt, ist fast egal, solange es neben den Komponenten liegt und nicht in einer Präsentation. Figma kann neben Farben und Zahlen auch Texte als Variablen speichern. Für wiederkehrende Beschriftungen ist das praktisch. Die Regeln selbst würde ich da hinschreiben, wo auch steht, wofür welcher Button gedacht ist. Warum gerade Button-Texte ins Design System gehören, habe ich [hier schon mal aufgeschrieben](/blog/button-label-wichtiger-als-farbe).
-
-<!-- PATRICK: Hast du Texte oder Ton-Regeln schon mal direkt in Figma an Komponenten dokumentiert? Ein Satz, wie das aussah und ob es jemand benutzt hat. -->
 
 ## Wo der Vergleich aufhört
 
