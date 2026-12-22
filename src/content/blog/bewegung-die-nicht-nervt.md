@@ -1,9 +1,9 @@
 ---
 title: "Bewegung, die nicht nervt: erst das Standbild, dann der Shader"
 description: "Auf meiner Seite bewegt sich einiges. Warum jede Animation zuerst als ruhiges Bild funktionieren muss und wann sie gar nicht erst startet."
-date: 2026-12-20
+date: 2026-12-22
 tags: ["Motion & Shader"]
-draft: true
+draft: false
 social: "Auf meiner Seite bewegen sich Höhenlinien, das Kachelraster und die Wortmarke im Footer. Jede davon ist zuerst ein ruhiges Bild. Die Bewegung ist nur obendrauf. Meine Regeln dafür."
 ---
 
@@ -38,8 +38,6 @@ Für alle anderen startet die Bewegung trotzdem nicht sofort. Ein paar Regeln, d
 - **Nur solange sich etwas tut.** Das Raster rechnet nur, solange es sich wirklich bewegt. Steht die Maus still, steht auch die Schleife.
 - **Nicht schneller als nötig.** Die Höhenlinien laufen mit höchstens 30 Bildern pro Sekunde und nie in mehr als doppelter Bildschirmschärfe. Für langsames Fließen reicht das völlig.
 - **Auf dem Handy einmal statt immer.** Ohne Maus legt sich das Raster einmal pro Besuch glatt, danach gibt es nur noch eine kleine Welle, wenn du tippst.
-
-<!-- PATRICK: Hast du die Seite mal mit „Bewegung reduzieren“ angeschaut oder Feedback dazu bekommen? Ein Satz dazu würde den Abschnitt erden. -->
 
 ## Die Frage, die ich mir jetzt immer stelle
 

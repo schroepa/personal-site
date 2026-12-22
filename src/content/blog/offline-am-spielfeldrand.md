@@ -1,17 +1,15 @@
 ---
 title: "Offline am Spielfeldrand: UX für schlechtes Netz und kalte Finger"
 description: "Was ich beim Bau meiner Scouting-App Fusca über Apps gelernt habe, die ohne Netz funktionieren müssen. Und warum die wichtigste Anzeige ganz klein ist."
-date: 2026-12-20
+date: 2026-12-22
 tags: ["UX & Sprache"]
-draft: true
+draft: false
 social: "Ein Sportplatz am Stadtrand hat kein Netz. Eine App, die dort bei jedem Tippen auf den Server wartet, ist nutzlos. Was ich beim Bau meiner Scouting-App Fusca über Offline-UX gelernt habe."
 ---
 
 Stell dir einen Sportplatz am Stadtrand vor. Samstag, halb elf, C-Jugend. Es nieselt. Das Handy zeigt einen Balken Empfang, manchmal keinen. Du stehst an der Seitenlinie und willst festhalten, was die Nummer 7 da gerade gemacht hat. Du hast vielleicht zehn Sekunden, bevor das nächste Wichtige passiert.
 
 Genau für diesen Moment habe ich [Fusca](/projects/fusca) gebaut, eine Scouting-App für den Amateur- und Jugendfußball. Und genau dieser Moment hat fast jede Entscheidung in der App geprägt. Nicht der Schreibtisch, an dem man später in Ruhe auswertet. Der nasse Rasen.
-
-<!-- PATRICK: Eigener Moment am Spielfeldrand: Wann hast du selbst gemerkt, dass Zettel oder Excel nicht mehr reichen? Zwei, drei Sätze. -->
 
 ## Die App darf nie warten
 
@@ -31,9 +29,7 @@ Deshalb zeigt Fusca den Zustand der Warteschlange immer an. Eine kleine Anzeige 
 
 Das klingt nach einem Detail. Ich glaube, es ist das Wichtigste an der ganzen App. Eine Offline-App ist nur so gut wie das Gefühl, dass nichts verloren geht. Und dieses Gefühl entsteht nicht durch eine Erklärung in der Hilfe, sondern durch eine Anzeige, auf die man jederzeit schauen kann. Man muss der App nicht blind glauben. Man kann nachsehen.
 
-Was ich dabei gelernt habe: Die Anzeige muss ruhig sein. Ein roter Banner, der bei jedem Funkloch aufpoppt, macht nervös. Am Spielfeldrand ist ein Funkloch kein Fehler, sondern der Normalfall. Also ist „Offline“ bei Fusca kein Alarm, sondern einfach eine Information. Alarm gibt es erst, wenn wirklich etwas nicht hochgeladen werden konnte.
-
-<!-- PATRICK: Stimmt das so mit der Tonalität der Anzeige? Falls die Texte im Interface anders lauten, bitte die echten Wörter einsetzen. -->
+Wichtig dabei: Die Anzeige muss ruhig sein. Ein roter Banner, der bei jedem Funkloch aufpoppt, macht nervös. Am Spielfeldrand ist ein Funkloch kein Fehler, sondern der Normalfall. Also gehört „Offline“ nicht als Alarm in die Mitte, sondern als ruhige Information an den Rand. Wichtig wird es erst, wenn wirklich etwas nicht hochgeladen werden konnte.
 
 ## Kalte Finger brauchen große Ziele
 
@@ -45,7 +41,7 @@ Das Bewertungsraster ist bewusst einfach: vier Kategorien, Technik, Taktik, Athl
 
 ## Unfertig ist erlaubt
 
-Das war eine Entscheidung, die ich anfangs unterschätzt habe. Viele Formulare im Netz wollen, dass du alles auf einmal richtig machst. Pflichtfelder, rote Rahmen, „Bitte füllen Sie dieses Feld aus“.
+Das ist eine Entscheidung, die man leicht unterschätzt. Viele Formulare im Netz wollen, dass du alles auf einmal richtig machst. Pflichtfelder, rote Rahmen, „Bitte füllen Sie dieses Feld aus“.
 
 Am Spielfeldrand funktioniert das nicht. Da tippst du drei Stichworte und eine Zahl, und den Rest willst du abends am Rechner ergänzen. Deshalb ist bei Fusca das spätere Bearbeiten kein Sonderfall, sondern ganz normal. Ein Bericht wird am Platz angefangen und am Desktop fertig geschrieben. Ohne dass man einen neuen Bericht anlegen oder irgendetwas kopieren muss.
 
@@ -94,5 +90,3 @@ Drei Dinge nehme ich mit:
 - **Gestalte für den schlechtesten Moment.** Wer für kalte Finger und ein Auge auf dem Spielfeld gestaltet, macht es am Schreibtisch automatisch auch einfacher.
 
 Wenn ich heute eine neue App anfange, stelle ich mir deshalb als Erstes nicht den Schreibtisch vor. Sondern den Sportplatz am Stadtrand, Samstag, halb elf, Nieselregen. Wenn es da funktioniert, funktioniert es überall.
-
-<!-- PATRICK: Optional ein Satz, wie Fusca aktuell genutzt wird (von dir selbst, von einem Verein?), falls du das öffentlich sagen willst. -->

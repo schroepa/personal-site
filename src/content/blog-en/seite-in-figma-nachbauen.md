@@ -1,9 +1,9 @@
 ---
 title: "Built backwards: my own site as a design system in Figma"
 description: "Usually Figma comes first, then code. I rebuilt my finished site in Figma instead. What came out of it was mostly an honest look at my own code."
-date: 2026-12-20
+date: 2026-12-22
 tags: ["Design Systems"]
-draft: true
+draft: false
 social: "Usually Figma comes first, then code. I flipped it and rebuilt my finished site as a design system in Figma. The main result: a list of things in my code that weren't quite right."
 ---
 
@@ -15,8 +15,6 @@ At some point I decided to rebuild the whole site in Figma anyway. Not as a coll
 
 That sounds like busywork with no payoff. It was the opposite.
 
-<!-- PATRICK: Why did you actually want this? To show clients, for yourself, as a starting point for the relaunch? One or two honest sentences. -->
-
 ## The blueprint follows the house
 
 The most important rule for the rebuild: Figma shows what's in the code. Not what I wish was there. If a colour has a certain name in the CSS, it has exactly that name in Figma. Every Figma variable carries the real CSS variable from my stylesheet as its code name. Click a colour in Figma and you immediately see what it's called in code.
@@ -24,8 +22,6 @@ The most important rule for the rebuild: Figma shows what's in the code. Not wha
 I sorted the variables into groups, a bit like organising a toolbox. At the bottom, the raw colour values, hidden so nobody uses them directly. Above that, the theme with light and dark mode. Then groups for screen sizes (desktop, tablet, phone), typography, spacing, shapes, motion and effects.
 
 The pages in the file follow a simple structure: an introduction, then the foundations like colour, type, space, shape, motion and icons. After that, the building blocks from small to large. First single elements like buttons and tags, then combinations of those, then whole areas like header and footer, and finally complete pages. Every component has its own page with the same frame: variants, light and dark, settings, tokens used, motion, dos and don'ts, and accessibility notes.
-
-<!-- PATRICK: Please check whether these numbers are fine to share: around 19 atoms, 14 molecules, 12 organisms and 10 templates, each for desktop and phone, light and dark. If yes, add them as a sentence. -->
 
 ## Rebuilding means measuring
 
@@ -43,7 +39,7 @@ A few values I deliberately didn't round: the icon stroke width of 1.5, the moti
 
 The second example was smaller, but almost more important to me. In Figma I built every button in its focus state too, meaning how it looks when you jump to it with the keyboard.
 
-That's when I noticed the focus ring was glued right onto the content. No breathing room, the outline basically sat on the text. I'd never consciously seen it in the browser, because I rarely tab through my own site.
+That's when I noticed the focus ring was glued right onto the content. No breathing room, the outline basically sat on the text. In the browser that's easy to miss if you rarely tab through your own site.
 
 That turned into three new tokens: a width for the ring, a gap to the content and a slightly bigger gap for whole list rows. Since then, every focus ring on the site has some air. Without the rebuild I probably wouldn't have noticed for a long time.
 
@@ -56,8 +52,6 @@ On the tool page, a label was cut off because the column was too narrow. The rin
 None of that is dramatic. But together it's exactly the kind of fuzziness that makes a site feel a bit less serious. And I wouldn't have found any of it by just clicking through the site.
 
 One point went the other way, by the way: a component in Figma differed from the code, and it wasn't clear which version was right. That's a result too. Where blueprint and house disagree, you have to decide what counts.
-
-<!-- PATRICK: Do you remember how the filter tag question ended? If so, one sentence on it. -->
 
 ## From rebuild to workshop
 
@@ -74,8 +68,6 @@ So now it goes both ways. What's in the code gets mirrored in Figma. What gets t
 Honestly: I wouldn't have done this at this scale on my own. Claude did most of the rebuild through the Figma API. Creating variables, building components with variants, filling the documentation frames. I designed, reviewed, corrected and decided.
 
 What mattered: clear rules that every new session reads again. For example, that nothing may be cut off, neither text nor focus rings. Or that old components aren't deleted for now, even when there are new ones. I've written about how to teach an AI rules like that so they stick using my [utility customer portal](/projects/kundenportal-versorger) as the example.
-
-<!-- PATRICK: Is that split of work accurate? And was there anything the AI did particularly well or badly during the rebuild? -->
 
 ## What I'm taking away
 

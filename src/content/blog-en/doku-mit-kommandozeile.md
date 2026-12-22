@@ -1,9 +1,9 @@
 ---
 title: "The next project docs in six questions"
 description: "The docs for a customer portal turned into a tool: a small program asks six questions and sets up the next documentation site from the answers."
-date: 2026-12-20
+date: 2026-12-22
 tags: ["Design Engineering"]
-draft: true
+draft: false
 social: "I built a documentation site for a customer portal. Then I noticed almost nothing in it was specific to that project. Now a small program asks six questions and sets up the next one."
 ---
 
@@ -38,8 +38,6 @@ So the program doesn't break more than it helps, it follows two rules.
 **It remembers your answers.** Run it again and it suggests your previous answers as defaults. Just hit Enter wherever nothing has changed.
 
 Both sound obvious. But that's exactly what decides whether you use a tool like this a second time or go back to doing it by hand after the first.
-
-<!-- PATRICK: Roughly how long did setting up the second test docs take compared to the first? A rough number would make this point really strong. -->
 
 ## Where this is going
 

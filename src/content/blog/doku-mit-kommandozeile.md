@@ -1,9 +1,9 @@
 ---
 title: "Die nächste Projekt-Doku in sechs Fragen"
 description: "Aus der Doku für ein Kundenportal wurde ein Werkzeug: Ein kleines Programm stellt sechs Fragen und setzt daraus die nächste Doku-Seite auf."
-date: 2026-12-20
+date: 2026-12-22
 tags: ["Design Engineering"]
-draft: true
+draft: false
 social: "Ich habe für ein Kundenportal eine Doku-Webseite gebaut. Dann gemerkt: Fast nichts daran ist projektspezifisch. Jetzt stellt ein kleines Programm sechs Fragen und setzt die nächste Doku auf."
 ---
 
@@ -38,8 +38,6 @@ Damit das Programm nicht mehr kaputtmacht, als es hilft, folgt es zwei Regeln.
 **Es merkt sich die Antworten.** Startet man es noch mal, schlägt es die alten Antworten als Vorgabe vor. Man drückt einfach Enter, wo sich nichts geändert hat.
 
 Beides klingt selbstverständlich. Aber genau daran hängt, ob man so ein Werkzeug ein zweites Mal benutzt oder nach dem ersten Mal lieber wieder von Hand arbeitet.
-
-<!-- PATRICK: Wie lange hat das Aufsetzen der zweiten Test-Doku ungefähr gedauert, verglichen mit der ersten? Eine grobe Zahl würde den Punkt sehr stark machen. -->
 
 ## Was daraus werden soll
 

@@ -1,9 +1,9 @@
 ---
 title: "Rückwärts gebaut: meine eigene Seite als Designsystem in Figma"
 description: "Normalerweise kommt erst Figma, dann Code. Ich habe meine fertige Seite in Figma nachgebaut und dabei vor allem Fehler in meinem eigenen Code gefunden."
-date: 2026-12-20
+date: 2026-12-22
 tags: ["Design Systems"]
-draft: true
+draft: false
 social: "Normalerweise kommt erst Figma, dann der Code. Ich habe es umgedreht und meine fertige Seite als Designsystem in Figma nachgebaut. Das Ergebnis war vor allem: eine Liste von Dingen, die im Code nicht stimmten."
 ---
 
@@ -15,8 +15,6 @@ Irgendwann habe ich trotzdem beschlossen, die ganze Seite in Figma nachzubauen. 
 
 Das klingt erst mal nach Fleißarbeit ohne Nutzen. Es war das Gegenteil.
 
-<!-- PATRICK: Warum wolltest du das eigentlich? Für Kunden zeigen, für dich selbst, als Startpunkt für den Relaunch? Ein, zwei ehrliche Sätze. -->
-
 ## Der Plan folgt dem Haus
 
 Die wichtigste Regel beim Nachbauen war: Figma bildet ab, was im Code steht. Nicht, was ich gerne hätte. Wenn im CSS eine Farbe heißt, wie sie heißt, dann heißt sie in Figma genauso. Jede Figma-Variable trägt als Code-Namen die echte CSS-Variable aus meiner Stildatei. Wer in Figma auf eine Farbe klickt, sieht sofort, wie sie im Code heißt.
@@ -24,8 +22,6 @@ Die wichtigste Regel beim Nachbauen war: Figma bildet ab, was im Code steht. Nic
 Die Variablen habe ich in Gruppen sortiert, ungefähr so, wie man einen Werkzeugkasten einräumt. Ganz unten die rohen Farbwerte, versteckt, damit niemand sie direkt benutzt. Darüber das Theme mit hellem und dunklem Modus. Dann Gruppen für Bildschirmgrößen (Desktop, Tablet, Handy), Typografie, Abstände, Formen, Bewegung und Effekte.
 
 Die Seiten in der Datei folgen einem einfachen Aufbau: Einführung, dann die Grundlagen wie Farbe, Schrift, Raum, Form, Bewegung und Icons. Danach die Bausteine von klein nach groß. Erst einzelne Elemente wie Buttons und Tags, dann Kombinationen daraus, dann ganze Bereiche wie Header und Footer, am Ende komplette Seiten. Jede Komponente hat eine eigene Seite mit demselben Rahmen: Varianten, hell und dunkel, Einstellungen, verwendete Tokens, Bewegung, was man tun und lassen sollte, und Hinweise zur Barrierefreiheit.
-
-<!-- PATRICK: Bitte prüfen, ob diese Zahlen öffentlich passen: rund 19 Atome, 14 Moleküle, 12 Organismen und 10 Templates, jeweils für Desktop und Handy, hell und dunkel. Wenn ja, als Satz einbauen. -->
 
 ## Nachbauen heißt nachmessen
 
@@ -43,7 +39,7 @@ Ein paar Werte habe ich bewusst nicht gerundet: die Strichstärke der Icons mit 
 
 Das zweite Beispiel war kleiner, aber mir fast wichtiger. In Figma habe ich jeden Button auch im Fokus-Zustand gebaut, also so, wie er aussieht, wenn man mit der Tastatur dorthin springt.
 
-Dabei ist mir aufgefallen, dass der Fokus-Ring direkt am Inhalt klebte. Kein Luftraum, der Rahmen lag quasi auf dem Text. Im Browser hatte ich das nie bewusst gesehen, weil ich selten mit der Tastatur durch meine eigene Seite gehe.
+Dabei ist mir aufgefallen, dass der Fokus-Ring direkt am Inhalt klebte. Kein Luftraum, der Rahmen lag quasi auf dem Text. Im Browser fällt so etwas kaum auf, wenn man selten mit der Tastatur durch die eigene Seite geht.
 
 Daraus sind drei neue Tokens geworden: eine Breite für den Ring, ein Abstand zum Inhalt und ein etwas größerer Abstand für ganze Listenzeilen. Seitdem hat jeder Fokus-Ring auf der Seite Luft. Das wäre mir ohne den Nachbau vermutlich noch lange nicht aufgefallen.
 
@@ -56,8 +52,6 @@ Auf der Tool-Seite war ein Label abgeschnitten, weil die Spalte zu schmal war. D
 Nichts davon ist dramatisch. Aber zusammen ist es genau die Art von Unschärfe, die eine Seite ein bisschen weniger ernst wirken lässt. Und keins davon hätte ich gefunden, wenn ich nur durch die Seite geklickt hätte.
 
 Ein Punkt ging übrigens in die andere Richtung: Eine Komponente in Figma wich vom Code ab, und es war nicht klar, welche Version die richtige ist. Auch das ist ein Ergebnis. Wo Plan und Haus sich widersprechen, muss man entscheiden, was gilt.
-
-<!-- PATRICK: Weißt du noch, wie die Frage mit den Filter-Tags ausgegangen ist? Wenn ja, ein Satz dazu. -->
 
 ## Vom Nachbau zur Werkstatt
 
@@ -74,8 +68,6 @@ Das heißt: Der Weg geht jetzt in beide Richtungen. Was im Code steht, wird in F
 Ehrlich gesagt: Allein hätte ich das in dem Umfang nicht gemacht. Den Großteil des Nachbaus hat Claude über die Figma-Schnittstelle erledigt. Variablen anlegen, Komponenten mit Varianten bauen, Doku-Rahmen füllen. Ich habe gestaltet, geprüft, korrigiert und entschieden.
 
 Was dabei wichtig war: klare Regeln, die jede neue Sitzung wieder liest. Zum Beispiel, dass nichts abgeschnitten sein darf, weder Text noch Fokus-Ringe. Oder dass alte Komponenten erst mal nicht gelöscht werden, auch wenn es neue gibt. Wie man so etwas einer KI so beibringt, dass es hält, habe ich am Beispiel meines [Kundenportals](/projects/kundenportal-versorger) beschrieben.
-
-<!-- PATRICK: Passt diese Arbeitsteilung so? Und gibt es etwas, das die KI beim Nachbau besonders gut oder besonders schlecht gemacht hat? -->
 
 ## Was ich daraus mitnehme
 

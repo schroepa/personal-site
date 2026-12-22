@@ -1,17 +1,15 @@
 ---
 title: "Offline on the sideline: UX for bad signal and cold fingers"
 description: "What building my scouting app Fusca taught me about apps that have to work without a connection. And why the most important indicator is a tiny one."
-date: 2026-12-20
+date: 2026-12-22
 tags: ["UX & Sprache"]
-draft: true
+draft: false
 social: "A football pitch on the edge of town has no signal. An app that waits for the server on every tap is useless there. What building my scouting app Fusca taught me about offline UX."
 ---
 
 Picture a football pitch on the edge of town. Saturday, half ten, an under-14 match. It's drizzling. Your phone shows one bar of signal, sometimes none. You're standing on the touchline and want to note what number 7 just did. You've got maybe ten seconds before the next important thing happens.
 
 That's the exact moment I built [Fusca](/projects/fusca) for, a scouting app for amateur and youth football. And that moment shaped almost every decision in the app. Not the desk where you sit down later and go through everything calmly. The wet grass.
-
-<!-- PATRICK: Your own touchline moment: when did you notice that paper or a spreadsheet wasn't cutting it anymore? Two or three sentences. -->
 
 ## The app must never wait
 
@@ -31,9 +29,7 @@ That's why Fusca always shows the state of the queue. A small "Online" or "Offli
 
 That sounds like a detail. I think it's the most important thing in the whole app. An offline app is only as good as the feeling that nothing gets lost. And that feeling doesn't come from an explanation in the help section. It comes from an indicator you can glance at any time. You don't have to blindly trust the app. You can check.
 
-What I learned along the way: the indicator has to be calm. A red banner that pops up at every dead spot makes people nervous. On the touchline, no signal isn't an error, it's normal. So in Fusca, "Offline" isn't an alarm, it's just information. The alarm only comes when something really couldn't be uploaded.
-
-<!-- PATRICK: Does that match the tone of the indicator? If the interface uses different words, please put the real ones in. -->
+The important part: the indicator has to be calm. A red banner that pops up at every dead spot makes people nervous. On the touchline, no signal isn't an error, it's normal. So "Offline" doesn't belong in the middle of the screen as an alarm, but at the edge as calm information. It only matters when something really couldn't be uploaded.
 
 ## Cold fingers need big targets
 
@@ -45,7 +41,7 @@ The rating grid is deliberately simple: four categories, technique, tactics, ath
 
 ## Unfinished is allowed
 
-I underestimated this one at first. Lots of forms on the web want you to get everything right in one go. Required fields, red borders, "Please fill in this field".
+This one is easy to underestimate. Lots of forms on the web want you to get everything right in one go. Required fields, red borders, "Please fill in this field".
 
 That doesn't work on the touchline. You type three keywords and a number, and you want to add the rest in the evening at your desk. So in Fusca, editing later isn't a special case, it's completely normal. You start a report at the pitch and finish writing it on desktop. Without creating a new report or copying anything over.
 
@@ -94,5 +90,3 @@ Three things I'm taking with me:
 - **Design for the worst moment.** If you design for cold fingers and one eye on the pitch, the desk version automatically gets easier too.
 
 So when I start a new app today, the first thing I picture isn't a desk. It's the pitch on the edge of town, Saturday, half ten, drizzle. If it works there, it works everywhere.
-
-<!-- PATRICK: Optionally one sentence on how Fusca is used today (by you, by a club?), if you want to say that publicly. -->

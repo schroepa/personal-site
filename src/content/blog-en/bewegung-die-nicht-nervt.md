@@ -1,9 +1,9 @@
 ---
 title: "Motion that doesn't annoy: the still image first, then the shader"
 description: "A lot moves on my site: contour lines, the grid, the footer. Why every animation has to work as a calm image first, and when it doesn't start at all."
-date: 2026-12-20
+date: 2026-12-22
 tags: ["Motion & Shader"]
-draft: true
+draft: false
 social: "On my site, contour lines flow, the tile grid dodges your cursor and the footer wordmark rises like an island. Every one of them is a calm image first. The motion just sits on top. My rules."
 ---
 
@@ -38,8 +38,6 @@ For everyone else, the motion still doesn't start right away. A few rules that a
 - **Only while something is happening.** The grid only calculates while it's actually moving. When the mouse stops, the loop stops.
 - **No faster than needed.** The contour lines run at 30 frames per second at most and never at more than double screen sharpness. For slow flowing, that's plenty.
 - **Once on mobile, not all the time.** Without a mouse, the grid smooths itself out once per visit, after that there's only a small ripple when you tap.
-
-<!-- PATRICK: Have you looked at the site with "Reduce motion" turned on, or had feedback on it? One sentence would ground this section. -->
 
 ## The question I always ask now
 

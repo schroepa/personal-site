@@ -1,9 +1,9 @@
 ---
 title: "Trust as a feature: a finance calculator that sends nothing"
 description: "My German pension calculator alterli doesn't send a single input to a server. Why that's a design decision, what it costs, and how to make it visible."
-date: 2026-12-20
+date: 2026-12-22
 tags: ["UX & Sprache"]
-draft: true
+draft: false
 social: "My pension calculator alterli doesn't send a single input anywhere. No server, no cookie, no tracking. Reload the page and it's all gone. Why that isn't a bug, it's the actual feature."
 ---
 
@@ -18,8 +18,6 @@ That's exactly the feeling I wanted to get rid of with [alterli](/projects/alter
 Almost every pension calculator online belongs to an insurer, a bank or a comparison site. That's not an accusation. They earn money from contracts, that's the business. But it also means the calculator has a job, and that job isn't only to inform you.
 
 Once you get that, you read every number differently. Is the result this good because it's true? Or because I'm supposed to sign something afterwards? And when I type in my gross salary, does it end up in some customer database?
-
-<!-- PATRICK: Was there a specific moment that gave you the idea for alterli? A calculator, an advice session, a letter from the pension fund? -->
 
 I don't think you can talk that distrust away with a sentence. "We take your privacy seriously" is on every website. Nobody believes it anymore. You have to build it.
 
@@ -80,10 +78,7 @@ For a product, that feels wrong at first. You're losing users. But I think that'
 Trust also comes from small details. A few I paid attention to:
 
 - **One question per step.** Seven steps, and every question has a reason in the calculation. There's no question that's only there to learn more about you.
-- **Say clearly why an answer is needed.** Gender, for example, is only asked because it statistically affects how long people draw a pension on average. And it says so.
 - **The Next button stays greyed out until the input fits.** No error message afterwards, but a state you see right away.
-
-<!-- PATRICK: Please check that the reason for asking about gender is actually visible in the interface. The case study says it's "only relevant for the statistical pension duration"; if that isn't in the questionnaire, drop this point. -->
 
 ## What I'm taking away
 

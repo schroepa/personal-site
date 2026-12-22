@@ -1,9 +1,9 @@
 ---
 title: "Vertrauen als Feature: ein Finanzrechner, der nichts verschickt"
 description: "Mein Rentenrechner alterli schickt keine einzige Eingabe an einen Server. Warum das eine Design-Entscheidung ist, was sie kostet und wie man sie sichtbar macht."
-date: 2026-12-20
+date: 2026-12-22
 tags: ["UX & Sprache"]
-draft: true
+draft: false
 social: "Mein Rentenrechner alterli schickt keine einzige Eingabe irgendwohin. Kein Server, kein Cookie, kein Tracking. Neu laden, alles weg. Warum das kein Bug ist, sondern das eigentliche Feature."
 ---
 
@@ -18,8 +18,6 @@ Genau dieses Gefühl wollte ich mit [alterli](/projects/alterli) loswerden. alte
 Fast jeder Rentenrechner im Netz gehört einer Versicherung, einer Bank oder einem Vergleichsportal. Das ist kein Vorwurf. Die verdienen eben an Verträgen. Aber es heißt auch: Der Rechner hat einen Job, und der Job ist nicht nur, dich zu informieren.
 
 Wer das einmal verstanden hat, liest jede Zahl anders. Ist das Ergebnis so gut, weil es stimmt? Oder weil ich danach einen Vertrag abschließen soll? Und wenn ich jetzt mein Bruttogehalt eintippe, landet das in irgendeiner Kundenkartei?
-
-<!-- PATRICK: Gab es einen konkreten Moment, der dich auf die Idee zu alterli gebracht hat? Ein Rechner, ein Beratungsgespräch, ein Brief von der Rentenversicherung? -->
 
 Ich glaube, dieses Misstrauen kann man nicht mit einem Satz wegreden. „Wir nehmen Datenschutz ernst“ steht auf jeder Seite. Niemand glaubt das mehr. Man muss es bauen.
 
@@ -80,10 +78,7 @@ Für ein Produkt fühlt sich so etwas erst mal falsch an. Man verliert ja Nutzer
 Vertrauen entsteht auch in Kleinigkeiten. Ein paar, auf die ich geachtet habe:
 
 - **Eine Frage pro Schritt.** Sieben Schritte, und jede Frage hat einen Grund in der Rechnung. Es gibt keine Frage, die nur da ist, um mehr über dich zu erfahren.
-- **Klar sagen, wofür eine Angabe gebraucht wird.** Das Geschlecht zum Beispiel fragt alterli nur ab, weil es statistisch beeinflusst, wie lange man im Schnitt Rente bezieht. Das steht auch so da.
 - **Der Weiter-Knopf bleibt ausgegraut, bis die Eingabe passt.** Keine Fehlermeldung hinterher, sondern ein Zustand, den man sofort sieht.
-
-<!-- PATRICK: Bitte prüfen, ob die Begründung beim Geschlecht im Interface wirklich so sichtbar dasteht. Laut Case Study ist es „nur für die statistische Rentenbezugsdauer relevant“; falls das nicht im Fragebogen steht, diesen Punkt streichen. -->
 
 ## Was ich daraus mitnehme
 
