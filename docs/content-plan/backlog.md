@@ -28,6 +28,9 @@ einsortieren.
 - [ ] Fehlerzustände sind die ehrlichste UX deines Produkts — UX & Sprache · Essay · Beispiele aus Fusca und Teller
 - [ ] `color-mix()` im Design System — Design Engineering · Werkstattnotiz · `src/styles`
 - [ ] Ton und Stimme als Tokens — UX & Sprache · Essay
+- [ ] Vorschau gleich Export: warum im Gradient Studio ein einziger Shader alles zeichnet — Werkstatt · Werkstattnotiz · Gradient Studio, PR #41 (CSS-Blur-Vorschau und Canvas-PNG sahen verschieden aus)
+- [ ] Eine Wortmarke, die beim Scrollen auftaucht wie Land aus dem Wasser — Motion & Shader · Interaktiver Beitrag · `src/scripts/footerWordmark.ts`, PR #36/#39
+- [ ] Die neue Startseite erst als Prototyp auf der echten Seite testen — Design Engineering · Werkstattnotiz · PRs #36, #38, #39 (`/prototypes/startseite` → `/`, alte Seite unter `/archiv/startseite-2026`)
 - [ ] Überarbeitung: Design Tokens und Typografie (Posts von 2024) — Design Systems · Überarbeitung · `design-tokens-in-der-praxis`, `typografie-im-web` (mit `updated:` statt neuem Post)
 
 ## Aus dem alten Rotationsplan (Juli 2026), noch offen
