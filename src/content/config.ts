@@ -23,6 +23,11 @@ const blogSchema = z.object({
   tags: z.array(z.enum(PILLARS)).min(1).optional(),
   coverImage: z.string().optional(),
   /**
+   * Oben in der Blog-Übersicht anpinnen: 1 = große Kachel, 2 und 3 = kleine.
+   * Nur im deutschen Original setzen, die englische Fassung zieht mit.
+   */
+  pinned: z.number().int().min(1).max(3).optional(),
+  /**
    * Kurztext fürs automatische Posten auf Bluesky und Mastodon
    * (.github/workflows/social-post.yml). Ohne ihn: Titel + Beschreibung.
    */
