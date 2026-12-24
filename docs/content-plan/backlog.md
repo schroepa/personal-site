@@ -31,6 +31,16 @@ einsortieren.
 - [x] Vorschau gleich Export: warum im Gradient Studio ein einziger Shader alles zeichnet — Werkstatt · Werkstattnotiz · Gradient Studio, PR #41 → vorschau-gleich-export
 - [x] Eine Wortmarke, die beim Scrollen auftaucht wie Land aus dem Wasser — Motion & Shader · Interaktiver Beitrag · `src/scripts/footerWordmark.ts`, PR #36/#39 → wortmarke-taucht-auf
 - [x] Die neue Startseite erst als Prototyp auf der echten Seite testen — Design Engineering · Werkstattnotiz · PRs #36, #38, #39 → startseite-als-prototyp
+- [x] Eine Figma-Datei so aufräumen, dass eine KI danach bauen kann — Design Systems · Essay · Case Study Kundenportal (dort als eigener Beitrag angekündigt) → figma-datei-fuer-ki
+- [x] Gut gebaut und trotzdem raus: warum Metall und Glas aus Teller wieder verschwunden sind — Design Systems · Werkstattnotiz · Case Study Teller („Ausprobiert und zurückgenommen“) → gut-gebaut-und-raus
+- [x] Tropfen, die verschmelzen: ein Shader statt SVG-Filter — Motion & Shader · Werkstattnotiz · Case Study Teller („Gooey per WebGL“) → tropfen-die-verschmelzen
+- [x] Barcode scannen, ohne dass ein Bild das Handy verlässt — Werkstatt · Werkstattnotiz · Case Study Teller → barcode-ohne-foto
+- [ ] Null Verträge, hundert Verträge: warum der Grenzfall der eigentliche Entwurf ist — UX & Sprache · Essay · Case Study Kundenportal („Grenzfälle formen das Portal“)
+- [ ] Vier Sekunden Himmel: ein Shader, der sich einmal bewegt und dann stehen bleibt — Motion & Shader · Werkstattnotiz · Case Study Teller („Der Himmel“)
+- [ ] Maus oder Finger: warum Teller am Desktop eine zweite Dichte hat — Design Systems · Werkstattnotiz · Case Study Teller („Dichte nach Eingabegerät“)
+- [ ] Ein Rezept aus dem Chat einfügen: wie eine App Zutaten liest und zugibt, was sie nicht versteht — Werkstatt · Werkstattnotiz · Case Study Teller („Eigene Gerichte“)
+- [ ] Hundert bunte Icons, eine Grammatik — Design Systems · Werkstattnotiz · Case Study Kundenportal
+- [ ] Rückgängig statt Rückfrage: warum „Bist du sicher?“ selten hilft — UX & Sprache · Werkstattnotiz · Case Study Teller („Weniger Handgriffe“)
 - [ ] Überarbeitung: Design Tokens und Typografie (Posts von 2024) — Design Systems · Überarbeitung · `design-tokens-in-der-praxis`, `typografie-im-web` (mit `updated:` statt neuem Post)
 
 ## Aus dem alten Rotationsplan (Juli 2026), noch offen
@@ -41,7 +51,7 @@ einsortieren.
 - [ ] Astro Islands aus Design-Sicht: Partial Hydration als UX-Entscheidung — Design Engineering · Essay
 - [ ] Fehlermeldungen, die niemanden beschämen — UX & Sprache · Essay
 - [ ] Empty States, die nicht traurig wirken — UX & Sprache · Werkstattnotiz
-- [ ] Wann Humor in UX Writing funktioniert und wann er ein Produkt sabotiert — UX & Sprache · Essay
+- [x] Wann Humor in UX Writing funktioniert und wann er ein Produkt sabotiert — UX & Sprache · Essay → humor-in-produkten
 
 ## Erledigt
 
