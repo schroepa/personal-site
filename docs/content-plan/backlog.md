@@ -31,6 +31,17 @@ einsortieren.
 - [x] Vorschau gleich Export: warum im Gradient Studio ein einziger Shader alles zeichnet — Werkstatt · Werkstattnotiz · Gradient Studio, PR #41 → vorschau-gleich-export
 - [x] Eine Wortmarke, die beim Scrollen auftaucht wie Land aus dem Wasser — Motion & Shader · Interaktiver Beitrag · `src/scripts/footerWordmark.ts`, PR #36/#39 → wortmarke-taucht-auf
 - [x] Die neue Startseite erst als Prototyp auf der echten Seite testen — Design Engineering · Werkstattnotiz · PRs #36, #38, #39 → startseite-als-prototyp
+- [x] Null Verträge, hundert Verträge: warum der Grenzfall der eigentliche Entwurf ist — UX & Sprache · Essay · Case Study Kundenportal („Grenzfälle formen das Portal“) → null-vertraege-hundert-vertraege
+- [x] Vier Sekunden Himmel: ein Shader, der sich einmal bewegt und dann stehen bleibt — Motion & Shader · Werkstattnotiz · Case Study Teller („Der Himmel“) → vier-sekunden-himmel
+- [x] Maus oder Finger: warum Teller am Desktop eine zweite Dichte hat — Design Systems · Werkstattnotiz · Case Study Teller („Dichte nach Eingabegerät“) → maus-oder-finger
+- [x] Ein Rezept aus dem Chat einfügen: wie eine App Zutaten liest und zugibt, was sie nicht versteht — Werkstatt · Werkstattnotiz · Case Study Teller („Eigene Gerichte“) → rezept-aus-dem-chat
+- [x] Hundert bunte Icons, eine Grammatik — Design Systems · Werkstattnotiz · Case Study Kundenportal → hundert-icons-eine-grammatik
+- [ ] „Der Scanner lädt gerade nicht“: wenn die App noch offen ist und online schon eine neue Version liegt — Design Engineering · Werkstattnotiz · Case Study Teller („Eine Lektion über Deployments“)
+- [ ] Keine Tour: erklären, wenn man es zum ersten Mal braucht — UX & Sprache · Essay · Case Study Teller („Keine Tour“, „Hinweis-Plätze statt Pop-ups“)
+- [ ] Ein Blatt, das so schnell zugeht, wie du wischst — Motion & Shader · Werkstattnotiz · Case Study Teller („Das Sheet“)
+- [ ] „Ernährungsberatung“ passt nicht in die Spalte: Layouts für lange deutsche Wörter — Design Engineering · Werkstattnotiz · Case Study Teller („Text sprengt nie das Raster“)
+- [ ] „Rest da: 1½ Portionen“: ein Feature, für das niemand etwas eintragen muss — Werkstatt · Werkstattnotiz · Case Study Teller („Reste“)
+- [ ] Zwei Wege zur selben Aufgabe: vom Vorhaben aus oder vom Vertrag aus — UX & Sprache · Werkstattnotiz · Case Study Kundenportal
 - [ ] Überarbeitung: Design Tokens und Typografie (Posts von 2024) — Design Systems · Überarbeitung · `design-tokens-in-der-praxis`, `typografie-im-web` (mit `updated:` statt neuem Post)
 
 ## Aus dem alten Rotationsplan (Juli 2026), noch offen
