@@ -31,6 +31,18 @@ einsortieren.
 - [x] Vorschau gleich Export: warum im Gradient Studio ein einziger Shader alles zeichnet — Werkstatt · Werkstattnotiz · Gradient Studio, PR #41 → vorschau-gleich-export
 - [x] Eine Wortmarke, die beim Scrollen auftaucht wie Land aus dem Wasser — Motion & Shader · Interaktiver Beitrag · `src/scripts/footerWordmark.ts`, PR #36/#39 → wortmarke-taucht-auf
 - [x] Die neue Startseite erst als Prototyp auf der echten Seite testen — Design Engineering · Werkstattnotiz · PRs #36, #38, #39 → startseite-als-prototyp
+- [x] Rückgängig statt Rückfrage: warum „Bist du sicher?“ selten hilft — UX & Sprache · Werkstattnotiz · Case Study Teller („Weniger Handgriffe“); neuer Dreh, weil das Grundthema schon in fehlerzustaende-sind-ehrlich steht: was zählt als ein Schritt? (Gradient Studio, `useHistory.ts`) → rueckgaengig-braucht-schritte
+- [x] „Der Scanner lädt gerade nicht“: wenn die App noch offen ist und online schon eine neue Version liegt — Design Engineering · Werkstattnotiz · Case Study Teller („Eine Lektion über Deployments“) → die-app-von-gestern
+- [x] Keine Tour: erklären, wenn man es zum ersten Mal braucht — UX & Sprache · Essay · Case Study Teller („Keine Tour“, „Hinweis-Plätze statt Pop-ups“) → keine-tour
+- [x] Ein Blatt, das so schnell zugeht, wie du wischst — Motion & Shader · Werkstattnotiz · Case Study Teller („Das Sheet“) → blatt-mit-schwung
+- [x] „Ernährungsberatung“ passt nicht in die Spalte: Layouts für lange deutsche Wörter — Design Engineering · Werkstattnotiz · Case Study Teller („Text sprengt nie das Raster“) → lange-woerter
+- [ ] „Rest da: 1½ Portionen“: ein Feature, für das niemand etwas eintragen muss — Werkstatt · Werkstattnotiz · Case Study Teller („Reste“)
+- [ ] Zwei Wege zur selben Aufgabe: vom Vorhaben aus oder vom Vertrag aus — UX & Sprache · Werkstattnotiz · Case Study Kundenportal
+- [ ] Ein Tropfen fliegt zum Häkchen: warum der Kalorienring kurz warten muss — Motion & Shader · Werkstattnotiz · Case Study Teller („Shader-Momente“)
+- [ ] Graue Felder sehen aus wie ausgeschaltet — Design Systems · Werkstattnotiz · Case Study Teller („Die Feld-Regel“)
+- [ ] Zwei Dinge gewählt, trotzdem eine Portion: Rechnen, das man im Kopf nachvollziehen kann — Werkstatt · Werkstattnotiz · Case Study Teller („Mehrere Lebensmittel, eine Portion“)
+- [ ] Entdecken statt Leisten: motivieren ohne Streaks, Punkte und schlechtes Gewissen — UX & Sprache · Essay · Case Study Teller („Entdecken statt Leisten“)
+- [ ] Tests als Türsteher: was in Teller nie wieder kaputtgehen darf — Design Engineering · Essay · Case Study Teller („Tests als Vertrag“)
 - [ ] Überarbeitung: Design Tokens und Typografie (Posts von 2024) — Design Systems · Überarbeitung · `design-tokens-in-der-praxis`, `typografie-im-web` (mit `updated:` statt neuem Post)
 
 ## Aus dem alten Rotationsplan (Juli 2026), noch offen
