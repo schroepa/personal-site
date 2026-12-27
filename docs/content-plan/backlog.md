@@ -31,6 +31,18 @@ einsortieren.
 - [x] Vorschau gleich Export: warum im Gradient Studio ein einziger Shader alles zeichnet — Werkstatt · Werkstattnotiz · Gradient Studio, PR #41 → vorschau-gleich-export
 - [x] Eine Wortmarke, die beim Scrollen auftaucht wie Land aus dem Wasser — Motion & Shader · Interaktiver Beitrag · `src/scripts/footerWordmark.ts`, PR #36/#39 → wortmarke-taucht-auf
 - [x] Die neue Startseite erst als Prototyp auf der echten Seite testen — Design Engineering · Werkstattnotiz · PRs #36, #38, #39 → startseite-als-prototyp
+- [x] „Rest da: 1½ Portionen“: ein Feature, für das niemand etwas eintragen muss — Werkstatt · Werkstattnotiz · Case Study Teller („Reste“) → reste-ohne-eintragen
+- [x] Zwei Wege zur selben Aufgabe: vom Vorhaben aus oder vom Vertrag aus — UX & Sprache · Werkstattnotiz · Case Study Kundenportal → zwei-wege-eine-aufgabe
+- [x] Ein Tropfen fliegt zum Häkchen: warum der Kalorienring kurz warten muss — Motion & Shader · Werkstattnotiz · Case Study Teller („Shader-Momente“) → ring-wartet-auf-den-tropfen
+- [x] Graue Felder sehen aus wie ausgeschaltet — Design Systems · Werkstattnotiz · Case Study Teller („Die Feld-Regel“) → schon abgedeckt in rahmen-1-25-zu-1 und design-system-fuer-eine-nutzerin, kein eigener Post
+- [x] Zwei Dinge gewählt, trotzdem eine Portion: Rechnen, das man im Kopf nachvollziehen kann — Werkstatt · Werkstattnotiz · Case Study Teller („Mehrere Lebensmittel, eine Portion“) → zwei-gewaehlt-eine-portion
+- [x] Entdecken statt Leisten: motivieren ohne Streaks, Punkte und schlechtes Gewissen — UX & Sprache · Essay · Case Study Teller („Entdecken statt Leisten“) → entdecken-statt-leisten
+- [ ] Tests als Türsteher: was in Teller nie wieder kaputtgehen darf — Design Engineering · Essay · Case Study Teller („Tests als Vertrag“)
+- [ ] Ein Entwurf, vier Geräte: Vorlagen mit leeren Fächern in Figma — Design Systems · Werkstattnotiz · Case Study Teller („Templates mit Slots“)
+- [ ] Entscheidungen mit Verfallsdatum: warum die Navigation oben bleibt, bis eine von drei Bedingungen eintritt — UX & Sprache · Werkstattnotiz · Case Study Kundenportal
+- [ ] Nichts springt: wie eine App merkt, welcher Block neu ist und welcher nur umgezogen — Motion & Shader · Werkstattnotiz · Case Study Teller („FLIP“)
+- [ ] Jeder Vorschlag braucht zwei Gründe: einen für die Menschen, einen für die Firma — Design Engineering · Werkstattnotiz · Case Study Kundenportal
+- [ ] Die Tastatur ist auch ein Teil vom Layout: Formulare am Handy — Design Engineering · Werkstattnotiz · Case Study Teller („Die Tastatur“)
 - [ ] Überarbeitung: Design Tokens und Typografie (Posts von 2024) — Design Systems · Überarbeitung · `design-tokens-in-der-praxis`, `typografie-im-web` (mit `updated:` statt neuem Post)
 
 ## Aus dem alten Rotationsplan (Juli 2026), noch offen
