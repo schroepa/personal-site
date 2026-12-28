@@ -31,6 +31,17 @@ einsortieren.
 - [x] Vorschau gleich Export: warum im Gradient Studio ein einziger Shader alles zeichnet — Werkstatt · Werkstattnotiz · Gradient Studio, PR #41 → vorschau-gleich-export
 - [x] Eine Wortmarke, die beim Scrollen auftaucht wie Land aus dem Wasser — Motion & Shader · Interaktiver Beitrag · `src/scripts/footerWordmark.ts`, PR #36/#39 → wortmarke-taucht-auf
 - [x] Die neue Startseite erst als Prototyp auf der echten Seite testen — Design Engineering · Werkstattnotiz · PRs #36, #38, #39 → startseite-als-prototyp
+- [x] Tests als Türsteher: was in Teller nie wieder kaputtgehen darf — Design Engineering · Essay · Case Study Teller („Tests als Vertrag“) → tests-als-tuersteher
+- [x] Ein Entwurf, vier Geräte: Vorlagen mit leeren Fächern in Figma — Design Systems · Werkstattnotiz · Case Study Teller („Templates mit Slots“) → ein-entwurf-vier-geraete
+- [x] Entscheidungen mit Verfallsdatum: warum die Navigation oben bleibt, bis eine von drei Bedingungen eintritt — UX & Sprache · Werkstattnotiz · Case Study Kundenportal → entscheidungen-mit-verfallsdatum
+- [x] Nichts springt: wie eine App merkt, welcher Block neu ist und welcher nur umgezogen — Motion & Shader · Werkstattnotiz · Case Study Teller („FLIP“) → nichts-springt
+- [x] Jeder Vorschlag braucht zwei Gründe: einen für die Menschen, einen für die Firma — Design Engineering · Werkstattnotiz · Case Study Kundenportal → jeder-vorschlag-zwei-gruende
+- [ ] Die Tastatur ist auch ein Teil vom Layout: Formulare am Handy — Design Engineering · Werkstattnotiz · Case Study Teller („Die Tastatur“)
+- [ ] Wissen, wo man es braucht: ein Tipp am Teller statt ein Artikel von vor drei Wochen — UX & Sprache · Essay · Case Study Teller („Wissen dort, wo man es braucht“)
+- [ ] Ein Merkmal, zwei Hürden: warum Tahini in Teller keine Calcium-Quelle ist — Werkstatt · Werkstattnotiz · Case Study Teller („Rechnen statt behaupten“)
+- [ ] Augen zusammenkneifen: ein kräftiges Element pro Bildschirm — Design Systems · Werkstattnotiz · Case Study Teller („Fünf Betonungsstufen, ein Anker“)
+- [ ] Ein Kader in einer Minute: importieren statt abtippen, und was passiert, wenn die Quelle zumacht — Werkstatt · Werkstattnotiz · Case Study Fusca („Kader importieren statt abtippen“)
+- [ ] Was gerade nicht geht, wird nicht angezeigt: gegen graue Knöpfe — UX & Sprache · Werkstattnotiz · Case Study Kundenportal
 - [ ] Überarbeitung: Design Tokens und Typografie (Posts von 2024) — Design Systems · Überarbeitung · `design-tokens-in-der-praxis`, `typografie-im-web` (mit `updated:` statt neuem Post)
 
 ## Aus dem alten Rotationsplan (Juli 2026), noch offen
