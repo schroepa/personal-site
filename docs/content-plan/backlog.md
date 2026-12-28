@@ -7,6 +7,9 @@ einsortieren.
 
 ## Offen
 
+- [ ] „Zurück“ landet da, wo du warst: warum Filter und Suche in die Adresse gehören, aber nicht in den Verlauf — UX & Sprache · Werkstattnotiz · `src/components/astro/BlogIndex.astro`, PR #50
+- [ ] Der Blog bekommt eine Suche, die Projekte nicht: ab wann eine Liste Filter braucht — UX & Sprache · Essay · Blog- und Projekt-Übersicht im Vergleich, PRs #50, #52
+- [ ] Ein Bildstil für alle Artikel: wie Größe und Ausschnitt drei gleiche Kacheln unterscheidbar machen — Design Systems · Werkstattnotiz · angepinnte Beiträge der Blog-Übersicht, PR #51
 - [x] Warum ein Button-Label wichtiger ist als seine Farbe — UX & Sprache · Essay · fertiger Entwurf, gegengelesen, englische Fassung ergänzt → button-label-wichtiger-als-farbe
 - [x] Generative Blog-Header aus dem Slug: Höhenlinien, ein Hash und zwei Renderer, die dasselbe zeichnen — Motion & Shader · Interaktiver Beitrag · `src/lib/topo-field.mjs`, TopoField → topografie-header-aus-dem-slug
 - [x] 1,25 : 1 — wenn Eingabefelder im Hintergrund verschwinden — UX & Sprache · Essay · Case Study Kundenportal (Rahmenkontrast, WCAG 1.4.11) → rahmen-1-25-zu-1
