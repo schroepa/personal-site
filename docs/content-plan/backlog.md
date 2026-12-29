@@ -31,6 +31,19 @@ einsortieren.
 - [x] Vorschau gleich Export: warum im Gradient Studio ein einziger Shader alles zeichnet — Werkstatt · Werkstattnotiz · Gradient Studio, PR #41 → vorschau-gleich-export
 - [x] Eine Wortmarke, die beim Scrollen auftaucht wie Land aus dem Wasser — Motion & Shader · Interaktiver Beitrag · `src/scripts/footerWordmark.ts`, PR #36/#39 → wortmarke-taucht-auf
 - [x] Die neue Startseite erst als Prototyp auf der echten Seite testen — Design Engineering · Werkstattnotiz · PRs #36, #38, #39 → startseite-als-prototyp
+- [x] „Zurück“ landet da, wo du warst: warum Filter und Suche in die Adresse gehören, aber nicht in den Verlauf — UX & Sprache · Werkstattnotiz · `src/components/astro/BlogIndex.astro`, PR #50 → zurueck-ist-kein-rueckgaengig
+- [x] Der Blog bekommt eine Suche, die Projekte nicht: ab wann eine Liste Filter braucht — UX & Sprache · Essay · Blog- und Projekt-Übersicht im Vergleich, PRs #50, #52 → wann-eine-liste-filter-braucht
+- [x] Ein Bildstil für alle Artikel: wie Größe und Ausschnitt drei gleiche Kacheln unterscheidbar machen — Design Systems · Werkstattnotiz · angepinnte Beiträge der Blog-Übersicht, PR #51 → drei-kacheln-eine-landschaft
+- [x] Die Tastatur ist auch ein Teil vom Layout: Formulare am Handy — Design Engineering · Werkstattnotiz · Case Study Teller („Die Tastatur“) → tastatur-im-layout
+- [x] Ein Merkmal, zwei Hürden: warum Tahini in Teller keine Calcium-Quelle ist — Werkstatt · Werkstattnotiz · Case Study Teller („Rechnen statt behaupten“) → ein-loeffel-tahini
+- [ ] Wissen, wo man es braucht: ein Tipp am Teller statt ein Artikel von vor drei Wochen — UX & Sprache · Essay · Case Study Teller („Wissen dort, wo man es braucht“)
+- [ ] Augen zusammenkneifen: ein kräftiges Element pro Bildschirm — Design Systems · Werkstattnotiz · Case Study Teller („Fünf Betonungsstufen, ein Anker“)
+- [ ] Ein Kader in einer Minute: importieren statt abtippen, und was passiert, wenn die Quelle zumacht — Werkstatt · Werkstattnotiz · Case Study Fusca („Kader importieren statt abtippen“)
+- [ ] Was gerade nicht geht, wird nicht angezeigt: gegen graue Knöpfe — UX & Sprache · Werkstattnotiz · Case Study Kundenportal
+- [ ] Der Knopf gibt nach: warum ein Druck sich nach etwas anfühlen muss — Motion & Shader · Werkstattnotiz · Case Study Teller („Die kleinen Dinge“)
+- [ ] Eine Zahl, die hochzählt, statt umzuspringen — Motion & Shader · Werkstattnotiz · Case Study Teller („Der Tagesrahmen“)
+- [ ] „½“ steht auf der Grundlinie: Zahlen im Interface — Design Systems · Werkstattnotiz · Case Study Teller („Typografie“)
+- [ ] Fünf Blickwinkel auf dieselben Aufgaben — Werkstatt · Werkstattnotiz · Case Study ProMan
 - [ ] Überarbeitung: Design Tokens und Typografie (Posts von 2024) — Design Systems · Überarbeitung · `design-tokens-in-der-praxis`, `typografie-im-web` (mit `updated:` statt neuem Post)
 
 ## Aus dem alten Rotationsplan (Juli 2026), noch offen
