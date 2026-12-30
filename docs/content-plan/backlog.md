@@ -31,16 +31,25 @@ einsortieren.
 - [x] Vorschau gleich Export: warum im Gradient Studio ein einziger Shader alles zeichnet — Werkstatt · Werkstattnotiz · Gradient Studio, PR #41 → vorschau-gleich-export
 - [x] Eine Wortmarke, die beim Scrollen auftaucht wie Land aus dem Wasser — Motion & Shader · Interaktiver Beitrag · `src/scripts/footerWordmark.ts`, PR #36/#39 → wortmarke-taucht-auf
 - [x] Die neue Startseite erst als Prototyp auf der echten Seite testen — Design Engineering · Werkstattnotiz · PRs #36, #38, #39 → startseite-als-prototyp
+- [x] Wissen, wo man es braucht: ein Tipp am Teller statt ein Artikel von vor drei Wochen — UX & Sprache · Essay · Case Study Teller („Wissen dort, wo man es braucht“) → wissen-am-teller
+- [x] Augen zusammenkneifen: ein kräftiges Element pro Bildschirm — Design Systems · Werkstattnotiz · Case Study Teller („Fünf Betonungsstufen, ein Anker“) → augen-zusammenkneifen
+- [x] Ein Kader per Link: importieren statt abtippen, und was passiert, wenn die Quelle zumacht — Werkstatt · Werkstattnotiz · Case Study Fusca („Kader importieren statt abtippen“) → kader-importieren
+- [x] Was gerade nicht geht, wird nicht angezeigt: gegen graue Knöpfe — UX & Sprache · Werkstattnotiz · Case Study Kundenportal → keine-grauen-knoepfe
+- [x] Der Knopf gibt nach: warum ein Druck sich nach etwas anfühlen muss — Motion & Shader · Werkstattnotiz · Case Study Teller („Die kleinen Dinge“) → der-knopf-gibt-nach
+- [ ] Eine Zahl, die hochzählt, statt umzuspringen — Motion & Shader · Werkstattnotiz · Case Study Teller („Der Tagesrahmen“)
+- [ ] „½“ steht auf der Grundlinie: Zahlen im Interface — Design Systems · Werkstattnotiz · Case Study Teller („Typografie“)
+- [ ] Fünf Blickwinkel auf dieselben Aufgaben — Werkstatt · Werkstattnotiz · Case Study ProMan
+- [ ] Rahmenlinien, die der Maus ausweichen: warum sich nur die Linien bewegen dürfen — Motion & Shader · Werkstattnotiz · `src/scripts/gridWarp.ts`, PR #38 · Entwurf liegt in PR #54 (`linien-weichen-aus`)
 - [ ] Überarbeitung: Design Tokens und Typografie (Posts von 2024) — Design Systems · Überarbeitung · `design-tokens-in-der-praxis`, `typografie-im-web` (mit `updated:` statt neuem Post)
 
 ## Aus dem alten Rotationsplan (Juli 2026), noch offen
 
 - [x] Versionierung von Design Systems: Was Semver für Komponenten wirklich bedeutet — Design Systems · Essay · neuer Dreh: Farbwechsel Magenta → Gelb (PR #33), Typo-Skala gerundet (PR #21) → neue-farbe-kein-kleines-update
 - [x] Warum Design-System-Dokumentation meistens ungelesen verstaubt — Design Systems · Essay · Styleguide-Regel dieser Seite (CLAUDE.md, PR #5), Teller → doku-die-nicht-verstaubt
-- [ ] Wie man als Designer lernt, in States statt in Screens zu denken — Design Engineering · Essay
-- [ ] Astro Islands aus Design-Sicht: Partial Hydration als UX-Entscheidung — Design Engineering · Essay
-- [ ] Fehlermeldungen, die niemanden beschämen — UX & Sprache · Essay
-- [ ] Empty States, die nicht traurig wirken — UX & Sprache · Werkstattnotiz
+- [ ] Wie man als Designer lernt, in States statt in Screens zu denken — Design Engineering · Essay · Entwurf liegt in PR #54 (`in-zustaenden-denken`)
+- [ ] Astro Islands aus Design-Sicht: Partial Hydration als UX-Entscheidung — Design Engineering · Essay · Entwurf liegt in PR #54 (`inseln-statt-app`)
+- [ ] Fehlermeldungen, die niemanden beschämen — UX & Sprache · Essay · Entwurf liegt in PR #54 (`fehlermeldungen-ohne-scham`)
+- [ ] Empty States, die nicht traurig wirken — UX & Sprache · Werkstattnotiz · Entwurf liegt in PR #54 (`leere-zustaende`)
 - [ ] Wann Humor in UX Writing funktioniert und wann er ein Produkt sabotiert — UX & Sprache · Essay
 
 ## Erledigt
