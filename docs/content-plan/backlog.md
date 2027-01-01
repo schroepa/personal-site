@@ -31,6 +31,15 @@ einsortieren.
 - [x] Vorschau gleich Export: warum im Gradient Studio ein einziger Shader alles zeichnet — Werkstatt · Werkstattnotiz · Gradient Studio, PR #41 → vorschau-gleich-export
 - [x] Eine Wortmarke, die beim Scrollen auftaucht wie Land aus dem Wasser — Motion & Shader · Interaktiver Beitrag · `src/scripts/footerWordmark.ts`, PR #36/#39 → wortmarke-taucht-auf
 - [x] Die neue Startseite erst als Prototyp auf der echten Seite testen — Design Engineering · Werkstattnotiz · PRs #36, #38, #39 → startseite-als-prototyp
+- [x] Eine Figma-Datei so aufräumen, dass eine KI danach bauen kann — Design Systems · Essay · Case Study Kundenportal (dort als eigener Beitrag angekündigt) · Entwurf aus PR #55 übernommen → figma-datei-fuer-ki
+- [x] Gut gebaut und trotzdem raus: warum Metall und Glas aus Teller wieder verschwunden sind — Design Systems · Werkstattnotiz · Case Study Teller („Ausprobiert und zurückgenommen“) · Entwurf aus PR #55 übernommen → gut-gebaut-und-raus
+- [x] Tropfen, die verschmelzen: ein Shader statt SVG-Filter — Motion & Shader · Werkstattnotiz · Case Study Teller („Gooey per WebGL“) · Entwurf aus PR #55 übernommen → tropfen-die-verschmelzen
+- [x] Barcode scannen, ohne dass ein Bild das Handy verlässt — Werkstatt · Werkstattnotiz · Case Study Teller · Entwurf aus PR #55 übernommen → barcode-ohne-foto
+- [ ] Null Verträge, hundert Verträge: warum der Grenzfall der eigentliche Entwurf ist — UX & Sprache · Essay · Case Study Kundenportal („Grenzfälle formen das Portal“) · Entwurf liegt in PR #57 (`null-vertraege-hundert-vertraege`)
+- [ ] Vier Sekunden Himmel: ein Shader, der sich einmal bewegt und dann stehen bleibt — Motion & Shader · Werkstattnotiz · Case Study Teller („Der Himmel“) · Entwurf liegt in PR #57 (`vier-sekunden-himmel`)
+- [ ] Maus oder Finger: warum Teller am Desktop eine zweite Dichte hat — Design Systems · Werkstattnotiz · Case Study Teller („Dichte nach Eingabegerät“) · Entwurf liegt in PR #57 (`maus-oder-finger`)
+- [ ] Ein Rezept aus dem Chat einfügen: wie eine App Zutaten liest und zugibt, was sie nicht versteht — Werkstatt · Werkstattnotiz · Case Study Teller („Eigene Gerichte“) · Entwurf liegt in PR #57 (`rezept-aus-dem-chat`)
+- [ ] Hundert bunte Icons, eine Grammatik — Design Systems · Werkstattnotiz · Case Study Kundenportal · Entwurf liegt in PR #57 (`hundert-icons-eine-grammatik`)
 - [ ] Überarbeitung: Design Tokens und Typografie (Posts von 2024) — Design Systems · Überarbeitung · `design-tokens-in-der-praxis`, `typografie-im-web` (mit `updated:` statt neuem Post)
 
 ## Aus dem alten Rotationsplan (Juli 2026), noch offen
@@ -38,10 +47,10 @@ einsortieren.
 - [x] Versionierung von Design Systems: Was Semver für Komponenten wirklich bedeutet — Design Systems · Essay · neuer Dreh: Farbwechsel Magenta → Gelb (PR #33), Typo-Skala gerundet (PR #21) → neue-farbe-kein-kleines-update
 - [x] Warum Design-System-Dokumentation meistens ungelesen verstaubt — Design Systems · Essay · Styleguide-Regel dieser Seite (CLAUDE.md, PR #5), Teller → doku-die-nicht-verstaubt
 - [ ] Wie man als Designer lernt, in States statt in Screens zu denken — Design Engineering · Essay
-- [ ] Astro Islands aus Design-Sicht: Partial Hydration als UX-Entscheidung — Design Engineering · Essay
-- [ ] Fehlermeldungen, die niemanden beschämen — UX & Sprache · Essay
-- [ ] Empty States, die nicht traurig wirken — UX & Sprache · Werkstattnotiz
-- [ ] Wann Humor in UX Writing funktioniert und wann er ein Produkt sabotiert — UX & Sprache · Essay
+- [x] Astro Islands aus Design-Sicht: Partial Hydration als UX-Entscheidung — Design Engineering · Essay · Entwurf aus PR #54 übernommen → inseln-statt-app
+- [ ] Fehlermeldungen, die niemanden beschämen — UX & Sprache · Essay · Entwurf liegt in PR #54 (`fehlermeldungen-ohne-scham`)
+- [ ] Empty States, die nicht traurig wirken — UX & Sprache · Werkstattnotiz · Entwurf liegt in PR #54 (`leere-zustaende`)
+- [ ] Wann Humor in UX Writing funktioniert und wann er ein Produkt sabotiert — UX & Sprache · Essay · Entwurf liegt in PR #55 (`humor-in-produkten`)
 
 ## Erledigt
 
