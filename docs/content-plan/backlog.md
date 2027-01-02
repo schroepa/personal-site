@@ -31,6 +31,16 @@ einsortieren.
 - [x] Vorschau gleich Export: warum im Gradient Studio ein einziger Shader alles zeichnet — Werkstatt · Werkstattnotiz · Gradient Studio, PR #41 → vorschau-gleich-export
 - [x] Eine Wortmarke, die beim Scrollen auftaucht wie Land aus dem Wasser — Motion & Shader · Interaktiver Beitrag · `src/scripts/footerWordmark.ts`, PR #36/#39 → wortmarke-taucht-auf
 - [x] Die neue Startseite erst als Prototyp auf der echten Seite testen — Design Engineering · Werkstattnotiz · PRs #36, #38, #39 → startseite-als-prototyp
+- [x] Null Verträge, hundert Verträge: warum der Grenzfall der eigentliche Entwurf ist — UX & Sprache · Essay · Case Study Kundenportal („Grenzfälle formen das Portal“) · Entwurf aus PR #57 übernommen → null-vertraege-hundert-vertraege
+- [x] Vier Sekunden Himmel: ein Shader, der sich einmal bewegt und dann stehen bleibt — Motion & Shader · Werkstattnotiz · Case Study Teller („Der Himmel“) · Entwurf aus PR #57 übernommen → vier-sekunden-himmel
+- [x] Maus oder Finger: warum Teller am Desktop eine zweite Dichte hat — Design Systems · Werkstattnotiz · Case Study Teller („Dichte nach Eingabegerät“) · Entwurf aus PR #57 übernommen → maus-oder-finger
+- [x] Ein Rezept aus dem Chat einfügen: wie eine App Zutaten liest und zugibt, was sie nicht versteht — Werkstatt · Werkstattnotiz · Case Study Teller („Eigene Gerichte“) · Entwurf aus PR #57 übernommen → rezept-aus-dem-chat
+- [x] Hundert bunte Icons, eine Grammatik — Design Systems · Werkstattnotiz · Case Study Kundenportal · Entwurf aus PR #57 übernommen → hundert-icons-eine-grammatik
+- [ ] Keine Tour: erklären, wenn man es zum ersten Mal braucht — UX & Sprache · Essay · Case Study Teller („Keine Tour“, „Hinweis-Plätze statt Pop-ups“) · Entwurf liegt in PR #58 (`keine-tour`)
+- [ ] Rückgängig statt Rückfrage: warum „Bist du sicher?“ selten hilft — UX & Sprache · Werkstattnotiz · Case Study Teller („Weniger Handgriffe“); neuer Dreh, weil das Grundthema schon in fehlerzustaende-sind-ehrlich steht: was zählt als ein Schritt? (Gradient Studio, `useHistory.ts`) · Entwurf liegt in PR #58 (`rueckgaengig-braucht-schritte`)
+- [ ] „Der Scanner lädt gerade nicht“: wenn die App noch offen ist und online schon eine neue Version liegt — Design Engineering · Werkstattnotiz · Case Study Teller („Eine Lektion über Deployments“) · Entwurf liegt in PR #58 (`die-app-von-gestern`)
+- [ ] Ein Blatt, das so schnell zugeht, wie du wischst — Motion & Shader · Werkstattnotiz · Case Study Teller („Das Sheet“) · Entwurf liegt in PR #58 (`blatt-mit-schwung`)
+- [ ] „Ernährungsberatung“ passt nicht in die Spalte: Layouts für lange deutsche Wörter — Design Engineering · Werkstattnotiz · Case Study Teller („Text sprengt nie das Raster“) · Entwurf liegt in PR #58 (`lange-woerter`)
 - [ ] Überarbeitung: Design Tokens und Typografie (Posts von 2024) — Design Systems · Überarbeitung · `design-tokens-in-der-praxis`, `typografie-im-web` (mit `updated:` statt neuem Post)
 
 ## Aus dem alten Rotationsplan (Juli 2026), noch offen
@@ -39,9 +49,9 @@ einsortieren.
 - [x] Warum Design-System-Dokumentation meistens ungelesen verstaubt — Design Systems · Essay · Styleguide-Regel dieser Seite (CLAUDE.md, PR #5), Teller → doku-die-nicht-verstaubt
 - [ ] Wie man als Designer lernt, in States statt in Screens zu denken — Design Engineering · Essay
 - [ ] Astro Islands aus Design-Sicht: Partial Hydration als UX-Entscheidung — Design Engineering · Essay
-- [ ] Fehlermeldungen, die niemanden beschämen — UX & Sprache · Essay
-- [ ] Empty States, die nicht traurig wirken — UX & Sprache · Werkstattnotiz
-- [ ] Wann Humor in UX Writing funktioniert und wann er ein Produkt sabotiert — UX & Sprache · Essay
+- [ ] Fehlermeldungen, die niemanden beschämen — UX & Sprache · Essay · Entwurf liegt in PR #54 (`fehlermeldungen-ohne-scham`)
+- [ ] Empty States, die nicht traurig wirken — UX & Sprache · Werkstattnotiz · Entwurf liegt in PR #54 (`leere-zustaende`)
+- [ ] Wann Humor in UX Writing funktioniert und wann er ein Produkt sabotiert — UX & Sprache · Essay · Entwurf liegt in PR #55 (`humor-in-produkten`)
 
 ## Erledigt
 
